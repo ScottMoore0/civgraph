@@ -1457,6 +1457,12 @@
       "name": "Education and Library Boards",
       "maps": [
         {
+          "id": "elb-1973-vector",
+          "mapId": "elb-1973",
+          "date": "1973-10-01",
+          "name": "Education and Library Boards 1973"
+        },
+        {
           "id": "elb-1984-vector",
           "mapId": "elb-1984",
           "date": "1985-05-15",
@@ -116192,6 +116198,141 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/elb-1984-vector.labels.geojson"
     },
     {
+      "id": "elb-1973-vector",
+      "sourceMapId": "elb-1973",
+      "name": "Education and Library Boards 1973",
+      "category": "Education and Library Boards",
+      "group": "Public Services",
+      "date": "1973-10-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Scott Moore"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/elb-1973/metadata.json",
+      "sourceLayer": "elb_1973",
+      "promoteId": "NAME",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          54.0227244,
+          -8.1775025
+        ],
+        [
+          55.3129843,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#c7c000",
+        "fillColor": "#c7c000",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Education and Library Boards 1973",
+          "note": "Formed by combining 1973 Local Government Districts."
+        },
+        {
+          "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
+          "url": "https://www.legislation.gov.uk/nisro/1972/131/contents/made"
+        },
+        {
+          "label": "The Education and Libraries (Northern Ireland) Order 1972 (S.I. 1972 No. 1263 (N.I. 12)), Schedule 1",
+          "url": "https://www.legislation.gov.uk/nisi/1972/1263",
+          "note": "Lists the districts that make up each Board."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Derived from Local Government Districts 1973, Scott Moore"
+      ],
+      "keywords": [
+        "education",
+        "library board",
+        "1973",
+        "ELB",
+        "Education and Library Boards 1973",
+        "Education and Library Boards",
+        "Public Services",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "NAME",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#c7c000",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb",
+      "sourceDatasetLayer": "ELB1973",
+      "idProperty": "NAME",
+      "popupProperties": [
+        "NAME",
+        "DISTRICTS"
+      ],
+      "numericProperties": [],
+      "categoricalProperties": [
+        "NAME"
+      ],
+      "categoricalValues": {
+        "NAME": [
+          "Belfast Education and Library Board",
+          "North Eastern Education and Library Board",
+          "South Eastern Education and Library Board",
+          "Southern Education and Library Board",
+          "Western Education and Library Board"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/elb-1973-2026-12-28.fgb with GDAL PMTiles output.",
+      "generatedFrom": {
+        "pipeline": "build-test-pmtiles",
+        "sourceFile": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb",
+        "bytes": 5485976
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "bytes": 625215,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T18:11:13.067Z",
+        "fallback": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+        "sourceSha256": "19f8af4f49d77844a63ac0af22112a464748635a457f5da127107d1c3c856bf3",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-28T19:07:23.172Z"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/elb-1973-vector-2026-12-28.labels.geojson"
+    },
+    {
       "id": "elb-1993-vector",
       "sourceMapId": "elb-1993",
       "name": "Education and Library Boards 1993",
@@ -226633,10 +226774,10 @@
     {
       "id": "wards-1993-wards92-antrim-raster-image",
       "sourceMapId": "wards-1993-wards92-antrim-raster",
-      "name": "Antrim Wards 1992 (Raster)",
+      "name": "Antrim Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -226666,38 +226807,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Antrim ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-antsh-1"
         }
       ],
       "sourceDownloads": [
@@ -226745,10 +226856,10 @@
     {
       "id": "wards-1993-wards92-ards-raster-image",
       "sourceMapId": "wards-1993-wards92-ards-raster",
-      "name": "Ards Wards 1992 (Raster)",
+      "name": "Ards Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -226778,38 +226889,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Ards ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-ardsh-1"
         }
       ],
       "sourceDownloads": [
@@ -226857,10 +226938,10 @@
     {
       "id": "wards-1993-wards92-armagh-raster-image",
       "sourceMapId": "wards-1993-wards92-armagh-raster",
-      "name": "Armagh Wards 1992 (Raster)",
+      "name": "Armagh Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -226890,38 +226971,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Armagh ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-armsh-1"
         }
       ],
       "sourceDownloads": [
@@ -226969,10 +227020,10 @@
     {
       "id": "wards-1993-wards92-ballymena-raster-image",
       "sourceMapId": "wards-1993-wards92-ballymena-raster",
-      "name": "Ballymena Wards 1992 (Raster)",
+      "name": "Ballymena Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227002,38 +227053,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Ballymena ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-bmenash-1"
         }
       ],
       "sourceDownloads": [
@@ -227081,10 +227102,10 @@
     {
       "id": "wards-1993-wards92-ballymoney-raster-image",
       "sourceMapId": "wards-1993-wards92-ballymoney-raster",
-      "name": "Ballymoney Wards 1992 (Raster)",
+      "name": "Ballymoney Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227114,38 +227135,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Ballymoney ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-bmoneysh-1"
         }
       ],
       "sourceDownloads": [
@@ -227193,10 +227184,10 @@
     {
       "id": "wards-1993-wards92-banbridge-raster-image",
       "sourceMapId": "wards-1993-wards92-banbridge-raster",
-      "name": "Banbridge Wards 1992 (Raster)",
+      "name": "Banbridge Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227226,38 +227217,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Banbridge ward map 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-bansh-1"
         }
       ],
       "sourceDownloads": [
@@ -227305,10 +227266,10 @@
     {
       "id": "wards-1993-wards92-belfast-1-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-1-raster",
-      "name": "Belfast Wards 1992 (Sheet 1) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227338,38 +227299,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Belfast ward boundaries 1992 sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-belsh-1"
         }
       ],
       "sourceDownloads": [
@@ -227417,10 +227348,10 @@
     {
       "id": "wards-1993-wards92-coleraine-raster-image",
       "sourceMapId": "wards-1993-wards92-coleraine-raster",
-      "name": "Coleraine Wards 1992 (Raster)",
+      "name": "Coleraine Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227450,38 +227381,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Coleraine ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-colsh-1"
         }
       ],
       "sourceDownloads": [
@@ -227529,10 +227430,10 @@
     {
       "id": "wards-1993-wards92-cookstown-raster-image",
       "sourceMapId": "wards-1993-wards92-cookstown-raster",
-      "name": "Cookstown Wards 1992 (Raster)",
+      "name": "Cookstown Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227562,38 +227463,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Cookstown ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-coosh-1"
         }
       ],
       "sourceDownloads": [
@@ -227641,10 +227512,10 @@
     {
       "id": "wards-1993-wards92-craigavon-raster-image",
       "sourceMapId": "wards-1993-wards92-craigavon-raster",
-      "name": "Craigavon Wards 1992 (Raster)",
+      "name": "Craigavon Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227674,38 +227545,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Craigavon ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-crash-1"
         }
       ],
       "sourceDownloads": [
@@ -227753,10 +227594,10 @@
     {
       "id": "wards-1993-wards92-derry-raster-image",
       "sourceMapId": "wards-1993-wards92-derry-raster",
-      "name": "Derry Wards 1992 (Raster)",
+      "name": "Derry Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227786,38 +227627,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Derry ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-dersh-1"
         }
       ],
       "sourceDownloads": [
@@ -227865,10 +227676,10 @@
     {
       "id": "wards-1993-wards92-down-raster-image",
       "sourceMapId": "wards-1993-wards92-down-raster",
-      "name": "Down Wards 1992 (Raster)",
+      "name": "Down Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -227898,38 +227709,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Down District Council ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-dowsh-1"
         }
       ],
       "sourceDownloads": [
@@ -227977,10 +227758,10 @@
     {
       "id": "wards-1993-wards92-dungannon-raster-image",
       "sourceMapId": "wards-1993-wards92-dungannon-raster",
-      "name": "Dungannon Wards 1992 (Raster)",
+      "name": "Dungannon Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228010,38 +227791,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Dungannon ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-dunsh-1"
         }
       ],
       "sourceDownloads": [
@@ -228089,10 +227840,10 @@
     {
       "id": "wards-1993-wards92-larne-raster-image",
       "sourceMapId": "wards-1993-wards92-larne-raster",
-      "name": "Larne Wards 1992 (Raster)",
+      "name": "Larne Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228122,38 +227873,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Larne ward boundaries 1992 sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-larsh-1"
         }
       ],
       "sourceDownloads": [
@@ -228201,10 +227922,10 @@
     {
       "id": "wards-1993-wards92-limavady-raster-image",
       "sourceMapId": "wards-1993-wards92-limavady-raster",
-      "name": "Limavady Wards 1992 (Raster)",
+      "name": "Limavady Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228234,38 +227955,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Limavady ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-limsh-1"
         }
       ],
       "sourceDownloads": [
@@ -228313,10 +228004,10 @@
     {
       "id": "wards-1993-wards92-lisburn-raster-image",
       "sourceMapId": "wards-1993-wards92-lisburn-raster",
-      "name": "Lisburn Wards 1992 (Raster)",
+      "name": "Lisburn Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228346,38 +228037,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Lisburn ward map 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-lissh-1"
         }
       ],
       "sourceDownloads": [
@@ -228425,10 +228086,10 @@
     {
       "id": "wards-1993-wards92-magherafelt-raster-image",
       "sourceMapId": "wards-1993-wards92-magherafelt-raster",
-      "name": "Magherafelt Wards 1992 (Raster)",
+      "name": "Magherafelt Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228458,38 +228119,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Magherafelt ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-magsh-1"
         }
       ],
       "sourceDownloads": [
@@ -228537,10 +228168,10 @@
     {
       "id": "wards-1993-wards92-moyle-raster-image",
       "sourceMapId": "wards-1993-wards92-moyle-raster",
-      "name": "Moyle Wards 1992 (Raster)",
+      "name": "Moyle Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228570,38 +228201,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Moyle ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-moysh-1"
         }
       ],
       "sourceDownloads": [
@@ -228649,10 +228250,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-1-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-1-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 1) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228682,38 +228283,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Newry and Mourne ward boundaries 1992 sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-newmoush-1"
         }
       ],
       "sourceDownloads": [
@@ -228761,10 +228332,10 @@
     {
       "id": "wards-1993-wards92-newtownabbey-raster-image",
       "sourceMapId": "wards-1993-wards92-newtownabbey-raster",
-      "name": "Newtownabbey Wards 1992 (Raster)",
+      "name": "Newtownabbey Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228794,38 +228365,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Newtownabbey ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-newabbsh-1"
         }
       ],
       "sourceDownloads": [
@@ -228873,10 +228414,10 @@
     {
       "id": "wards-1993-wards92-north-down-raster-image",
       "sourceMapId": "wards-1993-wards92-north-down-raster",
-      "name": "North Down Wards 1992 (Raster)",
+      "name": "North Down Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -228906,38 +228447,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "North Down ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-nordowsh-1"
         }
       ],
       "sourceDownloads": [
@@ -228985,10 +228496,10 @@
     {
       "id": "wards-1993-wards92-omagh-raster-image",
       "sourceMapId": "wards-1993-wards92-omagh-raster",
-      "name": "Omagh Wards 1992 (Raster)",
+      "name": "Omagh Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229018,38 +228529,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Omagh ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-omash-1"
         }
       ],
       "sourceDownloads": [
@@ -229097,10 +228578,10 @@
     {
       "id": "wards-1993-wards92-strabane-raster-image",
       "sourceMapId": "wards-1993-wards92-strabane-raster",
-      "name": "Strabane Wards 1992 (Raster)",
+      "name": "Strabane Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229130,38 +228611,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Strabane ward map 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-strsh-1"
         }
       ],
       "sourceDownloads": [
@@ -229209,10 +228660,10 @@
     {
       "id": "wards-1993-wards92-carrickfergus-raster-image",
       "sourceMapId": "wards-1993-wards92-carrickfergus-raster",
-      "name": "Carrickfergus Wards 1992 (Raster)",
+      "name": "Carrickfergus Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229242,38 +228693,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Carrickfergus ward boundaries 1992 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-carsh-1",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -229321,10 +228743,10 @@
     {
       "id": "wards-1993-wards92-castlereagh-1-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-1-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229354,38 +228776,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Castlereagh ward boundaries sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-cassh-1",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -229433,10 +228826,10 @@
     {
       "id": "wards-1993-wards92-castlereagh-2-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-2-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229466,38 +228859,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Castlereagh ward boundaries 1992 (sheet 2 of 3) (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-cassh-2"
         }
       ],
       "sourceDownloads": [
@@ -229545,10 +228908,10 @@
     {
       "id": "wards-1993-wards92-castlereagh-3-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-3-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 3) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 3)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229578,38 +228941,8 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Castlereagh ward boundaries 1992 (sheet 3 of 3) (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-cassh-3"
         }
       ],
       "sourceDownloads": [
@@ -229657,10 +228990,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-1-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-1-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229690,38 +229023,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Fermanagh ward boundaries 1992 sheet 1 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-fersh-1",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -229769,10 +229073,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-2-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-2-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229802,38 +229106,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Fermanagh ward boundaries 1992 sheet 2 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-fersh-2",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -229881,10 +229156,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-3-enniskillen-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-3-enniskillen-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -229914,38 +229189,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Fermanagh ward boundaries 1992 sheet 3 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-fersh-3",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -229993,10 +229239,10 @@
     {
       "id": "wards-1993-wards92-fermanagh-3-lisnaskea-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230026,38 +229272,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Fermanagh ward boundaries 1992 sheet 3 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-fersh-3",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230105,10 +229322,10 @@
     {
       "id": "wards-1993-wards92-belfast-2-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-2-raster",
-      "name": "Belfast Wards 1992 (Sheet 2) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230138,38 +229355,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Belfast ward boundaries 1992 map sheet 2 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-belsh-2",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230217,10 +229405,10 @@
     {
       "id": "wards-1993-wards92-belfast-3-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-3-raster",
-      "name": "Belfast Wards 1992 (Sheet 3) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 3)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230250,38 +229438,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Belfast ward boundaries 1992 map sheet 3 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-belsh-3",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230329,10 +229488,10 @@
     {
       "id": "wards-1993-wards92-belfast-4-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-4-raster",
-      "name": "Belfast Wards 1992 (Sheet 4) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 4)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230362,38 +229521,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Belfast ward boundaries 1992 map sheet 4 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-belsh-4",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230441,10 +229571,10 @@
     {
       "id": "wards-1993-wards92-belfast-5-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-5-raster",
-      "name": "Belfast Wards 1992 (Sheet 5) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 5)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230474,38 +229604,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Belfast ward boundaries 1992 map sheet 5 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-belsh-5",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230553,10 +229654,10 @@
     {
       "id": "wards-1993-wards92-belfast-6-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-6-raster",
-      "name": "Belfast Wards 1992 (Sheet 6) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 6)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230586,38 +229687,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Belfast ward boundaries 1992 map sheet 6 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-belsh-6",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230665,10 +229737,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-kilkeel-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230698,38 +229770,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Newry and Mourne ward boundaries 1992 sheet 2 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-newmoush-2",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230777,10 +229820,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230810,38 +229853,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Newry and Mourne ward boundaries 1992 sheet 2 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-newmoush-2",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -230889,10 +229903,10 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-newry-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-newry-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -230922,38 +229936,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "Wards 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/1c67d5ef-4882-4567-8a86-295f39e25fde/download/osni_open_data_largescale_boundaries_wards_1993.geojson"
-        },
-        {
-          "label": "Wards 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/e8f19cf9-9881-4ff2-92c3-2f6742ac5f5e/download/osni_open_data_largescale_boundaries_wards_1993.kml"
-        },
-        {
-          "label": "Wards 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/989150bf-8933-47b7-9dce-063205491507/download/osni_open_data_largescale_boundaries_wards_1993.zip"
-        },
-        {
-          "label": "Wards 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/resource/d1e380e8-5a9d-4aba-a137-572418b4bdc9/download/osni_open_data_largescale_boundaries_wards_1993.csv"
-        },
-        {
-          "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
-          "note": "Final recommendations for the district and ward boundaries used from the 1993 local elections, with ward electorates. Printed report; no online copy found."
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
-          "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
-          "note": "Made 6 Jul 1992 on the Local Government Boundaries Commissioner's report under section 50 of the Local Government Act (Northern Ireland) 1972, without modification; in force 19 May 1993 (1 Aug 1992 for election proceedings, 1 Apr 1993 for rates). Alters the boundaries of certain districts and the number, names and boundaries of wards."
-        },
-        {
-          "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
-          "url": "https://www.legislation.gov.uk/uksi/1990/2149",
-          "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+          "label": "Newry and Mourne ward boundaries 1992 sheet 2 (Internet Archive)",
+          "url": "https://archive.org/details/adminlgd-92-newmoush-2",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -231001,10 +229986,10 @@
     {
       "id": "deas-1993-deas92-map1-northern-raster-image",
       "sourceMapId": "deas-1993-deas92-map1-northern-raster",
-      "name": "District Electoral Areas 1992, Map 1: Northern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 1: Northern Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -231034,38 +230019,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-district-electoral-areas-1993"
-        },
-        {
-          "label": "District Electoral Areas 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/ec1526bc-ffe0-4368-a9e7-a36a105079d9/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.geojson"
-        },
-        {
-          "label": "District Electoral Areas 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/a754fdff-31e5-4cce-a0fc-77127574b1f7/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.kml"
-        },
-        {
-          "label": "District Electoral Areas 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/9d94a8d9-f159-49a1-99f4-8cd47827aee8/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.zip"
-        },
-        {
-          "label": "District Electoral Areas 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/b56f5599-30c9-4acf-8e89-e793c3a7c23d/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.csv"
-        },
-        {
-          "label": "Recommendations for the Grouping of Wards into District Electoral Areas for the purpose of Local Government Elections in Northern Ireland: Report by the District Electoral Areas Commissioner, Dr Maurice Hayes (Belfast: HMSO, December 1992)",
-          "note": "Final recommendations. Appendix I lists each district electoral area with its wards and its electorate on the 1991 register; OSNI printed the same figures as \"Area Electorate\" on the four final-recommendation maps (Local Government District Electoral Areas: 1992, Maps 1-4, Final Recommendations). Each area on this map carries its figure (dea1992_electorate); the 101 sum to 1,132,617 and every district agrees with the printed district electorate. 90 areas are unchanged from the provisional recommendations of 20 August 1992; in Ballymena (Ballymena North 12,004; Ballymena South 12,151; Bannside 8,964; Braid 8,722), Carrickfergus (Knockagh Monument 8,426; Kilroot 8,696; Carrick Castle 6,847), Magherafelt (Magherafelt Town 9,303; Moyola 7,930) and Strabane (Mourne 9,619; Derg 8,055) the final groupings and figures differ, and Coleraine West was renamed Coleraine Central (10,194). Printed report; no online copy found."
-        },
-        {
-          "label": "District Electoral Areas (Northern Ireland) Order 1993 (S.I. 1993 No. 226)",
-          "url": "https://www.legislation.gov.uk/uksi/1993/226/contents/made",
-          "note": "Gave effect to the 1992 recommendations for the May 1993 local elections."
-        },
-        {
-          "label": "Belfast Gazette issue 5330 (Local Government (Boundaries) Order (Northern Ireland) 1992)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/5330/page/689",
-          "note": "17 Jul 1992, page 689. Boundaries commissioner notice: Local Government (Boundaries) Order (Northern Ireland) 1992; places named: Belfast; by Department of the Environment / Local Government Boundaries Commissioner; under Local Government Act (Northern Ireland) 1972."
+          "label": "Northern Ireland Local Government Districts and Wards 1992 (north) (Internet Archive)",
+          "url": "https://archive.org/details/admin-lgd-1992-map-1-northern",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -231114,10 +230070,10 @@
     {
       "id": "deas-1993-deas92-map2-western-raster-image",
       "sourceMapId": "deas-1993-deas92-map2-western-raster",
-      "name": "District Electoral Areas 1992, Map 2: Western Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 2: Western Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -231147,38 +230103,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-district-electoral-areas-1993"
-        },
-        {
-          "label": "District Electoral Areas 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/ec1526bc-ffe0-4368-a9e7-a36a105079d9/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.geojson"
-        },
-        {
-          "label": "District Electoral Areas 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/a754fdff-31e5-4cce-a0fc-77127574b1f7/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.kml"
-        },
-        {
-          "label": "District Electoral Areas 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/9d94a8d9-f159-49a1-99f4-8cd47827aee8/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.zip"
-        },
-        {
-          "label": "District Electoral Areas 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/b56f5599-30c9-4acf-8e89-e793c3a7c23d/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.csv"
-        },
-        {
-          "label": "Recommendations for the Grouping of Wards into District Electoral Areas for the purpose of Local Government Elections in Northern Ireland: Report by the District Electoral Areas Commissioner, Dr Maurice Hayes (Belfast: HMSO, December 1992)",
-          "note": "Final recommendations. Appendix I lists each district electoral area with its wards and its electorate on the 1991 register; OSNI printed the same figures as \"Area Electorate\" on the four final-recommendation maps (Local Government District Electoral Areas: 1992, Maps 1-4, Final Recommendations). Each area on this map carries its figure (dea1992_electorate); the 101 sum to 1,132,617 and every district agrees with the printed district electorate. 90 areas are unchanged from the provisional recommendations of 20 August 1992; in Ballymena (Ballymena North 12,004; Ballymena South 12,151; Bannside 8,964; Braid 8,722), Carrickfergus (Knockagh Monument 8,426; Kilroot 8,696; Carrick Castle 6,847), Magherafelt (Magherafelt Town 9,303; Moyola 7,930) and Strabane (Mourne 9,619; Derg 8,055) the final groupings and figures differ, and Coleraine West was renamed Coleraine Central (10,194). Printed report; no online copy found."
-        },
-        {
-          "label": "District Electoral Areas (Northern Ireland) Order 1993 (S.I. 1993 No. 226)",
-          "url": "https://www.legislation.gov.uk/uksi/1993/226/contents/made",
-          "note": "Gave effect to the 1992 recommendations for the May 1993 local elections."
-        },
-        {
-          "label": "Belfast Gazette issue 5330 (Local Government (Boundaries) Order (Northern Ireland) 1992)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/5330/page/689",
-          "note": "17 Jul 1992, page 689. Boundaries commissioner notice: Local Government (Boundaries) Order (Northern Ireland) 1992; places named: Belfast; by Department of the Environment / Local Government Boundaries Commissioner; under Local Government Act (Northern Ireland) 1972."
+          "label": "Northern Ireland Local Government Districts 1992 West (Internet Archive)",
+          "url": "https://archive.org/details/admin-lgd-1992-map-2-western",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -231227,10 +230154,10 @@
     {
       "id": "deas-1993-deas92-map3-greater-belfast-raster-image",
       "sourceMapId": "deas-1993-deas92-map3-greater-belfast-raster",
-      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -231260,38 +230187,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-district-electoral-areas-1993"
-        },
-        {
-          "label": "District Electoral Areas 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/ec1526bc-ffe0-4368-a9e7-a36a105079d9/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.geojson"
-        },
-        {
-          "label": "District Electoral Areas 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/a754fdff-31e5-4cce-a0fc-77127574b1f7/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.kml"
-        },
-        {
-          "label": "District Electoral Areas 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/9d94a8d9-f159-49a1-99f4-8cd47827aee8/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.zip"
-        },
-        {
-          "label": "District Electoral Areas 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/b56f5599-30c9-4acf-8e89-e793c3a7c23d/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.csv"
-        },
-        {
-          "label": "Recommendations for the Grouping of Wards into District Electoral Areas for the purpose of Local Government Elections in Northern Ireland: Report by the District Electoral Areas Commissioner, Dr Maurice Hayes (Belfast: HMSO, December 1992)",
-          "note": "Final recommendations. Appendix I lists each district electoral area with its wards and its electorate on the 1991 register; OSNI printed the same figures as \"Area Electorate\" on the four final-recommendation maps (Local Government District Electoral Areas: 1992, Maps 1-4, Final Recommendations). Each area on this map carries its figure (dea1992_electorate); the 101 sum to 1,132,617 and every district agrees with the printed district electorate. 90 areas are unchanged from the provisional recommendations of 20 August 1992; in Ballymena (Ballymena North 12,004; Ballymena South 12,151; Bannside 8,964; Braid 8,722), Carrickfergus (Knockagh Monument 8,426; Kilroot 8,696; Carrick Castle 6,847), Magherafelt (Magherafelt Town 9,303; Moyola 7,930) and Strabane (Mourne 9,619; Derg 8,055) the final groupings and figures differ, and Coleraine West was renamed Coleraine Central (10,194). Printed report; no online copy found."
-        },
-        {
-          "label": "District Electoral Areas (Northern Ireland) Order 1993 (S.I. 1993 No. 226)",
-          "url": "https://www.legislation.gov.uk/uksi/1993/226/contents/made",
-          "note": "Gave effect to the 1992 recommendations for the May 1993 local elections."
-        },
-        {
-          "label": "Belfast Gazette issue 5330 (Local Government (Boundaries) Order (Northern Ireland) 1992)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/5330/page/689",
-          "note": "17 Jul 1992, page 689. Boundaries commissioner notice: Local Government (Boundaries) Order (Northern Ireland) 1992; places named: Belfast; by Department of the Environment / Local Government Boundaries Commissioner; under Local Government Act (Northern Ireland) 1972."
+          "label": "Northern Ireland Local Government Districts 1992 Greater Belfast (Internet Archive)",
+          "url": "https://archive.org/details/admin-lgd-1992-map-3-greater-belfast",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -231340,10 +230238,10 @@
     {
       "id": "deas-1993-deas92-map4-south-eastern-raster-image",
       "sourceMapId": "deas-1993-deas92-map4-south-eastern-raster",
-      "name": "District Electoral Areas 1992, Map 4: South Eastern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 4: South Eastern Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
-      "date": 1993,
+      "date": 1992,
       "provider": [
         "Land & Property Services (OSNI)"
       ],
@@ -231373,38 +230271,9 @@
       },
       "references": [
         {
-          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (1993) - Open Data NI",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-district-electoral-areas-1993"
-        },
-        {
-          "label": "District Electoral Areas 1993 — GeoJSON download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/ec1526bc-ffe0-4368-a9e7-a36a105079d9/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.geojson"
-        },
-        {
-          "label": "District Electoral Areas 1993 — KML download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/a754fdff-31e5-4cce-a0fc-77127574b1f7/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.kml"
-        },
-        {
-          "label": "District Electoral Areas 1993 — ZIP download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/9d94a8d9-f159-49a1-99f4-8cd47827aee8/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.zip"
-        },
-        {
-          "label": "District Electoral Areas 1993 — CSV download",
-          "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/b56f5599-30c9-4acf-8e89-e793c3a7c23d/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.csv"
-        },
-        {
-          "label": "Recommendations for the Grouping of Wards into District Electoral Areas for the purpose of Local Government Elections in Northern Ireland: Report by the District Electoral Areas Commissioner, Dr Maurice Hayes (Belfast: HMSO, December 1992)",
-          "note": "Final recommendations. Appendix I lists each district electoral area with its wards and its electorate on the 1991 register; OSNI printed the same figures as \"Area Electorate\" on the four final-recommendation maps (Local Government District Electoral Areas: 1992, Maps 1-4, Final Recommendations). Each area on this map carries its figure (dea1992_electorate); the 101 sum to 1,132,617 and every district agrees with the printed district electorate. 90 areas are unchanged from the provisional recommendations of 20 August 1992; in Ballymena (Ballymena North 12,004; Ballymena South 12,151; Bannside 8,964; Braid 8,722), Carrickfergus (Knockagh Monument 8,426; Kilroot 8,696; Carrick Castle 6,847), Magherafelt (Magherafelt Town 9,303; Moyola 7,930) and Strabane (Mourne 9,619; Derg 8,055) the final groupings and figures differ, and Coleraine West was renamed Coleraine Central (10,194). Printed report; no online copy found."
-        },
-        {
-          "label": "District Electoral Areas (Northern Ireland) Order 1993 (S.I. 1993 No. 226)",
-          "url": "https://www.legislation.gov.uk/uksi/1993/226/contents/made",
-          "note": "Gave effect to the 1992 recommendations for the May 1993 local elections."
-        },
-        {
-          "label": "Belfast Gazette issue 5330 (Local Government (Boundaries) Order (Northern Ireland) 1992)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/5330/page/689",
-          "note": "17 Jul 1992, page 689. Boundaries commissioner notice: Local Government (Boundaries) Order (Northern Ireland) 1992; places named: Belfast; by Department of the Environment / Local Government Boundaries Commissioner; under Local Government Act (Northern Ireland) 1972."
+          "label": "Northern Ireland Local Government Districts 1992 South East (Internet Archive)",
+          "url": "https://archive.org/details/admin-lgd-1992-map-4-south-eastern",
+          "note": "Full-resolution scan of the OSNI sheet."
         }
       ],
       "sourceDownloads": [
@@ -303360,5 +302229,5 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-ni-vector-2026-12-26.labels.geojson"
     }
   ],
-  "publicMapCount": 952
+  "publicMapCount": 996
 }

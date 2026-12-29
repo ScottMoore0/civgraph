@@ -671,7 +671,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,114.20,1724,Killila,7.313,yes,same parish as in 1831,485
 1821,114.21,1679,Ballyvalloo,7.571,yes,near the 1841 census,808
 1821,114.23,1691,Clonmore,28.122,yes,near the 1841 census,1770
-1821,114.24 116.25 116.26 116.28,1771;1783,St. John's;St. Peter's,7.938,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
+1821,114.24,1772,"St. John's, Enniscorthy",8.988,yes,near the 1841 census,675
 1821,114.25 114.26 120.24,1777,St. Mary's (New Ross),20.674,yes,same parish as in 1831,1719
 1821,114.27 122.11,1658;1716;1756,Adamstown;Kilgarvan;Newbawn,80.578,yes,joined parishes: the books put the boundary between them elsewhere,
 1821,114.28,1682;1743;1757;1788,Carnagh;Kilscanlan;Old Ross;Tellarought,63.072,yes,near the 1841 census,3708
@@ -700,6 +700,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,116.21,1671,Ballyconnick,6.512,yes,near the 1841 census,525
 1821,116.23,1768,St. Iberius',3.803,yes,same parish as in 1831,
 1821,116.24,1765;1766;1769;1775;1782;1784,St. Bridget's;St. Doologe's;St. Iberius';St. Mary's;St. Patrick's;St. Selskar's,0.283,yes,same parish as in 1831,
+1821,116.25 116.26 116.28,1771;1783,St. John's;St. Peter's,7.938,yes,joined parishes: part of one seems to have been counted with the other in the same barony,
 1821,116.27,1706;1750;1779;1780,Kerloge;Maudlintown;St. Michael's;St. Michael's of Feagh,6.498,yes,same parish as in 1831,
 1821,116.29,1676,Ballymore,10.191,yes,near the 1841 census,543
 1821,116.30,1726,Killinick,5.159,yes,near the 1841 census,611
@@ -1925,7 +1926,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,348.19 348.20,430,Aglish,59.711,yes,near the 1841 census,5200
 1821,348.21 348.22 348.25 348.26,434;479,Balla;Manulla,44.494,yes,joined parishes: the census counts them together,
 1821,348.24,476,Kilvine,21.958,yes,near the 1841 census,1976
-1821,348.27 348.28 350.09 350.10,456,Kilcolman,96.089,yes,near the 1841 census,7195
+1821,348.27 348.28,456,Kilcolman,96.089,yes,near the 1841 census,7195
 1821,348.29 350.28,480,Mayo,47.659,yes,near the 1841 census,4179
 1821,348.30,448,Crossboyne,65.69,yes,near the 1841 census,6205
 1821,348.31 350.03,477,Knock,47.296,yes,near the 1841 census,3374
@@ -1937,6 +1938,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,350.06,453,Kilbeagh,136.924,yes,near the 1841 census,9933
 1821,350.07 366.23,418-kilturra,Kilturra,27.89,yes,near the 1841 census,2613
 1821,350.08,505,Castlemore,36.085,yes,near the 1841 census,3215
+1821,350.09 350.10 366.17,402,Kilcolman,73.458,yes,near the 1841 census,4659
 1821,350.12,457,Kilcommon,826.432,yes,same parish as in 1831,
 1821,350.13,473,Kilmore,123.854,yes,near the 1841 census,8769
 1821,350.15,463,Kilgarvan,80.474,yes,near the 1841 census,4158
@@ -2034,7 +2036,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1821,366.13,411,Kilmacowen,14.47,yes,printed beside its 1831 figure in the abstract of both,416
 1821,366.14,407,Killaspugbrone,22.91,yes,near the 1841 census,2151
 1821,366.16,403,Kilfree,57.91,yes,near the 1841 census,5366
-1821,366.17,402,Kilcolman,73.458,no,"not the same ground, or not certain",4659
 1821,366.18,406,Killarraght,37.629,yes,near the 1841 census,2116
 1821,366.20,399,Drumrat,15.175,yes,near the 1841 census,1754
 1821,366.21,395,Cloonoghil,28.697,yes,near the 1841 census,2504
@@ -2777,7 +2778,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,104.40,1719,Killann,46.252,yes,near the 1841 census,3193
 1831,104.41,1720,Killegney,27.05,yes,printed again by Lewis or the Parliamentary Gazetteer,1622
 1831,104.42,1762,Rossdroit,32.946,yes,near the 1841 census,2162
-1831,104.43 106.39 106.45,1771,St. John's,2.236,yes,near the 1841 census,2954
+1831,104.43,1772,"St. John's, Enniscorthy",8.988,yes,near the 1841 census,675
 1831,104.44 104.45 110.01,1777,St. Mary's (New Ross),20.674,yes,printed again by Lewis or the Parliamentary Gazetteer,1719
 1831,104.46,1682;1743;1757;1788,Carnagh;Kilscanlan;Old Ross;Tellarought,63.072,yes,near the 1841 census,3708
 1831,104.48,1689;1789,Clonleigh;Templeludigan,44.04,yes,near the 1841 census,2724
@@ -2812,6 +2813,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,106.35,1760,Rathmacknee,7.485,yes,near the 1841 census,573
 1831,106.36,1763,Rosslare,14.293,yes,near the 1841 census,885
 1831,106.37 106.38,1768,St. Iberius',3.803,yes,printed again by Lewis or the Parliamentary Gazetteer,
+1831,106.39 106.45,1771,St. John's,2.236,yes,near the 1841 census,2954
 1831,106.40,1774,St. Margaret's,1.913,yes,printed again by Lewis or the Parliamentary Gazetteer,
 1831,106.41,1779,St. Michael's,1.566,yes,near the 1841 census,
 1831,106.42 106.47,1783,St. Peter's,5.702,yes,near the 1841 census,1165
@@ -4076,7 +4078,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,316.23,494,Touaghty,12.762,yes,near the 1841 census,1297
 1831,316.25 316.26,434,Balla,22.306,yes,near the 1841 census,1372
 1831,316.27,448,Crossboyne,65.69,yes,near the 1841 census,6205
-1831,316.28 316.29 316.40 316.41,456,Kilcolman,96.089,yes,near the 1841 census,7195
+1831,316.28 316.29,456,Kilcolman,96.089,yes,near the 1841 census,7195
 1831,316.30,476,Kilvine,21.958,yes,near the 1841 census,1976
 1831,316.31 318.26,480,Mayo,47.659,yes,near the 1841 census,4179
 1831,316.32,490,Tagheen,27.739,yes,near the 1841 census,3084
@@ -4085,6 +4087,7 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,316.36,442,Bekan,62.225,yes,near the 1841 census,5505
 1831,316.38,505,Castlemore,36.085,yes,near the 1841 census,3215
 1831,316.39 330.33,453,Kilbeagh,136.924,yes,near the 1841 census,9933
+1831,316.40 316.41 330.15,402,Kilcolman,73.458,yes,near the 1841 census,4659
 1831,316.42,475,Kilmovee,83.988,yes,near the 1841 census,5702
 1831,316.43 330.25,418-kilturra,Kilturra,27.89,yes,near the 1841 census,2613
 1831,316.44,477,Knock,47.296,yes,near the 1841 census,3374
@@ -4131,11 +4134,11 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,324.06,518,Fuerty,54.754,yes,near the 1841 census,5711
 1831,324.07,528,Killinvoy,26.582,yes,near the 1841 census,2125
 1831,324.08,533,Kilmeane,36.16,yes,near the 1841 census,3194
-1831,324.09,538,Kiltoom,53.686,yes,the rows add up to the books' figure,
-1831,324.10 324.14 324.15,549,St. Peter's,30.868,yes,near the 1841 census,
+1831,324.09 324.10,538,Kiltoom,53.686,yes,near the 1841 census,4217
 1831,324.11,545,Rahara,21.765,yes,near the 1841 census,1514
 1831,324.12 324.37 324.38,546,Roscommon,39.775,yes,near the 1841 census,4511
 1831,324.13,548,St. John's,47.05,yes,near the 1841 census,2806
+1831,324.14 324.15,549,St. Peter's,30.868,yes,near the 1841 census,
 1831,324.17,551,Taghmaconnell,76.154,yes,near the 1841 census,4716
 1831,324.18,554,Tisrara,34.51,yes,near the 1841 census,3356
 1831,324.20,509,Cloonygormican,34.619,yes,near the 1841 census,2555
@@ -4184,7 +4187,6 @@ census,rows,area_id,map_names,land_km2,shown,matched_by,persons_1841
 1831,330.09,407,Killaspugbrone,22.91,yes,printed again by Lewis or the Parliamentary Gazetteer,2151
 1831,330.10,411,Kilmacowen,14.47,yes,printed again by Lewis or the Parliamentary Gazetteer,416
 1831,330.12 330.13,422,St. John's,29.717,yes,near the 1841 census,3133
-1831,330.15,402,Kilcolman,73.458,no,"not the same ground, or not certain",4659
 1831,330.16,403,Kilfree,57.91,yes,near the 1841 census,5366
 1831,330.17,406,Killarraght,37.629,yes,near the 1841 census,2116
 1831,330.19,395,Cloonoghil,28.697,yes,near the 1841 census,2504

@@ -1022,6 +1022,18 @@ class DataService {
 }
 
 /**
+ * The one file of the whole map, for a map drawn from a file per province: the entry marked `whole`
+ * in its list of `downloads` (scripts/maps/whole_map_downloads.py; Phelim Birch asked for the
+ * electoral divisions as a whole, 27 Dec 2026).
+ * @param {{ downloads?: unknown, [key: string]: unknown } | null | undefined} mapConfig
+ * @returns {string | null}
+ */
+export function wholeMapFile(mapConfig) {
+  const list = /** @type {Array<{ url?: string, whole?: boolean } | null>} */ (Array.isArray(mapConfig?.downloads) ? mapConfig.downloads : []);
+  return list.find((d) => d?.whole)?.url || null;
+}
+
+/**
  * Resolve a genuinely downloadable data-file URL for a map, or null.
  *
  * Guards, in order of the traps they avoid:
@@ -1047,6 +1059,7 @@ export function resolveMapDownloadUrl(mapConfig, getMapById) {
   if (!mapConfig) return null;
   const candidates = [
     /** @type {Record<string, unknown> | null | undefined} */ (mapConfig.downloads)?.['fgb'],
+    wholeMapFile(mapConfig),
     typeof mapConfig.files === 'object' && mapConfig.files ? /** @type {Record<string, unknown>} */ (mapConfig.files)['fgb'] : null,
 
     mapConfig.sourceFile

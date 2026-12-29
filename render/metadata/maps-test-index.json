@@ -1457,6 +1457,12 @@
       "name": "Education and Library Boards",
       "maps": [
         {
+          "id": "elb-1973-vector",
+          "mapId": "elb-1973",
+          "date": "1973-10-01",
+          "name": "Education and Library Boards 1973"
+        },
+        {
           "id": "elb-1984-vector",
           "mapId": "elb-1984",
           "date": "1985-05-15",
@@ -55735,6 +55741,98 @@
         "vector tiles"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/elb-1984-vector.json"
+    },
+    {
+      "id": "elb-1973-vector",
+      "sourceMapId": "elb-1973",
+      "name": "Education and Library Boards 1973",
+      "category": "Education and Library Boards",
+      "group": "Public Services",
+      "provider": [
+        "Scott Moore"
+      ],
+      "date": "1973-10-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/elb-1973-2026-12-28.fgb with GDAL PMTiles output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.0227244,
+          -8.1775025
+        ],
+        [
+          55.3129843,
+          -5.4327894
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "elb_1973",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/elb-1973/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/elb-1973/metadata.json",
+      "style": {
+        "color": "#c7c000",
+        "fillColor": "#c7c000",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "NAME",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#c7c000",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "NAME",
+      "idProperty": "NAME",
+      "sourceFile": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb",
+      "sourceDatasetLayer": "ELB1973",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/elb-1973-vector-2026-12-28.labels.geojson",
+      "numericProperties": [],
+      "categoricalProperties": [
+        "NAME"
+      ],
+      "popupProperties": [
+        "NAME",
+        "DISTRICTS"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-pmtiles",
+        "sourceFile": "render/source-cache/vector-intake/elb-1973-2026-12-28.fgb",
+        "bytes": 5485976
+      },
+      "keywords": [
+        "education",
+        "library board",
+        "1973",
+        "ELB",
+        "Education and Library Boards 1973",
+        "Education and Library Boards",
+        "Public Services",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/elb-1973-vector.json"
     },
     {
       "id": "elb-1993-vector",
@@ -114406,13 +114504,13 @@
     {
       "id": "wards-1993-wards92-antrim-raster-image",
       "sourceMapId": "wards-1993-wards92-antrim-raster",
-      "name": "Antrim Wards 1992 (Raster)",
+      "name": "Antrim Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-antrim.png.",
       "sourceType": "image",
@@ -114458,13 +114556,13 @@
     {
       "id": "wards-1993-wards92-ards-raster-image",
       "sourceMapId": "wards-1993-wards92-ards-raster",
-      "name": "Ards Wards 1992 (Raster)",
+      "name": "Ards Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-ards.png.",
       "sourceType": "image",
@@ -114510,13 +114608,13 @@
     {
       "id": "wards-1993-wards92-armagh-raster-image",
       "sourceMapId": "wards-1993-wards92-armagh-raster",
-      "name": "Armagh Wards 1992 (Raster)",
+      "name": "Armagh Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-armagh.png.",
       "sourceType": "image",
@@ -114562,13 +114660,13 @@
     {
       "id": "wards-1993-wards92-ballymena-raster-image",
       "sourceMapId": "wards-1993-wards92-ballymena-raster",
-      "name": "Ballymena Wards 1992 (Raster)",
+      "name": "Ballymena Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-ballymena.png.",
       "sourceType": "image",
@@ -114614,13 +114712,13 @@
     {
       "id": "wards-1993-wards92-ballymoney-raster-image",
       "sourceMapId": "wards-1993-wards92-ballymoney-raster",
-      "name": "Ballymoney Wards 1992 (Raster)",
+      "name": "Ballymoney Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-ballymoney.png.",
       "sourceType": "image",
@@ -114666,13 +114764,13 @@
     {
       "id": "wards-1993-wards92-banbridge-raster-image",
       "sourceMapId": "wards-1993-wards92-banbridge-raster",
-      "name": "Banbridge Wards 1992 (Raster)",
+      "name": "Banbridge Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-banbridge.png.",
       "sourceType": "image",
@@ -114718,13 +114816,13 @@
     {
       "id": "wards-1993-wards92-belfast-1-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-1-raster",
-      "name": "Belfast Wards 1992 (Sheet 1) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-belfast-1.png.",
       "sourceType": "image",
@@ -114770,13 +114868,13 @@
     {
       "id": "wards-1993-wards92-coleraine-raster-image",
       "sourceMapId": "wards-1993-wards92-coleraine-raster",
-      "name": "Coleraine Wards 1992 (Raster)",
+      "name": "Coleraine Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "OSNI scanned raster map",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-coleraine.png.",
       "sourceType": "image",
@@ -114822,13 +114920,13 @@
     {
       "id": "wards-1993-wards92-cookstown-raster-image",
       "sourceMapId": "wards-1993-wards92-cookstown-raster",
-      "name": "Cookstown Wards 1992 (Raster)",
+      "name": "Cookstown Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-cookstown.png.",
       "sourceType": "image",
@@ -114874,13 +114972,13 @@
     {
       "id": "wards-1993-wards92-craigavon-raster-image",
       "sourceMapId": "wards-1993-wards92-craigavon-raster",
-      "name": "Craigavon Wards 1992 (Raster)",
+      "name": "Craigavon Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-craigavon.png.",
       "sourceType": "image",
@@ -114926,13 +115024,13 @@
     {
       "id": "wards-1993-wards92-derry-raster-image",
       "sourceMapId": "wards-1993-wards92-derry-raster",
-      "name": "Derry Wards 1992 (Raster)",
+      "name": "Derry Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-derry.png.",
       "sourceType": "image",
@@ -114978,13 +115076,13 @@
     {
       "id": "wards-1993-wards92-down-raster-image",
       "sourceMapId": "wards-1993-wards92-down-raster",
-      "name": "Down Wards 1992 (Raster)",
+      "name": "Down Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-down.png.",
       "sourceType": "image",
@@ -115030,13 +115128,13 @@
     {
       "id": "wards-1993-wards92-dungannon-raster-image",
       "sourceMapId": "wards-1993-wards92-dungannon-raster",
-      "name": "Dungannon Wards 1992 (Raster)",
+      "name": "Dungannon Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-dungannon.png.",
       "sourceType": "image",
@@ -115082,13 +115180,13 @@
     {
       "id": "wards-1993-wards92-larne-raster-image",
       "sourceMapId": "wards-1993-wards92-larne-raster",
-      "name": "Larne Wards 1992 (Raster)",
+      "name": "Larne Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-larne.png.",
       "sourceType": "image",
@@ -115134,13 +115232,13 @@
     {
       "id": "wards-1993-wards92-limavady-raster-image",
       "sourceMapId": "wards-1993-wards92-limavady-raster",
-      "name": "Limavady Wards 1992 (Raster)",
+      "name": "Limavady Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-limavady.png.",
       "sourceType": "image",
@@ -115186,13 +115284,13 @@
     {
       "id": "wards-1993-wards92-lisburn-raster-image",
       "sourceMapId": "wards-1993-wards92-lisburn-raster",
-      "name": "Lisburn Wards 1992 (Raster)",
+      "name": "Lisburn Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-lisburn.png.",
       "sourceType": "image",
@@ -115238,13 +115336,13 @@
     {
       "id": "wards-1993-wards92-magherafelt-raster-image",
       "sourceMapId": "wards-1993-wards92-magherafelt-raster",
-      "name": "Magherafelt Wards 1992 (Raster)",
+      "name": "Magherafelt Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-magherafelt.png.",
       "sourceType": "image",
@@ -115290,13 +115388,13 @@
     {
       "id": "wards-1993-wards92-moyle-raster-image",
       "sourceMapId": "wards-1993-wards92-moyle-raster",
-      "name": "Moyle Wards 1992 (Raster)",
+      "name": "Moyle Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-moyle.png.",
       "sourceType": "image",
@@ -115342,13 +115440,13 @@
     {
       "id": "wards-1993-wards92-newry-mourne-1-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-1-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 1) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-newry-mourne-1.png.",
       "sourceType": "image",
@@ -115394,13 +115492,13 @@
     {
       "id": "wards-1993-wards92-newtownabbey-raster-image",
       "sourceMapId": "wards-1993-wards92-newtownabbey-raster",
-      "name": "Newtownabbey Wards 1992 (Raster)",
+      "name": "Newtownabbey Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-newtownabbey.png.",
       "sourceType": "image",
@@ -115446,13 +115544,13 @@
     {
       "id": "wards-1993-wards92-north-down-raster-image",
       "sourceMapId": "wards-1993-wards92-north-down-raster",
-      "name": "North Down Wards 1992 (Raster)",
+      "name": "North Down Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-north-down.png.",
       "sourceType": "image",
@@ -115498,13 +115596,13 @@
     {
       "id": "wards-1993-wards92-omagh-raster-image",
       "sourceMapId": "wards-1993-wards92-omagh-raster",
-      "name": "Omagh Wards 1992 (Raster)",
+      "name": "Omagh Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-omagh.png.",
       "sourceType": "image",
@@ -115550,13 +115648,13 @@
     {
       "id": "wards-1993-wards92-strabane-raster-image",
       "sourceMapId": "wards-1993-wards92-strabane-raster",
-      "name": "Strabane Wards 1992 (Raster)",
+      "name": "Strabane Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-strabane.png.",
       "sourceType": "image",
@@ -115602,13 +115700,13 @@
     {
       "id": "wards-1993-wards92-carrickfergus-raster-image",
       "sourceMapId": "wards-1993-wards92-carrickfergus-raster",
-      "name": "Carrickfergus Wards 1992 (Raster)",
+      "name": "Carrickfergus Wards 1992",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-carrickfergus.png.",
       "sourceType": "image",
@@ -115654,13 +115752,13 @@
     {
       "id": "wards-1993-wards92-castlereagh-1-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-1-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-castlereagh-1.png.",
       "sourceType": "image",
@@ -115706,13 +115804,13 @@
     {
       "id": "wards-1993-wards92-castlereagh-2-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-2-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-castlereagh-2.png.",
       "sourceType": "image",
@@ -115758,13 +115856,13 @@
     {
       "id": "wards-1993-wards92-castlereagh-3-raster-image",
       "sourceMapId": "wards-1993-wards92-castlereagh-3-raster",
-      "name": "Castlereagh Wards 1992 (Sheet 3) (Raster)",
+      "name": "Castlereagh Wards 1992 (Sheet 3)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-castlereagh-3.png.",
       "sourceType": "image",
@@ -115810,13 +115908,13 @@
     {
       "id": "wards-1993-wards92-fermanagh-1-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-1-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 1) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 1)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-fermanagh-1.png.",
       "sourceType": "image",
@@ -115862,13 +115960,13 @@
     {
       "id": "wards-1993-wards92-fermanagh-2-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-2-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 2) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-fermanagh-2.png.",
       "sourceType": "image",
@@ -115914,13 +116012,13 @@
     {
       "id": "wards-1993-wards92-fermanagh-3-enniskillen-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-3-enniskillen-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Enniskillen)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-fermanagh-3-enniskillen.png.",
       "sourceType": "image",
@@ -115966,13 +116064,13 @@
     {
       "id": "wards-1993-wards92-fermanagh-3-lisnaskea-raster-image",
       "sourceMapId": "wards-1993-wards92-fermanagh-3-lisnaskea-raster",
-      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea) (Raster)",
+      "name": "Fermanagh Wards 1992 (Sheet 3, Lisnaskea)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-fermanagh-3-lisnaskea.png.",
       "sourceType": "image",
@@ -116018,13 +116116,13 @@
     {
       "id": "wards-1993-wards92-belfast-2-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-2-raster",
-      "name": "Belfast Wards 1992 (Sheet 2) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 2)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-belfast-2.png.",
       "sourceType": "image",
@@ -116070,13 +116168,13 @@
     {
       "id": "wards-1993-wards92-belfast-3-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-3-raster",
-      "name": "Belfast Wards 1992 (Sheet 3) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 3)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-belfast-3.png.",
       "sourceType": "image",
@@ -116122,13 +116220,13 @@
     {
       "id": "wards-1993-wards92-belfast-4-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-4-raster",
-      "name": "Belfast Wards 1992 (Sheet 4) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 4)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-belfast-4.png.",
       "sourceType": "image",
@@ -116174,13 +116272,13 @@
     {
       "id": "wards-1993-wards92-belfast-5-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-5-raster",
-      "name": "Belfast Wards 1992 (Sheet 5) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 5)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-belfast-5.png.",
       "sourceType": "image",
@@ -116226,13 +116324,13 @@
     {
       "id": "wards-1993-wards92-belfast-6-raster-image",
       "sourceMapId": "wards-1993-wards92-belfast-6-raster",
-      "name": "Belfast Wards 1992 (Sheet 6) (Raster)",
+      "name": "Belfast Wards 1992 (Sheet 6)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-belfast-6.png.",
       "sourceType": "image",
@@ -116278,13 +116376,13 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-kilkeel-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-kilkeel-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Kilkeel)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-newry-mourne-2-kilkeel.png.",
       "sourceType": "image",
@@ -116330,13 +116428,13 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-warrenpoint-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Warrenpoint)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-newry-mourne-2-warrenpoint.png.",
       "sourceType": "image",
@@ -116382,13 +116480,13 @@
     {
       "id": "wards-1993-wards92-newry-mourne-2-newry-raster-image",
       "sourceMapId": "wards-1993-wards92-newry-mourne-2-newry-raster",
-      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry) (Raster)",
+      "name": "Newry & Mourne Wards 1992 (Sheet 2, Newry)",
       "category": "Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/wards92-newry-mourne-2-newry.png.",
       "sourceType": "image",
@@ -116434,13 +116532,13 @@
     {
       "id": "deas-1993-deas92-map1-northern-raster-image",
       "sourceMapId": "deas-1993-deas92-map1-northern-raster",
-      "name": "District Electoral Areas 1992, Map 1: Northern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 1: Northern Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/deas92-map1-northern.png.",
       "sourceType": "image",
@@ -116487,13 +116585,13 @@
     {
       "id": "deas-1993-deas92-map2-western-raster-image",
       "sourceMapId": "deas-1993-deas92-map2-western-raster",
-      "name": "District Electoral Areas 1992, Map 2: Western Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 2: Western Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/deas92-map2-western.png.",
       "sourceType": "image",
@@ -116540,13 +116638,13 @@
     {
       "id": "deas-1993-deas92-map3-greater-belfast-raster-image",
       "sourceMapId": "deas-1993-deas92-map3-greater-belfast-raster",
-      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 3: Greater Belfast Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/deas92-map3-greater-belfast.png.",
       "sourceType": "image",
@@ -116593,13 +116691,13 @@
     {
       "id": "deas-1993-deas92-map4-south-eastern-raster-image",
       "sourceMapId": "deas-1993-deas92-map4-south-eastern-raster",
-      "name": "District Electoral Areas 1992, Map 4: South Eastern Area (Raster)",
+      "name": "District Electoral Areas 1992, Map 4: South Eastern Area",
       "category": "District Electoral Areas",
       "group": "Elections and Government",
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 1993,
+      "date": 1992,
       "description": "",
       "notes": "Georeferenced raster image overlay using metadata bounds and hosted image https://data.civgraph.net/data/maps/raster/deas92-map4-south-eastern.png.",
       "sourceType": "image",
@@ -148097,8 +148195,8 @@
       "featureIdMode": "unique"
     }
   ],
-  "publicMapCount": 952,
+  "publicMapCount": 996,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1371
+  "detailLayerCount": 1372
 }

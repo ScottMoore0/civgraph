@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { resolveMapDownloadUrl } = await import('@civgraph/map/data-service.js');
+const { resolveMapDownloadUrl, wholeMapFile } = await import('@civgraph/map/data-service.js');
 
 const URL_2023 = 'https://data.civgraph.net/data/maps/parliamentary/PC2023.fgb';
 const maps = {
@@ -25,4 +25,14 @@ test('a clone of nothing, of itself or of a missing map has no file', () => {
 
 test('a build-time path or a tile count is never offered as a file', () => {
   assert.equal(resolveMapDownloadUrl({ sourceFile: 'render/source-cache/x.fgb', files: 12 }), null);
+});
+
+test('a map drawn from a file per province downloads the file of the whole map, and a province its own', () => {
+  const province = { id: 'eds-leinster-1997', files: { fgb: 'https://data.civgraph.net/a/Leinster.fgb' } };
+  const map = { id: 'eds-1997', isGroup: true, downloads: [{ label: 'Electoral Divisions, 1997', url: 'https://data.civgraph.net/a/whole.fgb', type: 'FlatGeobuf', whole: true }, { label: 'Leinster', url: province.files.fgb, type: 'FlatGeobuf' }] };
+  assert.equal(resolveMapDownloadUrl(map, byId), 'https://data.civgraph.net/a/whole.fgb');
+  assert.equal(resolveMapDownloadUrl(province, byId), province.files.fgb);
+  assert.equal(wholeMapFile(province), null);
+  // A list with no whole file offers none, as before: the provinces are offered one by one.
+  assert.equal(resolveMapDownloadUrl({ ...map, downloads: map.downloads.slice(1) }, byId), null);
 });
