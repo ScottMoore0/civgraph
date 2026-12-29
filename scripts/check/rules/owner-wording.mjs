@@ -108,13 +108,13 @@ function textAt(place) {
     const texts = (corrections.get(String(contest)) || []).flatMap((r) => field === 'reason' ? [r.reason] : (r.operations || []).filter((o) => o.path === field).map((o) => o.value));
     return typeof texts[0] === 'string' && texts.length === 1 ? texts[0] : null;
   }
-  if (kind === 'contest-source-check' || kind === 'contest-source-note') {
-    // <kind>:<body>/<date>/<contest file, without .json>: the check note of the contest's own source, or the note on how the contest is held.
+  if (kind === 'contest-source-check' || kind === 'contest-source-note' || kind === 'contest-name') {
+    // <kind>:<body>/<date>/<contest file, without .json>: the check note of the contest's own source, the note on how the contest is held, or its name.
     const contest = rest.join(':');
     const at = path.join(ROOT, 'data/elections-source/data/elections', `${contest}.json`);
     if (!/^[a-z0-9-]+\/[0-9-]+\/[a-z0-9-]+$/.test(contest) || !existsSync(at)) return null;
-    const held = /** @type {{ source?: { check?: string }, sourceNote?: string }} */ (JSON.parse(readFileSync(at, 'utf8')));
-    const check = kind === 'contest-source-note' ? held.sourceNote : held.source?.check;
+    const held = /** @type {{ constituency?: string, source?: { check?: string }, sourceNote?: string }} */ (JSON.parse(readFileSync(at, 'utf8')));
+    const check = kind === 'contest-name' ? held.constituency : kind === 'contest-source-note' ? held.sourceNote : held.source?.check;
     return typeof check === 'string' ? check : null;
   }
   if (kind === 'tenure-note') return notePart(tenureNotes.get(rest.slice(0, -1).join(':')), String(rest.at(-1))); // a term's id has colons of its own

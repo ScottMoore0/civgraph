@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The thirteen seats of the Seanad of the Irish Free State that fell empty between 1922 and 1929 and that the Seanad filled itself, voting afresh on fewer names each time, from the debates of the day (Seanad Éireann debates; facts and citations only; each figure read twice in the debate). announced: the sitting at which the vacancy was announced. ballots: votesEach is the names each member could mark, papers the ballot papers handed in, purpose 'place' a ballot for second place in the last ballot, castingVote the Cathaoirleach's; a vote of null is a name on the ballot whose votes the debate does not give. members: the Houses of the Oireachtas code of a name that was not elected and that the debate's qualifications identify. Read by scripts/ingest/seanad/free_state.py.",
+ "description": "The thirteen seats of the Seanad of the Irish Free State that fell empty between 1922 and 1929 and that the Seanad filled itself, voting afresh on fewer names each time, from the debates of the day (Seanad Éireann debates; facts and citations only; each figure read twice in the debate). seatLabel: the name that tells apart two seats filled on one day. announced: the sitting at which the vacancy was announced. ballots: votesEach is the names each member could mark, papers the ballot papers handed in, purpose 'place' a ballot for second place in the last ballot, castingVote the Cathaoirleach's; a vote of null is a name on the ballot whose votes the debate does not give. members: the Houses of the Oireachtas code of a name that was not elected and that the debate's qualifications identify. Read by scripts/ingest/seanad/free_state.py.",
  "vacancies": [
   {
    "date": "1923-02-21",
@@ -281,6 +281,7 @@
   {
    "date": "1929-06-20",
    "seatOf": "Alice Stopford Green",
+   "seatLabel": "Stopford Green",
    "vacatedBy": "death",
    "announced": "1929-06-05",
    "debateSection": 3,
@@ -304,6 +305,7 @@
   {
    "date": "1929-06-20",
    "seatOf": "the Marquess of Lansdowne",
+   "seatLabel": "Lansdowne",
    "vacatedBy": "resignation",
    "announced": "1929-06-05",
    "debateSection": 3,

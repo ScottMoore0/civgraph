@@ -36,7 +36,7 @@ def debate(day: str, section: int | None = None) -> dict:
 def ballot_contest(data: dict, links: list[dict], vacancy: dict, two_that_day: bool) -> tuple[dict, list[dict]]:
     """A by-election with its ballots: a row a name a ballot (packages/core/src/repeated-ballots.mjs), the debate
     first among its sources, and a link for each losing name the debate's qualifications identify."""
-    day, place = data['date'], CONSTITUENCY + (f" (seat of {vacancy['seatOf']})" if two_that_day else '')
+    day, place = data['date'], CONSTITUENCY + (f" (seat of {vacancy['seatLabel']})" if two_that_day else '')
     names = list(vacancy['ballots'][0]['votes'])
     party = {r['candidateName']: r['Party_Name'] for r in data['Constituency']['countGroup']}
     info = {'Constituency_Name': place, 'Number_Of_Seats': '1', 'Seat_Type': 'Senator',

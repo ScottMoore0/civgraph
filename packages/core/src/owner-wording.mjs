@@ -29,6 +29,7 @@
  *   contest-source-check:<contest>   the check note of a contest's own source, the contest named by its file
  *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
  *   contest-source-note:<contest>    the note on how a contest is held, in its own file (sourceNote)
+ *   contest-name:<contest>           the name of a contest's constituency, in its own file
  *   contest-correction:<contest>:<field>   what a contest's correction record puts before readers: its reason, or a text it
  *                                    sets (electorateSource, sourceNote; data/elections/corrections/source-checked-fixes.json)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
