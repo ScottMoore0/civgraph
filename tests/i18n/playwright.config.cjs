@@ -9,6 +9,8 @@ const PORT = Number(process.env.I18N_TEST_PORT || 4179);
 
 module.exports = defineConfig({
   testDir: '.',
+  // Refuses to run against a map app bundle older than its sources.
+  globalSetup: path.join(__dirname, '..', '..', 'scripts', 'check', 'browser', 'fresh-bundle.mjs'),
   testMatch: /.*\.spec\.cjs$/,
   timeout: 60000,
   fullyParallel: false,
