@@ -304,12 +304,16 @@ test('a retired entity slug answers 301 to the page it became, with or without s
   // The same slug under another type is not an alias.
   assert.equal((await get('places', 'opendatani')).status, 404);
   // A retired map's page, its source page and its page record.
-  for (const [type, from, to] of [['maps', 'deds-ni-1926', 'ded-1925-06-24'], ['sources', 'map-source-deds-ni-1926', 'map-source-ded-1925-06-24']]) {
+  for (const [type, from, to] of [['maps', 'deds-ni-1926', 'ded-1925-06-24'], ['sources', 'map-source-deds-ni-1926', 'map-source-ded-1925-06-24'],
+    // an office of a body that changed its name
+    ['offices', 'chair-portlaoise-town-commissioners', 'chair-maryborough-town-commissioners']]) {
     const res = await browsePageHandler(type)(/** @type {any} */ ({ request: new Request(`https://civgraph.net/browse/${type}/${from}`), env: {} }));
     assert.deepEqual([res.status, res.headers.get('Location')], [301, `https://civgraph.net/browse/${type}/${to}`]);
   }
   assert.equal(movedPath(['details', 'maps', 'deds-ni-1926.json']), '/data/browse/details/maps/ded-1925-06-24.json');
   assert.equal(movedPath(['details', 'maps', 'ded-1925-06-24.json']), null);
+  assert.equal(movedPath(['details', 'offices', 'chair-muine-bheag-town-commissioners.json']), '/data/browse/details/offices/chair-bagnalstown-town-commissioners.json');
+  assert.equal(movedPath(['details', 'offices', 'chair-bagnalstown-town-commissioners.json']), null);
   const api = retiredSourceRedirect(new URL('https://civgraph.net/_api/sources?slug=map-source-deds-ni-1926'));
   assert.equal(api?.headers.get('Location'), 'https://civgraph.net/_api/sources?slug=map-source-ded-1925-06-24');
   assert.equal(resolveEntitySlugAlias('publishers', 'open-data-ni'), 'open-data-ni');

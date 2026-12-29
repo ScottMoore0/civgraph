@@ -2736,12 +2736,6 @@
    "jurisdiction": "ireland"
   },
   {
-   "id": "council-muine-bheag-town-commissioners",
-   "name": "Muine Bheag Town Commissioners",
-   "kind": "council",
-   "jurisdiction": "ireland"
-  },
-  {
    "id": "council-belturbet-town-commissioners",
    "name": "Belturbet Town Commissioners",
    "kind": "council",
@@ -3035,12 +3029,6 @@
      ]
     }
    ]
-  },
-  {
-   "id": "council-portlaoise-town-commissioners",
-   "name": "Portlaoise Town Commissioners",
-   "kind": "council",
-   "jurisdiction": "ireland"
   },
   {
    "id": "council-mountmellick-town-commissioners",
@@ -3909,7 +3897,7 @@
   },
   {
    "id": "bagnalstown-town-commissioners",
-   "name": "Bagnalstown Town Commissioners",
+   "name": "Muine Bheag Town Commissioners",
    "kind": "council",
    "jurisdiction": "ireland"
   },
@@ -4897,7 +4885,7 @@
   },
   {
    "id": "maryborough-town-commissioners",
-   "name": "Maryborough Town Commissioners",
+   "name": "Portlaoise Town Commissioners",
    "kind": "council",
    "jurisdiction": "ireland"
   },
@@ -25340,19 +25328,6 @@
    "citations": []
   },
   {
-   "id": "chair-muine-bheag-town-commissioners",
-   "name": "Chairman of Muine Bheag Town Commissioners",
-   "institution": "council-muine-bheag-town-commissioners",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
    "id": "chair-belturbet-town-commissioners",
    "name": "Chairman of Belturbet Town Commissioners",
    "institution": "council-belturbet-town-commissioners",
@@ -25631,19 +25606,6 @@
    "institution": "council-kilkenny-borough",
    "jurisdiction": "ireland",
    "kind": "mayor",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
-  },
-  {
-   "id": "chair-portlaoise-town-commissioners",
-   "name": "Chairman of Portlaoise Town Commissioners",
-   "institution": "council-portlaoise-town-commissioners",
-   "jurisdiction": "ireland",
-   "kind": "council-chair",
    "start": null,
    "startPrecision": null,
    "end": null,
@@ -32166,7 +32128,7 @@
   },
   {
    "id": "chair-bagnalstown-town-commissioners",
-   "name": "Chairman of Bagnalstown Town Commissioners",
+   "name": "Chairman of Muine Bheag Town Commissioners",
    "institution": "bagnalstown-town-commissioners",
    "jurisdiction": "ireland",
    "kind": "council-chair",
@@ -32174,8 +32136,36 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Chairman of Bagnalstown Town Commissioners",
+     "until": "1936",
+     "note": "Renamed: by 1936"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1926, volume I, Table 7, p. 15",
+     "publisher": "Stationery Office",
+     "page": "15",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T7_ocr.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1936, volume I, Table 13, p. 141",
+     "publisher": "Stationery Office",
+     "page": "141",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T13.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Population of Ireland 1946, volume I, Table 7, p. 14",
+     "publisher": "Stationery Office",
+     "page": "14",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T7.pdf"
+    }
+   ]
   },
   {
    "id": "chair-bailieborough-board-of-guardians",
@@ -34103,7 +34093,7 @@
   },
   {
    "id": "chair-maryborough-town-commissioners",
-   "name": "Chairman of Maryborough Town Commissioners",
+   "name": "Chairman of Portlaoise Town Commissioners",
    "institution": "maryborough-town-commissioners",
    "jurisdiction": "ireland",
    "kind": "council-chair",
@@ -34111,8 +34101,36 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Chairman of Maryborough Town Commissioners",
+     "until": "1936",
+     "note": "Renamed: by 1936"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1926, volume I, Table 7, p. 15",
+     "publisher": "Stationery Office",
+     "page": "15",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T7_ocr.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1936, volume I, Table 13, p. 142",
+     "publisher": "Stationery Office",
+     "page": "142",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T13.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Population of Ireland 1946, volume I, Table 7, p. 14",
+     "publisher": "Stationery Office",
+     "page": "14",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T7.pdf"
+    }
+   ]
   },
   {
    "id": "chair-midleton-board-of-guardians",
@@ -37542,7 +37560,7 @@
   },
   {
    "id": "councillor-bagnalstown-town-commissioners",
-   "name": "Member of Bagnalstown Town Commissioners",
+   "name": "Member of Muine Bheag Town Commissioners",
    "institution": "bagnalstown-town-commissioners",
    "jurisdiction": "ireland",
    "kind": "councillor",
@@ -37550,8 +37568,36 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Member of Bagnalstown Town Commissioners",
+     "until": "1936",
+     "note": "Renamed: by 1936"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1926, volume I, Table 7, p. 15",
+     "publisher": "Stationery Office",
+     "page": "15",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T7_ocr.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1936, volume I, Table 13, p. 141",
+     "publisher": "Stationery Office",
+     "page": "141",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T13.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Population of Ireland 1946, volume I, Table 7, p. 14",
+     "publisher": "Stationery Office",
+     "page": "14",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T7.pdf"
+    }
+   ]
   },
   {
    "id": "councillor-balbriggan-town-commissioners",
@@ -38270,7 +38316,7 @@
   },
   {
    "id": "councillor-maryborough-town-commissioners",
-   "name": "Member of Maryborough Town Commissioners",
+   "name": "Member of Portlaoise Town Commissioners",
    "institution": "maryborough-town-commissioners",
    "jurisdiction": "ireland",
    "kind": "councillor",
@@ -38278,8 +38324,36 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Member of Maryborough Town Commissioners",
+     "until": "1936",
+     "note": "Renamed: by 1936"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1926, volume I, Table 7, p. 15",
+     "publisher": "Stationery Office",
+     "page": "15",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T7_ocr.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1936, volume I, Table 13, p. 142",
+     "publisher": "Stationery Office",
+     "page": "142",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T13.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Population of Ireland 1946, volume I, Table 7, p. 14",
+     "publisher": "Stationery Office",
+     "page": "14",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T7.pdf"
+    }
+   ]
   },
   {
    "id": "councillor-monaghan-town-commissioners",
@@ -41676,7 +41750,7 @@
   },
   {
    "id": "town-clerk-bagnalstown-town-commissioners",
-   "name": "Town Clerk, Bagnalstown Town Commissioners",
+   "name": "Town Clerk, Muine Bheag Town Commissioners",
    "institution": "bagnalstown-town-commissioners",
    "jurisdiction": "ireland",
    "kind": "official",
@@ -41684,8 +41758,36 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Town Clerk, Bagnalstown Town Commissioners",
+     "until": "1936",
+     "note": "Renamed: by 1936"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1926, volume I, Table 7, p. 15",
+     "publisher": "Stationery Office",
+     "page": "15",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T7_ocr.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1936, volume I, Table 13, p. 141",
+     "publisher": "Stationery Office",
+     "page": "141",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T13.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Population of Ireland 1946, volume I, Table 7, p. 14",
+     "publisher": "Stationery Office",
+     "page": "14",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T7.pdf"
+    }
+   ]
   },
   {
    "id": "town-clerk-balbriggan-town-commissioners",
@@ -42430,7 +42532,7 @@
   },
   {
    "id": "town-clerk-maryborough-town-commissioners",
-   "name": "Town Clerk, Maryborough Town Commissioners",
+   "name": "Town Clerk, Portlaoise Town Commissioners",
    "institution": "maryborough-town-commissioners",
    "jurisdiction": "ireland",
    "kind": "official",
@@ -42438,8 +42540,36 @@
    "startPrecision": null,
    "end": null,
    "endPrecision": null,
-   "nameHistory": [],
-   "citations": []
+   "nameHistory": [
+    {
+     "name": "Town Clerk, Maryborough Town Commissioners",
+     "until": "1936",
+     "note": "Renamed: by 1936"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1926, volume I, Table 7, p. 15",
+     "publisher": "Stationery Office",
+     "page": "15",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T7_ocr.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Saorstát Éireann, Census of Population 1936, volume I, Table 13, p. 142",
+     "publisher": "Stationery Office",
+     "page": "142",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1936results/volume1/C_1936_Vol_1_T13.pdf"
+    },
+    {
+     "kind": "book",
+     "title": "Census of Population of Ireland 1946, volume I, Table 7, p. 14",
+     "publisher": "Stationery Office",
+     "page": "14",
+     "url": "https://www.cso.ie/en/media/csoie/census/census1946results/volume1/C_1946_V1_T7.pdf"
+    }
+   ]
   },
   {
    "id": "town-clerk-monaghan-town-commissioners",

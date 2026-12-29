@@ -310,7 +310,7 @@ export default definePlugin({
     },
     // Judges, serjeants, recorders of Dublin and lieutenants from Thom's directories (w85-gaps-1). After thom-1884-state and almanacks-magistrates, whose people it uses.
     'thom-lieutenants-judges': {
-      title: 'Load the judges of the later Irish courts, the serjeants-at-law, the recorders of Dublin and the lieutenants of counties and cities that no other step holds from Thom\'s directories for 1857 and 1884 (data/offices/tenures/thom-lieutenants-judges.json, sixteen new offices, persons from 968001)',
+      title: 'Load the judges of the later Irish courts, the serjeants-at-law, the recorders of Dublin and the lieutenants of counties and cities that no other step holds from Thom\'s directories for 1857 and 1884 and the Treble Almanack for 1832 (data/offices/tenures/thom-lieutenants-judges.json, sixteen new offices, persons from 968001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'thom-lieutenants-judges', '--rows', 'data/facts/thom-lieutenants-judges.json', '--write'],
     },
     'belfast-gazette-bodies': {

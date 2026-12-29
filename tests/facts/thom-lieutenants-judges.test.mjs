@@ -17,10 +17,10 @@ const year = (t) => (t.start ?? t.startBy ?? t.end).slice(0, 4);
 const at = (office, start) => tenures.filter((t) => t.officeId === office && (t.start ?? t.startBy) === start).map((t) => t.personId);
 
 test('every term has a start or a year in post, a printed page and no end before its start', () => {
-  assert.equal(tenures.length, 171);
+  assert.equal(tenures.length, 201);
   for (const t of tenures) {
     assert.ok(t.start || t.startBy, t.id);
-    assert.ok(t.citations.some((c) => c.title.startsWith("Thom's") && c.page), t.id);
+    assert.ok(t.citations.some((c) => (c.title.startsWith("Thom's") || c.title.startsWith('The Treble Almanack')) && c.page), t.id);
     if (t.end) assert.ok(t.end.slice(0, 4) >= year(t), t.id);
   }
 });
@@ -57,4 +57,21 @@ test('two men of one name stay two: the serjeant of 1859 is not the lord justice
   assert.deepEqual(at('lord-justice-of-appeal-in-ireland', '1878').sort(), ['123967', '966089']);
   assert.ok(!at('lord-lieutenant-county-galway', '1857').includes('125078'));
   assert.ok(!at('third-serjeant-at-law-ireland', '1822').includes('124200'));
+});
+
+test('the 30 lords lieutenant of counties in 1832 (Treble Almanack, p. 86): one a county, Louth and Sligo blank there', () => {
+  const list = tenures.filter((t) => t.startBy === '1832');
+  assert.equal(list.length, 30);
+  assert.equal(new Set(list.map((t) => t.officeId)).size, 30);
+  assert.equal(new Set(list.map((t) => t.personId)).size, 30);
+  assert.ok(!list.some((t) => /-(louth|sligo)$/.test(t.officeId)));
+  for (const t of list) {
+    assert.ok(t.citations.some((c) => c.title.startsWith('The Treble Almanack, 1832') && c.page === '86'), t.id);
+    assert.ok(t.citations.length === 2, `${t.id}: a second source says who the man of the title was`);
+  }
+  assert.equal(list.filter(own).length, 8);
+  // Lord Oxmantown of 1832 is the 3rd Earl of Rosse of 1857 and the representative peer of 1845
+  assert.deepEqual(at('lord-lieutenant-kings-county', '1832'), ['126478']);
+  assert.deepEqual(others.filter((t) => t.personId === '126478').map((t) => t.officeId).sort(), ['irish-representative-peer', 'lord-lieutenant-kings-county']);
+  assert.ok(!others.some((t) => t.personId === '901124') && !persons.some((p) => p.personId === '901124'));
 });

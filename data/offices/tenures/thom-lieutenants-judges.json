@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Judges of the courts set up under Victoria and of the Admiralty, serjeants-at-law and recorders of Dublin, from p. 752 of Thom's Official Directory for 1884; lieutenants of counties and cities in Thom's for 1857 and 1884 that no other step holds; the chairman of Dungannon in 1884. The recorders have the dates of the Corporation's Assembly Rolls (Calendar of Ancient Records of Dublin) where the rolls give them. A lieutenant or chairman was in post in the year of the book: startBy is that year. Written by scripts/ingest/facts/import_books_offices.py --set thom-lieutenants-judges from data/facts/thom-lieutenants-judges.json (w85-gaps-1).",
+ "description": "Judges of the courts set up under Victoria and of the Admiralty, serjeants-at-law and recorders of Dublin, from p. 752 of Thom's Official Directory for 1884; lieutenants of counties and cities in Thom's for 1857 and 1884 that no other step holds, and those of the Treble Almanack for 1832; the chairman of Dungannon in 1884. The recorders have the dates of the Corporation's Assembly Rolls (Calendar of Ancient Records of Dublin) where the rolls give them. A lieutenant or chairman was in post in the year of the book: startBy is that year. Written by scripts/ingest/facts/import_books_offices.py --set thom-lieutenants-judges from data/facts/thom-lieutenants-judges.json (w85-gaps-1).",
  "tenures": [
   {
    "id": "chair-dungannon-town-commissioners:968054:by-1884",
@@ -1027,6 +1027,38 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-antrim:900927:by-1832",
+   "personId": "900927",
+   "officeId": "lord-lieutenant-county-antrim",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: Wikipedia, “Charles O'Neill, 1st Earl O'Neill” (revision 1361969698), gives the 2nd Viscount O'Neill, a representative peer from 1800, as 1st Earl O'Neill and Lord Lieutenant of Antrim from 17 October 1831",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-antrim@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Charles O'Neill, 1st Earl O'Neill'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1361969698",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-charles-o-neill-1st-earl-o-neill@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-antrim:124984:by-1884",
    "personId": "124984",
    "officeId": "lord-lieutenant-county-antrim",
@@ -1060,6 +1092,68 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-armagh:125633:by-1832",
+   "personId": "125633",
+   "officeId": "lord-lieutenant-county-armagh",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Armagh as 2nd Earl of Gosford from 1807 and Lord Lieutenant of County Armagh from 1831 to his death in 1849",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-armagh@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, member biography: ACHESON, Hon. Archibald (1776-1849), of Market Hill, co. Armagh",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/acheson-hon-archibald-1776-1849",
+     "fact": "hop-acheson-hon-archibald-1776-1849@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-carlow:125426:by-1832",
+   "personId": "125426",
+   "officeId": "lord-lieutenant-county-carlow",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives John William Ponsonby, styled Viscount Duncannon until 1844, as Lord Lieutenant of County Carlow 1831–8",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-carlow@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: PONSONBY, John William, Visct. Duncannon (1781-1847)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/ponsonby-john-1781-1847",
+     "fact": "hop-ponsonby-john-1781-1847@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-carlow:968049:by-1857",
    "personId": "968049",
    "officeId": "lord-lieutenant-county-carlow",
@@ -1088,6 +1182,68 @@
      "publisher": "History of Parliament Trust",
      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/ponsonby-john-1809-1880",
      "fact": "hop-ponsonby-john-1809-1880@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-cavan:125489:by-1832",
+   "personId": "125489",
+   "officeId": "lord-lieutenant-county-cavan",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Meath, styled Earl of Bective, as 2nd Marquess of Headfort from 1829 and Lord Lieutenant of County Cavan from 1831 to his death in 1870",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-cavan@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: TAYLOUR, Thomas, earl of Bective (1787-1870)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/taylour-thomas-1787-1870",
+     "fact": "hop-taylour-thomas-1787-1870@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-clare:125408:by-1832",
+   "personId": "125408",
+   "officeId": "lord-lieutenant-county-clare",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Clare as Lord Lieutenant of that county from 1831 to his death in 1843",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-clare@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: VESEY FITZGERALD (formerly FITZGERALD), William (?1782-1843), of Inchicronan, co. Clare",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/vesey-fitzgerald-william-1782-1843",
+     "fact": "hop-vesey-fitzgerald-william-1782-1843@w85-thom-judges"
     }
    ]
   },
@@ -1125,6 +1281,37 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-cork:125475:by-1832",
+   "personId": "125475",
+   "officeId": "lord-lieutenant-county-cork",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Cork, styled Viscount Boyle, as 3rd Earl of Shannon from 1807 and Lord Lieutenant of County Cork from 1831 to his death in 1842",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-cork@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, member biography: BOYLE, Henry, Visct. Boyle (1771-1842), of Castle Martyr, co. Cork",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/boyle-henry-1771-1842",
+     "fact": "hop-boyle-henry-1771-1842@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-cork:124052:by-1857",
    "personId": "124052",
    "officeId": "lord-lieutenant-county-cork",
@@ -1153,6 +1340,102 @@
      "url": "https://en.wikipedia.org/w/index.php?oldid=1372411726",
      "accessed": "2026-12-29",
      "fact": "wikipedia-edmond-roche-1st-baron-fermoy@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-donegal:968055:by-1832",
+   "personId": "968055",
+   "officeId": "lord-lieutenant-county-donegal",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-donegal@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'George Chichester, 2nd Marquess of Donegall'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1363213478",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-george-chichester-2nd-marquess-of-donegall@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-down:968056:by-1832",
+   "personId": "968056",
+   "officeId": "lord-lieutenant-county-down",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-down@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Arthur Hill, 3rd Marquess of Downshire'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1363627392",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-arthur-hill-3rd-marquess-of-downshire@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-dublin:968057:by-1832",
+   "personId": "968057",
+   "officeId": "lord-lieutenant-county-dublin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-dublin@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'John Brabazon, 10th Earl of Meath'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1354335891",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-john-brabazon-10th-earl-of-meath@w85-thom-judges"
     }
    ]
   },
@@ -1223,6 +1506,69 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-fermanagh:126029:by-1832",
+   "personId": "126029",
+   "officeId": "lord-lieutenant-county-fermanagh",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Fermanagh, styled Viscount Cole, as 2nd Earl of Enniskillen from 1803 and Lord Lieutenant of County Fermanagh from 1831 to his death in 1840",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-fermanagh@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, member biography: COLE, John Willoughby, Visct. Cole (1768-1840)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/cole-john-willoughby-1768-1840",
+     "fact": "hop-cole-john-willoughby-1768-1840@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-galway:968050:by-1832",
+   "personId": "968050",
+   "officeId": "lord-lieutenant-county-galway",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-galway@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Ulick de Burgh, 1st Marquess of Clanricarde'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1389723898",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-ulick-de-burgh-1st-marquess-of-clanricarde@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-galway:968050:by-1857",
    "personId": "968050",
    "officeId": "lord-lieutenant-county-galway",
@@ -1252,6 +1598,70 @@
      "url": "https://en.wikipedia.org/w/index.php?oldid=1389723898",
      "accessed": "2026-12-29",
      "fact": "wikipedia-ulick-de-burgh-1st-marquess-of-clanricarde@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-kerry:968058:by-1832",
+   "personId": "968058",
+   "officeId": "lord-lieutenant-county-kerry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-kerry@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Valentine Browne, 2nd Earl of Kenmare'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1240535694",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-valentine-browne-2nd-earl-of-kenmare@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-kildare:968052:by-1832",
+   "personId": "968052",
+   "officeId": "lord-lieutenant-county-kildare",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-kildare@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Augustus FitzGerald, 3rd Duke of Leinster'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1347493237",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-augustus-fitzgerald-3rd-duke-of-leinster@w85-thom-judges"
     }
    ]
   },
@@ -1322,6 +1732,37 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-kilkenny:125404:by-1832",
+   "personId": "125404",
+   "officeId": "lord-lieutenant-county-kilkenny",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Kilkenny as 19th Earl of Ormonde from 1820 and Lord Lieutenant of County Kilkenny from 1831 to his death in 1838",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-kilkenny@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: BUTLER, Hon. James Wandesford (1774-1838), of Kilkenny Castle, co. Kilkenny",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/butler-hon-james-1774-1838",
+     "fact": "hop-butler-hon-james-1774-1838@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-kilkenny:968043:by-1884",
    "personId": "968043",
    "officeId": "lord-lieutenant-county-kilkenny",
@@ -1350,6 +1791,37 @@
      "url": "https://en.wikipedia.org/w/index.php?oldid=1386827862",
      "accessed": "2026-12-29",
      "fact": "wikipedia-james-butler-3rd-marquess-of-ormonde@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-leitrim:126045:by-1832",
+   "personId": "126045",
+   "officeId": "lord-lieutenant-county-leitrim",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Leitrim, styled Viscount Clements, as 2nd Earl of Leitrim from 1804 and Lord Lieutenant of County Leitrim from 1831 to his death in 1854",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-leitrim@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, member biography: CLEMENTS, Nathaniel, Visct. Clements (1768-1854)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/clements-nathaniel-1768-1854",
+     "fact": "hop-clements-nathaniel-1768-1854@w85-thom-judges"
     }
    ]
   },
@@ -1387,6 +1859,37 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-limerick:123962:by-1832",
+   "personId": "123962",
+   "officeId": "lord-lieutenant-county-limerick",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Limerick as Lord Lieutenant of that county 1831–48 and from 1851 to his death",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-limerick@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: FITZGIBBON, Hon. Richard Hobart (1793-1864), of Mount Shannon, co. Limerick",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/fitzgibbon-hon-richard-1793-1864",
+     "fact": "hop-fitzgibbon-hon-richard-1793-1864@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-limerick:123962:by-1857",
    "personId": "123962",
    "officeId": "lord-lieutenant-county-limerick",
@@ -1415,6 +1918,68 @@
      "publisher": "History of Parliament Trust",
      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/fitzgibbon-hon-richard-1793-1864",
      "fact": "hop-fitzgibbon-hon-richard-1793-1864@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-londonderry:125469:by-1832",
+   "personId": "125469",
+   "officeId": "lord-lieutenant-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member George Canning of Garvagh as Lord Garvagh from 1818 and Lord Lieutenant of County Londonderry 1831–40",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-londonderry@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, member biography: CANNING, George II (1778-1840), of Garvagh, co. Londonderry",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/canning-george-ii-1778-1840",
+     "fact": "hop-canning-george-ii-1778-1840@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-longford:125092:by-1832",
+   "personId": "125092",
+   "officeId": "lord-lieutenant-county-longford",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Longford, styled Viscount Forbes, as Lord Lieutenant of that county from 1831 to his death in 1836",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-longford@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: FORBES, George John, Visct. Forbes (1785-1836), of Kilren, co. Louth",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/forbes-george-1785-1836",
+     "fact": "hop-forbes-george-1785-1836@w85-thom-judges"
     }
    ]
   },
@@ -1517,6 +2082,70 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-mayo:968059:by-1832",
+   "personId": "968059",
+   "officeId": "lord-lieutenant-county-mayo",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-mayo@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Howe Browne, 2nd Marquess of Sligo'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383500769",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-howe-browne-2nd-marquess-of-sligo@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-meath:968060:by-1832",
+   "personId": "968060",
+   "officeId": "lord-lieutenant-county-meath",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the list, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-meath@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Edward Bligh, 5th Earl of Darnley'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1386550880",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-edward-bligh-5th-earl-of-darnley@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-meath:125534:by-1857",
    "personId": "125534",
    "officeId": "lord-lieutenant-county-meath",
@@ -1577,6 +2206,100 @@
      "url": "https://en.wikipedia.org/w/index.php?oldid=1386549603",
      "accessed": "2026-12-29",
      "fact": "wikipedia-thomas-taylour-3rd-marquess-of-headfort@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-monaghan:159296:by-1832",
+   "personId": "159296",
+   "officeId": "lord-lieutenant-county-monaghan",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Monaghan of 1800–1 as 2nd Baron Rossmore from 1801 and Lord Lieutenant of County Monaghan from 1831 to his death in 1842",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-monaghan@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, member biography: WESTENRA, Warner William (1765-1842), of Rossmore, co. Monaghan",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/westenra-warner-william-1765-1842",
+     "fact": "hop-westenra-warner-william-1765-1842@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-roscommon:900855:by-1832",
+   "personId": "900855",
+   "officeId": "lord-lieutenant-county-roscommon",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: Wikipedia, “Robert King, 1st Viscount Lorton” (revision 1393755219), gives the 1st Viscount Lorton, a representative peer from 1823, as Lord Lieutenant of Roscommon 1831–54",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-roscommon@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Robert King, 1st Viscount Lorton'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1393755219",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-robert-king-1st-viscount-lorton@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-tipperary:159279:by-1832",
+   "personId": "159279",
+   "officeId": "lord-lieutenant-county-tipperary",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the general and member for Cork City as 2nd Earl of Donoughmore from 1825 and Lord Lieutenant of Tipperary 1831–2",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-tipperary@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, member biography: HELY HUTCHINSON, Hon. John (1757-1832)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/hely-hutchinson-hon-john-1757-1832",
+     "fact": "hop-hely-hutchinson-hon-john-1757-1832@w85-thom-judges"
     }
    ]
   },
@@ -1647,6 +2370,69 @@
    ]
   },
   {
+   "id": "lord-lieutenant-county-tyrone:900280:by-1832",
+   "personId": "900280",
+   "officeId": "lord-lieutenant-county-tyrone",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: Wikipedia, “Du Pré Alexander, 2nd Earl of Caledon” (revision 1380728223), gives the 2nd Earl of Caledon, a representative peer, as Lord Lieutenant of County Tyrone from 1831",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-tyrone@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'Du Pré Alexander, 2nd Earl of Caledon'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380728223",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-du-pr-alexander-2nd-earl-of-caledon@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-waterford:126020:by-1832",
+   "personId": "126020",
+   "officeId": "lord-lieutenant-county-waterford",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Waterford of 1826, Henry Villiers Stuart, as Lord Lieutenant of that county from 1831 to his death in 1874",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-waterford@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: VILLIERS STUART, Henry (1803-1874), of Dromana, co. Waterford and Bramfield, Herts",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/villiers-stuart-henry-1803-1874",
+     "fact": "hop-villiers-stuart-henry-1803-1874@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-county-waterford:126020:by-1857",
    "personId": "126020",
    "officeId": "lord-lieutenant-county-waterford",
@@ -1675,6 +2461,69 @@
      "publisher": "History of Parliament Trust",
      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/villiers-stuart-henry-1803-1874",
      "fact": "hop-villiers-stuart-henry-1803-1874@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-westmeath:901400:by-1832",
+   "personId": "901400",
+   "officeId": "lord-lieutenant-county-westmeath",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: Wikipedia, “George Nugent, 1st Marquess of Westmeath” (revision 1374348227), gives the 1st Marquess of Westmeath, a representative peer, as Lord Lieutenant of Westmeath from 1831 to his death in 1871",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-westmeath@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'George Nugent, 1st Marquess of Westmeath'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1374348227",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-george-nugent-1st-marquess-of-westmeath@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-wexford:125260:by-1832",
+   "personId": "125260",
+   "officeId": "lord-lieutenant-county-wexford",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for County Wexford, Robert Shapland Carew, as Lord Lieutenant of that county from 1831 to his death in 1856",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-wexford@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: CAREW, Robert Shapland (1787-1856), of Castleborough, co. Wexford",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/carew-robert-1787-1856",
+     "fact": "hop-carew-robert-1787-1856@w85-thom-judges"
     }
    ]
   },
@@ -1708,6 +2557,38 @@
      "url": "https://en.wikipedia.org/w/index.php?oldid=1335262317",
      "accessed": "2026-12-29",
      "fact": "wikipedia-robert-carew-2nd-baron-carew@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-county-wicklow:901403:by-1832",
+   "personId": "901403",
+   "officeId": "lord-lieutenant-county-wicklow",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: Wikipedia, “William Howard, 4th Earl of Wicklow” (revision 1360966619), gives the 4th Earl of Wicklow, a representative peer, as Lord Lieutenant of Wicklow from 1831 to his death in 1869",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-county-wicklow@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'William Howard, 4th Earl of Wicklow'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1360966619",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-william-howard-4th-earl-of-wicklow@w85-thom-judges"
     }
    ]
   },
@@ -1906,6 +2787,37 @@
    ]
   },
   {
+   "id": "lord-lieutenant-kings-county:126478:by-1832",
+   "personId": "126478",
+   "officeId": "lord-lieutenant-kings-county",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the History of Parliament gives the member for King’s County, styled Lord Oxmantown until 1841, as Lord Lieutenant of King’s County from 1831 to his death in 1867",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-kings-county@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1820-1832, member biography: PARSONS, William, Lord Oxmantown (1800-1867)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/parsons-william-1800-1867",
+     "fact": "hop-parsons-william-1800-1867@w85-thom-judges"
+    }
+   ]
+  },
+  {
    "id": "lord-lieutenant-limerick-city:123962:by-1857",
    "personId": "123962",
    "officeId": "lord-lieutenant-limerick-city",
@@ -1933,6 +2845,38 @@
      "publisher": "History of Parliament Trust",
      "url": "https://www.historyofparliamentonline.org/volume/1820-1832/member/fitzgibbon-hon-richard-1793-1864",
      "fact": "hop-fitzgibbon-hon-richard-1793-1864@w85-thom-judges"
+    }
+   ]
+  },
+  {
+   "id": "lord-lieutenant-queens-county:900368:by-1832",
+   "personId": "900368",
+   "officeId": "lord-lieutenant-queens-county",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1832",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: Wikipedia, “John Vesey, 2nd Viscount de Vesci” (revision 1240538628), gives the 2nd Viscount de Vesci, a representative peer, as Lord Lieutenant of Queen’s County from 1831 to his death in 1855",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "The Treble Almanack, 1832 (Dublin), p. 86, “Lord Lieutenants of Counties”",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/treblealmanackc00unkngoog",
+     "page": "86",
+     "citation": "The Treble Almanack, 1832 (Dublin), p. 86",
+     "fact": "treble1832-86-lord-lieutenant-queens-county@w85-thom-judges"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, 'John Vesey, 2nd Viscount de Vesci'",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1240538628",
+     "accessed": "2026-12-29",
+     "fact": "wikipedia-john-vesey-2nd-viscount-de-vesci@w85-thom-judges"
     }
    ]
   },

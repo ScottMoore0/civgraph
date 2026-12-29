@@ -55,7 +55,7 @@ the sets above and the Irish Parliament step, whose people it uses.
 
 --set thom-lieutenants-judges (w85-gaps-1): the judges of the courts set up under Victoria and of the Admiralty, the serjeants-at-law and the
 recorders of Dublin from p. 752 of Thom's Official Directory for 1884, the lieutenants of counties and cities in Thom's for 1857 and 1884 that
-no other step holds, and the chairman of Dungannon in 1884. Its rows are in the repository, data/facts/thom-lieutenants-judges.json. Run it after
+no other step holds, the lords lieutenant of counties in the Treble Almanack for 1832, and the chairman of Dungannon in 1884. Its rows are in the repository, data/facts/thom-lieutenants-judges.json. Run it after
 thom-1884-state and almanacks-magistrates, whose people it uses.
 
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
@@ -268,8 +268,8 @@ SETS = {
         'tag': '@w85-thom-judges',
         'description': (
             'Judges of the courts set up under Victoria and of the Admiralty, serjeants-at-law and recorders of Dublin, from p. 752 of '
-            "Thom's Official Directory for 1884; lieutenants of counties and cities in Thom's for 1857 and 1884 that no other step holds; the "
-            "chairman of Dungannon in 1884. The recorders have the dates of the Corporation's Assembly Rolls (Calendar of Ancient Records of "
+            "Thom's Official Directory for 1884; lieutenants of counties and cities in Thom's for 1857 and 1884 that no other step holds, and those of the "
+            "Treble Almanack for 1832; the chairman of Dungannon in 1884. The recorders have the dates of the Corporation's Assembly Rolls (Calendar of Ancient Records of "
             'Dublin) where the rolls give them. A lieutenant or chairman was in post in the year of the book: startBy is that year. '
             'Written by scripts/ingest/facts/import_books_offices.py --set thom-lieutenants-judges from data/facts/thom-lieutenants-judges.json (w85-gaps-1).'),
     },
@@ -278,6 +278,16 @@ SETS = {
 SETTLED_PERSONS = {
     ('100194', 'ie-minister-for-health', '1954'): (
         '100105', 'name, party (FG) and the seat held in 1954 | the son: his father of the same name, a minister of 1948-51, died in 1953'),
+}
+# A body the rows name as another step's body was called later: it is one body under the id of its first name (RENAMED in
+# import_ulster_directories.py gives the names and the proof), and so are its offices.
+SAME_BODY = {
+    'council-muine-bheag-town-commissioners': 'bagnalstown-town-commissioners',
+    'council-portlaoise-town-commissioners': 'maryborough-town-commissioners',
+}
+SAME_OFFICE = {
+    'chair-muine-bheag-town-commissioners': 'chair-bagnalstown-town-commissioners',
+    'chair-portlaoise-town-commissioners': 'chair-maryborough-town-commissioners',
 }
 REGISTER_ABOUT = (
     'The ids import_books_offices.py has given to people Civgraph holds only as office holders, by the key of the prepared '
@@ -428,6 +438,12 @@ def main():
     rows, words = load(a.rows), load(WORDING_FILE)['texts']
     # The Gazette's rows name a notice by its mark: one notice appoints eight sheriffs.
     notice = {k: dict(v, fact=k) for k, v in rows.get('notices', {}).items()}
+    rows['institutions'] = [i for i in rows['institutions'] if i['id'] not in SAME_BODY]
+    rows['offices'] = [o for o in rows['offices'] if o['id'] not in SAME_OFFICE]
+    for r in rows['tenures']:
+        r['officeId'] = SAME_OFFICE.get(r['officeId'], r['officeId'])
+    for p in rows['persons']:
+        p['basis'] = [SAME_OFFICE.get(b, b) for b in p['basis']]
     for r in [*rows['tenures'], *rows.get('dated', [])]:
         r['citations'] = [notice[c] if isinstance(c, str) else c for c in r['citations']]
     for p in rows['persons']:
