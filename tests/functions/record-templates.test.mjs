@@ -594,6 +594,17 @@ test('office: the department renames that join a minister’s title to the title
   assert.equal((body.match(/<li id="ref-/g) || []).length, 3, 'the holder’s source and each order, numbered once');
 });
 
+test('office: a see that two churches had a bishop of names the other church\u2019s offices, each linked', () => {
+  const record = {
+    slug: 'catholic-bishop-kildare', title: 'Bishop of Kildare (Catholic Church)', institution: 'Catholic Church in Ireland', holders: [{ name: 'Mark Forstall', start: '1676-10-08' }],
+    sameSee: [{ name: 'Bishop of Kildare (Church of Ireland)', officeSlug: 'church-of-ireland-bishop-kildare' }, { name: 'Bishop of Meath and Kildare (Church of Ireland)', officeSlug: 'church-of-ireland-bishop-meath-and-kildare' }],
+  };
+  const body = render(officeBody(record, { canonical: CANONICAL }));
+  assert.ok(body.includes('Same see'));
+  assert.ok(body.includes('<a href="/browse/offices/church-of-ireland-bishop-kildare">Bishop of Kildare (Church of Ireland)</a><br><a href="/browse/offices/church-of-ireland-bishop-meath-and-kildare">'));
+  assert.ok(!render(officeBody({ ...record, sameSee: undefined }, { canonical: CANONICAL })).includes('Same see'), 'no row where one church had the see');
+});
+
 test('map: preview, credit linked to its publisher page, licence, downloads, constituencies drawn on it', () => {
   const record = {
     id: 'pc-2008', slug: 'pc-2008', title: 'Parliamentary Constituencies 2008', category: 'Parliamentary Constituencies', date: 2008, years: [2008],

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sameSeeOffices } from '@civgraph/registries/offices.mjs';
 
 // Bishops of the Catholic Church from Comerford (1883) and the directories of 1857 to 1923 (w80-bishops):
 // scripts/ingest/facts/import_books_offices.py --set catholic-bishops, from the committed rows.
@@ -86,4 +87,23 @@ test('fifteen terms of the Dictionary of Irish Biography have a last year in pos
     assert.ok(Boolean(t.end) !== Boolean(t.stillInPostOn), t.id);
   }
   assert.deepEqual(given.filter((t) => t.end).map((t) => `${nameOf.get(t.personId)} ${span(t)} ${t.ended}`), ['John Cantwell by 1830-09-21 to 1866 died']);
+});
+
+test('every see both churches had a bishop of joins the offices of both, whichever way the title unites it', () => {
+  const doc = readJson('data/offices/offices.json');
+  const named = new Map();
+  for (const o of doc.offices) {
+    const title = /^(?:Archb|B)ishop of (.+) \((?:Catholic Church|Church of Ireland)\)$/.exec(o.name);
+    for (const see of title ? title[1].split(/, | and /) : []) named.set(see, [...(named.get(see) || []), o]);
+  }
+  const listed = new Map(doc.sees.map((s) => [s.see, s.offices]));
+  for (const [see, offices] of named) {
+    if (new Set(offices.map((o) => o.institution)).size > 1) assert.deepEqual([...(listed.get(see) || [])].sort(), offices.map((o) => o.id).sort(), see);
+  }
+  assert.equal(doc.sees.length, 32);
+  const titles = (id) => sameSeeOffices(doc, id).map((o) => o.name);
+  assert.deepEqual(titles('catholic-bishop-kildare'), ['Bishop of Kildare (Church of Ireland)', 'Bishop of Meath and Kildare (Church of Ireland)']);
+  assert.deepEqual(titles('church-of-ireland-bishop-kildare'), ['Bishop of Kildare (Catholic Church)', 'Bishop of Kildare and Leighlin (Catholic Church)']);
+  assert.deepEqual(titles('catholic-bishop-kerry'), ['Bishop of Limerick, Ardfert and Aghadoe (Church of Ireland)']);
+  assert.deepEqual(titles('catholic-bishop-galway'), [], 'only the Catholic Church had a bishop of Galway');
 });

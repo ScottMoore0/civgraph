@@ -35,6 +35,7 @@ import { backlinkGroups } from './links.js';
  * @property {OfficeHolder[]} [holders]
  * @property {{ name?: string, note?: string }[]} [nameHistory]
  * @property {OfficeRename[]} [renames]   the department renames that join this title to the one before and after it
+ * @property {{ name?: string, officeSlug?: string }[]} [sameSee]   the bishops of the same see in the other church
  * @property {OfficeDissolution[]} [dissolutions]   when the state dissolved the office's body, and who took its place
  * @property {OfficeCitation[]} [sources]
  * @typedef {import('./links.js').RecordLinks} RecordLinks
@@ -88,6 +89,12 @@ export function officeBody(record, { canonical, links } = {}) {
       { label: 'Existed', value: record.existed || '' },
       { label: 'Holders', value: numberText(record.holderCount ?? (holders.length || null)) },
       { label: 'Coverage', value: yearSpan(record.firstYear, record.lastYear) },
+      // Both churches had a bishop of the see: each page names the other's.
+      {
+        label: 'Same see',
+        value: record.sameSee?.length
+          ? html`${record.sameSee.map((o, i) => html`${i ? html`<br>` : ''}${o.officeSlug ? link(recordPagePath('offices', o.officeSlug), o.name || o.officeSlug) : o.name || ''}`)}` : '',
+      },
       { label: 'Note', value: record.note || '' },
     ],
   });

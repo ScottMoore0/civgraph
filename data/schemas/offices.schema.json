@@ -129,6 +129,19 @@
         },
         "additionalProperties": false
       }
+    },
+    "sees": {
+      "description": "The sees that two churches each had a bishop of: the see, and every office of either church whose title names it, alone or united with others. The page of each links to the offices of the other church, so that neither church's list reads as the only one. Coadjutors and auxiliaries are left out.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["see", "offices"],
+        "properties": {
+          "see": { "type": "string", "minLength": 2 },
+          "offices": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false,
