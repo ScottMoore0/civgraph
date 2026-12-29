@@ -1638,6 +1638,26 @@ body.test2-election-pane-resizing * {
   font-size: 0.85em;
 }
 
+/* On a phone an area's By Party table takes the pane's width: a party's name wraps, and its ballot
+   labels go under it, so the last column is not cut at the right edge (Derry Area A, 1973). */
+@media (max-width: 768px) {
+  .election-pane__content .election-results-table--constituency-party {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .election-pane__content .election-results-table--constituency-party :is(th[data-sort-key="party"], tbody td:nth-child(3)) {
+    width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .election-pane__content .election-results-table--constituency-party tbody td:nth-child(3) .election-entity-link {
+    white-space: normal !important;
+    text-align: left;
+  }
+}
+
 /* Links inside the note took the navy brand colour, 2.3:1 on the dark pane. */
 [data-theme="dark"] .test2-election-source-note a,
 [data-theme="dark"] .test2-election-sources a {
