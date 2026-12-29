@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applySourceCheckedFixes } from '../../scripts/build/election-manifest/corrections.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** @param {string} rel */
@@ -62,4 +63,40 @@ test('the printed total of Galway stands over the newspaper’s', () => {
   assert.ok(galway?.correctionNote);
   assert.equal(galway.candidates.reduce((n, x) => n + (x.first_pref ?? 0), 0), galway.meta.valid_poll);
   assert.equal(galway.meta.valid_poll, 12210);
+});
+
+test('the parties of 26 candidates follow the volume, and the imported files keep the label they came with', () => {
+  /** @type {{ records: Array<{ batch: string, sourceFile: string, source: { url: string }, operations: Array<{ name: string, set: { party: string } }> }> }} */
+  const fixes = read('data/elections/corrections/source-checked-fixes.json');
+  const batch = fixes.records.filter((r) => r.batch === 'local-1945-volume-2026-12-29');
+  assert.equal(batch.reduce((n, r) => n + r.operations.length, 0), 26);
+  for (const record of batch) {
+    assert.match(record.source.url, /1945-local-election-results\.pdf#page=\d+$/);
+    const raw = read(record.sourceFile);
+    const party = (/** @type {{ candidates: Array<{ name: string, party: string }> }} */ doc, /** @type {string} */ name) => doc.candidates.filter((c) => c.name === name).map((c) => c.party);
+    const before = record.operations.map((op) => party(raw, op.name));
+    const shown = applySourceCheckedFixes(path.join(ROOT, record.sourceFile), structuredClone(raw));
+    for (const [i, op] of record.operations.entries()) {
+      assert.deepEqual(party(shown, op.name), [op.set.party], `${record.sourceFile}: ${op.name}`);
+      assert.notDeepEqual(before[i], [op.set.party], `${record.sourceFile}: ${op.name}`);
+    }
+  }
+  const carrick = applySourceCheckedFixes(path.join(ROOT, `${DIR}carrick-on-shannon.json`), read(`${DIR}carrick-on-shannon.json`));
+  assert.equal(carrick.candidates.find((/** @type {{ name: string }} */ c) => c.name === 'Peter Lynch').party, 'Irish Labour');
+});
+
+test('nobody stands for Natural Law, Clann na Talmhan, the Irish Unionist Alliance or Solidarity before it existed', () => {
+  const ROUNDS = 'data/elections-source/data/elections/';
+  for (const [file, name, party] of [
+    ['house-of-commons-of-the-united-kingdom/1886-07-01/dublin-university.json', 'David Robert Plunket', 'Irish Unionist'],
+    ['house-of-commons-of-the-united-kingdom/1886-07-01/dublin-university.json', 'Hugh Holmes', 'Irish Unionist'],
+    ['house-of-commons-of-the-united-kingdom/1886-07-01/tyrone-n.json', 'Ernest Hamilton', 'Irish Unionist'],
+    ['seanad-eireann/1938-09-07/agricultural-panel.json', 'Patrick Baxter', 'Fine Gael'],
+    ['seanad-eireann/2016-04-25/labour-panel.json', 'Cian Prendiville', 'Anti-Austerity Alliance'],
+  ]) {
+    const shown = applySourceCheckedFixes(path.join(ROOT, ROUNDS, String(file)), read(`${ROUNDS}${file}`));
+    const rows = shown.Constituency.countGroup.filter((/** @type {{ candidateName: string }} */ r) => r.candidateName === name);
+    assert.ok(rows.length, String(file));
+    assert.deepEqual([...new Set(rows.map((/** @type {{ Party_Name: string }} */ r) => r.Party_Name))], [party], String(file));
+  }
 });
