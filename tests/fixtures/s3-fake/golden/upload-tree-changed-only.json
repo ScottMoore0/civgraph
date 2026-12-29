@@ -1,7 +1,7 @@
 {
  "id": "upload-tree-changed-only",
  "exit": 0,
- "stdout": "Walking thumbs...\n  8 files, 0.0 MB\n  → s3://boundaries-data/assets/thumbnails/  (concurrency=1)\n  --changed-only: 3 object(s) already under the prefix\n\nDone in <secs>s — uploaded=6 skipped=2 errors=0\n",
+ "stdout": "Walking thumbs...\n  8 files, 0.0 MB\n  → s3://boundaries-data/assets/thumbnails/  (concurrency=1)\n  --changed-only: 3 object(s) already under the prefix\n\n  new: uploaded=5 unchanged=0 errors=0\n\n  changed: uploaded=1 unchanged=2 errors=0\n\nDone in <secs>s — uploaded=6 skipped=2 errors=0\n",
  "stderr": "",
  "calls": [
   {
@@ -19,20 +19,6 @@
    "input": {
     "Bucket": "boundaries-data",
     "Prefix": "assets/thumbnails/"
-   }
-  },
-  {
-   "op": "PutObject",
-   "input": {
-    "Bucket": "boundaries-data",
-    "Key": "assets/thumbnails/b.webp",
-    "Body": {
-     "kind": "buffer",
-     "size": 13,
-     "sha256": "5020323545de3eb4fbe7a2f9f602435a133db1436ba32bf7e01d4618bf4e9c6e"
-    },
-    "ContentType": "image/webp",
-    "CacheControl": "public, max-age=3600, stale-while-revalidate=86400"
    }
   },
   {
@@ -102,6 +88,20 @@
      "sha256": "ef98cc3455766f14d83f6cec19491ce7665f0700a0fffb72abf3fabc9be28de4"
     },
     "ContentType": "application/octet-stream",
+    "CacheControl": "public, max-age=3600, stale-while-revalidate=86400"
+   }
+  },
+  {
+   "op": "PutObject",
+   "input": {
+    "Bucket": "boundaries-data",
+    "Key": "assets/thumbnails/b.webp",
+    "Body": {
+     "kind": "buffer",
+     "size": 13,
+     "sha256": "5020323545de3eb4fbe7a2f9f602435a133db1436ba32bf7e01d4618bf4e9c6e"
+    },
+    "ContentType": "image/webp",
     "CacheControl": "public, max-age=3600, stale-while-revalidate=86400"
    }
   }

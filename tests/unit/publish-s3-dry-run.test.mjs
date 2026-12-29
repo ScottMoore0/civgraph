@@ -11,6 +11,9 @@
 // working tree: orphans-delete-fails and orphans-delete-batches-fails, where r2-orphans prints
 // each key the bucket refused to delete, counts them and exits 1 (it used to say "Deleted N."
 // and exit 0); their S3 calls are the same as before.
+// Seven r2-upload-tree cases were recorded again on 29 Dec 2026 (stream w85): the script uploads new
+// files, then replacements, then the lists (scripts/lib/r2-upload-order.mjs) and prints a line for each
+// step. The calls are the same ones; only upload-tree-changed-only has them in another order.
 //
 // r2-upload-pmtiles (stream rf9-s3b) uploaded with wrangler, not the S3 client, before it moved
 // onto the store, so its cases (compare: 'objects') are held twice: to golden/ call by call, like
