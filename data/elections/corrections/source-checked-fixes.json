@@ -121,7 +121,8 @@
     "w67-ballot-names-2-2026-12-26": "The three candidates of the Erne East by-election of 21 May 1986, named by the Statement of Persons Nominated: the result sheet prints surnames only, and the forename John given to the SDLP candidate was taken from the candidate of 1985.",
     "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
     "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026).",
-    "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own."
+    "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own.",
+    "w81-disagreements-2026-12-29": "Figures on which two held sources disagreed (29 Dec 2026). Votes: the Electoral Office's sheets of the European elections of 1979 and 1989, and the Department's book for Loughrea, 1985. Electorates: Northern Ireland constituencies of 1970 and 1981 where Walker's volume and Elliott and Flackes print one figure and Civgraph had another, and Athlone (Roscommon), 1979, from the Department's book."
   },
   "records": [
     {
@@ -287329,9 +287330,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 68 (Loughrea LEA, Galway County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=78",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Tuam Herald, 29 June 1985, p. 3 and Connacht Tribune, 28 June 1985, p. 10; Irish Independent, 22 June 1985, p. 8: all 15 candidates, first preferences adding up to the valid poll of 15,998, and 7 elected for 7 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Tuam Herald, 29 June 1985, p. 3 and Connacht Tribune, 28 June 1985, p. 10; Irish Independent, 22 June 1985, p. 8: all 15 candidates, first preferences adding up to the valid poll of 15,998, and 7 elected for 7 seats. Checked on 29 December 2026 against the Department's results book (p. 68), which gives Francis Fahey's first preferences as 2,387 (not 2,389); Michael Fahy's first preferences as 2,146 (not 2,147); Ulick Burke's first preferences as 2,133 (not 2,132); Matt Loughnane's first preferences as 949 (not 950); Joe Lambert's first preferences as 757 (not 759); Jim McClearn's first preferences as 748 (not 747); Michael Loughrey's first preferences as 381 (not 380); Stan MacEoin's first preferences as 245 (not 246); the valid poll as 15,994 (not 15,998). Its twelve counts add up to 15,994.",
       "category": "gap-fill",
       "operations": [
         {
@@ -287541,15 +287548,116 @@
         {
           "op": "set",
           "path": "meta.valid_poll",
-          "value": 15998
+          "value": 15994
         },
         {
           "op": "set",
           "path": "meta.quota",
           "value": 2000
+        },
+        {
+          "op": "candidate",
+          "name": "Francis Fahey",
+          "set": {
+            "first_pref": 2387,
+            "counts": [
+              2387,
+              1.19,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Fahy",
+          "set": {
+            "first_pref": 2146,
+            "counts": [
+              2146,
+              1.07,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Ulick Burke",
+          "set": {
+            "first_pref": 2133,
+            "counts": [
+              2133,
+              1.07,
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Matt Loughnane",
+          "set": {
+            "first_pref": 949,
+            "counts": [
+              949,
+              0.47,
+              12,
+              5
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Lambert",
+          "set": {
+            "first_pref": 757,
+            "counts": [
+              757,
+              0.38,
+              12,
+              7
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Jim McClearn",
+          "set": {
+            "first_pref": 748,
+            "counts": [
+              748,
+              0.37
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Loughrey",
+          "set": {
+            "first_pref": 381,
+            "counts": [
+              381,
+              0.19
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Stan MacEoin",
+          "set": {
+            "first_pref": 245,
+            "counts": [
+              245,
+              0.12
+            ]
+          }
         }
       ],
-      "sourceNote": "The count-by-count table in the Connacht Tribune is a grid whose OCR is scrambled; only the first count, Treacy's ninth-count total and the final figures are transcribed. The Tribune gives the electorate as 22,507, the Herald and Irish Independent 22,509."
+      "sourceNote": "The count-by-count table in the Connacht Tribune is a grid whose OCR is scrambled; only the first count, Treacy's ninth-count total and the final figures are transcribed. The Tribune gives the electorate as 22,507, the Herald and Irish Independent 22,509.",
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
+      ]
     },
     {
       "batch": "ina-newspapers-2026-11-01",
@@ -290505,7 +290613,7 @@
         "url": null,
         "accessed": "2026-11-02"
       },
-      "reason": "Walker prints RCWP, Republican Clubs (The Workers' Party), for both candidates; the Workers' Party name dates from April 1982. James Kilfedder was not a UUP candidate: the UUP's candidates were John Taylor and Harry West. He stood on his own, described as 'Ulster Unionist' in the book's results table (p. 548) and as an independent unionist outside the party in its dictionary (pp. 306, 485); Wikipedia gives 'Ind. Unionist'.",
+      "reason": "Walker prints RCWP, Republican Clubs (The Workers' Party), for both candidates; the Workers' Party name dates from April 1982. James Kilfedder was not a UUP candidate: the UUP's candidates were John Taylor and Harry West. He stood on his own, described as 'Ulster Unionist' in the book's results table (p. 548) and as an independent unionist outside the party in its dictionary (pp. 306, 485); Wikipedia gives 'Ind. Unionist'. The Electoral Office's sheet prints 586,060 votes polled (56.92% of 1,029,490), 13,821 invalid and 572,239 valid, which add up; the total poll was held as 586,012 and the spoilt votes as 13,773.",
       "category": "party-labels",
       "operations": [
         {
@@ -290531,10 +290639,21 @@
             "Party_Name": "Independent Unionist",
             "Party_As_Printed": "Ulster Unionist"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "586060"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "13821"
         }
       ],
       "alsoBatches": [
-        "elliott-flackes-1999-2026-11-06"
+        "elliott-flackes-1999-2026-11-06",
+        "w81-disagreements-2026-12-29"
       ],
       "additionalSources": [
         {
@@ -290548,6 +290667,12 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/1979_European_Parliament_election_in_the_United_Kingdom",
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "Electoral Office for Northern Ireland, European election 1979: results sheet, p. 2",
+          "publisher": "Electoral Office for Northern Ireland (Internet Archive copy)",
+          "url": "https://web.archive.org/web/20170401112601/http://www.eoni.org.uk/getmedia/98759e13-5f61-4cdb-a1b4-8509c0947eb5/european_election_results_1979",
+          "accessed": "2026-12-29"
         }
       ]
     },
@@ -459554,9 +459679,15 @@
           "url": null,
           "kind": "book",
           "accessed": "2026-12-18"
+        },
+        {
+          "title": "Electoral Office for Northern Ireland, European election 1989: results sheet, p. 2",
+          "publisher": "Electoral Office for Northern Ireland (Internet Archive copy)",
+          "url": "https://web.archive.org/web/20170401112314/http://www.eoni.org.uk/getmedia/b2b4bb2a-1ad2-4e69-8aab-f359bb8043a9/european_election_results_1989",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "Mark Langhammer stood as the Labour Representation Group, not as an unlabelled independent: ARK and Elliott & Flackes (LRG) give the label (owner approval of 18 Dec 2026).",
+      "reason": "Mark Langhammer stood as the Labour Representation Group, not as an unlabelled independent: ARK and Elliott & Flackes (LRG) give the label (owner approval of 18 Dec 2026). The Electoral Office's sheet prints 540,254 votes polled (48.81%): 534,811 valid, 5,356 invalid and 87 unaccounted for. The total poll was held as 540,167, the valid and invalid votes alone.",
       "category": "party-labels",
       "operations": [
         {
@@ -459566,7 +459697,15 @@
             "Party_Name": "Labour Representation Group",
             "Party_Colour": "#d9534f"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "540254"
         }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
