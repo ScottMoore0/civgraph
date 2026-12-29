@@ -139,7 +139,7 @@ export class SourcePanelMethods {
     if (!content) return;
     const records = await this.getSourceRecords(this.currentSourceMapId);
     if (!records.length) {
-      content.textContent = 'No source metadata is available for this layer yet.';
+      content.textContent = 'No sources are listed for this map.';
       return;
     }
     content.innerHTML = records.map((record) => this.renderSourceRecord(record)).join('');
@@ -189,9 +189,7 @@ export class SourcePanelMethods {
     const references = /** @type {SourceLinkView[]} */ ([...(mainConfig.references || []), ...(layer.references || [])]);
     const downloads = /** @type {SourceLinkView[]} */ ([...(mainConfig.sourceDownloads || []), ...(layer.sourceDownloads || [])]);
     const technical = /** @type {SourcePanelLink[]} */ ([
-      layer.tileUrl ? { label: 'PMTiles archive', url: layer.tileUrl } : null,
-      layer.metadataUrl ? { label: 'Tile metadata', url: layer.metadataUrl } : null,
-      layer.tilesFallback ? { label: 'Directory tile fallback', url: layer.tilesFallback.replace('/{z}/{x}/{y}.pbf', '/metadata.json') } : null
+      layer.tileUrl ? { label: 'Map file (PMTiles)', url: layer.tileUrl } : null
     ].filter(Boolean));
     const share = this.buildLayerShareUrl(sourceId);
     return `
@@ -200,11 +198,7 @@ export class SourcePanelMethods {
           <h4>${escapeHtml(title)}</h4>
           <button type="button" data-copy-source-link="${escapeHtml(share)}">Copy layer</button>
         </header>
-        <dl>
-          ${provider ? `<div><dt>Provider</dt><dd>${escapeHtml(provider)}</dd></div>` : ''}
-          <div><dt>Source ID</dt><dd>${escapeHtml(sourceId)}</dd></div>
-          ${layer.sourceType ? `<div><dt>Format</dt><dd>${escapeHtml(layer.sourceType)}</dd></div>` : ''}
-        </dl>
+        ${provider ? `<dl><div><dt>Provider</dt><dd>${escapeHtml(provider)}</dd></div></dl>` : ''}
         ${mainConfig.description || layer.description ? `<p>${escapeHtml(mainConfig.description || layer.description)}</p>` : ''}
         ${this.renderSourceLinks('References', references.map((item, index) => ({
           label: item.label || `Reference ${index + 1}`,

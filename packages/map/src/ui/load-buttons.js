@@ -206,7 +206,7 @@ export class LoadButtonMethods {
             } else if (!settled) {
                 this.announce(`${label} failed to load`);
             } else if (gaveUp) {
-                this.announce(`${label} is taking too long. Its tiles have not arrived; it may appear blank. Use the layer's load button to try again.`);
+                this.announce(`${label} is taking too long. It has not finished loading and may appear blank. Use the layer's load button to try again.`);
             } else {
                 this.announce(`${label} loaded`);
             }

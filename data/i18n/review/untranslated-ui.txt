@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 224, prose 78, code 106, part 0, later 0.
+# Counts: interface 0, data 224, prose 78, code 105, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -130,7 +130,6 @@ data	app	packages/map/src/election/result-match.mjs	Derry
 code	app	packages/map/src/election/result-match.mjs	derry city
 prose	pages	site/pages/about.html	descriptions), make sure to use maps from the time period as a reference. University College Dublin Library has
 data	app	packages/map/src/ui/flat-view-render.js	Designated & Protected Sites (NIEA)
-code	app	packages/map/src/app/sources.js	Directory tile fallback
 data	app	packages/map/src/ui/flat-view-render.js	District Electoral Areas (1973-)
 data	app	packages/map/src/ui/flat-view-render.js	District Electoral Divisions (Northern Ireland) (1920-1973)
 data	app	packages/map/src/ui/flat-view-render.js	District Electoral Divisions/Wards (Ireland, pre-partition)

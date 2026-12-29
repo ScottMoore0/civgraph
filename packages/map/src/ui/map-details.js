@@ -456,7 +456,7 @@ export class MapDetailsMethods {
         }
 
         if (!effectiveFilePath) {
-            attrTableBody.innerHTML = '<div class="catalogue-detail__attr-error">No data file available</div>';
+            attrTableBody.innerHTML = '<div class="catalogue-detail__attr-error">No attributes to show.</div>';
             return;
         }
 

@@ -405,7 +405,8 @@ export class AnimationMethods {
     try {
       await ensureElectionAnimationRuntime();
     } catch (error) {
-      if (status) status.textContent = `The election animation engine could not load: ${/** @type {Error} */ (error).message}`;
+      console.warn('[Test2] The election animation engine could not load', error);
+      if (status) status.textContent = 'The animation could not be loaded.';
       return;
     }
     if (typeof window.$?.preloadElectionData !== 'function' || typeof window.animateStages !== 'function') {

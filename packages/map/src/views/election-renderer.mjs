@@ -509,8 +509,8 @@ export class SharedElectionRenderer {
     const unmatched = Number(this.host.activeBundle?.unmatchedCount || 0);
     if (!unmatched) return partial;
     const note = unmatched === 1
-      ? `${formatNumber(unmatched)} result row is not styled on the map because no exact converted geography match is available yet.`
-      : `${formatNumber(unmatched)} result rows are not styled on the map because no exact converted geography match is available yet.`;
+      ? `${formatNumber(unmatched)} result is not on the map.`
+      : `${formatNumber(unmatched)} results are not on the map.`;
     return `${partial}<div class="test2-election-coverage-notice" role="note">${note}</div>`;
   }
 

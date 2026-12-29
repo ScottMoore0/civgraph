@@ -545,7 +545,6 @@ export class PaneMethods {
     content.innerHTML = `
       <div class="election-loading test2-election-loading" role="status" aria-live="polite">
         <strong>Loading election results</strong>
-        <span>Preparing the map layer, result bundle, labels, and seat circles.</span>
       </div>
     `;
     pane.classList.add('election-results-pane--open');

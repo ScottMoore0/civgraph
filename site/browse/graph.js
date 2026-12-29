@@ -137,7 +137,7 @@ export function renderStatementGroups(groups, fileLinks = []) {
     ${hiddenPrimary ? `<p class="browse-graph__more">${formatNumber(hiddenPrimary)} further statement groups are available in the generated graph data.</p>` : ''}
     ${technical.length ? `
       <details class="browse-more-fields browse-graph-technical">
-        <summary>System &amp; technical statements</summary>
+        <summary>Addresses and files</summary>
         <div class="browse-graph__groups">
           ${technical.map(renderGraphStatementGroup).join('')}
         </div>

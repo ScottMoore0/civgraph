@@ -262,7 +262,7 @@ export class FeatureActionMethods {
                 return;
             } catch (err) {
                 console.error('[UIController] Failed to serialize feature FGB:', err);
-                this.announce('Failed to export feature as FGB');
+                this.announce('The file could not be made.');
             }
         }
     }

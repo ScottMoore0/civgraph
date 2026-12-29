@@ -85,7 +85,7 @@ test('the manifest is fetched revalidating, and a failure says so', async () => 
   assert.equal(apiFetch.calls[0].url, '/_api/elections?view=manifest');
   assert.equal(electionManifestUrl(true), ELECTIONS_API_MANIFEST_URL);
   assert.equal(electionManifestUrl(false), ELECTION_MANIFEST_URL);
-  await assert.rejects(fetchElectionManifest({ fetchImpl: stubFetch({}) }), /Failed to load the MapLibre election catalogue: 404/);
+  await assert.rejects(fetchElectionManifest({ fetchImpl: stubFetch({}) }), /^Error: The elections could not be loaded\.$/);
 });
 
 test('a results bundle comes with its provenance', async () => {

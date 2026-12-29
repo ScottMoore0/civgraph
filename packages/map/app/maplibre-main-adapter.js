@@ -420,7 +420,8 @@ export class Test2MapLibreMainAdapter {
       throw error;
     }
     if (!layer.loadable) {
-      const error = new Error(`${layer.name || config?.name || mainId} is listed in the catalogue but is not yet converted.`);
+      // Nothing failed and there is nothing to try again: the reader is told (messages.js), with no Retry.
+      const error = Object.assign(new Error(`${layer.name || config?.name || mainId} cannot be shown on the map.`), { nothingToRetry: true });
       this.options.onError?.(error, { mainId, config, layer });
       throw error;
     }

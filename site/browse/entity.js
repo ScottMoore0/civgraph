@@ -73,8 +73,8 @@ async function renderEntitySearchRoute() {
     : search.items.slice(0, 200);
   els.hero.innerHTML = `
     <p class="browse-kicker">Entity Search</p>
-    <h1 class="browse-title">Graph entities</h1>
-    <p class="browse-description">${query ? `${formatNumber(items.length)} visible matches for "${escapeHtml(state.query)}"` : 'Search graph-backed people, parties, bodies, elections, map layers, feature groups, sources, providers, and sampled geography.'}</p>
+    <h1 class="browse-title">Everything on record</h1>
+    <p class="browse-description">${query ? `${formatNumber(items.length)} visible matches for "${escapeHtml(state.query)}"` : 'Search people, parties, bodies, elections, maps, places and sources.'}</p>
   `;
   els.results.innerHTML = `
     <div class="browse-grid">
@@ -155,7 +155,7 @@ function renderEntityPage(entityId, entity, statements, related) {
         ${statementBody}
       </section>
       ${renderEntityRelatedPanel(related)}
-      ${renderCollapsiblePanel('Entity identifiers', identifierBody, 'IDs and generated Browse mapping', { className: 'browse-detail__panel--technical' })}
+      ${renderCollapsiblePanel('Entity identifiers', identifierBody, '', { className: 'browse-detail__panel--technical' })}
     </div>
   `;
 }
@@ -221,7 +221,7 @@ function renderEntityRelatedPanel(related) {
       <div class="browse-detail__body browse-entity-related">
         ${renderInlineTable(relatedTableTitle('Subject of statements by', reverseRows.length, allReverse.length), ['Entity', 'Relationship', 'Type'], reverseRows)}
         ${renderInlineTable(relatedTableTitle('Source-supported statements', sourceRows.length, allSource.length), ['Entity', 'Statement', 'Reference'], sourceRows)}
-        ${allReverse.length >= 1000 || allSource.length >= 1000 ? '<p class="browse-graph__more">The graph keeps at most 1,000 of these per entity.</p>' : ''}
+        ${allReverse.length >= 1000 || allSource.length >= 1000 ? '<p class="browse-graph__more">At most 1,000 are listed.</p>' : ''}
       </div>
     </section>
   `;

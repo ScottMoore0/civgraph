@@ -75,12 +75,11 @@ Statistical geography for census data ¦ Tíreolaíocht staitistiúil do shonra�
 Man-made structures and infrastructure ¦ Struchtúir shaorga agus bonneagar ¦
 Polling & Voting ¦ Vótaíocht ¦
 Political Geography ¦ Tíreolaíocht Pholaitiúil ¦
-Catalogue map entries, metadata, downloads, source credits, and interactive-map links. ¦ Iontrálacha léarscáileanna na catalóige, meiteashonraí, íoslódálacha, creidiúintí foinse agus naisc chuig an léarscáil idirghníomhach. ¦
-Election entries by election, with links to open the corresponding election layer. ¦ Iontrálacha toghcháin de réir toghcháin, le naisc chun sraith an toghcháin a oscailt. ¦
-Party and ticket labels observed in election data. ¦ Lipéid páirtithe agus ticéad a breathnaíodh i sonraí toghcháin. ¦
-Candidate and elected-person entries observed in election bundles. ¦ Iontrálacha iarrthóirí agus daoine tofa a breathnaíodh i mbeartanna toghcháin. ¦
+@browse.list.elections_summary Elections, each with its map where there is one. ¦ ¦
+@browse.list.parties_summary Parties and the labels candidates stood under. ¦ ¦
+@browse.list.persons_summary Candidates and elected people. ¦ ¦
 Books, tables, datasets, map downloads, source files, and references. ¦ Leabhair, táblaí, tacair sonraí, íoslódálacha léarscáileanna, comhaid foinse agus tagairtí. ¦
-Boundary features by source map, including election geography groups where available. ¦ Gnéithe teorann de réir léarscáil fhoinse, grúpaí tíreolaíochta toghcháin san áireamh nuair atá siad ar fáil. ¦
+@browse.list.features_summary Places drawn on each map. ¦ ¦
 MLA and Northern Ireland MP register of interests records, linked back to source editions and datasets. ¦ Taifid chlár leasanna CTRanna agus Feisirí Thuaisceart Éireann, nasctha siar le heagráin agus tacair sonraí foinse. ¦
 
 # Keyed 14 Nov 2026 from review/untranslated-ui.txt: composite strings of the Browse pages, the catalogue, the map app and the Status page. No translation yet: English is
@@ -100,7 +99,7 @@ MLA and Northern Ireland MP register of interests records, linked back to source
 {name} from {name2} back to {name3} ¦ ¦
 {name} from {name2} to {name3} ¦ ¦
 {n} interest entries read from them, {k} once repeated entries across editions are merged. ¦ ¦
-{name} is listed in the catalogue but is not yet converted. ¦ ¦
+@map.message.cannot_be_shown {name} cannot be shown on the map. ¦ ¦
 {name} is not converted for the MapLibre route yet. ¦ ¦
 {name} merged back into {name2} ¦ ¦
 {n} more: open the row ¦ ¦
@@ -174,7 +173,6 @@ Submitted for review: {id}. ¦ ¦
 Suggest an edit: {name} ¦ ¦
 The {name} features, by name and extent. ¦ ¦
 The catalogue could not be loaded ({reason}). ¦ ¦
-The election animation engine could not load: {reason} ¦ ¦
 The first {n} matches. There may be more: add a word, a reference or a date to narrow the search. ¦ ¦
 
 # Map app (keyed 14 Nov 2026, rf12-map-ui): announcements, history steps, catalogue pages, the layer
@@ -203,8 +201,6 @@ Details: {name} ¦ ¦
 Earlier feature: {name} ¦ ¦
 Election history ({n}) ¦ ¦
 Election: {id} ¦ ¦
-Failed to load Civgraph runtime: {reason} ¦ ¦
-Failed to start Civgraph: {reason} ¦ ¦
 Feature: {name} ¦ ¦
 Fill opacity percentage, {name} ¦ ¦
 Fill opacity, {name} ¦ ¦
@@ -328,8 +324,9 @@ No general elections match “{query}”. ¦ ¦
 Show {value} too ¦ ¦
 {n} party-list entry (such as the 1996 Forum's regional lists) is not a person and is left out. ¦ ¦
 {n} party-list entries (such as the 1996 Forum's regional lists) are not a person and are left out. ¦ ¦
-{n} result row is not styled on the map because no exact converted geography match is available yet. ¦ ¦
-{n} result rows are not styled on the map because no exact converted geography match is available yet. ¦ ¦
+@map.message.result_not_on_map {n} result is not on the map. ¦ ¦
+@map.message.results_not_on_map {n} results are not on the map. ¦ ¦
+@map.message.taking_too_long {name} is taking too long. It has not finished loading and may appear blank. Use the layer's load button to try again. ¦ ¦
 {n} seat was returned unopposed. {note} ¦ ¦
 {n} seats were returned unopposed. {note} ¦ ¦
 {value} in {names}. “Against own party” counts votes on the other side from most of the member's party (the party they were elected for). ¦ ¦

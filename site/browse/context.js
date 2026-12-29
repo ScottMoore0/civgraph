@@ -45,7 +45,7 @@ export const SECTION_LAYER = (() => {
 export const SECTION_COPY = {
   source: {
     title: 'Civgraph source catalogue',
-    description: 'Original sources as published: books, tables, datasets, map downloads, source files and archival records, with their publisher, licence and files. This is the source layer — material as it was issued, before anything was derived from it.'
+    description: 'Original sources as published: books, tables, datasets, map downloads, source files and archival records, with their publisher, licence and files.'
   },
   data: {
     title: 'Civgraph records',

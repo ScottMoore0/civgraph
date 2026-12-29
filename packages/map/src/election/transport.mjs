@@ -176,7 +176,7 @@ export function reportElectionsApiIssue(metric, reason, key, env = globalThis) {
  */
 export async function fetchElectionManifest({ fetchImpl = defaultFetch, env = globalThis } = {}) {
   const response = await fetchImpl(electionManifestUrl(useElectionsApi(env)), { cache: 'default' });
-  if (!response.ok) throw new Error(`Failed to load the MapLibre election catalogue: ${response.status}`);
+  if (!response.ok) throw new Error('The elections could not be loaded.', { cause: `the election catalogue answered ${response.status}` });
   return response.json();
 }
 

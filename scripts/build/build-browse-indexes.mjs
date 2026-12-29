@@ -25,11 +25,11 @@ import { reportPartyLabelFolds, writeElectionContestShards, writeElectionListInd
 /** @typedef {import('./browse-indexes/types.mjs').RawMapsFile} RawMapsFile */
 
 const ENTITY_GROUPS = [
-  { id: 'maps', label: 'Maps', description: 'Catalogue map entries, metadata, downloads, source credits, and interactive-map links.' },
-  { id: 'elections', label: 'Elections', description: 'Election entries by election, with links to open the corresponding election layer.' },
-  { id: 'features', label: 'Features', description: 'Boundary features by source map, including election geography groups where available.' },
-  { id: 'parties', label: 'Parties / Labels', description: 'Party and ticket labels observed in election data.' },
-  { id: 'persons', label: 'Persons', description: 'Candidate and elected-person entries observed in election bundles.' },
+  { id: 'maps', label: 'Maps', description: 'Maps, with their sources and downloads.' },
+  { id: 'elections', label: 'Elections', description: 'Elections, each with its map where there is one.' },
+  { id: 'features', label: 'Features', description: 'Places drawn on each map.' },
+  { id: 'parties', label: 'Parties / Labels', description: 'Parties and the labels candidates stood under.' },
+  { id: 'persons', label: 'Persons', description: 'Candidates and elected people.' },
   { id: 'offices', label: 'Offices', description: 'Offices people held (ministries, mayoralties, party leaderships) and who held them, each tenure cited.' },
   { id: 'register-interests', label: 'Register Interests', description: 'MLA and Northern Ireland MP register of interests records, linked back to source editions and datasets.' },
   { id: 'sources', label: 'Books / Tables / Sources', description: 'Books, tables, datasets, map downloads, source files, and references.' },

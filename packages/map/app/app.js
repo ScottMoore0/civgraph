@@ -17,7 +17,6 @@ import '../src/entity-detail-data.mjs';
 import { Test2MapLibreMainAdapter } from './maplibre-main-adapter.js';
 import '../src/app/layer-order.mjs';
 import '../src/app/url-compat.mjs';
-import { escapeHtml } from '../src/app/helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
 import { LayerMethods } from '../src/app/layers.js';
 import { UrlStateMethods } from '../src/app/url-state.js';
@@ -386,5 +385,5 @@ const app = /** @type {Test2AppThis} */ (new Test2App());
 app.init().catch((error) => {
   console.error('[Test2] Failed to start', error);
   const target = document.getElementById('map') || document.body;
-  target.insertAdjacentHTML('beforeend', `<div class="map-error">Failed to start Civgraph: ${escapeHtml(error.message)}</div>`);
+  target.insertAdjacentHTML('beforeend', `<div class="map-error">The map could not start. Reload the page to try again.</div>`);
 });

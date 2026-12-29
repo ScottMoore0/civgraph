@@ -239,7 +239,7 @@ function normalizeLayer(layer, categories, index) {
     renderer: layer['renderer'] || 'maplibre',
     geometryType: layer['geometryType'] || 'polygon',
     status: layer['status'] || 'pilot',
-    description: layer['description'] || layer['notes'] || '',
+    description: layer['description'] || '', // never its notes: they are the tile pipeline's own
     dateAdded: layer['dateAdded'] || null,
     dateEffective: layer['dateEffective'] || null,
     sourceCredits: Array.isArray(layer['sourceCredits']) ? layer['sourceCredits'] : formatCredits(layer['provider']),

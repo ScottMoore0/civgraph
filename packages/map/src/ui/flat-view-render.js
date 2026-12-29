@@ -84,7 +84,7 @@ export class FlatViewRenderMethods {
                         markdownText = await this._getBookMarkdownText(book);
                     } catch (err) {
                         console.error('[UIController] Failed to load book markdown:', err);
-                        markdownText = 'Failed to load Markdown file.';
+                        markdownText = 'This text could not be loaded.';
                     }
                 }
 

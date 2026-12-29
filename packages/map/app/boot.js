@@ -9,7 +9,6 @@ import '../../ui/assets/components/columns.css';
 import '../../ui/assets/components/portrait.css';
 // The quotations of an election's Context section, each with its source (cg-quotation).
 import '../../ui/assets/components/citations.css';
-import { escapeHtml } from '../../core/src/html.js';
 
 const start = () => {
   if (window.__civgraphTest2BootStarted) return;
@@ -18,7 +17,7 @@ const start = () => {
   import('./app.js').catch((error) => {
     console.error('[Test2] Failed to load runtime', error);
     const target = document.getElementById('map') || document.body;
-    target.insertAdjacentHTML('beforeend', `<div class="map-error">Failed to load Civgraph runtime: ${escapeHtml(error?.message || error)}</div>`);
+    target.insertAdjacentHTML('beforeend', `<div class="map-error">The map could not start. Reload the page to try again.</div>`);
   });
 };
 

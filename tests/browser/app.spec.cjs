@@ -2488,8 +2488,10 @@ test('supports catalogue detail, unsupported notices, and URL restore', async ({
       return error.message;
     }
   });
-  expect(message).toMatch(/not converted|not yet converted/i);
-  await expect(page.locator('#test2Status')).toContainText(/converted/i);
+  expect(message).toMatch(/ cannot be shown on the map\.$/);
+  const notice = page.locator('#test2Status');
+  await expect(notice).toContainText('cannot be shown on the map.');
+  await expect(notice.locator('.map-error__retry')).toHaveCount(0);
 });
 
 test('restores and persists detail, source, hidden layer, and panel URL state', async ({ page }) => {
