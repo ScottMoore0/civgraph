@@ -50,6 +50,7 @@ import { SITE } from '@civgraph/config/config.js';
 import { creditsFromLedger, withCredit } from '../lib/credited-sources.mjs';
 import { figureStatements } from '../lib/figure-statements.mjs';
 import { best, onlyElectorate, ordered, statusOf } from '../lib/provenance-order.mjs';
+import { ownSources } from '../lib/provenance-own-sources.mjs';
 
 const ELECTIONS = path.join('data', 'elections-source', 'data', 'elections');
 const REVIEW = path.join('data', 'review-inputs', 'wikipedia-cited-sources', 'contest-sources.json');
@@ -134,7 +135,7 @@ const CHECK = process.argv.includes('--check');
  *   supplies?: string[], locator?: string | null, edition?: string | null, accessed?: string, urlDead?: true,
  *   electorateOnly?: true }} Source electorateOnly: named for the electorate and nothing else (provenance-order.mjs); not written out
  */
-/** A printed source recorded in a contest file. @typedef {{ title?: string, publisher?: string, kind?: string, check?: string }} PrintedSource */
+/** A printed source recorded in a contest file. @typedef {import('../lib/provenance-own-sources.mjs').PrintedSource} PrintedSource */
 /** A work a contest file names as its source (the Irish Parliament polls). @typedef {{ title?: string, publisher?: string, kind?: string, url?: string, note?: string }} FileSource */
 /** A contest file, the fields read. @typedef {{ constituency?: unknown, Constituency?: unknown, source_url?: unknown, source?: PrintedSource, sources?: FileSource[], checked?: unknown, figureSources?: unknown }} ContestFile */
 /** @typedef {{ file: string, body: string, date: string, constituency: string, sourceUrl: string | null, printed: PrintedSource | null, fileSources: FileSource[], fileCheck: string | null, doc: ContestFile }} DiskContest */
@@ -947,41 +948,7 @@ function build() {
   const contests = disk.map((c) => {
     const extra = wiki.get(c.file);
     /** @type {Source[]} */
-    const sources = [];
-    if (c.sourceUrl) {
-      sources.push({
-        title: null,
-        publisher: null,
-        url: c.sourceUrl,
-        archiveUrl: null,
-        host: hostOf(c.sourceUrl),
-        kind: null,
-        origin: 'import',
-        basis: 'source-url',
-        scope: null,
-        checked: false,
-        check: 'recorded when the contest was imported; not checked against the figures',
-        match: null,
-        document: null,
-      });
-    }
-    if (c.printed) {
-      sources.push({
-        title: c.printed.title,
-        publisher: c.printed.publisher ?? null,
-        url: null,
-        archiveUrl: null,
-        host: null,
-        kind: c.printed.kind ?? 'news',
-        origin: 'import',
-        basis: 'transcribed',
-        scope: 'this contest',
-        checked: true,
-        check: c.printed.check ?? 'figures transcribed from this source',
-        match: 'exact',
-        document: null,
-      });
-    }
+    const sources = ownSources(c);
     for (const src of c.fileSources) {
       sources.push({
         title: src.title,
