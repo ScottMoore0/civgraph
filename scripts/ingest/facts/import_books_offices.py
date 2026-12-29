@@ -40,20 +40,26 @@ or Thom's directory gives the same year of appointment, or where Haydn alone pri
 source prints for that bishop at that see, never the start of the next man; without one, stillInPostOn is the year before the last almanack that names him.
 One person holds two sees only where a source says he moved from one to the other. Run it after dib-bishops and irish-parliament, whose people it uses.
 
+--set catholic-bishops (w80-bishops): bishops of the Catholic Church. Kildare and Leighlin from Comerford (1883), where he prints how a term ended or Thom's
+also names the bishop; the other sees from Thom's directories of 1857 and 1884, Thom's Irish Who's Who (1923) and Guy's Cork directory of 1875-76. A
+directory gives the day a bishop was consecrated, and often he was then the coadjutor of another: the day is startBy only where the page says for which see,
+otherwise it is the note, and startBy is the year of the book. Its "dated" rows give terms of dib-bishops a last year in post, or an end. Run it after dib-bishops.
+
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001, 954001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 953001, 954001, 956001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
 Inputs (outside the repository):
   --rows     books-offices-import.json, w68-directories-import.json, w68-limerick-import.json, old-mayors-import.json or county-histories-import.json: institutions, offices, persons and tenures;
              for belfast-gazette data/facts/belfast-gazette-offices.json, with its notices and the terms it dates;
-             for drogheda-articles data/facts/drogheda-articles-offices.json, for haydn-bishops data/facts/haydn-bishops-offices.json
+             for drogheda-articles data/facts/drogheda-articles-offices.json, for haydn-bishops data/facts/haydn-bishops-offices.json,
+             for catholic-bishops data/facts/catholic-bishops-offices.json
 Reads:       data/facts/books-offices-wording.json, data/facts/<set's register>.json
 Writes (with --write):
   data/offices/tenures/<set's file>.json, data/offices/offices.json,
@@ -194,6 +200,19 @@ SETS = {
             'sources differ is left out. Written by scripts/ingest/facts/import_books_offices.py --set haydn-bishops from '
             'data/facts/haydn-bishops-offices.json (w80-bishops).'),
     },
+    'catholic-bishops': {
+        'out': os.path.join(TENURES_DIR, 'catholic-bishops.json'),
+        'register': os.path.join(FACTS_DIR, 'catholic-bishops-register.json'),
+        'ids': (956001, 956999),
+        'tag': '@w80-catholic-bishops',
+        'description': (
+            'Bishops of the Catholic Church in Ireland: of Kildare and Leighlin from Comerford, Collections relating to the Dioceses of Kildare and '
+            'Leighlin (1883), where he prints how a term ended or Thom\'s directory also names the bishop; of the other sees from Thom\'s directories of '
+            '1857 and 1884, Thom\'s Irish Who\'s Who (1923) and Guy\'s Cork directory of 1875-76. An end is one a source prints for that bishop at that '
+            'see, never the start of the next bishop; otherwise stillInPostOn is the year before a Thom\'s, or the first year of Guy\'s. A consecration is '
+            'startBy only where the page says for which see; otherwise it is the note, because the man may first have been a coadjutor. Written by '
+            'scripts/ingest/facts/import_books_offices.py --set catholic-bishops from data/facts/catholic-bishops-offices.json (w80-bishops).'),
+    },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
 SETTLED_PERSONS = {
@@ -292,7 +311,7 @@ def cite_honours(rows, notice, tag, write):
 
 
 def date_held_terms(rows, tag, write):
-    """Give terms other steps wrote the start a notice prints, and the notice. The term stays in its file and keeps its id; a term that is
+    """Give terms other steps wrote the start or the end a source prints, or the last year it shows the person in post, and the source. The term stays in its file and keeps its id; a term that is
     neither as the row found it nor as the row leaves it has changed since the rows were made, and stops the step."""
     files = {}
     for r in rows:
@@ -315,6 +334,10 @@ def date_held_terms(rows, tag, write):
             if t.get('end') not in (None, r['end']):
                 fail(f"{r['id']}: the term has another end ({t['end']})")
             t = {**t, 'end': r['end'], 'endPrecision': r['endPrecision'], 'ended': r['ended']}
+        if r.get('stillInPostOn'):
+            if t.get('end'):
+                fail(f"{r['id']}: the term has an end ({t['end']})")
+            t = {**t, 'stillInPostOn': r['stillInPostOn']}
         mine = [dict(c, fact=c['fact'] + tag) for c in r['citations']]
         t = {**t, 'citations': [c for c in t['citations'] if not str(c.get('fact', '')).endswith(tag)] + mine}
         doc['tenures'][found[0]] = t

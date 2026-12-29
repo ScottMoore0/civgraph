@@ -285,6 +285,12 @@ export default definePlugin({
       title: 'Load the bishops of the Dictionary of Irish Biography (data/offices/tenures/dictionary-of-irish-biography-2009.json, persons from 920001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'dib', '--rows', '{input:dibBishops}', '--write'],
     },
+    // Bishops of the Catholic Church in Comerford (1883) and the directories (w80-bishops). After dib-bishops, whose people it uses and to whose
+    // terms it gives a last year in post. Its rows are in the repository.
+    'catholic-bishops': {
+      title: 'Load the bishops of the Catholic Church in Comerford, 1883, and the directories of 1857 to 1923 (data/offices/tenures/catholic-bishops.json, persons from 956001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'catholic-bishops', '--rows', 'data/facts/catholic-bishops-offices.json', '--write'],
+    },
     // The appointments printed in the Belfast Gazette (w68-gazette). After every step above that writes the ministers, judges and high sheriffs of
     // Northern Ireland: it gives their terms the day the notice prints, in the file each term is in. Its rows are in the repository.
     'belfast-gazette': {

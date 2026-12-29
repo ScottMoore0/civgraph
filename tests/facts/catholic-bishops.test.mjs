@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Bishops of the Catholic Church from Comerford (1883) and the directories of 1857 to 1923 (w80-bishops):
+// scripts/ingest/facts/import_books_offices.py --set catholic-bishops, from the committed rows.
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const readJson = (file) => JSON.parse(readFileSync(path.join(ROOT, file), 'utf8'));
+const { tenures } = readJson('data/offices/tenures/catholic-bishops.json');
+const { persons } = readJson('data/elections/persons/non-candidate-persons.json');
+const others = readdirSync(path.join(ROOT, 'data/offices/tenures')).filter((f) => f.endsWith('.json') && f !== 'catholic-bishops.json')
+  .flatMap((f) => readJson(`data/offices/tenures/${f}`).tenures || []).filter((t) => t.officeId.startsWith('catholic-'));
+const year = (d) => Number(String(d).slice(0, 4));
+const span = (t) => `${t.start || `by ${t.startBy}`} to ${t.end || `still ${t.stillInPostOn}`}`;
+const nameOf = new Map(persons.map((p) => [p.personId, p.displayName]));
+const of = (see) => tenures.filter((t) => t.officeId === `catholic-bishop-${see}`).map((t) => `${nameOf.get(t.personId)} ${span(t)}`);
+
+test('Kildare and Leighlin: the bishops whose end Comerford prints, and the one Thom also names', () => {
+  assert.deepEqual(of('kildare'), ['Mark Forstall 1676-10-08 to 1683-02-07']);
+  assert.deepEqual(of('kildare-and-leighlin').slice(0, 9), [
+    'Bernard Dunne 1724-12-16 to 1733', 'James Gallagher 1737-05-18 to 1751-05', 'James Keeffe 1752-01-19 to 1787', 'Daniel Delany by 1788-02-17 to 1814-07-09',
+    'Michael Corcoran 1815-03-12 to 1819-02-22', 'James Doyle 1819-08-08 to 1834-06-15', 'Edward Nolan 1834-08-31 to 1837-10-14', 'Francis Haly 1838-02-10 to 1855-08-19',
+    'James Walshe 1856-02-14 to still 1883']);
+  const walshe = tenures.find((t) => nameOf.get(t.personId) === 'James Walshe');
+  assert.deepEqual(walshe.citations.map((c) => c.page), ['150-151', '697', '941']);
+});
+
+test('every term has its page, and an end a source prints or the last year a book shows the bishop in post, never neither', () => {
+  for (const t of tenures) {
+    assert.ok(Boolean(t.end) !== Boolean(t.stillInPostOn), t.id);
+    assert.ok((t.end || t.stillInPostOn).slice(0, 4) >= (t.start || t.startBy).slice(0, 4), t.id);
+    assert.ok(t.citations.every((c) => c.page && /^https:\/\/(archive\.org\/details|askaboutireland\.ie)\//.test(c.url)), t.id);
+  }
+});
+
+test('no term lies across the term of another bishop of the same see', () => {
+  for (const t of tenures.filter((x) => !x.officeId.includes('coadjutor'))) {
+    const [from, to] = [year(t.start || t.startBy), year(t.end || t.stillInPostOn)];
+    for (const o of [...tenures, ...others]) {
+      if (o.officeId !== t.officeId || o.personId === t.personId) continue;
+      const begins = year(o.start || o.startBy);
+      assert.ok(begins <= from || begins >= to, `${t.id} and ${o.id}`);
+      const last = o.end || o.stillInPostOn;
+      if (begins < from && last) assert.ok(year(last) <= from, `${t.id} and ${o.id}`);
+    }
+  }
+});
+
+test('a doubtful end, a rival bishop and a bishop who never had the see stay out', () => {
+  const names = new Set(tenures.map((t) => nameOf.get(t.personId)));
+  for (const n of ["Donald O'Beachan", 'Thady Reynolds', 'Thomas Leverous', 'Stephen Dowdall', 'Edward Wesley', 'John Dempsy']) assert.ok(!names.has(n), n);
+});
