@@ -159,6 +159,18 @@ SETS = {
             'not found. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette from data/facts/belfast-gazette-offices.json '
             '(w68-gazette).'),
     },
+    'belfast-gazette-bodies': {
+        'out': os.path.join(TENURES_DIR, 'belfast-gazette-bodies.json'),
+        'register': os.path.join(FACTS_DIR, 'belfast-gazette-bodies-register.json'),
+        'ids': (958001, 960999),
+        'tag': '@w80-gazette',
+        'description': (
+            'Holders of public offices of Northern Ireland printed in the Belfast Gazette: resident magistrates, their deputies and the District '
+            "Judges (Magistrates' Courts) after them. A start is the day of the warrant, the day the notice says it takes effect or "
+            'the day of the oath; startBy is the date of the notice where it prints none; stillInPostOn is the last notice that has the person in the '
+            'post. Each term has its issue, date and page. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette-bodies from '
+            'data/facts/belfast-gazette-bodies.json (w80-gazette).'),
+    },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
 SETTLED_PERSONS = {
