@@ -109,9 +109,11 @@ test('a contest withheld: on a no-licence compilation only, or on no source, wit
   assert.equal(contestReuse(terms, []).reason, 'no source supports its figures');
 });
 
-test('a contest checked against a printed source is in the CC BY files, citing that source first, even beside Wikipedia', () => {
-  const walker = { title: 'Parliamentary Election Results in Ireland', publisher: 'Royal Irish Academy', origin: 'web-check', checked: true };
+test('a contest whose result was checked against a printed source is in the CC BY files, citing that source first, even beside Wikipedia', () => {
+  const walker = { title: 'Parliamentary Election Results in Ireland', publisher: 'Royal Irish Academy', origin: 'web-check', checked: true, check: 'Compared candidates, votes, winner with the book. All agree.' };
   const r = contestReuse(terms, [{ url: 'https://en.wikipedia.org/wiki/X', origin: 'import' }, walker]);
+  // a check that does not say what was compared can't be told from Wikipedia
+  assert.equal(contestReuse(terms, [{ url: 'https://en.wikipedia.org/wiki/X', origin: 'import' }, { ...walker, check: null }]).set, 'share-alike');
   assert.equal(r.set, 'cc-by');
   assert.equal(r.cite, walker);
   assert.deepEqual(r.rules, []);

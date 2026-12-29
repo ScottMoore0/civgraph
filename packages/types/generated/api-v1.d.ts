@@ -701,6 +701,7 @@ export interface ElectionsOpenDataElectionAnswer {
     licence: string;
     contests: number;
     json: string;
+    url?: string;
     [key: string]: unknown;
   };
   contests: {
