@@ -416,7 +416,6 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
   const sameWords = {
     // same words: begin
     'Disqualified under section 57, Local Government Act 1941': [
-      'councillor-limerick-corporation:944323:by-1934-11-22',
       'councillor-limerick-county:100664:by-1925-07-06',
       'councillor-limerick-county:179254:by-1960-07-12',
       'councillor-limerick-county:940133:by-1934-07-10',
@@ -431,8 +430,6 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-ardee-town-commissioners:943840:by-1863-10-15',
       'councillor-ballinasloe-no-1-rural-district-council:944762:by-1907-11-09',
       'councillor-inishowen-rural-district-council:943943:by-1915-03-08',
-      'councillor-limerick-corporation:915047:by-1914-01-23',
-      'councillor-limerick-corporation:944266:by-1920-01-30',
       'councillor-limerick-county:940017:by-1925-07-06',   // these two by name, 29 December 2026
       'councillor-limerick-county:940219:by-1926-08-28',
       'councillor-loughrea-town-commissioners:942413:by-1910-01-24',
@@ -465,7 +462,6 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
     'Disqualified: reason not given': [
       'councillor-limerick-corporation:944535:1895-11-25',
       'councillor-limerick-corporation:944541:1897-08-18',
-      'councillor-limerick-corporation:944321:by-1920-01-30',
       'councillor-tuam-town-commissioners:942521:1869-10-15',
       'councillor-tuam-town-commissioners:942532:1843-12-29',
       'councillor-wicklow:940504:1906-02-26',
@@ -474,6 +470,9 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
   };
   const parts = (/** @type {any} */ t) => (t.note || '').split('; ').filter((/** @type {string} */ n) => /disqualif/i.test(n));
   const said = tenures.filter((t) => parts(t).length || t.ended === 'disqualified');
+  // each one stands in the register of approved wording by its own term: the owner approves these notes by name
+  const registered = new Set(json('data/owner-wording.json').items.flatMap((/** @type {any} */ i) => i.status === 'approved' ? i.at : []));
+  assert.deepEqual(said.map((t) => t.id).filter((id) => !registered.has(`tenure-note:${id}:Disqualified`)), []);
   assert.equal(Object.values(approved).flat().length, 26);
   assert.equal(said.length, 26 + Object.values(sameWords).flat().length);
   for (const [note, ids] of Object.entries(approved)) {
