@@ -179,7 +179,7 @@ export async function render(root, route, ctx) {
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › <a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> › ${esc(c['name'] || c['constituency'])}</nav>
     <header class="el-head">
       <h1>${esc(c['name'] || c['constituency'])}</h1>
-      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))} · <span data-system>${esc(systemName(system))}</span></p>
+      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))}${systemName(system) ? ` · <span data-system>${esc(systemName(system))}</span>` : ''}</p>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
     <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>

@@ -9,7 +9,7 @@
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
-import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { votingSystemWords, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
 import {
@@ -147,9 +147,6 @@ function ballotsTable(candidates, ballots, countsByOrd) {
     ],
   })}<p class="cg-record-section__note">&ndash; ${BALLOT_TEXT.absent}</p>`;
 }
-
-/** The voting system in words, from the election-types registry. @param {string | null | undefined} id */
-const systemName = (id) => (id ? votingSystemNames[id] || id : '');
 
 /**
  * A contest's candidates' share of the vote, only where one vote a voter makes it meaningful: a
@@ -337,7 +334,7 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Electorate', value: contest.electorate ? numberText(contest.electorate) : '', refs: sources.first },
         { label: 'Valid poll', value: poll ? infoFigure(poll) : '', refs: sources.first },
         { label: 'Quota', value: contest.quota ? infoFigure(Number(contest.quota)) : '' },
-        { label: 'Electoral system', value: ballots ? systemName(REPEATED_BALLOT) : '' },
+        { label: 'Electoral system', value: ballots ? votingSystemWords(REPEATED_BALLOT) : '' },
         ballots ? { label: BALLOT_TEXT.heading, value: numberText(ballots.length) } : { label: 'Counts', value: grid.counts > 1 ? numberText(grid.counts) : '' },
         { label: 'Turnout', value: !uncontested && contest.turnoutPct ? percentText(contest.turnoutPct) : '' },
         { label: 'Poll', value: union ? 'None: members at the Union' : uncontested ? 'None: returned unopposed' : '' },
@@ -419,7 +416,7 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Body', value: bodyValue(page, links) },
         { label: 'Date', value: election.date ? dateText(election.date) : '', refs: cardRefs },
         { label: 'Seats', value: seats ? numberText(seats) : '', refs: sources.first },
-        { label: 'Electoral system', value: systemName(election.votingSystem) },
+        { label: 'Electoral system', value: votingSystemWords(election.votingSystem) },
         { label: 'Constituencies', value: contests.length ? numberText(contests.length) : '' },
         { label: 'Electorate', value: electorate ? numberText(electorate) : '' },
         { label: 'Valid poll', value: card?.totals?.validPoll ? numberText(card.totals.validPoll) : '', refs: sources.first },
