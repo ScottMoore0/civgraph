@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { openSqlite } from '@civgraph/storage/node';
 import { disclosureOf, masterErrors, toPublicLedger } from '../../scripts/lib/holdings.mjs';
-import { WHOLE_MAP, isLicenceStatement, listedFileOf, mapCredits, readCredits, statisticCredits } from '../../scripts/lib/source-credits.mjs';
+import { WHOLE_MAP, creditsIn, isLicenceStatement, listedFileOf, mapCredits, noticesOf, readCredits, statisticCredits } from '../../scripts/lib/source-credits.mjs';
 import { againstKnown, buildIndex, disclosures, sourcesOf, tieCredits } from '../../scripts/lib/source-index.mjs';
 import { readKnown } from '../../scripts/lib/source-index-site.mjs';
 
@@ -140,6 +140,26 @@ test('the credits of a checkout are read from its records build and its files', 
     assert.deepEqual(credits.filter((c) => c.id === 'b/2000/x.json').map((c) => [c.kind, c.text]), [['citations', 'https://a.example Book A Nobody'], ['corrections', 'Book B']]);
     assert.deepEqual(credits.filter((c) => c.kind === 'maps' && c.part === 'provider').map((c) => c.id), ['m']);
   } finally { await store.close?.(); rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); }
+});
+
+test("a term's title and notes are no source, and a broken credit under it still leads nowhere", () => {
+  const term = (more) => ({ person: '900001', officeId: 'resident-magistrate', startBy: '1930', title: 'County Tyrone', notes: ['Named in the notice as Captain'], matchedBy: 'the full name', ...more });
+  const lost = (value) => {
+    const out = [];
+    creditsIn(value, { kind: 'people', id: 'invented-bodies', notices: noticesOf(value) }, out);
+    return buildIndex(list(row('gazette', { citations: 'Belfast Gazette' })).sources, out).unresolved.map((u) => u.text);
+  };
+  const good = { title: 'Belfast Gazette, issue 1', url: 'https://example.org/1' };
+  const broken = { title: 'A book nobody has listed', url: 'https://example.org/2' };
+  assert.deepEqual(lost({ people: { x: { notes: ['Died young'] } }, tenures: [term({ citations: [good] })] }), []);
+  assert.deepEqual(lost({ tenures: [term({ citations: [good, broken] })] }), ['https://example.org/2 A book nobody has listed']);
+  assert.equal(againstKnown({ unresolved: [{ kind: 'people', id: 'x', text: 'A book nobody has listed' }] }, { most: 0, known: [] }).over, 1);
+  const keyed = (key) => ({ notices: { 'bg-1': good }, tenures: [term({ citations: [key] })] });
+  assert.deepEqual(lost(keyed('bg-1')), []);
+  assert.deepEqual(lost(keyed('bg-2')), ['bg-2'], 'a key the file has no notice for');
+  assert.deepEqual(lost({ tenures: [term({})] }), ['County Tyrone'], 'a term with no source says so');
+  assert.deepEqual(lost({ tenures: [term({ citations: [{}] })] }), ['County Tyrone'], 'an empty citation is no source');
+  assert.deepEqual(lost({ tenures: [term({ citations: [good], url: 'https://example.org/3' })] }), ['https://example.org/3 County Tyrone'], 'an address of its own is a credit');
 });
 
 test('with no file of reasons, no credit may lead nowhere', () => {
