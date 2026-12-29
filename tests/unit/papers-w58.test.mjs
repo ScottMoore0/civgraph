@@ -80,6 +80,17 @@ test('W58P-04 people who voted fit the votes held: all of them in one seat, half
   assert.equal(set(fix('1835-01-06/meath'), POLL), undefined);
 });
 
+test('W58P-07 the source line says "added" at the 48 contests that had no total poll, and "corrected" where another figure was replaced', () => {
+  const own = doc.records.filter((r) => r.batch === 'w58-persons-polled-2026-12-17');
+  assert.equal(own.length, 49);
+  for (const r of own) assert.equal(json(r.sourceFile).Constituency.countInfo.Total_Poll, '', r.sourceFile);
+  const added = own.filter((r) => r.category === 'total-poll-added');
+  assert.equal(added.length, 48);
+  for (const r of added) assert.deepEqual(r.operations.map((o) => o.path), [POLL], r.sourceFile);
+  // County Dublin 1835: its electorate was replaced too (2,478 by 2,132).
+  assert.deepEqual(own.filter((r) => r.category === 'figures').map((r) => r.sourceFile.slice(DIR.length)), ['1835-01-06/county-dublin.json']);
+});
+
 test('W58P-05 the 1829 return\'s other vote figures are notes, not changes; Galway 1818 is paired by name', () => {
   const records = inBatch('w58-return-1829-votes-2026-12-17');
   assert.equal(records.length, 23);
