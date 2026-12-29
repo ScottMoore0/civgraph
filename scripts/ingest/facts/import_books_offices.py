@@ -53,13 +53,18 @@ data/facts/thom-1884-state-offices.json. Run it after the sets above and the Iri
 the lists of "Magistrates of Towns" in the Dublin almanacks. Its rows are in the repository, data/facts/almanacks-magistrates.json. Run it after
 the sets above and the Irish Parliament step, whose people it uses.
 
+--set thom-lieutenants-judges (w85-gaps-1): the judges of the courts set up under Victoria and of the Admiralty, the serjeants-at-law and the
+recorders of Dublin from p. 752 of Thom's Official Directory for 1884, the lieutenants of counties and cities in Thom's for 1857 and 1884 that
+no other step holds, and the chairman of Dungannon in 1884. Its rows are in the repository, data/facts/thom-lieutenants-judges.json. Run it after
+thom-1884-state and almanacks-magistrates, whose people it uses.
+
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 945001, 950001, 953001, 965001, 966001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 945001, 950001, 953001, 965001, 966001, 967001, 968001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
@@ -255,6 +260,18 @@ SETS = {
             'Ireland, from the lists of "Magistrates of Towns" in the Dublin almanacks: only offices and years no other step holds. A list shows a man '
             'in post in the year it is dated: startBy is the first list that names him, stillInPostOn the last of an unbroken run. '
             'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-magistrates from data/facts/almanacks-magistrates.json (w85-gaps-1).'),
+    },
+    'thom-lieutenants-judges': {
+        'out': os.path.join(TENURES_DIR, 'thom-lieutenants-judges.json'),
+        'register': os.path.join(FACTS_DIR, 'thom-lieutenants-judges-register.json'),
+        'ids': (968001, 968999),
+        'tag': '@w85-thom-judges',
+        'description': (
+            'Judges of the courts set up under Victoria and of the Admiralty, serjeants-at-law and recorders of Dublin, from p. 752 of '
+            "Thom's Official Directory for 1884; lieutenants of counties and cities in Thom's for 1857 and 1884 that no other step holds; the "
+            "chairman of Dungannon in 1884. The recorders have the dates of the Corporation's Assembly Rolls (Calendar of Ancient Records of "
+            'Dublin) where the rolls give them. A lieutenant or chairman was in post in the year of the book: startBy is that year. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set thom-lieutenants-judges from data/facts/thom-lieutenants-judges.json (w85-gaps-1).'),
     },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
