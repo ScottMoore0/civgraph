@@ -105,7 +105,7 @@ const COUNT_BOOK_HOST = 'opendata.housing.gov.ie';
 // replaced by one from an official source names that source, and the citation goes with the old file.
 const WIKIPEDIA_COUNTS = { body: 'dail-eireann', root: path.join('data', 'elections', 'dail-wikipedia-counts'), host: 'en.wikipedia.org' };
 // The Dail count files read from a returning officer's own result sheet (import_dail_byelection_sheets.py, OWN_SHEETS).
-const RETURNING_OFFICERS = new Set(['dublincountyreturningofficer.com', 'corkcityreturningofficer.com']);
+const RETURNING_OFFICERS = new Set(['dublincountyreturningofficer.com', 'corkreturningofficer.com']);
 /** @param {string | null | undefined} url a citation's address without its page */
 const bookOf = (url) => String(url || '').replace(/#.*$/, '');
 // The results compilations used with credit to their compiler (owner, 29 Nov 2026): the public

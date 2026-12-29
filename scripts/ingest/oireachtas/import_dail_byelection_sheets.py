@@ -44,7 +44,8 @@ IMPORTED = '2026-12-06'
 TITLE = 'Election Results and Transfer of Votes'
 # The result sheets a returning officer issued by itself, by contest: who issued it, its title and address.
 DUBLIN = {'publisher': 'Dublin County Returning Officer', 'site': 'https://dublincountyreturningofficer.com/images/2019-11/'}
-CORK = {'publisher': 'Cork City Returning Officer', 'site': 'https://corkcityreturningofficer.com/images/2019-11/'}
+# Cork's report is cited by the page that links to it: the report itself has more in it than the count sheet.
+CORK = {'publisher': 'Cork City Returning Officer', 'page': 'https://corkreturningofficer.com/bye-election-november-2019/2019-bye-election-result-city'}
 OWN_SHEETS = {
     '2019-11-29/dublin-fingal': {**DUBLIN, 'file': '2019_Results_Sheet_Fingal.pdf', 'title': 'Dáil bye-election, 29 November 2019: Dublin Fingal, result sheet'},
     '2019-11-29/dublin-mid-west': {**DUBLIN, 'file': '2019_Results_Sheet_Mid-West.pdf', 'title': 'Dáil bye-election, 29 November 2019: Dublin Mid-West, result sheet'},
@@ -156,7 +157,7 @@ def printed_party(printed: str):
 
 def sidecar(rec, vol, own):
     if own:
-        return {**sidecar({**rec}, None, None), 'source': own['publisher'], 'pageTitle': own['title'], 'pageUrl': own['site'] + own['file'],
+        return {**sidecar({**rec}, None, None), 'source': own['publisher'], 'pageTitle': own['title'], 'pageUrl': own.get('page') or own['site'] + own['file'],
                 'sectionTitle': '', 'importedAt': OWN_IMPORTED}
     return {
         'schemaVersion': 1, 'source': 'Houses of the Oireachtas', 'pageTitle': f'Dáil Éireann, {TITLE}',

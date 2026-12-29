@@ -26,7 +26,7 @@ test('SFS-01 five general elections and twenty by-elections, each one contest in
   assert.deepEqual(contests.filter((c) => GENERAL.includes(c.date)).map((c) => c.date), GENERAL);
   for (const { date, doc } of contests) {
     // The two seats filled on 20 June 1929 are named for the senators who had left them.
-    assert.match(doc.constituency, date === '1929-06-20' ? /^Irish Free State \(seat of (Alice Stopford Green|the Marquess of Lansdowne)\)$/ : /^Irish Free State$/, date);
+    assert.match(doc.constituency, date === '1929-06-20' ? /^Irish Free State \(seat of (Stopford Green|Lansdowne)\)$/ : /^Irish Free State$/, date);
     assert.equal(Number(doc.Constituency.countInfo.Number_Of_Seats), new Set(doc.Constituency.countGroup.filter((/** @type {{ Status: string }} */ r) => r.Status === 'Elected').map((/** @type {{ Candidate_Id: string }} */ r) => r.Candidate_Id)).size, date);
   }
   for (const date of GENERAL) assert.equal(title(date), `${date.slice(0, 4)} Seanad election`);
