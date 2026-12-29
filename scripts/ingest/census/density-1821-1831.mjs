@@ -12,7 +12,8 @@
  * in (rows_left_out). A row in neither shown barony is inside a city the boundary file leaves out.
  * A parish is shown only where its ground is confirmed (matched_by): the 1831 figure printed again for the same area by
  * Lewis (1837) or the Parliamentary Gazetteer (1844-46), or near the parish's 1841 figure. Where the census counted
- * parishes together, and their figures in those books add up to it, they share it. The figures with a slip of the
+ * parishes together, and their figures in those books (or in the First Report of the Commissioners of Public
+ * Instruction, 1835, which prints the enumerators' 1831 returns by church parish) add up to it, they share it. The figures with a slip of the
  * press are as corrected in -corrections.csv, which gives the printed figure, the one used and its three proofs: the
  * males and females, the printed total of the barony less its other rows, and the Comparative Abstract of both censuses.
  * The table of the parishes prints both figures.
@@ -33,7 +34,7 @@ import { MEASURES, baronyName, csvOf, figure, placeName } from './explorer-irela
 /** @typedef {{ census: string, rows: string, area_id: string, map_names: string, land_km2: string, shown: string, matched_by: string }} ParishArea */
 
 const YEARS = [1821, 1831];
-const EDITION = { barony: '2026-12-26-3', parish: '2026-12-29' };
+const EDITION = { barony: '2026-12-26-3', parish: '2026-12-29-2' };
 const SHOWN = ['persons', 'males', 'females', 'families', 'houses_inhabited', 'houses_uninhabited', 'houses_building'];
 const ABSTRACTS = /** @type {Record<number, { title: string, url: string }>} */ ({
   1821: { title: 'Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)', url: 'https://archive.org/details/op1244109-1001' },
