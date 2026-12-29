@@ -128,7 +128,8 @@
     "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
     "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026).",
     "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own.",
-    "elliott-1921-72-2026-12-28": "Votes at six elections to the Northern Ireland Parliament (1923 to 1949), the name of the Unionist candidate for Mid Tyrone in 1949, one spelling (North Tyrone, 1938) and two electorates (Enniskillen, 1969; Mid Tyrone, 1953), put right where two sources print the same. Every result of 1921 to 1970 was compared with Elliott's printed pages on 28 December 2026."
+    "elliott-1921-72-2026-12-28": "Votes at six elections to the Northern Ireland Parliament (1923 to 1949), the name of the Unionist candidate for Mid Tyrone in 1949, one spelling (North Tyrone, 1938) and two electorates (Enniskillen, 1969; Mid Tyrone, 1953), put right where two sources print the same. Every result of 1921 to 1970 was compared with Elliott's printed pages on 28 December 2026.",
+    "ni-council-figure-sources-2026-12-29": "Thirty-three council contests of 1973 to 2019 whose record cited Wikipedia beside ARK's spreadsheet or the Electoral Office's result sheet without saying which gave the figures. Each was compared with ARK's sheet or the Electoral Office's page; the record now names the one that prints them. Seven stage totals were found wrong and put right, and two candidates' later stages added."
   },
   "records": [
     {
@@ -3465,50 +3466,252 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgnorthdown.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Loyalist candidates Mary O'Fee (638, elected) and Christopher Miller (286) were missing, so James Stark wrongly showed as elected. ARK gives first preferences and seats per party; Wikipedia (from the EONI count sheets) gives the count each was elected or excluded on. Henry Garner is Independent Unionist at the council elections of 30 May 1973; the Electoral Office's declaration sheet prints \"Un.\". Civgraph had plain Independent.",
+      "reason": "Loyalist candidates Mary O'Fee (638, elected) and Christopher Miller (286) were missing, so James Stark wrongly showed as elected. ARK gives first preferences and seats per party; Wikipedia (from the EONI count sheets) gives the count each was elected or excluded on. Henry Garner is Independent Unionist at the council elections of 30 May 1973; the Electoral Office's declaration sheet prints \"Un.\". Civgraph had plain Independent. The later stages of Mary O'Fee and Christopher Miller are added, and three stage totals put right: David Belshaw 853.77 at stage 2, not 853.17; Henry Garner 524.55 at stage 7, not 534.55; James Stark 755.76 at stage 8, not 735.76 (Electoral Office's result sheet, p. 140; ARK's spreadsheet has the same three).",
       "category": "missing-candidates",
       "operations": [
         {
-          "op": "addCandidate",
-          "row": {
-            "Constituency_Number": "",
-            "Candidate_Id": "fix-mary-o-fee",
-            "Count_Number": "1",
-            "Firstname": "Mary",
-            "Surname": "O'Fee",
-            "Candidate_First_Pref_Votes": "638.00",
-            "Transfers": "0.00",
-            "Total_Votes": "638.00",
-            "Status": "Elected",
-            "Occurred_On_Count": "8",
-            "Party_Name": "Loyalist",
-            "Deduplicated Party Name": "Loyalist",
-            "Wikipedia Party Name": "Loyalist",
-            "Party_Colour": "#FFD700",
-            "candidateName": "Mary O'Fee",
-            "id": 60
-          }
+          "op": "addCandidateRows",
+          "rows": [
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "1",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "0.00",
+              "Total_Votes": "638.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 60
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "2",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "17.94",
+              "Total_Votes": "655.94",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 70
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "3",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "16.46",
+              "Total_Votes": "672.40",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 80
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "4",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "5.23",
+              "Total_Votes": "677.63",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 90
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "5",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "264.07",
+              "Total_Votes": "941.70",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 100
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "6",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "2.23",
+              "Total_Votes": "943.93",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 110
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "7",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "22.53",
+              "Total_Votes": "966.46",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 120
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-mary-o-fee",
+              "Count_Number": "8",
+              "Firstname": "Mary",
+              "Surname": "O'Fee",
+              "Candidate_First_Pref_Votes": "638.00",
+              "Transfers": "105.00",
+              "Total_Votes": "1071.46",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Mary O'Fee",
+              "id": 130
+            }
+          ]
         },
         {
-          "op": "addCandidate",
-          "row": {
-            "Constituency_Number": "",
-            "Candidate_Id": "fix-christopher-miller",
-            "Count_Number": "1",
-            "Firstname": "Christopher",
-            "Surname": "Miller",
-            "Candidate_First_Pref_Votes": "286.00",
-            "Transfers": "0.00",
-            "Total_Votes": "286.00",
-            "Status": "Excluded",
-            "Occurred_On_Count": "4",
-            "Party_Name": "Loyalist",
-            "Deduplicated Party Name": "Loyalist",
-            "Wikipedia Party Name": "Loyalist",
-            "Party_Colour": "#FFD700",
-            "candidateName": "Christopher Miller",
-            "id": 61
-          }
+          "op": "addCandidateRows",
+          "rows": [
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-christopher-miller",
+              "Count_Number": "1",
+              "Firstname": "Christopher",
+              "Surname": "Miller",
+              "Candidate_First_Pref_Votes": "286.00",
+              "Transfers": "0.00",
+              "Total_Votes": "286.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Christopher Miller",
+              "id": 61
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-christopher-miller",
+              "Count_Number": "2",
+              "Firstname": "Christopher",
+              "Surname": "Miller",
+              "Candidate_First_Pref_Votes": "286.00",
+              "Transfers": "4.14",
+              "Total_Votes": "290.14",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Christopher Miller",
+              "id": 71
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-christopher-miller",
+              "Count_Number": "3",
+              "Firstname": "Christopher",
+              "Surname": "Miller",
+              "Candidate_First_Pref_Votes": "286.00",
+              "Transfers": "4.00",
+              "Total_Votes": "294.14",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Christopher Miller",
+              "id": 81
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-christopher-miller",
+              "Count_Number": "4",
+              "Firstname": "Christopher",
+              "Surname": "Miller",
+              "Candidate_First_Pref_Votes": "286.00",
+              "Transfers": "2.00",
+              "Total_Votes": "296.14",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Christopher Miller",
+              "id": 91
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "fix-christopher-miller",
+              "Count_Number": "5",
+              "Firstname": "Christopher",
+              "Surname": "Miller",
+              "Candidate_First_Pref_Votes": "286.00",
+              "Transfers": "-296.14",
+              "Total_Votes": "0.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "Party_Name": "Loyalist",
+              "Deduplicated Party Name": "Loyalist",
+              "Wikipedia Party Name": "Loyalist",
+              "Party_Colour": "#FFD700",
+              "candidateName": "Christopher Miller",
+              "id": 101
+            }
+          ]
         },
         {
           "op": "candidate",
@@ -3530,6 +3733,51 @@
             "Party_Name": "Independent Unionist",
             "Party_As_Printed": "Un.",
             "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "David Belshaw",
+          "count": "2",
+          "set": {
+            "Transfers": "114.77",
+            "Total_Votes": "853.77"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "David Belshaw",
+          "count": "3",
+          "set": {
+            "Transfers": "10.46",
+            "Total_Votes": "864.23"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Henry Garner",
+          "count": "7",
+          "set": {
+            "Transfers": "126.99",
+            "Total_Votes": "524.55"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Henry Garner",
+          "count": "8",
+          "set": {
+            "Transfers": "-524.55",
+            "Total_Votes": "0.00"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "James Stark",
+          "count": "8",
+          "set": {
+            "Transfers": "141.06",
+            "Total_Votes": "755.76"
           }
         }
       ],
@@ -3560,11 +3808,31 @@
           "url": "https://irishnewsarchive.com/?a=d&d=INW19730602.1.6",
           "kind": "newspaper",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1973, North Down: Area C (PDF p. 140)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-29"
         }
       ],
       "alsoBatches": [
-        "w62-labels-bh-2026-12-23"
-      ]
+        "w62-labels-bh-2026-12-23",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 6,
+        "votes": 6,
+        "counts": 6,
+        "elected": 6,
+        "electorate": 6,
+        "totalPoll": 6,
+        "validPoll": 6,
+        "spoiled": 6,
+        "quota": 6,
+        "seats": 6
+      }
     },
     {
       "batch": "ni-and-dail-2026-10-18",
@@ -4305,9 +4573,37 @@
           "publisher": "Wikipedia (STV count boxes citing the EONI results)",
           "url": "https://en.wikipedia.org/wiki/1985_Newtownabbey_Borough_Council_election",
           "accessed": "2026-10-18"
+        },
+        {
+          "title": "ARK Northern Ireland Elections: Newtownabbey 1985, Antrim Line (result spreadsheet)",
+          "publisher": "ARK (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1985/lg85-New-Antrim-Line.xls",
+          "accessed": "2026-12-29"
+        },
+        {
+          "title": "Local Government Election Results 1985, Newtownabbey: Antrim Line (PDF p. 105)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-29"
         }
       ],
-      "internalNote": "William McDonnell: candidate id T2889401537 was shared with candidates of the same name in other councils (kept by Lisburn); given T2889401537-newtownabbey."
+      "internalNote": "William McDonnell: candidate id T2889401537 was shared with candidates of the same name in other councils (kept by Lisburn); given T2889401537-newtownabbey.",
+      "figureSources": {
+        "candidates": 3,
+        "votes": 3,
+        "counts": 3,
+        "elected": 3,
+        "electorate": 4,
+        "totalPoll": 4,
+        "validPoll": 4,
+        "spoiled": 4,
+        "quota": 4,
+        "seats": 4
+      },
+      "alsoBatches": [
+        "ni-council-figure-sources-2026-12-29"
+      ]
     },
     {
       "batch": "ni-and-dail-2026-10-18",
@@ -4362,7 +4658,29 @@
           "publisher": "Wikipedia (STV count boxes citing the EONI results)",
           "url": "https://en.wikipedia.org/wiki/1989_Newry_and_Mourne_District_Council_election",
           "accessed": "2026-10-18"
+        },
+        {
+          "title": "Local Government Election Results 1989, Newry and Mourne: The Mournes (PDF p. 74)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "original": "http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "accessed": "2026-12-29"
         }
+      ],
+      "figureSources": {
+        "candidates": 3,
+        "votes": 3,
+        "counts": 3,
+        "elected": 3,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      },
+      "alsoBatches": [
+        "ni-council-figure-sources-2026-12-29"
       ]
     },
     {
@@ -5535,8 +5853,21 @@
         }
       ],
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 3,
+        "votes": 3,
+        "counts": 3,
+        "elected": 3,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      }
     },
     {
       "batch": "ni-and-dail-2026-10-18",
@@ -95700,14 +96031,14 @@
           "accessed": "2026-11-06"
         },
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Ballymena",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092759id_/http://www.eoni.org.uk/getmedia/bef8a24b-4eb6-4fcd-81fd-84df19cdef02/Local-Council-Election-2014-Result-Sheets-Ballymena",
           "original": "http://www.eoni.org.uk/getmedia/bef8a24b-4eb6-4fcd-81fd-84df19cdef02/Local-Council-Election-2014-Result-Sheets-Ballymena",
           "accessed": "2026-11-12"
         }
       ],
-      "reason": "1 candidate in Ballymena 2014 carried a scraped placeholder for a name; ARK's first count identifies the candidate by party and first preferences as Donna Anderson (TUV, 738 first preferences). John Carson, DUP councillor in Ballymena (1989-2019 here), is not the Belfast Ulster Unionist John Carson (born 1933, MP for Belfast North 1974, Belfast councillor 1973-97): in 1989, 1993 and 1997 both were elected on the same day, in Ballymena and in Belfast's Castle area. Given the id fix-john-carson-ballymena so the registry stops joining them. Nothing in the results changes. The stage totals had been cut to whole votes while the transfers kept their fractions; they are rebuilt from the transfers (89 totals), and each rebuilt total was read on the Electoral Office's scanned result sheet (by OCR, and by eye for the 58 OCR missed).",
+      "reason": "1 candidate in Ballymena 2014 carried a scraped placeholder for a name; ARK's first count identifies the candidate by party and first preferences as Donna Anderson (TUV, 738 first preferences). John Carson, DUP councillor in Ballymena (1989-2019 here), is not the Belfast Ulster Unionist John Carson (born 1933, MP for Belfast North 1974, Belfast councillor 1973-97): in 1989, 1993 and 1997 both were elected on the same day, in Ballymena and in Belfast's Castle area. Given the id fix-john-carson-ballymena so the registry stops joining them. Nothing in the results changes. The stage totals had been cut to whole votes while the transfers kept their fractions; they are rebuilt from the transfers (89 totals), and each rebuilt total was read on the Electoral Office's scanned result sheet (by OCR, and by eye for the 58 OCR missed). Matthew Armstrong's total at stage 2 is 388.88, not 388.89 (Electoral Office's result sheet).",
       "category": "names",
       "operations": [
         {
@@ -95741,14 +96072,45 @@
           }
         },
         {
+          "op": "candidateCount",
+          "name": "Matthew Armstrong",
+          "count": "2",
+          "set": {
+            "Transfers": "11.88",
+            "Total_Votes": "388.88"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Matthew Armstrong",
+          "count": "3",
+          "set": {
+            "Transfers": "11.32",
+            "Total_Votes": "400.20"
+          }
+        },
+        {
           "op": "restoreStageFractions"
         }
       ],
       "internalNote": "John Carson: candidate id 2597842877 was shared with candidates of the same name in other councils (kept by Belfast); given 2597842877-ballymena-mid-and-east-antrim. James Henry: candidate id 2706792624 was shared with candidates of the same name in other councils (kept by Ballymena); given 2706792624-mid-and-east-antrim.",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
-        "w8-review-2026-11-12"
-      ]
+        "w8-review-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 4,
+        "votes": 4,
+        "counts": 4,
+        "elected": 4,
+        "electorate": 4,
+        "totalPoll": 4,
+        "validPoll": 4,
+        "spoiled": 4,
+        "quota": 4,
+        "seats": 4
+      }
     },
     {
       "batch": "official-records-2026-10-23",
@@ -96084,7 +96446,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Bangor East and Donaghadee",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401093548id_/http://www.eoni.org.uk/getmedia/fa5e4566-8df0-455d-b741-4767b9210f24/Local-Council-Election-2014-Result-Sheet-Bangor-East-and-Donaghadee",
           "original": "http://www.eoni.org.uk/getmedia/fa5e4566-8df0-455d-b741-4767b9210f24/Local-Council-Election-2014-Result-Sheet-Bangor-East-and-Donaghadee",
@@ -96130,7 +96492,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Bannside",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092819id_/http://www.eoni.org.uk/getmedia/e14b9d52-08df-449c-ae03-9db43f6fb0d0/Local-Council-Election-2014-Result-Sheets-Bannside",
           "original": "http://www.eoni.org.uk/getmedia/e14b9d52-08df-449c-ae03-9db43f6fb0d0/Local-Council-Election-2014-Result-Sheets-Bannside",
@@ -96545,7 +96907,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Cookstown",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401093102id_/http://www.eoni.org.uk/getmedia/3d3764a3-3a3c-4ce2-876a-092793dba680/Local-Council-Election-2014-Result-Sheet-Cookstown",
           "original": "http://www.eoni.org.uk/getmedia/3d3764a3-3a3c-4ce2-876a-092793dba680/Local-Council-Election-2014-Result-Sheet-Cookstown",
@@ -100547,7 +100909,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Downshire West",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092637id_/http://www.eoni.org.uk/getmedia/18166bb2-3daf-4355-a792-df78cde62c53/Local-Council-Election-2014-Result-Sheet-Downshire-West",
           "original": "http://www.eoni.org.uk/getmedia/18166bb2-3daf-4355-a792-df78cde62c53/Local-Council-Election-2014-Result-Sheet-Downshire-West",
@@ -100606,7 +100968,7 @@
           "accessed": "2026-10-26"
         },
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Dunsilly",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401091052id_/http://www.eoni.org.uk/getmedia/d6cca396-2f85-4b69-8c9c-0fe8e1f9bec6/Local-Council-Election-2014-Result-Sheet-Dunsilly",
           "original": "http://www.eoni.org.uk/getmedia/d6cca396-2f85-4b69-8c9c-0fe8e1f9bec6/Local-Council-Election-2014-Result-Sheet-Dunsilly",
@@ -100645,7 +101007,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Erne North",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092353id_/http://www.eoni.org.uk/getmedia/49eb2962-5ae0-4682-864e-bc459af8f938/Local-Council-Election-2014-Result-Sheet-Erne-North",
           "original": "http://www.eoni.org.uk/getmedia/49eb2962-5ae0-4682-864e-bc459af8f938/Local-Council-Election-2014-Result-Sheet-Erne-North",
@@ -100729,7 +101091,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Holywood and Clandeboye",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401093650id_/http://www.eoni.org.uk/getmedia/20aba8e7-8d67-408e-896b-48d94fc1dfe1/Local-Council-Election-2014-Result-Sheet-Holywood-and-Clandeboye",
           "original": "http://www.eoni.org.uk/getmedia/20aba8e7-8d67-408e-896b-48d94fc1dfe1/Local-Council-Election-2014-Result-Sheet-Holywood-and-Clandeboye",
@@ -100859,7 +101221,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Lisburn North",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092718id_/http://www.eoni.org.uk/getmedia/b929de7d-8a2d-4506-a7bb-bb902f53e505/Local-Council-Election-2014-Result-Sheet-Lisburn-North",
           "original": "http://www.eoni.org.uk/getmedia/b929de7d-8a2d-4506-a7bb-bb902f53e505/Local-Council-Election-2014-Result-Sheet-Lisburn-North",
@@ -103078,7 +103440,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Mid Tyrone",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092434id_/http://www.eoni.org.uk/getmedia/66da71ed-eda7-43c2-b844-e0e826a50788/Local-Council-Election-2014-Result-Sheet-Mid-Tyrone",
           "original": "http://www.eoni.org.uk/getmedia/66da71ed-eda7-43c2-b844-e0e826a50788/Local-Council-Election-2014-Result-Sheet-Mid-Tyrone",
@@ -103184,7 +103546,7 @@
       },
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Omagh",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092454id_/http://www.eoni.org.uk/getmedia/c1f9bde6-950f-4a7c-abf8-8f84c0379ba5/Local-Council-Election-2014-Result-Sheet-Omagh",
           "original": "http://www.eoni.org.uk/getmedia/c1f9bde6-950f-4a7c-abf8-8f84c0379ba5/Local-Council-Election-2014-Result-Sheet-Omagh",
@@ -106328,7 +106690,7 @@
           "accessed": "2026-10-28"
         },
         {
-          "title": "Local Council Election 2019 result sheet: None",
+          "title": "Local Council Election 2019 result sheet: Bann",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20190806051521id_/http://www.eoni.org.uk/getmedia/cfe7928a-c242-4ca7-af54-4b0440756166/BANN-DEA",
           "original": "http://www.eoni.org.uk/getmedia/cfe7928a-c242-4ca7-af54-4b0440756166/BANN-DEA",
@@ -108844,7 +109206,7 @@
           "note": "Data from Democracy Club (https://democracyclub.org.uk), CC BY 4.0; local-election votes_cast there are final-stage totals, so first preferences come from ARK."
         },
         {
-          "title": "Local Council Election 2019 result sheet: None",
+          "title": "Local Council Election 2019 result sheet: Causeway",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20190806051534id_/http://www.eoni.org.uk/getmedia/68c8539b-1f21-4de2-b9d4-fad6d04adf89/CAUSEWAY-DEA",
           "original": "http://www.eoni.org.uk/getmedia/68c8539b-1f21-4de2-b9d4-fad6d04adf89/CAUSEWAY-DEA",
@@ -113387,7 +113749,7 @@
           "note": "Data from Democracy Club (https://democracyclub.org.uk), CC BY 4.0; local-election votes_cast there are final-stage totals, so first preferences come from ARK."
         },
         {
-          "title": "Local Council Election 2019 result sheet: None",
+          "title": "Local Council Election 2019 result sheet: Limavady",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20190806051546id_/http://www.eoni.org.uk/getmedia/d6b389fc-928e-4621-a83b-e3e3106af7cc/LIMAVADY-DEA",
           "original": "http://www.eoni.org.uk/getmedia/d6b389fc-928e-4621-a83b-e3e3106af7cc/LIMAVADY-DEA",
@@ -119411,8 +119773,21 @@
       ],
       "note": "addCandidate inserts the count-1 row at index 178; the count 2-12 rows are appended by set ops at indices 179-189 (addCandidate skips a second row of the same name). Non-transferable rows for counts 2-5 corrected (27/39/41/41 -> 13/16/18/41).",
       "alsoBatches": [
-        "review-rest-2026-11-12"
-      ]
+        "review-rest-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 4,
+        "elected": 1,
+        "electorate": 1,
+        "totalPoll": 1,
+        "validPoll": 1,
+        "spoiled": 1,
+        "quota": 1,
+        "seats": 1
+      }
     },
     {
       "batch": "official-records-2026-10-23",
@@ -119677,7 +120052,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Antrim",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401091011id_/http://www.eoni.org.uk/getmedia/6f8d2dad-9493-4e08-8179-a425731c4d5b/Local-Council-Election-2014-Result-Sheet-Antrim",
           "original": "http://www.eoni.org.uk/getmedia/6f8d2dad-9493-4e08-8179-a425731c4d5b/Local-Council-Election-2014-Result-Sheet-Antrim",
@@ -119779,7 +120154,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Coast Road",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092920id_/http://www.eoni.org.uk/getmedia/236ab72b-dc65-45cd-ad85-675c4bc1ac03/Local-Council-Election-2014-Result-Sheets-Coast-Road",
           "original": "http://www.eoni.org.uk/getmedia/236ab72b-dc65-45cd-ad85-675c4bc1ac03/Local-Council-Election-2014-Result-Sheets-Coast-Road",
@@ -120039,7 +120414,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Downshire East",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092617id_/http://www.eoni.org.uk/getmedia/d8ce66ab-0e62-4772-b9ab-cf049760ad8d/Local-Council-Election-2014-Result-Sheet-Downshire-East",
           "original": "http://www.eoni.org.uk/getmedia/d8ce66ab-0e62-4772-b9ab-cf049760ad8d/Local-Council-Election-2014-Result-Sheet-Downshire-East",
@@ -120879,11 +121254,31 @@
           "url": "https://www.ark.ac.uk/elections/73-81lgcraigavon.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1973, Craigavon: Area A (PDF pp. 63-64)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-29"
         }
       ],
       "alsoBatches": [
-        "w62-labels-bh-2026-12-23"
-      ]
+        "w62-labels-bh-2026-12-23",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 5,
+        "votes": 5,
+        "counts": 5,
+        "elected": 5,
+        "electorate": 5,
+        "totalPoll": 5,
+        "validPoll": 5,
+        "spoiled": 5,
+        "quota": 5,
+        "seats": 5
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -120996,18 +121391,58 @@
           "set": {
             "Candidate_Id": "T996884794-magherafelt"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Patrick Scullion",
+          "count": "2",
+          "set": {
+            "Transfers": "22.62",
+            "Total_Votes": "164.62"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Patrick Scullion",
+          "count": "3",
+          "set": {
+            "Transfers": "-164.62",
+            "Total_Votes": "0.00"
+          }
         }
       ],
-      "reason": "The contest had carried Sperrin's totals (6,166 valid, and 8,300 votes polled, more than Moyola's 7,935 electors). Moyola: 5,924 votes polled, 179 spoilt, 5,745 valid, quota 958, as Wikipedia gives and as the candidates' first preferences and the quota confirm.",
+      "reason": "The contest had carried Sperrin's totals (6,166 valid, and 8,300 votes polled, more than Moyola's 7,935 electors). Moyola: 5,924 votes polled, 179 spoilt, 5,745 valid, quota 958, as Wikipedia gives and as the candidates' first preferences and the quota confirm. Patrick Scullion's total at stage 2 is 164.62, not 164.52 (Electoral Office's result sheet, p. 41; ARK's spreadsheet has the same).",
       "additionalSources": [
         {
           "title": "Wikipedia: 1993 Magherafelt District Council election",
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1309706087",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1993, Magherafelt: Moyola (PDF pp. 41-42)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "original": "http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "accessed": "2026-12-29"
         }
       ],
-      "internalNote": "Thomas Wilson: candidate id T996884794 was shared with candidates of the same name in other councils (kept by Coleraine); given T996884794-magherafelt."
+      "internalNote": "Thomas Wilson: candidate id T996884794 was shared with candidates of the same name in other councils (kept by Coleraine); given T996884794-magherafelt.",
+      "figureSources": {
+        "candidates": 3,
+        "votes": 3,
+        "counts": 3,
+        "elected": 3,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      },
+      "alsoBatches": [
+        "ni-council-figure-sources-2026-12-29"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -121078,9 +121513,45 @@
             "Party_As_Printed": "Loy. Un. Col. (Van.)",
             "Party_Colour": "#FF8C00"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "James Forsythe",
+          "count": "4",
+          "set": {
+            "Transfers": "1.51",
+            "Total_Votes": "553.22"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "James Forsythe",
+          "count": "5",
+          "set": {
+            "Transfers": "97.53",
+            "Total_Votes": "650.75"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "C. Atkinson",
+          "count": "9",
+          "set": {
+            "Transfers": "17.10",
+            "Total_Votes": "1008.22"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "C. Atkinson",
+          "count": "10",
+          "set": {
+            "Transfers": "162.00",
+            "Total_Votes": "1170.22"
+          }
         }
       ],
-      "reason": "The valid poll was 8,933, not 8,983, as Wikipedia gives and as the candidates' first preferences and the quota confirm. John Wright stood on 30 May 1973 for Vanguard on the Loyalist Unionist Coalition ticket: the Electoral Office's declaration sheet prints the same label for him as for Atkinson, McCammick and Robinson, and the Belfast News-Letter gives the four one ticket.",
+      "reason": "The valid poll was 8,933, not 8,983, as Wikipedia gives and as the candidates' first preferences and the quota confirm. John Wright stood on 30 May 1973 for Vanguard on the Loyalist Unionist Coalition ticket: the Electoral Office's declaration sheet prints the same label for him as for Atkinson, McCammick and Robinson, and the Belfast News-Letter gives the four one ticket. James Forsythe's total at stage 4 is 553.22, not 553.28, and C. Atkinson's at stage 9 1,008.22, not 1,008.32 (Electoral Office's result sheet, pp. 65-66; ARK's spreadsheet has the same).",
       "additionalSources": [
         {
           "title": "ARK Northern Ireland Elections: Craigavon 1973, Area B (result spreadsheet)",
@@ -121108,11 +121579,31 @@
           "url": "https://irishnewsarchive.com/?a=d&d=INW19730601.1.8",
           "kind": "newspaper",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1973, Craigavon: Area B (PDF pp. 65-66)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-29"
         }
       ],
       "alsoBatches": [
-        "w61-councils-1973-2026-12-22"
-      ]
+        "w61-councils-1973-2026-12-22",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 6,
+        "votes": 6,
+        "counts": 6,
+        "elected": 6,
+        "electorate": 6,
+        "totalPoll": 6,
+        "validPoll": 6,
+        "spoiled": 6,
+        "quota": 6,
+        "seats": 6
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -121288,8 +121779,21 @@
       ],
       "alsoBatches": [
         "w62-labels-2026-12-22",
-        "w62-labels-bh-2026-12-23"
-      ]
+        "w62-labels-bh-2026-12-23",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 2,
+        "votes": 2,
+        "counts": 2,
+        "elected": 2,
+        "electorate": 4,
+        "totalPoll": 4,
+        "validPoll": 4,
+        "spoiled": 4,
+        "quota": 4,
+        "seats": 4
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -121314,7 +121818,29 @@
           "publisher": "ARK (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/xls/lgov/1985/lg85-OMA-Town.xls",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1985, Omagh: Omagh Town (PDF pp. 51-52)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-29"
         }
+      ],
+      "figureSources": {
+        "candidates": 3,
+        "votes": 3,
+        "counts": 3,
+        "elected": 3,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      },
+      "alsoBatches": [
+        "ni-council-figure-sources-2026-12-29"
       ]
     },
     {
@@ -121594,6 +122120,21 @@
           "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981.pdf",
           "accessed": "2026-10-29"
         }
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 3,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      },
+      "alsoBatches": [
+        "ni-council-figure-sources-2026-12-29"
       ]
     },
     {
@@ -128150,8 +128691,26 @@
       "reason": "6 candidates the import had left out restored (Michael Brooks, Loyalist Coalition, 1,062, elected; J. A. Humphreys, United Loyalist, 647; G. L. McVeigh, United Loyalist, 378; P. G. Moles, Unionist Loyalist, 323; James Scott, United Loyalist, 469; John Scott, United Loyalist, 687, elected); J. Getty and W. R. Morrow were not elected; every count rebuilt from ARK's result spreadsheet (12 stages, quota 1301). The first preferences now add up to the valid poll of 11,706, and Wikipedia shows the same candidates, first preferences and winners. Castlereagh Area B (30 May 1973): six stage figures restored as the Electoral Office's declaration sheet gives them, each equal to the last total plus the transfer: J. Getty 559.76 at stage 4 (not 559.60) and 578.64 at stage 8 (not 578.62), W. R. Morrow 534.73 at stage 4 (not 534.88), Addie Morrow 761.97 at stage 5 (not 761.98), Joseph O'Hara 1,038.49 at stage 8 (not 1,038.59), J. A. Humphreys 963.92 at stage 11 (not 963.90), and Ronald McLean's transfer at stage 4 was 5.67 (not 5.64).",
       "internalNote": "John Scott here is not the John Scott of Ards, 1973-85: the imported data gave every John Scott one candidate id, joining candidates from different councils into one person. Given the id T3551993284-castlereagh, shared only with the same council's John Scott.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@Joseph O'Hara": 3,
+        "counts@J. Getty": 3,
+        "counts@W. R. Morrow": 3,
+        "counts@Addie Morrow": 3,
+        "counts@J. A. Humphreys": 4
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -130024,8 +130583,21 @@
       ],
       "reason": "3 candidates the import had left out restored (James Gilfillan, United Unionist, 587, elected; Robert Grant, United Unionist, 636, elected; Florence Sloan, United Unionist, 690, elected); Arthur Doherty, Donal Morgan and J. Barr were not elected; every count rebuilt from ARK's result spreadsheet (9 stages, quota 602). The first preferences now add up to the valid poll of 4,208, and Wikipedia shows the same candidates, first preferences and winners. Limavady Area A (30 May 1973): Desmond Wallace's 20.28 votes were all transferred when he was excluded at stage 5, leaving him with none (the Electoral Office's declaration sheet: -20.28, NIL); the file had kept 0.28 of them with him to the end of the count.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -132012,8 +132584,22 @@
       ],
       "reason": "3 candidates the import had left out restored (William Barbour, United Unionist, 854, elected; Stanley Gault, United Unionist, 487, elected; Ronald Nicholl, United Unionist, 669, elected); Alastair Smyth, Brian Brown and Jim Tierney were not elected; every count rebuilt from ARK's result spreadsheet (7 stages, quota 713). The first preferences now add up to the valid poll of 3,563, and Wikipedia shows the same candidates, first preferences and winners. Limavady Area C (30 May 1973): C. G. H. Charlton kept 123.36 votes at stage 3 (nothing was transferred to him), not 123.44, as the Electoral Office's declaration sheet gives it.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@C. G. H. Charlton": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -132036,6 +132622,13 @@
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
           "accessed": "2026-11-12"
+        },
+        {
+          "title": "Local Government Election Results 1973, Newtownabbey: Area B (PDF p. 132)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-29"
         }
       ],
       "operations": [
@@ -134555,8 +135148,22 @@
       "reason": "3 candidates the import had left out restored (Thomas Gourley, United Loyalist, 748, elected; Cecil Stringer, Loyalist, 1,106, elected; John Watson, Loyalist, 398); Agnes Moore and Edna Stack were not elected; every count rebuilt from ARK's result spreadsheet (13 stages, quota 1156). The first preferences now add up to the valid poll of 8,090, and Wikipedia shows the same candidates, first preferences and winners. Newtownabbey Area B (30 May 1973): Thomas Gourley received 264.81 from the surplus at stage 10 (853.50 to 1,118.31), not 264.51, as the Electoral Office's declaration sheet gives it; and Agnes Moore had 995.84 after stage 12 (925.69 + 70.15), not 995.48: the sheet prints 995.48, a slip, since its own next result is 1,021.36 after a transfer of 25.52.",
       "internalNote": "John Elliott: candidate id T2245258086 was shared with candidates of the same name in other councils (kept by Ards/Ards and North Down); given T2245258086-newtownabbey.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 4,
+        "totalPoll": 4,
+        "validPoll": 4,
+        "spoiled": 4,
+        "quota": 4,
+        "seats": 4,
+        "counts@Agnes Moore": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -137456,8 +138063,21 @@
       "reason": "2 candidates the import had left out restored (Samuel Ferson, Dominion Party, 69; David Gregg, Dominion Party, 136); every count rebuilt from ARK's result spreadsheet (12 stages, quota 781). The first preferences now add up to the valid poll of 4,680, and Wikipedia shows the same candidates, first preferences and winners. Jack Allen, UUP councillor in Antrim 1973-93, is not the Londonderry Jack Allen (John Alexander Allen) of the 1982 and 1998 Assembly elections: in 1973 and 1977 both were elected on the same day to different councils. Given the id T2426291746-antrim so the registry stops joining them. Nothing in the results changes. Antrim Area C (18 May 1977): Eileen Lagan received 96.27 from Liam McCabe's exclusion at stage 6 (272.29 to 368.56), not 96.37, as the Electoral Office's declaration sheet gives it.",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 5,
+        "totalPoll": 5,
+        "validPoll": 5,
+        "spoiled": 5,
+        "quota": 5,
+        "seats": 5
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -139154,8 +139774,22 @@
       ],
       "reason": "1 candidate the import had left out restored (James Brown, United Loyalist, 253); every count rebuilt from ARK's result spreadsheet (7 stages, quota 580). The first preferences now add up to the valid poll of 3,475, and Wikipedia shows the same candidates, first preferences and winners. Carrickfergus Area B (18 May 1977): Hugh McLean received 10.56 from Charles Hilditch's surplus at stage 2 (425.56), not 10.46 (425.16), and Elizabeth McMaster 3.75 from George Armstrong's at stage 3 (195.77), not 3.70, as the Electoral Office's declaration sheet gives them.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@Hugh McLean": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -139987,8 +140621,21 @@
       "reason": "1 candidate the import had left out restored (Ernest Burton, United Loyalist, 193); every count rebuilt from ARK's result spreadsheet (7 stages, quota 537). The first preferences now add up to the valid poll of 3,221, and Wikipedia shows the same candidates, first preferences and winners. Gladys Ritchie (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "internalNote": "John Moore: candidate id T2128211355 was shared with candidates of the same name in other councils (kept by Castlereagh); given T2128211355-carrickfergus.",
       "alsoBatches": [
-        "w60-data-2026-12-20"
-      ]
+        "w60-data-2026-12-20",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -146194,8 +146841,21 @@
       "reason": "3 candidates the import had left out restored (Brian Caul, Newtownabbey Labour, 117; Robert Kidd, Newtownabbey Labour, 367, elected; Cecil Stringer, Loyalist, 457, elected); James McWatters and John Mellor were not elected; every count rebuilt from ARK's result spreadsheet (9 stages, quota 619). The first preferences now add up to the valid poll of 4,329, and Wikipedia shows the same candidates, first preferences and winners. Newtownabbey Area B (18 May 1977): Doris Robb received 41.68 from Thomas Gourley's exclusion at stage 6 (554.67 to 596.35), not 41.63, as the Electoral Office's declaration sheet gives it.",
       "internalNote": "John Elliott: candidate id T2245258086 was shared with candidates of the same name in other councils (kept by Ards/Ards and North Down); given T2245258086-newtownabbey. Thomas Gourley: candidate id T2339048324 was shared with candidates of the same name in other councils (kept by Ards); given T2339048324-newtownabbey.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -147163,8 +147823,22 @@
       "reason": "1 candidate the import had left out restored (Charles Johnston, United Loyalist, 819, elected); Anne Dickson was not elected; every count rebuilt from ARK's result spreadsheet (7 stages, quota 647). The first preferences now add up to the valid poll of 3,879, and Wikipedia shows the same candidates, first preferences and winners. Carrickfergus Area A (20 May 1981): Mary Ardill had 475.48 after Charles Johnston's surplus at stage 2 (458 + 17.48), not 475.40, as the Electoral Office's declaration sheet gives it.",
       "internalNote": "Robert Gordon here is not the Robert Gordon of North Down, 1989-2014: the imported data gave every Robert Gordon one candidate id, joining candidates from different councils into one person. Given the id T2508329251-carrickfergus, shared only with the same council's Robert Gordon.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@Mary Ardill": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -151533,8 +152207,21 @@
       "reason": "2 candidates the import had left out restored (Thomas Davidson, Newtownabbey Labour, 147; Lindsay Prior, Newtownabbey Labour, 94); every count rebuilt from ARK's result spreadsheet (7 stages, quota 1308). The first preferences now add up to the valid poll of 7,846, and Wikipedia shows the same candidates, first preferences and winners. Newtownabbey Area D (20 May 1981): 8,109 votes were polled (7,846 valid and 263 invalid; the sheet's 54.8% of 14,796 electors), not 5,109, and William McKee had 991.52 after stage 6 (962.68 + 28.84), not 991.58, as the Electoral Office's declaration sheet gives them. George Herron stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
       "alsoBatches": [
         "w8-arith2-2026-11-12",
-        "w62-labels-2026-12-22"
-      ]
+        "w62-labels-2026-12-22",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@William McKee": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -157603,8 +158290,21 @@
       ],
       "reason": "1 candidate the import had left out restored (John Everitt, Protestant Unionist, 169); every count rebuilt from ARK's result spreadsheet (6 stages, quota 580). The first preferences now add up to the valid poll of 3,476, and Wikipedia shows the same candidates, first preferences and winners. Mary Ardill stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist Housewife\". Civgraph had plain Independent.",
       "alsoBatches": [
-        "w62-labels-2026-12-22"
-      ]
+        "w62-labels-2026-12-22",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -164642,8 +165342,22 @@
       "reason": "1 candidate the import had left out restored (William Beattie, Protestant Unionist, 671, elected); Eleanor Calvert was not elected; every count rebuilt from ARK's result spreadsheet (9 stages, quota 890). The first preferences now add up to the valid poll of 7,113, and Wikipedia shows the same candidates, first preferences and winners. Lisburn Town North (21 May 1997): Eleanor Calvert had 408.56 after William Lewis's surplus at stage 2 (401 + 7.56), not 408.36, as the Electoral Office's declaration sheet gives it (its next result, 412.84 after 4.28, follows). Ronnie Crawford is Independent Unionist at the council elections of 21 May 1997; the Electoral Office's declaration sheet prints \"Unionist\". Anne Blake is Independent Unionist at the council elections of 21 May 1997; the Electoral Office's declaration sheet prints \"Unionist\". Civgraph had plain Independent.",
       "alsoBatches": [
         "w8-arith2-2026-11-12",
-        "w62-labels-bh-2026-12-23"
-      ]
+        "w62-labels-bh-2026-12-23",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@Eleanor Calvert": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -169871,6 +170585,13 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1247706742",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 2001, Newtownabbey: Macedon (PDF pp. 106-107)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401111844id_/http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+          "original": "http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+          "accessed": "2026-12-29"
         }
       ],
       "operations": [
@@ -170764,9 +171485,9 @@
               "Candidate_Id": "T1886519536",
               "Firstname": "Kevin",
               "Surname": "Vernon",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Kevin Vernon",
               "Count_Number": "1",
@@ -170782,9 +171503,9 @@
               "Candidate_Id": "T1886519536",
               "Firstname": "Kevin",
               "Surname": "Vernon",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Kevin Vernon",
               "Count_Number": "2",
@@ -170800,9 +171521,9 @@
               "Candidate_Id": "T1886519536",
               "Firstname": "Kevin",
               "Surname": "Vernon",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Kevin Vernon",
               "Count_Number": "3",
@@ -170818,9 +171539,9 @@
               "Candidate_Id": "T1886519536",
               "Firstname": "Kevin",
               "Surname": "Vernon",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Kevin Vernon",
               "Count_Number": "4",
@@ -170836,9 +171557,9 @@
               "Candidate_Id": "T1886519536",
               "Firstname": "Kevin",
               "Surname": "Vernon",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Kevin Vernon",
               "Count_Number": "5",
@@ -170854,9 +171575,9 @@
               "Candidate_Id": "T1886519536",
               "Firstname": "Kevin",
               "Surname": "Vernon",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Kevin Vernon",
               "Count_Number": "6",
@@ -170872,9 +171593,9 @@
               "Candidate_Id": "T1886519536",
               "Firstname": "Kevin",
               "Surname": "Vernon",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Kevin Vernon",
               "Count_Number": "7",
@@ -171194,7 +171915,22 @@
           ]
         }
       ],
-      "reason": "1 candidate the import had left out restored (Billy Webb, Newtownabbey Ratepayers, 650, elected); Robert Kidd was not elected; every count rebuilt from ARK's result spreadsheet (9 stages, quota 1004). The first preferences now add up to the valid poll of 7,024, and Wikipedia shows the same candidates, first preferences and winners."
+      "reason": "1 candidate the import had left out restored (Billy Webb, Newtownabbey Ratepayers, 650, elected); Robert Kidd was not elected; every count rebuilt from ARK's result spreadsheet (9 stages, quota 1004). The first preferences now add up to the valid poll of 7,024, and Wikipedia shows the same candidates, first preferences and winners.",
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      },
+      "alsoBatches": [
+        "ni-council-figure-sources-2026-12-29"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -173603,8 +174339,22 @@
       ],
       "reason": "1 candidate the import had left out restored (Kennedy Lindsay, Dominion Party, 147); every count rebuilt from ARK's result spreadsheet (4 stages, quota 608); the valid poll was 3,643, not 6,943, the figure whose quota for 5 seats is 608. The first preferences now add up to the valid poll of 3,643, and Wikipedia shows the same candidates, first preferences and winners. Newtownabbey Area A (18 May 1977): Jim Wilson had 685.82 after Sidney Cameron's surplus at stage 2 (572 + 113.82), not 685.85, as the Electoral Office's declaration sheet gives it.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@Jim Wilson": 3
+      }
     },
     {
       "batch": "person-id-splits-2026-10-28",
@@ -176826,8 +177576,23 @@
       ],
       "reason": "2 candidates the import had left out restored (R. J. K. Loughran, Loyalist Coalition, 126; G. B. Somerville, Loyalist Coalition, 389); every count rebuilt from ARK's result spreadsheet (10 stages, quota 810). The first preferences now add up to the valid poll of 4,045, and Wikipedia shows the same candidates, first preferences and winners. The Electoral Office's result sheet describes G. B. Somerville and R. J. K. Loughran as 'Loy. Col.' (Loyalist Coalition), as Wikipedia does; ARK's 'Off. Un.' for Somerville is a transcription slip. Cookstown Area C (30 May 1973): Brigid Neeson received 0.21 from Espie Donaldson's surplus at stage 2 (469.21), not 21; Mary Lennox had 170.52 after stage 3 (165.52 + 5), not 180.52; John Warwick still had 481.65 at stage 3 (the sheet's next result is 490.91 after a transfer of 9.26), not 471.65, and received 38.05 from Basil McNamee's exclusion at stage 7 (530.38), not 32.05; as the Electoral Office's declaration sheet gives them.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3,
+        "counts@John Warwick": 3,
+        "counts@Mary Lennox": 3
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -178588,8 +179353,24 @@
       "reason": "1 candidate the import had left out restored (Robert J. McGregor, DUP, 273); every count rebuilt from ARK's result spreadsheet (11 stages, quota 773). The first preferences now add up to the valid poll of 6,956, and Wikipedia shows the same candidates, first preferences and winners. The Electoral Office's result sheet lists two Democratic Unionist candidates, 'McGregor, Robert J' (273) and 'McIlroy, Robert J' (445); Wikipedia gives McGregor's votes under McIlroy's name. Banbridge Area B (20 May 1981): Robert Barr received 37.88 from Thompson Howe's exclusion at stage 4 (429.08), not 37.53 (429.06); David Herron had 574.86 after stage 6 (574.40 + 0.46), not 574.76; and Robert McIlroy 617.34 after stage 9 (608.98 + 8.36), not 617.82; as the Electoral Office's declaration sheets give them.",
       "internalNote": "Patrick McAvoy: candidate id T2417380738 was shared with candidates of the same name in other councils (kept by Ballymena); given T2417380738-banbridge. Robert McIlroy: candidate id T2760080979 was shared with candidates of the same name in other councils (kept by Moyle); given T2760080979-banbridge.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 4,
+        "totalPoll": 4,
+        "validPoll": 4,
+        "spoiled": 4,
+        "quota": 4,
+        "seats": 4,
+        "counts@Robert McIlroy": 5,
+        "counts@David Herron": 4,
+        "counts@Robert Barr": 4
+      }
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -180831,8 +181612,21 @@
       ],
       "reason": "3 candidates the import had left out restored (William McCrea, United Loyalist, 1,639, elected; M. J. O'Neill, Unity (Northern Ireland), 96; James Palmer, United Loyalist, 110); M. Devlin was not elected; every count rebuilt from ARK's result spreadsheet (12 stages, quota 963). The first preferences now add up to the valid poll of 5,773, and Wikipedia shows the same candidates, first preferences and winners. The Electoral Office's result sheet names the two O'Neills \"O'Neill M\" (SDLP, 377) and \"O'Neill M J\" (Unity, 96), and gives William Mulholland's description as Unity; Wikipedia's 'Republican Clubs' for both is not what the sheet says. Magherafelt Area C (30 May 1973): 5,860 votes were polled (5,773 valid and 87 invalid), as the Electoral Office's declaration sheet gives them, not 5,890.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
-      ]
+        "w8-arith2-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 3,
+        "electorate": 3,
+        "totalPoll": 3,
+        "validPoll": 3,
+        "spoiled": 3,
+        "quota": 3,
+        "seats": 3
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -198601,7 +199395,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Carrick Castle",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092900id_/http://www.eoni.org.uk/getmedia/055d907f-7b6e-4012-b5ef-472ac57ac6f1/Local-Council-Election-2014-Result-Sheets-Carrick-Castle",
           "original": "http://www.eoni.org.uk/getmedia/055d907f-7b6e-4012-b5ef-472ac57ac6f1/Local-Council-Election-2014-Result-Sheets-Carrick-Castle",
@@ -199259,7 +200053,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Dungannon",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401093123id_/http://www.eoni.org.uk/getmedia/b21845cf-b5ff-4c26-a1fd-5d4da66bc928/Local-Council-Election-2014-Result-Sheet-Dungannon",
           "original": "http://www.eoni.org.uk/getmedia/b21845cf-b5ff-4c26-a1fd-5d4da66bc928/Local-Council-Election-2014-Result-Sheet-Dungannon",
@@ -199378,7 +200172,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Erne West",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401092413id_/http://www.eoni.org.uk/getmedia/a7c129be-dbde-462e-a0f4-75fbb2b1deea/Local-Council-Election-2014-Result-Sheet-Erne-West",
           "original": "http://www.eoni.org.uk/getmedia/a7c129be-dbde-462e-a0f4-75fbb2b1deea/Local-Council-Election-2014-Result-Sheet-Erne-West",
@@ -199652,7 +200446,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2014 result sheet: None",
+          "title": "Local Council Election 2014 result sheet: Three Mile Water",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401091153id_/http://www.eoni.org.uk/getmedia/30dc7492-d6e4-4c75-b26e-a7c4f87bcb8f/Local-Council-Election-2014-Result-Sheet-Three-Mile-Water",
           "original": "http://www.eoni.org.uk/getmedia/30dc7492-d6e4-4c75-b26e-a7c4f87bcb8f/Local-Council-Election-2014-Result-Sheet-Three-Mile-Water",
@@ -199740,7 +200534,7 @@
           "accessed": "2026-11-06"
         },
         {
-          "title": "Local Council Election 2019 result sheet: None",
+          "title": "Local Council Election 2019 result sheet: Ballymena",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20190806051821id_/http://www.eoni.org.uk/getmedia/3c375450-a407-4352-b820-d416f1dc9567/Ballymena-DEA",
           "original": "http://www.eoni.org.uk/getmedia/3c375450-a407-4352-b820-d416f1dc9567/Ballymena-DEA",
@@ -199750,8 +200544,21 @@
       "reason": "Audrey Wales polled 491 first preferences, not 471: with 491 the first preferences add up to the valid poll of 6,956, which gives the quota of 870 for 7 seats, and her second-stage total of 496 is unchanged. John Carson, DUP councillor in Ballymena (1989-2019 here), is not the Belfast Ulster Unionist John Carson (born 1933, MP for Belfast North 1974, Belfast councillor 1973-97): in 1989, 1993 and 1997 both were elected on the same day, in Ballymena and in Belfast's Castle area. Given the id fix-john-carson-ballymena so the registry stops joining them. Nothing in the results changes. The stage totals had been cut to whole votes while the transfers kept their fractions; they are rebuilt from the transfers (32 totals), and each rebuilt total was read on the Electoral Office's scanned result sheet (by OCR, and by eye for the 11 OCR missed).",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
-        "w8-review-2026-11-12"
-      ]
+        "w8-review-2026-11-12",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 5,
+        "votes": 5,
+        "counts": 5,
+        "elected": 1,
+        "electorate": 5,
+        "totalPoll": 5,
+        "validPoll": 5,
+        "spoiled": 5,
+        "quota": 5,
+        "seats": 5
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -199788,7 +200595,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Election 2019 result sheet: None",
+          "title": "Local Council Election 2019 result sheet: Ballymoney",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20190806051518id_/http://www.eoni.org.uk/getmedia/b218a1f4-b993-4d1d-8bb0-148ce5cd69f7/BALLYMONEY-DEA",
           "original": "http://www.eoni.org.uk/getmedia/b218a1f4-b993-4d1d-8bb0-148ce5cd69f7/BALLYMONEY-DEA",
@@ -209853,7 +210660,7 @@
       ],
       "additionalSources": [
         {
-          "title": "Local Council Elections 2023 result sheet: None",
+          "title": "Local Council Elections 2023 result sheet: Omagh",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20230708193726id_/https://www.eoni.org.uk/getmedia/8df8b8aa-9413-4f0e-be3a-031df8e37d9d/Local-Council-Elections-2023-Result-Sheet-Omagh",
           "original": "https://www.eoni.org.uk/getmedia/8df8b8aa-9413-4f0e-be3a-031df8e37d9d/Local-Council-Elections-2023-Result-Sheet-Omagh",
@@ -295658,7 +296465,8 @@
       "internalNote": "Patrick Donnelly, Omagh councillor 1973-85, is not the South Armagh MP Patrick Donnelly, who died in 1947 (Wikipedia; Wikidata Q7146390). Given the id T4234802399-omagh so the registry stops joining him to the MP.",
       "alsoBatches": [
         "w8-arith2-2026-11-12",
-        "w62-facts-2026-12-22"
+        "w62-facts-2026-12-22",
+        "ni-council-figure-sources-2026-12-29"
       ],
       "reason": "Omagh Area B (30 May 1973): 4,087 votes were polled, 89 of them invalid (3,998 valid), and the quota was 800 (4 seats), as the Electoral Office's declaration sheet gives them (Edgar McDowell's surplus of 279 and Joseph Anderson's of 231.40 bring each to 800), not 4,187, 82 and 812; Joseph Anderson received 174.96 from McDowell's surplus at stage 2 (579.96) and 24.88 from John Chambers's exclusion at stage 3. Joseph Anderson and Fred Giboney stood on 30 May 1973 as joint unionist candidates: the Electoral Office's declaration sheet prints \"Unity Un.\" and \"Unity Col.\". They are under Unionist Unity, a description, not a party.",
       "additionalSources": [
@@ -295688,8 +296496,27 @@
           "url": "https://irishnewsarchive.com/?a=d&d=ULH19730519.1.4",
           "kind": "newspaper",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "ARK Northern Ireland Elections: Omagh 1973, Area B (result spreadsheet)",
+          "publisher": "ARK (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1973/lg73-OMA-Area-B.xls",
+          "accessed": "2026-12-29"
         }
-      ]
+      ],
+      "figureSources": {
+        "candidates": 6,
+        "votes": 6,
+        "counts": 6,
+        "elected": 6,
+        "electorate": 2,
+        "totalPoll": 2,
+        "validPoll": 2,
+        "spoiled": 2,
+        "quota": 2,
+        "seats": 2,
+        "counts@Joseph Anderson": 2
+      }
     },
     {
       "batch": "person-identity-splits-2026-11-02",
@@ -295709,7 +296536,31 @@
           }
         }
       ],
-      "internalNote": "Patrick Donnelly, Omagh councillor 1973-85, is not the South Armagh MP Patrick Donnelly, who died in 1947 (Wikipedia; Wikidata Q7146390). Given the id T4234802399-omagh so the registry stops joining him to the MP."
+      "internalNote": "Patrick Donnelly, Omagh councillor 1973-85, is not the South Armagh MP Patrick Donnelly, who died in 1947 (Wikipedia; Wikidata Q7146390). Given the id T4234802399-omagh so the registry stops joining him to the MP.",
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1985, Omagh: West Tyrone (PDF pp. 53-54)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "figureSources": {
+        "candidates": 2,
+        "votes": 2,
+        "counts": 2,
+        "elected": 2,
+        "electorate": 2,
+        "totalPoll": 2,
+        "validPoll": 2,
+        "spoiled": 2,
+        "quota": 2,
+        "seats": 2
+      },
+      "alsoBatches": [
+        "ni-council-figure-sources-2026-12-29"
+      ]
     },
     {
       "batch": "person-identity-splits-2026-11-02",
@@ -341272,7 +342123,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/airport.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: Airport",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401090951id_/http://www.eoni.org.uk/getmedia/9fbe5a8e-2131-4a95-8441-afbe6b9bb8ae/Local-Council-Election-2014-Result-Sheet-Airport",
         "original": "http://www.eoni.org.uk/getmedia/9fbe5a8e-2131-4a95-8441-afbe6b9bb8ae/Local-Council-Election-2014-Result-Sheet-Airport",
@@ -341290,7 +342141,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/ards-peninsula.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: Ards Peninsula",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401093505id_/http://www.eoni.org.uk/getmedia/df2653c5-ea7d-4541-aa09-419cb84fa71c/Local-Council-Election-2014-Result-Sheet-Ards-Peninsula",
         "original": "http://www.eoni.org.uk/getmedia/df2653c5-ea7d-4541-aa09-419cb84fa71c/Local-Council-Election-2014-Result-Sheet-Ards-Peninsula",
@@ -341308,7 +342159,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/clogher-valley.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: Clogher Valley",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401093042id_/http://www.eoni.org.uk/getmedia/46b1bc93-92bd-4d20-b8af-9301dfa0ec1d/Local-Council-Election-2014-Result-Sheet-Clogher-Valley",
         "original": "http://www.eoni.org.uk/getmedia/46b1bc93-92bd-4d20-b8af-9301dfa0ec1d/Local-Council-Election-2014-Result-Sheet-Clogher-Valley",
@@ -341326,7 +342177,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/comber.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: Comber",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401093629id_/http://www.eoni.org.uk/getmedia/95588c2b-a8dd-4b70-8af5-74eccbd0986c/Local-Council-Election-2014-Result-Sheet-Comber",
         "original": "http://www.eoni.org.uk/getmedia/95588c2b-a8dd-4b70-8af5-74eccbd0986c/Local-Council-Election-2014-Result-Sheet-Comber",
@@ -341344,7 +342195,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/larne-lough.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: Larne Lough",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401093001id_/http://www.eoni.org.uk/getmedia/442ed454-fe80-4f17-9047-701e37621146/Local-Council-Election-2014-Result-Sheets-Larne-Lough",
         "original": "http://www.eoni.org.uk/getmedia/442ed454-fe80-4f17-9047-701e37621146/Local-Council-Election-2014-Result-Sheets-Larne-Lough",
@@ -341362,7 +342213,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/newtownards.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: Newtownards",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401093711id_/http://www.eoni.org.uk/getmedia/df796d35-3023-4a1f-941e-c2c75d85d67d/Local-Council-Election-2014-Result-Sheet-Newtownards",
         "original": "http://www.eoni.org.uk/getmedia/df796d35-3023-4a1f-941e-c2c75d85d67d/Local-Council-Election-2014-Result-Sheet-Newtownards",
@@ -341380,7 +342231,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/west-tyrone.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: West Tyrone",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401092515id_/http://www.eoni.org.uk/getmedia/1bef0b1a-83cc-488d-864a-86f00b43e1a5/Local-Council-Election-2014-Result-Sheet-West-Tyrone",
         "original": "http://www.eoni.org.uk/getmedia/1bef0b1a-83cc-488d-864a-86f00b43e1a5/Local-Council-Election-2014-Result-Sheet-West-Tyrone",
@@ -341398,7 +342249,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2019-05-02/braid.json",
       "source": {
-        "title": "Local Council Election 2019 result sheet: None",
+        "title": "Local Council Election 2019 result sheet: Braid",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20190806051828id_/http://www.eoni.org.uk/getmedia/e948b1db-e557-430a-ae29-c6faad91064c/Braid-DEA",
         "original": "http://www.eoni.org.uk/getmedia/e948b1db-e557-430a-ae29-c6faad91064c/Braid-DEA",
@@ -341416,7 +342267,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2023-05-18/enniskillen.json",
       "source": {
-        "title": "Local Council Elections 2023 result sheet: None",
+        "title": "Local Council Elections 2023 result sheet: Enniskillen",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20230708144704id_/https://www.eoni.org.uk/getmedia/d5932010-db31-411c-ae8e-ddee8e622f65/Local-Council-Elections-2023-Result-Sheet-Enniskillen",
         "original": "https://www.eoni.org.uk/getmedia/d5932010-db31-411c-ae8e-ddee8e622f65/Local-Council-Elections-2023-Result-Sheet-Enniskillen",
@@ -341434,7 +342285,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2023-05-18/erne-west.json",
       "source": {
-        "title": "Local Council Elections 2023 result sheet: None",
+        "title": "Local Council Elections 2023 result sheet: Erne West",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20230708144706id_/https://www.eoni.org.uk/getmedia/9f97482d-e714-43f7-8ada-80d44947a324/Local-Council-Elections-2023-Result-Sheet-Erne-West",
         "original": "https://www.eoni.org.uk/getmedia/9f97482d-e714-43f7-8ada-80d44947a324/Local-Council-Elections-2023-Result-Sheet-Erne-West",
@@ -341452,7 +342303,7 @@
       "batch": "w8-review-2026-11-12",
       "sourceFile": "data/elections-source/data/elections/local-government/2014-05-22/glengormley-urban.json",
       "source": {
-        "title": "Local Council Election 2014 result sheet: None",
+        "title": "Local Council Election 2014 result sheet: Glengormley Urban",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401091112id_/http://www.eoni.org.uk/getmedia/8115bd72-5c6e-4109-865a-ab6d54dcbe37/Local-Council-Election-2014-Result-Sheet-Glengormley-Urban",
         "original": "http://www.eoni.org.uk/getmedia/8115bd72-5c6e-4109-865a-ab6d54dcbe37/Local-Council-Election-2014-Result-Sheet-Glengormley-Urban",
@@ -368159,8 +369010,21 @@
         }
       ],
       "alsoBatches": [
-        "w61-councils-1973-2026-12-22"
-      ]
+        "w61-councils-1973-2026-12-22",
+        "ni-council-figure-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "candidates": 1,
+        "votes": 1,
+        "counts": 1,
+        "elected": 1,
+        "electorate": 1,
+        "totalPoll": 1,
+        "validPoll": 1,
+        "spoiled": 1,
+        "quota": 1,
+        "seats": 1
+      }
     },
     {
       "batch": "withheld-ni39-2026-12-04",
