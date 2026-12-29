@@ -74,8 +74,10 @@ export default definePlugin({
   // The historic censuses 1926-2011 on 2021 Data Zones (docs/census-historic-ni-data-zones.md):
   // research scripts whose outputs stay outside the repository; run by hand with --out.
   // verify_ni_stats.py and ni-stats-breaks.mjs go with the ni-stats step and are run by hand too. So are
-  // the Republic's SAPS maps (build_roi_*) and the county and DED series (history_*): held files in, CSVs out.
-  research: ['build_roi_saps.py', 'build_roi_lea_cso_2022.py', 'history_counties.py', 'irish_county.py', 'one_room_dwellings.py', 'history_ded_join.py', 'history_deds_1911.py', 'history_deds_1926.py', 'history_entries.py', 'history_deds_printed.py', 'history_town_populations.py', 'history_returns.py', 'history_returns_1926.py', 'history_places_1926.py', 'returns_townlands.py', 'returns_answers.py', 'history_townlands.py', 'history_townlands_test.py', 'history_townland_gaps_test.py', 'history_townland_volumes.py', 'history_townland_volumes_test.py', 'history_parish_religion.py', 'history_townland_entries.py',
+  // the Republic's SAPS maps (build_roi_*), the "Most common" and average maps made from both countries' tables
+  // (build_category_maps.py first, then the island's and the averages) and the county and DED series (history_*):
+  // held files in, CSVs out.
+  research: ['build_roi_saps.py', 'build_roi_lea_cso_2022.py', 'build_category_maps.py', 'build_island_category_maps.py', 'build_average_maps.py', 'verify_category_maps.py', 'category_maps_test.py', 'history_counties.py', 'irish_county.py', 'one_room_dwellings.py', 'history_ded_join.py', 'history_deds_1911.py', 'history_deds_1926.py', 'history_entries.py', 'history_deds_printed.py', 'history_town_populations.py', 'history_returns.py', 'history_returns_1926.py', 'history_places_1926.py', 'returns_townlands.py', 'returns_answers.py', 'history_townlands.py', 'history_townlands_test.py', 'history_townland_gaps_test.py', 'history_townland_volumes.py', 'history_townland_volumes_test.py', 'history_parish_religion.py', 'history_townland_entries.py',
     'verify_ni_stats.py', 'ni-stats-breaks.mjs', 'island-stats-breaks.mjs', 'probe-nisra-throttle.mjs', 'hist_census_1926.py', 'hist_census_ocr.py', 'hist_census_parse.py',
     'hist_census_religion.py', 'hist_census_crosswalk.py', 'hist_census_1971.py', 'hist_census_1981_towns.py',
     'hist_census_1991_2011.py', 'hist_census_series.py', 'hist_census_stock_series.py', 'hist_census_stock_test.py',
@@ -83,9 +85,9 @@ export default definePlugin({
     // hand: the county drivers of the two reading passes, their reports and the hand-check sheets).
     'townland_census_county.py', 'townland_census_pass2_county.py', 'townland_census_report.py',
     'townland_census_pass2_report.py', 'townland_census_handcheck.py'],
-  helpers: ['explorer-ireland.mjs', 'ni-electors-1971.txt', 'census-seats.txt', 'census-electoral-areas.txt', 'census-borough-wards.txt', 'census-county-divisions.txt', 'ni_stats_sources.py', 'ni_stats_topics.py', 'ni_stats_commissioned.py', 'history_lib.py', 'history_townland_readings.py', 'history_townland_gaps.py', 'hist_census_lib.py', 'hist_census_paths.py',
+  helpers: ['explorer-ireland.mjs', 'ni-electors-1971.txt', 'census-seats.txt', 'census-electoral-areas.txt', 'census-borough-wards.txt', 'census-county-divisions.txt', 'ni_stats_sources.py', 'ni_stats_topics.py', 'ni_stats_commissioned.py', 'category_sets.py', 'category_counts.py', 'history_lib.py', 'history_townland_readings.py', 'history_townland_gaps.py', 'hist_census_lib.py', 'hist_census_paths.py',
     'townland_census_lib.py', 'townland_census_ocr.py', 'townland_census_parse.py', 'townland_census_pages.py',
     'townland_census_volume.py', 'townland_census_glyphs.py', 'townland_census_grid.py', 'townland_census_digits.py',
     'townland_census_pass2.py', 'townland_census_cross.py', 'townland_census_match.py', 'townland_census_series.py'],
-  data: ['explorer/', 'nisra-portal-checks.json', 'roi-saps-published.json', 'roi-saps-report.json', 'roi-saps-topics.json', 'ded-1911-map-join.csv', 'ded-1926-map-join.csv', 'ni-county-population-1841-1971.csv', 'ni-stats-breaks.json', 'ni-stats-checks.json', 'ni-stats-ward1993.json', 'island-stats-breaks.json', 'island-stats-report.json', 'island-stats-topics.json', 'hist-census-pages.json', 'townland-census-layouts.json', 'townland-joint-figures.json', 'townland-census-volumes.json'],
+  data: ['explorer/', 'nisra-portal-checks.json', 'category-maps-checks.json', 'average-maps-checks.json', 'roi-saps-published.json', 'roi-saps-report.json', 'roi-saps-topics.json', 'ded-1911-map-join.csv', 'ded-1926-map-join.csv', 'ni-county-population-1841-1971.csv', 'ni-stats-breaks.json', 'ni-stats-checks.json', 'ni-stats-ward1993.json', 'island-stats-breaks.json', 'island-stats-report.json', 'island-stats-topics.json', 'hist-census-pages.json', 'townland-census-layouts.json', 'townland-joint-figures.json', 'townland-census-volumes.json'],
 });

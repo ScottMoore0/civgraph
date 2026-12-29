@@ -504,6 +504,9 @@ export function compactRegisterInterestIndexRecord(record) {
     sourceKinds: normalizeArray(record.sourceKinds).slice(0, 5),
     sourceCount: record.sourceCount,
     duplicateSourceRowCount: record.duplicateSourceRowCount,
+    // The addresses this record had before (another member's garbled name, an edition's wrong date):
+    // the loader makes the redirects from them (register_entries_aliases).
+    previousSlugs: record.previousSlugs,
     dateStart: record.dateStart,
     dateEnd: record.dateEnd,
     isNone: record.isNone,

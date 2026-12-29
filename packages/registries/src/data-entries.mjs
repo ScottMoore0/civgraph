@@ -16,7 +16,7 @@ import path from 'node:path';
  * @typedef {{
  *   id: string, slug: string, name: string, geography: string, topic: string, topicLabel: string, theme: string,
  *   parts?: { geography: string }[], areaType: string, unit: string, year?: number, period?: string, breaks?: number[], domain: number[],
- *   estimate?: boolean, legendNote?: string, hidden?: boolean, [field: string]: unknown
+ *   estimate?: boolean, legendNote?: string, hidden?: boolean, mode?: string, grouping?: string, denominator?: { column?: string }, [field: string]: unknown
  * }} DataEntry
  */
 /** @typedef {{ part: string, dataEntries: DataEntry[] }} Part */
@@ -71,6 +71,8 @@ export function entryErrors(entry) {
   if (entry.slug !== entry.id) errors.push(`${entry.id}: slug ${entry.slug} is not the id`);
   if ((entry.year === undefined) === (entry.period === undefined)) errors.push(`${entry.id}: give a year or a period, one of them`);
   if (entry.estimate && !entry.legendNote) errors.push(`${entry.id}: an estimate needs a legendNote saying how it was made`);
+  if (entry.mode && !(entry.grouping && entry.denominator?.column)) errors.push(`${entry.id}: a "${entry.mode}" map needs its grouping and the column of its total`);
+  if (entry.grouping && !entry.mode) errors.push(`${entry.id}: a grouping is for a "most-common" map`);
   if (entry.breaks?.some((limit, i, all) => i > 0 && limit <= Number(all[i - 1]))) errors.push(`${entry.id}: breaks must rise`);
   return errors;
 }

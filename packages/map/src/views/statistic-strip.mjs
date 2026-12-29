@@ -34,7 +34,14 @@ import { statisticNoteFactsHtml } from './statistic-notes.mjs';
  * @property {boolean} [noFigure] some areas have no figure, and are outlined, not shaded
  * @property {{ choices: import('./statistic-choices.mjs').StatisticChoices, name: string } | null} [card] its
  *   subject and its place, year and area, once the catalogue has loaded
+ * @property {MostCommonKey} [mostCommon] a "Most common" map: keyed by its categories, not by classes
  * @property {boolean} [behind] the one behind in a comparison: left out where the strip has two lines
+ */
+
+/**
+ * The key of a "Most common" map (packages/map/src/most-common.mjs): the categories in front
+ * somewhere, the shades of their shares, and the areas of ties and near ties.
+ * @typedef {{ categories: { colour: string, label: string, name: string, count: number }[], shades: { colour: string, label: string, from: string }[], ties: number, nearTies: number, nearTie: number }} MostCommonKey
  */
 
 /** @param {unknown} value */
@@ -77,18 +84,47 @@ export function shortLimits(classes) {
   return short.some((cls, i) => !cls.from && classes[i]?.from) ? classes : short;
 }
 
+/** @param {number} n */
+const areas = (n) => `${n} ${n === 1 ? 'area' : 'areas'}`;
+/** @param {CensusLegend} stat */
+const noFigureHtml = ({ noFigure }) => (noFigure ? `<span class="test2-statistic-strip__none"><i style="border-color:${MAP_COLOURS.legendLine}" aria-hidden="true"></i>No figure</span>` : '');
+
+/** Stripes of two colours, as the map draws a tie (equal) or a near tie (the second thin). @param {string} a @param {string} b @param {number} thin the second's part of a stripe */
+const stripes = (a, b, thin) => `repeating-linear-gradient(135deg,${a} 0 ${6 - thin}px,${b} ${6 - thin}px 6px)`;
+/** The two marks of a "Most common" map, in the colours of its first two categories. @param {MostCommonKey} key @returns {{ label: string, count: number, background: string }[]} */
+function marksOf({ categories, ties, nearTies, nearTie }) {
+  const [a, b = { colour: 'transparent' }] = categories.map((c) => ({ colour: esc(c.colour) }));
+  return a ? [{ label: 'Tie', count: ties, background: stripes(a.colour, b.colour, 3) }, { label: `Within ${nearTie} points`, count: nearTies, background: stripes(a.colour, b.colour, 1.5) }].filter((mark) => mark.count) : [];
+}
+
+/** The categories in front somewhere, then the marks and the shades. @param {CensusLegend} stat @param {MostCommonKey} key */
+function categoriesHtml(stat, key) {
+  const item = (/** @type {string} */ background, /** @type {string} */ name, /** @type {string} */ label, /** @type {number} */ count) => `<li title="${esc(label)}: ${areas(count)}"><i style="background:${background}" aria-hidden="true"></i>${esc(name)}<span class="visually-hidden">: ${areas(count)}</span></li>`;
+  return `<div class="test2-statistic-strip__scale" tabindex="0" role="group" aria-label="Colours"><ul class="test2-statistic-strip__categories">`
+    + key.categories.map((c) => item(esc(c.colour), c.name, c.label, c.count)).join('')
+    + marksOf(key).map((mark) => item(mark.background, mark.label, mark.label, mark.count)).join('')
+    + `</ul>${noFigureHtml(stat)}</div>`
+    + (key.shades.length ? `<ul class="test2-statistic-strip__bar test2-statistic-strip__bar--shades" style="--limit:2" aria-label="Share">${key.shades.map(limitHtml).join('')}</ul>` : '');
+}
+
+/** One colour of a bar: its exact range, and its limit at the join. @param {{ colour: string, label: string, from?: string | undefined, count?: number }} cls */
+function limitHtml(cls) {
+  const says = cls.count === undefined ? cls.label : `${cls.label}: ${areas(cls.count)}`;
+  return `<li title="${esc(says)}" style="--c:${esc(cls.colour)}"><span class="visually-hidden">${esc(says)}</span>`
+    + (cls.from === undefined ? `<span class="test2-statistic-strip__value" aria-hidden="true">${esc(cls.label)}</span>` : cls.from ? `<span class="test2-statistic-strip__limit${/^0[.0]*$/.test(cls.from) ? ' test2-statistic-strip__limit--zero' : ''}" aria-hidden="true">${esc(cls.from)}</span>` : '')
+    + '</li>';
+}
+
 /** The classes as one bar, each limit at the join it belongs to. @param {CensusLegend} stat */
-function barHtml({ classes: all, noFigure }) {
+function barHtml(stat) {
+  if (stat.mostCommon) return categoriesHtml(stat, stat.mostCommon);
+  const { classes: all } = stat;
   const classes = shortLimits(all);
   // Wide enough for the longest limit: a bar too wide for its strip scrolls, the text is never shrunk.
   const longest = Math.max(1, ...classes.map((cls) => (cls.from ?? cls.label).length));
-  const areas = (/** @type {number} */ n) => `${n} ${n === 1 ? 'area' : 'areas'}`;
   return `<div class="test2-statistic-strip__scale" tabindex="0" role="group" aria-label="Colours">`
-    + `<ul class="test2-statistic-strip__bar" style="--limit:${longest}">${classes.map((cls) => `<li title="${esc(cls.label)}: ${areas(cls.count)}" style="--c:${esc(cls.colour)}"><span class="visually-hidden">${esc(cls.label)}: ${areas(cls.count)}</span>`
-      + (cls.from === undefined ? `<span class="test2-statistic-strip__value" aria-hidden="true">${esc(cls.label)}</span>` : cls.from ? `<span class="test2-statistic-strip__limit${/^0[.0]*$/.test(cls.from) ? ' test2-statistic-strip__limit--zero' : ''}" aria-hidden="true">${esc(cls.from)}</span>` : '')
-      + '</li>').join('')}</ul>`
-    + (noFigure ? `<span class="test2-statistic-strip__none"><i style="border-color:${MAP_COLOURS.legendLine}" aria-hidden="true"></i>No figure</span>` : '')
-    + '</div>';
+    + `<ul class="test2-statistic-strip__bar" style="--limit:${longest}">${classes.map(limitHtml).join('')}</ul>`
+    + `${noFigureHtml(stat)}</div>`;
 }
 
 /** @param {CensusLegend} stat @param {boolean} folded */
@@ -114,14 +150,24 @@ function statisticHtml(stat, folded) {
  */
 export const statisticStripHtml = (statistics, { folded = false } = {}) => statistics.map((stat) => statisticHtml(stat, folded)).join('');
 
+/** The key's lines: the classes, or a "Most common" map's categories, marks and shades. @param {CensusLegend} stat @returns {{ background: string, label: string, count?: number }[]} */
+function keyRows({ classes, mostCommon }) {
+  if (!mostCommon) return classes.map((cls) => ({ background: esc(cls.colour), label: cls.label, count: cls.count }));
+  return [
+    ...mostCommon.categories.map((c) => ({ background: esc(c.colour), label: c.label, count: c.count })),
+    ...marksOf(mostCommon),
+    ...mostCommon.shades.map((shade) => ({ background: esc(shade.colour), label: shade.label })),
+  ];
+}
+
 /** The key: the exact ranges, what is counted, by which areas, and the notes. @param {CensusLegend} stat */
 export function statisticKeyHtml(stat) {
-  const { classes, noFigure, notes = [], noteFacts = {}, unit, credit, card } = stat;
+  const { noFigure, notes = [], noteFacts = {}, unit, credit, card } = stat;
   const about = [card?.choices.official, card?.choices.note].filter(Boolean).join('. ');
   return `<h2 class="test2-statistic-key__name">${esc(stat.title)}</h2>`
     + (about ? `<p>${esc(about)}</p>` : '')
     + (unit && unit !== '%' ? `<p>${esc(unit)}</p>` : '')
-    + `<ul class="test2-map-legend__list">${classes.map((cls) => `<li><span class="test2-map-legend__swatch" style="background:${esc(cls.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(cls.label)}</span><span class="test2-map-legend__count">${cls.count}</span></li>`).join('')}`
+    + `<ul class="test2-map-legend__list">${keyRows(stat).map((row) => `<li><span class="test2-map-legend__swatch" style="background:${row.background}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(row.label)}</span><span class="test2-map-legend__count">${row.count ?? ''}</span></li>`).join('')}`
     + (noFigure ? `<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line" style="border-color:${MAP_COLOURS.legendLine}" aria-hidden="true"></span><span class="test2-map-legend__name">No figure</span></li>` : '')
     + `</ul>${notes.map((note) => `<p>${esc(note)}</p>`).join('')}${statisticNoteFactsHtml(noteFacts, esc)}${credit ? `<p>${esc(credit)}</p>` : ''}`;
 }

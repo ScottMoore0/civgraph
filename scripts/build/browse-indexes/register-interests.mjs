@@ -72,6 +72,7 @@ export function buildRegisterInterests(data) {
     return compactObject({
       id,
       slug,
+      previousSlugs: entry.previousSlugs,
       type: 'register-interest',
       recordKind: entry.recordKind,
       title,
@@ -163,7 +164,7 @@ function sortRegisterInterestRecords(a, b) {
  * @param {unknown} value
  */
 function sortableRegisterDate(value) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) ? String(value) : '';
+  return /^\d{4}-\d{2}(-\d{2})?$/.test(String(value || '')) ? String(value) : '';
 }
 
 /**

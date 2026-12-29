@@ -25,6 +25,7 @@ const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
  * data/database/ni-register-interests.json, as far as the validators below read it.
  * @typedef {{
  *   summary: InterestSummary, browseShardMaxBytes: number,
+ *   editions?: { url: string, date?: string | null, members: number }[],
  *   canonicalShards?: ShardRef | ShardRef[], browseShards?: ShardRef | ShardRef[]
  * }} InterestIndex
  */
@@ -66,16 +67,25 @@ function main() {
   assert(interestIndex.canonicalLayout === 'sharded', 'NI register canonical interest data must use sharded layout');
   assert(interestIndex.browseLayout === 'sharded', 'NI register grouped Browse data must use sharded layout');
   assert(Number.isInteger(interestIndex.browseShardMaxBytes) && interestIndex.browseShardMaxBytes <= PAGES_MAX_FILE_BYTES, 'NI register grouped Browse shard byte budget must fit Pages limit');
-  assert(interestIndex.summary?.totalSourceRows === 75908, `expected 75,908 source rows, found ${interestIndex.summary?.totalSourceRows}`);
-  assert(interestIndex.summary?.totalCanonicalInterests === 8231, `expected 8,231 canonical Browse interests, found ${interestIndex.summary?.totalCanonicalInterests}`);
+  assert(interestIndex.summary?.totalSourceRows === 80538, `expected 80,538 source rows, found ${interestIndex.summary?.totalSourceRows}`);
+  assert(interestIndex.summary?.totalCanonicalInterests === 7871, `expected 7,871 canonical Browse interests, found ${interestIndex.summary?.totalCanonicalInterests}`);
   assert(Number.isInteger(interestIndex.summary?.totalBrowseRegisterRecords) && interestIndex.summary.totalBrowseRegisterRecords > 0, 'NI register summary must include grouped Browse register record count');
-  assert(interestIndex.summary?.duplicateSourceRowsMerged === 67677, `expected 67,677 duplicate source rows merged, found ${interestIndex.summary?.duplicateSourceRowsMerged}`);
+  assert(interestIndex.summary?.duplicateSourceRowsMerged === 72667, `expected 72,667 duplicate source rows merged, found ${interestIndex.summary?.duplicateSourceRowsMerged}`);
   assert(interestIndex.summary?.assemblyCurrentApiInterests === 424, `expected 424 current MLA API rows, found ${interestIndex.summary?.assemblyCurrentApiInterests}`);
   assert(interestIndex.summary?.mpInterests === 1622, `expected 1,622 deduplicated NI MP rows, found ${interestIndex.summary?.mpInterests}`);
-  assert(interestIndex.summary?.assemblyHistoricalHtmlInterests === 34565, `expected 34,565 historical MLA HTML rows, found ${interestIndex.summary?.assemblyHistoricalHtmlInterests}`);
-  assert(interestIndex.summary?.assemblyHistoricalPdfInterests === 39297, `expected 39,297 historical MLA PDF rows, found ${interestIndex.summary?.assemblyHistoricalPdfInterests}`);
+  assert(interestIndex.summary?.assemblyHistoricalHtmlInterests === 36063, `expected 36,063 historical MLA HTML rows, found ${interestIndex.summary?.assemblyHistoricalHtmlInterests}`);
+  assert(interestIndex.summary?.assemblyHistoricalPdfInterests === 42429, `expected 42,429 historical MLA PDF rows, found ${interestIndex.summary?.assemblyHistoricalPdfInterests}`);
   assert(interestIndex.summary?.totalInterests === interestIndex.summary?.assemblyCurrentApiInterests + interestIndex.summary?.assemblyHistoricalHtmlInterests + interestIndex.summary?.assemblyHistoricalPdfInterests + interestIndex.summary?.mpInterests, 'NI register interest summary totals do not add up');
   assert(interestIndex.summary?.totalInterests === interestIndex.summary?.totalSourceRows, 'NI register source row total must match totalInterests for audit compatibility');
+
+  // Every member's heading was read: 108 seats less vacancies up to January 2017, 90 since. A smaller
+  // number is a heading passed over, whose entries would stand under the member before it.
+  const editions = normalizeArray(interestIndex.editions);
+  assert(editions.length === 66, `expected the members of 66 register editions, found ${editions.length}`);
+  for (const edition of editions) {
+    const [least, most] = String(edition.date) > '2017-03-02' ? [90, 90] : [105, 108];
+    assert(edition.members >= least && edition.members <= most, `${edition.members} members read in the register at ${edition.url}, expected ${least} to ${most}`);
+  }
 
   const shards = normalizeArray(interestIndex.shards);
   assert(shards.length > 0, 'NI register interest index must list shards');
@@ -127,7 +137,7 @@ function main() {
   assert(currentMlaRows === 424, `expected 424 current MLA API shard rows, found ${currentMlaRows}`);
   assert(mpRows === 1622, `expected 1,622 NI MP shard rows, found ${mpRows}`);
   assert(historicalMlaRows === interestIndex.summary.assemblyHistoricalHtmlInterests, 'historical MLA shard row count mismatch');
-  assert(historicalPdfRows === 39297, `expected 39,297 historical MLA PDF shard rows, found ${historicalPdfRows}`);
+  assert(historicalPdfRows === 42429, `expected 42,429 historical MLA PDF shard rows, found ${historicalPdfRows}`);
   assert(pdfSourceRecordIds.size === 38, `expected structured PDF rows for all 38 PDFs, found ${pdfSourceRecordIds.size}`);
   assert(sourceRecordIds.has('ni-register:assembly:collection') === false, 'interest rows should reference concrete Assembly source records, not the collection parent');
   validateCanonicalInterests(interestIndex);
@@ -308,7 +318,7 @@ function loadBrowseRegisterInterestItems(browse) {
 
 /** @param {unknown} value */
 function sortableRegisterDate(value) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) ? String(value) : '';
+  return /^\d{4}-\d{2}(-\d{2})?$/.test(String(value || '')) ? String(value) : ''; // An edition may print its month only.
 }
 
 /**
