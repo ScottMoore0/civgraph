@@ -50,7 +50,7 @@ test('where D’Alton prints another name, the page has the name', () => {
   assert.deepEqual(who(held('mayor', '1733')), ['Edward Meade']);   // Edward Leigh
   assert.deepEqual(who(held('mayor', '1816')), ['Thomas Henry Foster']);   // Thomas Henry Skeffington, the name he took later
   assert.deepEqual(who(held('sheriff', '1735')), ['John Graham', 'Townley Patten']);   // William Fuller, Thomas Browne
-  assert.deepEqual(who(held('sheriff', '1747')), ['Edward Cheshire', 'Henry Gartside']);   // William Busteed, George Hodder
+  assert.deepEqual(who(held('sheriff', '1747')), ['Edward Chesshire', 'Henry Gartside']);   // William Busteed, George Hodder
 });
 
 test('those who refused, were excused or were set aside have no term', () => {
