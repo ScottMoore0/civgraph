@@ -28,10 +28,15 @@
  *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
  *   page-meta:<page>:<field>         a page's title or description (the head of site/pages/<page>.html)
+ *   page-heading:<page>:<id>         a heading of a page that a build makes from its rows (site/pages/<page>.html)
  *   table-text:<table>:<path>        the words at a dotted path of data/tables/<table>.json, "*" for every
  *                                    member, a line each; table-forms gives their forms, numbers as {n}
+ *   body-facts:<path>                the words at a dotted path of every fact about a council
+ *                                    (data/offices/body-facts.json), numbers as {n}
  *   election-body:<id>:<field>       a field of an election body (data/registries/election-bodies.json)
  *   office-name:<id>                 an office's name (data/offices/offices.json)
+ *   institution-name:<id>            a council's or body's name (data/offices/offices.json)
+ *   tenure-title:<file>:<words>      one post's own title among a file's terms (their note), named by its words
  *   tenure-text:<file>:<field>       a field of a file of tenures and their citations (data/offices/tenures)
  *   person-fact:<file>:<batch>       what one import says of people (data/elections/persons/reference-<file>.json)
  *                                    of a batch of source-checked fixes

@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civgraph.net/schemas/body-facts.schema.json",
+  "title": "Facts about councils (data/offices/body-facts.json)",
+  "description": "Dated figures and facts about councils, as a cited source prints them: how many members, burgesses, freemen and electors, revenue, expenditure, debt, and who the source says controlled it. body is an institution of data/offices/offices.json, or the Irish House of Commons office (irish-commons-<borough>) of a borough that had no corporation. A figure the source leaves blank, or that cannot be read, is left out.",
+  "type": "object",
+  "required": ["schemaVersion", "description", "sources", "facts"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "description": { "type": "string" },
+    "sources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["kind", "title", "url"],
+        "properties": {
+          "kind": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "kind", "date", "precision", "source", "page"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+:[a-z]+:(undated|\\d{4}(-\\d{2}){0,2})(:\\d+)?$", "description": "body:kind:date, numbered from the second." },
+          "body": { "$ref": "#/$defs/slug" },
+          "kind": { "enum": ["corporators", "burgesses", "freemen", "electors", "revenue", "expenditure", "debt", "patron"], "description": "corporators: every member of a corporation, of all ranks." },
+          "date": { "type": ["string", "null"], "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$" },
+          "precision": { "enum": ["year", "month", "day", null] },
+          "when": { "enum": ["inquiry", "earlier"], "description": "In place of a date: when the source's authors inquired, or before that." },
+          "period": { "type": "string", "minLength": 2, "description": "What a sum of money covers (average, a year, year ended Easter 1833), or the years a list was made in." },
+          "number": { "type": "integer", "minimum": 0 },
+          "numberPrinted": { "type": "string", "description": "A number the source leaves open (33 or 34)." },
+          "definite": { "type": "integer", "minimum": 0, "description": "Members of the classes whose chartered number is definite." },
+          "indefinite": { "type": "integer", "minimum": 0, "description": "Members of the classes whose chartered number is indefinite." },
+          "total": { "type": "integer", "minimum": 0 },
+          "measure": { "enum": ["about", "at-most", "more-than", "limit"], "description": "What the source calls the figure; limit: the most the charter allows, not how many there were." },
+          "who": { "type": "string", "minLength": 2, "description": "Whom the number counts, in the source's terms." },
+          "money": {
+            "type": "object",
+            "required": ["printed"],
+            "properties": {
+              "printed": { "type": "string", "minLength": 2 },
+              "pounds": { "type": "integer", "minimum": 0 },
+              "shillings": { "type": "integer", "minimum": 0, "maximum": 19 },
+              "pence": { "type": "string", "pattern": "^(1[01]|\\d)?[½¼¾]?$" },
+              "currency": { "enum": ["irish"], "description": "Only where the source says so." }
+            },
+            "additionalProperties": false
+          },
+          "quote": { "type": "string", "minLength": 3, "maxLength": 200, "description": "A short passage of the source, as printed." },
+          "source": { "$ref": "#/$defs/slug" },
+          "page": { "type": "string", "pattern": "^\\d+$" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": { "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } }
+}

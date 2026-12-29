@@ -61,6 +61,7 @@ const PAGES = [
   'site/pages/ulster-year-book-1973.html',
   'site/pages/town-councils.html',
   'site/pages/boundary-commission-1925.html',
+  'site/pages/boroughs-1835.html',
   'site/pages/privacy.html',
   'site/pages/downloads.html',
   'site/pages/accessibility.html',

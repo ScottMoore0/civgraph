@@ -276,6 +276,12 @@ export default definePlugin({
       title: 'Load the ministers, lieutenants, high sheriffs, senators, judges and council commissioners of Northern Ireland from the Belfast Gazette 1922-2026 (data/offices/tenures/belfast-gazette.json, 35 new offices, the dates of 142 terms held, the notices of seven senators in honours.json, persons from 950001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette', '--rows', 'data/facts/belfast-gazette-offices.json', '--write'],
     },
+    // The Commissioners on Municipal Corporations in Ireland, 1835 (w69-municipal-1835). After council-directories and old-mayors: it dates or
+    // cites four of their terms and uses their people. Its rows are in the repository.
+    'municipal-1835': {
+      title: 'Load the heads, officers, aldermen and burgesses of Irish boroughs from the Municipal Corporations report of 1835 (data/offices/tenures/municipal-corporations-1835.json, 34 new offices, persons from 955001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'municipal-1835', '--rows', 'data/facts/municipal-1835-offices.json', '--write'],
+    },
     // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
     // living needs an office or an election (birth_date_rule.py).
     'dib-dates': {

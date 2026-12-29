@@ -110,6 +110,7 @@ const PAGES = new Map([
   // One work's facts as tables (owner, 23 Dec 2026), written by build-table-pages.mjs.
   ['site/pages/town-councils.html', SITE_PAGE],
   ['site/pages/boundary-commission-1925.html', SITE_PAGE],
+  ['site/pages/boroughs-1835.html', SITE_PAGE],
   // Information pages drafted 11 Nov 2026 (launch stream `pages`): Privacy
   // and Downloads. Each is unlinked and noindex until its `live` flag (info-pages.js) is set;
   // Licence and How to cite, live from 24 Nov 2026, are sections of About now.

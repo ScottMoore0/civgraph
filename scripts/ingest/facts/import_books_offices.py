@@ -37,7 +37,7 @@ and listed there. A book shows a person in post on a date Civgraph reads from it
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 950001, 955001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
@@ -159,6 +159,18 @@ SETS = {
             'not found. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette from data/facts/belfast-gazette-offices.json '
             '(w68-gazette).'),
     },
+    'municipal-1835': {
+        'out': os.path.join(TENURES_DIR, 'municipal-corporations-1835.json'),
+        'register': os.path.join(FACTS_DIR, 'municipal-1835-register.json'),
+        'ids': (955001, 955999),
+        'tag': '@w69-municipal-1835',
+        'description': (
+            'Heads, recorders, clerks, treasurers, bailiffs, aldermen and burgesses of Irish boroughs, from the reports of the Commissioners on '
+            'Municipal Corporations in Ireland (1835 and 1836), for the boroughs whose report is held. A start is a date the page prints; startBy is the last '
+            'day of the inquiry in the town, or the date of the list or account that names the person. People named only by a title of rank or by '
+            'a surname are left out. Written by scripts/ingest/facts/import_books_offices.py --set municipal-1835 from '
+            'data/facts/municipal-1835-offices.json (w69-municipal-1835).'),
+    },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
 SETTLED_PERSONS = {
@@ -256,7 +268,7 @@ def cite_honours(rows, notice, tag, write):
         dump(HONOURS_FILE, doc)
 
 
-def date_held_terms(rows, tag, write):
+def date_held_terms(rows, words, tag, write):
     """Give terms other steps wrote the start a notice prints, and the notice. The term stays in its file and keeps its id; a term that is
     neither as the row found it nor as the row leaves it has changed since the rows were made, and stops the step."""
     files = {}
@@ -280,7 +292,8 @@ def date_held_terms(rows, tag, write):
             if t.get('end') not in (None, r['end']):
                 fail(f"{r['id']}: the term has another end ({t['end']})")
             t = {**t, 'end': r['end'], 'endPrecision': r['endPrecision'], 'ended': r['ended']}
-        mine = [dict(c, fact=c['fact'] + tag) for c in r['citations']]
+        said = {'readerNote': words[r['readerNote']]} if r.get('readerNote') else {}
+        mine = [dict(c, fact=c['fact'] + tag, **said) for c in r['citations']]
         t = {**t, 'citations': [c for c in t['citations'] if not str(c.get('fact', '')).endswith(tag)] + mine}
         doc['tenures'][found[0]] = t
     if write:
@@ -373,7 +386,7 @@ def main():
         persons.append({'personId': ids[p['key']], 'key': p['name'].lower(), 'displayName': p['name'], 'aliases': [p['name']] + p['aliases'],
                         'officialPersonIds': [], 'basis': p['basis'], 'citations': [dict(p['citation'], fact=p['citation']['fact'] + tag)]})
     persons.sort(key=lambda p: int(p['personId']))
-    date_held_terms(rows.get('dated', []), tag, a.write)
+    date_held_terms(rows.get('dated', []), words, tag, a.write)
     cite_honours(rows.get('honours'), notice, tag, a.write)
     print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered"
           + (f", {len(rows['dated'])} terms of other steps dated or cited" if rows.get('dated') else ''))
