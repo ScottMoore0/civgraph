@@ -67,6 +67,23 @@ test('a person held already has the surname and a forename the notice prints', (
   }
 });
 
+// Decision rule M: a person who may be living is joined only when a source other than the Gazette names him in the post, or
+// the notice itself says who he is. The rest are known to have died, or were of age so early that they must have.
+test('each person joined is known dead, or is named in the post by a source that says who he is', () => {
+  assert.deepEqual(Object.keys(rows.joinedOn).sort(), Object.keys(rows.joinedAs).sort());
+  for (const [id, j] of Object.entries(rows.joinedOn)) {
+    assert.ok(j.source, id);
+    if (j.rule === 'died') assert.match(j.died, /^(19|20)\d\d/, id);
+    else if (j.rule === 'born') assert.ok(Number(j.born.slice(0, 4)) <= 1915, id);
+    else if (j.rule === 'of-age-by') assert.ok(j.year <= 1936, id);
+    else {
+      assert.ok(['M', 'notice'].includes(j.rule), id);
+      if (j.rule === 'M') assert.doesNotMatch(j.source, /Gazette/, id);
+    }
+  }
+  assert.deepEqual(Object.entries(rows.joinedOn).filter(([, j]) => ['M', 'notice'].includes(j.rule)).map(([id]) => id).sort(), ['139602', '142381', '48872', '910228', '950500']);
+});
+
 test('no address, honours letters or rank is taken with a name', () => {
   assert.doesNotMatch(JSON.stringify(rows).replaceAll('Road Transport Board', ''), /\b(Road|Street|Avenue|Terrace|Drive|Lane|BT\d{1,2})\b/);
   // "Mrs" stays only where the notice prints nothing but the husband's name
@@ -96,7 +113,7 @@ test('the public boards, 1931 to 2001', () => {
   const boards = tenures.filter((t) => /^(chair|member)-|-vice-chair$|^police-authority-ni-chair$/.test(t.officeId));
   assert.equal(boards.length, 524);
   assert.equal(new Set(boards.map((t) => t.officeId)).size, 32);
-  assert.equal(boards.filter((t) => !mine(t.personId)).length, 77);
+  assert.equal(boards.filter((t) => !mine(t.personId)).length, 56);
   // a term runs on while each appointment follows the last: the Housing Trust's first chair, appointed in 1945, 1950 and 1955
   const [obrien] = of('chair-ni-housing-trust').filter((t) => t.start === '1945-02-14');
   assert.deepEqual([obrien.stillInPostOn, obrien.citations.length], ['1955-02-25', 3]);
