@@ -72,6 +72,9 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = ROOT / 'data' / 'database' / 'maps.json'
 LAYERS = ROOT / 'render' / 'metadata' / 'maps-test.json'
 OUT_DIR = ROOT / 'data' / 'timeline-changes'
+# Units our project put into an edition's file after its author drew it, by map. Where the
+# other edition of a pair has not got the unit, that is a gap in its file, not a change.
+ADDED_UNITS = json.loads((ROOT / 'config' / 'timeline-added-units.json').read_text(encoding='utf-8'))['maps']
 # Where the source FlatGeobufs are read from. They are not tracked, so a worktree has none; a run
 # there passes --sources-from <main checkout> (read only) and writes its output here.
 SOURCE_ROOT = Path(os.environ.get('CIVGRAPH_TIMELINE_SOURCES') or ROOT).resolve()
@@ -645,6 +648,9 @@ def fingerprint(pair):
         if p.exists():
             st = p.stat()
             h.update(f'{st.st_size}|{int(st.st_mtime)}'.encode())
+    for side in ('fromMapId', 'toMapId'):
+        if pair[side] in ADDED_UNITS:
+            h.update(f'|added {pair[side]}: {",".join(sorted(ADDED_UNITS[pair[side]]))}'.encode())
     return h.hexdigest()[:16]
 
 
@@ -732,6 +738,8 @@ def compare(pair):
 
     area_a = a.geometry.area.values
     area_b = b.geometry.area.values
+    cover_a = pieces[['ia', 'ib', 'area']].rename(columns={'ia': 'i', 'ib': 'other'})
+    cover_b = pieces[['ib', 'ia', 'area']].rename(columns={'ib': 'i', 'ia': 'other'})
     # Units mostly outside the other edition's coverage (partition, a province drawn in one
     # edition only) are not compared at all.
     cov_a = np.bincount(pieces['ia'], weights=pieces['area'], minlength=len(a)) / np.maximum(area_a, 1)
@@ -833,15 +841,16 @@ def compare(pair):
     # A unit drawn in one edition only, inside what both cover (Larne Municipal Borough is in
     # the 1956 NI admin areas and missing from the 1950 layer the 1955 edition reuses).
     compared_m2 = float(area_b[in_b].sum())
-    orphans_b = orphan_units(b, in_b, compared_m2)
-    orphans_a = orphan_units(a, in_a, compared_m2)
+    added_a, added_b = added_units(names_a, pair['fromMapId']), added_units(names_b, pair['toMapId'])
+    orphans_a = drawn_once(a, in_a, without_added(cover_a, added_a, added_b, area_a), added_a, compared_m2)
+    orphans_b = drawn_once(b, in_b, without_added(cover_b, added_b, added_a, area_b), added_b, compared_m2)
     for i in orphans_b:
         changes.append({'type': 'appeared', 'from': None, 'to': names_b[i], 'geom': b.geometry.values[i]})
     for i in orphans_a:
         changes.append({'type': 'disappeared', 'from': names_a[i], 'to': None, 'geom': a.geometry.values[i]})
     # The rest drawn in one edition only are said to be, not passed over in silence.
-    uncompared = ([names_b[i] for i in np.where(~in_b)[0] if i not in orphans_b]
-                  + [names_a[i] for i in np.where(~in_a)[0] if i not in orphans_a])
+    uncompared = ([names_b[i] for i in np.where(~in_b & ~added_b)[0] if i not in orphans_b]
+                  + [names_a[i] for i in np.where(~in_a & ~added_a)[0] if i not in orphans_a])
     orphan_area = sum(c['geom'].area for c in changes if c['type'] in ('appeared', 'disappeared'))
     mean_shift_m = max(0.0, disagreeing - piece_area - orphan_area) / line_len
     lines = changed_lines(a, b, [c['geom'] for c in changes], in_a, in_b)
@@ -971,7 +980,7 @@ def write_review(pair_id, review):
     (Path(REVIEW_DIR) / f'{pair_id}.json').write_text(json.dumps(review, ensure_ascii=False), encoding='utf-8')
 
 
-def orphan_units(gdf, mask, compared_m2, max_units=10, max_share=0.02, min_shared_edge=0.25):
+def orphan_units(gdf, mask, compared_m2, max_units=10, max_share=0.02, min_shared_edge=0.25, skip=None):
     """Units of one edition left out of the comparison (no counterpart in the other) that
     sit inside the compared area: a handful, small, and sharing a good part of their edge with
     compared neighbours. A whole province or the six counties after partition is a change of
@@ -979,7 +988,7 @@ def orphan_units(gdf, mask, compared_m2, max_units=10, max_share=0.02, min_share
     import numpy as np
     import shapely
     geoms = gdf.geometry.values
-    idx = np.where(~mask)[0]
+    idx = np.where(~mask if skip is None else ~mask & ~skip)[0]
     if not len(idx) or len(idx) > max_units or shapely.area(geoms[idx]).sum() > max_share * compared_m2:
         return []
     tree = shapely.STRtree(geoms)
@@ -995,6 +1004,31 @@ def orphan_units(gdf, mask, compared_m2, max_units=10, max_share=0.02, min_share
         if shared >= min_shared_edge * g.boundary.length:
             out.append(int(i))
     return out
+
+
+def added_units(names, map_id):
+    """Which rows of an edition we added. They follow the author's own, so of two units of one
+    name (Ballykeel in Down and in Antrim) it is the last."""
+    import numpy as np
+    last = {n: i for i, n in enumerate(names)}
+    added = np.zeros(len(names), dtype=bool)
+    added[[last[n] for n in ADDED_UNITS.get(map_id, ()) if n in last]] = True
+    return added
+
+
+def without_added(cover, added, added_other, area):
+    """Which units of an edition would be compared if no unit had been added to either file."""
+    import numpy as np
+    drawn = cover[~added_other[cover['other'].values]]
+    share = np.bincount(drawn['i'], weights=drawn['area'], minlength=len(area)) / np.maximum(area, 1)
+    return (share >= 0.5) & ~added
+
+
+def drawn_once(gdf, compared, compared_before, added, compared_m2):
+    """The units said to be 'first drawn' or 'no longer drawn': those that would be with no unit
+    added to either file (ADDED_UNITS), less the ones an added unit now lets us compare. An added
+    unit is never one, nor does it make one of its neighbour."""
+    return [i for i in orphan_units(gdf, compared_before, compared_m2, skip=added) if not compared[i]]
 
 
 def self_overlaps(gdf, mask):
