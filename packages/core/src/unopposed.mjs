@@ -29,6 +29,9 @@ export function candidateReturnWithoutPoll(candidate) {
   return null;
 }
 
+/** The result of a seat returned without a poll, on every contest page (the records', Browse's and the Elections app's). */
+export const NO_POLL_OUTCOME = Object.freeze({ unopposed: 'Returned unopposed', 'auto-returned': 'Returned automatically' });
+
 /**
  * The candidates of a polled contest whose first preferences (votes, under first past the post) no
  * source gives: unknown, never 0. None in a contest with no vote recorded and no more candidates

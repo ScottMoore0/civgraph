@@ -2,7 +2,7 @@
 // moved verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { personRecordKey, slugify } from '../pkg/core/src/format.js';
-import { candidateReturnWithoutPoll, missingFirstPrefs, partyHadNoPoll, partyVotesNotRecorded } from '../pkg/core/src/unopposed.mjs';
+import { candidateReturnWithoutPoll, missingFirstPrefs, NO_POLL_OUTCOME, partyHadNoPoll, partyVotesNotRecorded } from '../pkg/core/src/unopposed.mjs';
 import { lastCountNumber } from '../pkg/core/src/stv-stages.mjs';
 import { BALLOT_TEXT, ballotsOf, ballotTable } from '../pkg/core/src/repeated-ballots.mjs';
 import {
@@ -276,7 +276,8 @@ export async function renderContestResultPanel(item) {
     ? `<span class="browse-as-votes">${formatNumber(Math.round((n / paperValue) * 100) / 100)}</span><span class="browse-as-values">${formatNumber(n)}</span>`
     : formatNumber(n));
   const outcome = (/** @type {BrowseItem} */ candidate) => {
-    if (candidate['elected'] && candidateReturnWithoutPoll(candidate) === 'unopposed') return 'Elected unopposed';
+    const noPoll = candidate['elected'] ? candidateReturnWithoutPoll(candidate) : null;
+    if (noPoll) return NO_POLL_OUTCOME[noPoll];
     const withStage = staged[sorted.indexOf(candidate)];
     if (withStage) return withStage;
     return candidate['elected'] ? 'Elected' : 'Not elected';

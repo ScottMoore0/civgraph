@@ -8,7 +8,7 @@
  */
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
-import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
+import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, NO_POLL_OUTCOME, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
 import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
@@ -340,6 +340,11 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Poll', value: union ? 'None: members at the Union' : uncontested ? 'None: returned unopposed' : '' },
       ],
     });
+    // A seat filled without a poll has no stage: the page says how it was filled.
+    const resultText = (/** @type {typeof candidates[number]} */ c, /** @type {number} */ i) => {
+      const noPoll = elected(c.elected) ? candidateReturnWithoutPoll(c) : null;
+      return (noPoll && NO_POLL_OUTCOME[noPoll]) || staged[i] || c.status || (elected(c.elected) ? 'Elected' : '');
+    };
     const candidateTable = dataTable({
       label: 'Candidates',
       cards: true,
@@ -355,7 +360,7 @@ export function electionBody(page, { canonical, links } = {}) {
           c.partyAsPrinted && c.partyAsPrinted !== c.party ? c.partyAsPrinted : '',
           votesCell(c, paperValue),
           ...(poll ? [c.firstPrefs === null ? '' : percentText((Number(c.firstPrefs) / poll) * 100)] : []),
-          elected(c.elected) ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${staged[i] || c.status || 'Elected'}` : staged[i] || c.status || '',
+          elected(c.elected) ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${resultText(c, i)}` : resultText(c, i),
         ],
       })),
     });

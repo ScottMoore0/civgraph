@@ -113,7 +113,8 @@ export function resultCells(row, personName, shares) {
     resultPartyAsPrinted(row),
     noPoll ? (noPoll === 'unopposed' ? 'Unopposed' : 'Returned automatically') : numberText(row.firstPrefs),
     noPoll || share === null || share === undefined ? '' : percentText(share),
-    resultStage(row),
+    // A seat filled without a poll has no stage.
+    noPoll ? '' : resultStage(row),
     candidacyOutcome(row.elected === null || row.elected === undefined ? { status: row.status || '' } : { status: row.status || '', elected }),
   ];
 }

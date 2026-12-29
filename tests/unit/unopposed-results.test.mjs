@@ -128,7 +128,7 @@ test('Browse contest panel: Falls 1946 reads Unopposed, with no 0, no share and 
   const html = await browse('renderContestResultPanel')({ parentElectionKey: 'belfast-county-borough-council__1946-09-18', constituency: 'Falls', parentTitle: '1946 Belfast County Borough Council election' });
   const cells = cellsOf(html);
   assert.equal(cells.filter((c) => c === 'Unopposed').length, 3, html);
-  assert.equal(cells.filter((c) => c === 'Elected unopposed').length, 3);
+  assert.equal(cells.filter((c) => c === 'Returned unopposed').length, 3, 'the result, in the Elections app\'s words');
   assert.ok(!cells.includes('0'), 'no candidate shows 0 votes');
   assert.ok(!/0\.0%/.test(html), 'no 0.0% share');
   assert.match(html, /<dt>Poll<\/dt><dd>No poll: returned unopposed<\/dd>/);
