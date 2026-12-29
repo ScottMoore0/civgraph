@@ -96,8 +96,9 @@ const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-c
 // each figure the volume gives differently (bibliographyLayer).
 const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
 // The notices that print the names and descriptions on the ballot paper, shown beside a candidate's
-// usual name and party (applyBallotNames and applyBallotDescriptions in the election manifest).
-const BALLOT_FILES = [path.join('data', 'elections', 'ballot-names.json'), path.join('data', 'elections', 'ballot-descriptions.json')];
+// usual name and party, and the declarations that print the order members were elected in
+// (applyBallotNames, applyBallotDescriptions and applyOrderOfElection in the election manifest).
+const BALLOT_FILES = ['ballot-names.json', 'ballot-descriptions.json', 'order-of-election.json'].map((f) => path.join('data', 'elections', f));
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
 // Count sidecars the election manifest lays over a body's contests, read from an official results
 // book: each names the book and page its counts and poll figures are taken from. A sidecar from
@@ -881,7 +882,7 @@ function correctionsLayer() {
 }
 
 /**
- * ballot-paper: contest path -> the notices its ballot names and descriptions are read from. They print no
+ * ballot-paper: contest path -> the notices its ballot names, descriptions and order of election are read from. They print no
  * figures, so none is marked checked. Only a source with a `kind` is listed: the older descriptions name
  * the Electoral Office's result sheets, which most of their contests cite already under another address.
  * @returns {Map<string, Source[]>}
