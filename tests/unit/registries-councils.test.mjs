@@ -224,6 +224,18 @@ test('councils: the researched councils are named, related and cited', () => {
   for (const c of Object.values(registry.citations)) assert.match(c.url, /^https:\/\//);
 });
 
+test('election findings: the orders of the Belfast Gazette on how and when councils were elected', () => {
+  const byId = new Map(registry.councils.map((c) => [c.id, c]));
+  const el = (id) => (byId.get(id).findings || []).filter((f) => f.about === 'elections');
+  const all = registry.councils.flatMap((c) => el(c.id));
+  assert.equal(all.length, 49);
+  for (const f of all) assert.ok(f.sources.every((s) => /^cite:belfast-gazette-\d{4}-\d\d-\d\d-p\d+$/.test(s)), f.text);
+  // ten urban districts went back to yearly elections in 1923; Newcastle asked for its order to be revoked
+  assert.equal(all.filter((f) => /^By an order of \d+ November 1922 one third/.test(f.text)).length, 10);
+  assert.match(el('newcastle-urban-district-council')[0].text, /revoked on 18 April 1923/);
+  assert.match(el('fermanagh-county-council')[0].text, /a new council of 20 was elected on 28 May 1924/);
+});
+
 test('councils: the census boundary-change register (w40, census reports 1926-71)', () => {
   const changes = boundaryChanges(registry);
   assert.equal(changes.length, 61);
