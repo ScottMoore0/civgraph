@@ -36,6 +36,11 @@ export const RENAMED_ELECTION_DATES = [
   // period; it closed on 19 September 2018 (the Petition Officer's notice of its outcome, 20
   // September 2018; owner, 23 Dec 2026).
   ['house-of-commons-of-the-united-kingdom', '2018-08-29', '2018-09-19'],
+  // Coleraine's and Limavady's elections of 1946 were filed under 18 September, the ordinary day; the
+  // register of electors was late and the poll put back to 16 October (S.R.&O. 1946 No. 123; Belfast
+  // Gazette, 16 August 1946, pp. 203-204; Belfast News-Letter, 18 October 1946, p. 6; 29 Dec 2026).
+  ['coleraine-borough-council', '1946-09-18', '1946-10-16'],
+  ['limavady-urban-district-council', '1946-09-18', '1946-10-16'],
 ];
 
 // Elections filed under another body, which changed their keys: old links keep working.

@@ -26,7 +26,8 @@ export async function writeEntityAliases(sortedEntities) {
     id: entity.id,
     browseSlug: entity.browseSlug,
     // a string: the election key getContestEntity and buildPersonEntities put there
-    electionKey: /** @type {string | undefined} */ (entity.attributes?.['electionKey'])
+    electionKey: /** @type {string | undefined} */ (entity.attributes?.['electionKey']),
+    candidature: entity.id.startsWith('cg:candidature:') ? /** @type {import('../../../lib/graph-id-ledger.mjs').GraphCandidature} the parts buildPersonEntities gives it */ (/** @type {unknown} */ ({ ...entity.attributes, description: entity.description })) : undefined
   })), { keepOf: personKeepOf(), nameKeepOf: readPersonNameRedirects(), moves: readGraphIdMoves() });
   await writeJson(path.join(OUTPUT_DIR, 'indexes', 'entity-aliases.json'), {
     schemaVersion: 1,

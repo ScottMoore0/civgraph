@@ -16,6 +16,8 @@ import { onRequestGet as electionsApi, retiredSlugRedirect } from '@civgraph/api
 import { renamedElectionUrl } from '@civgraph/api/handlers/render-metadata.js';
 import { movedPath } from '@civgraph/api/handlers/data-browse.js';
 import { OLD_FILE_KEYS } from '../../scripts/build/elections-app/open-data.mjs';
+import { graphEntityAliases } from '../../scripts/lib/graph-id-ledger.mjs';
+import { makeEntityId } from '../../scripts/lib/graph-entity-id.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SOURCE = path.join(ROOT, 'data', 'elections-source', 'data', 'elections');
@@ -150,4 +152,73 @@ test('the 2018 North Antrim recall petition is filed under 19 September, and eve
   const slugs = Object.entries({ ...ledger.contest, ...ledger.election }).map(([id, s]) => String(s === '=' ? id : s)).filter((s) => s.startsWith(oldSlug));
   assert.ok(slugs.length >= 3, `${slugs.length} published slugs`);
   for (const old of slugs) assert.ok(['', '-north-antrim', '-overall-results'].includes(resolveElectionSlugAlias(old).slice(slug.length)) && resolveElectionSlugAlias(old).startsWith(slug), old);
+});
+
+test('Coleraine and Limavady polled on 16 October 1946, and every old address of those elections, their contests, candidatures and members answers', async () => {
+  const ledger = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections', 'published-graph-ids.json'), 'utf8')).ids;
+  const index = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections-source', 'data', 'elections_index.json'), 'utf8')).bodies;
+  const rounds = JSON.parse(readFileSync(path.join(ROOT, 'packages', 'registries', 'src', 'browser', 'election-groups.json'), 'utf8'));
+  for (const [body, contests] of /** @type {[string, string[]][]} */ ([['coleraine-borough-council', ['aldermen', 'coleraine']], ['limavady-urban-district-council', ['limavady']]])) {
+    const [oldKey, key, oldSlug, slug] = [`${body}__1946-09-18`, `${body}__1946-10-16`, `${body}-1946-09-18`, `${body}-1946-10-16`];
+    assert.deepEqual(readdirSync(path.join(SOURCE, body)).filter((d) => d.startsWith('1946')), ['1946-10-16']);
+    assert.deepEqual(readdirSync(path.join(SOURCE, body, '1946-10-16')).map((f) => f.replace('.json', '')).sort(), contests);
+    const dates = index.find((/** @type {any} */ b) => b.slug === body).dates.map((/** @type {any} */ d) => d.date);
+    assert.ok(dates.includes('1946-10-16') && !dates.includes('1946-09-18'), body);
+    assert.ok(!JSON.stringify(rounds).includes(oldKey));
+    // The API, the election documents, the detail files and the open data files.
+    for (const query of ['', ...contests.map((c) => `&contest=${c}`), '&constituency=0', '&format=bundle&lite=1', '&view=detail']) {
+      const res = await electionsApi(/** @type {any} */ ({ request: new Request(`https://civgraph.net/_api/elections?key=${oldKey}${query}`), env: {} }));
+      assert.deepEqual([res.status, res.headers.get('Location')], [301, `https://civgraph.net/_api/elections?key=${key}${query}`]);
+    }
+    assert.equal(retiredSlugRedirect(new URL(`https://civgraph.net/_api/elections?key=${key}`)), null);
+    for (const dir of ['elections-test2', 'election-provenance', 'elections-test2-summaries']) assert.equal(renamedElectionUrl([dir, `${oldKey}.json`]), `/render/metadata/${dir}/${key}.json`);
+    for (const dir of ['elections', 'election-contests']) assert.equal(movedPath(['details', dir, `${oldSlug}.json`]), `/data/browse/details/${dir}/${slug}.json`);
+    assert.deepEqual(OLD_FILE_KEYS[key], [oldKey]);
+    // The Elections app's pages, and Browse's election, contest, overall-results and source pages.
+    assert.equal(parseElectionsRoute(`/elections/${oldSlug}/`).election, slug);
+    for (const c of contests) {
+      const page = parseElectionsRoute(`/elections/${oldSlug}/${c}/`);
+      assert.deepEqual([page.view, page.election, page.contest], ['contest', slug, c]);
+    }
+    for (const rest of ['', '-overall-results', ...contests.map((c) => `-${c}`)]) assert.equal(resolveElectionSlugAlias(oldSlug + rest), slug + rest);
+    assert.equal(resolveElectionSourceSlugAlias(`election-source-${oldSlug}`), `election-source-${slug}`);
+
+    // The graph: every id the ledger holds for the old date, and the candidatures under it, lead to
+    // the entity of the new date. Built here as the graph builds them, with one person a contest.
+    const pages = ['', 'overall-results', ...contests].map((c) => (c ? `${slug}-${c}` : slug));
+    const person = 'cg:person:hugh-clements-139363';
+    const entities = [
+      { id: person, browseSlug: 'hugh-clements-139363' },
+      ...pages.map((p) => ({ id: makeEntityId('election', p), browseSlug: p })),
+      ...pages.slice(1).map((p) => ({ id: makeEntityId('contest', `${key}::${p}`), browseSlug: p, electionKey: key })),
+      ...contests.flatMap((c) => [['cg:party:ni-labour', '', 'Elected'], ['', 'Ex-Servicemen', 'Not Elected'], ['', '', 'Elected']].map(([partyId, party, status]) => {
+        const contestId = makeEntityId('contest', `${key}::${slug}-${c}`);
+        return { id: makeEntityId('candidature', `${person}|${contestId}|${partyId || party}|${status}`), candidature: { personId: person, contestId, partyId, status, description: ['1946 election', party, status].filter(Boolean).join(' / ') } };
+      })),
+    ];
+    const aliases = graphEntityAliases({ schemaVersion: 1, ids: {
+      person: {},
+      contest: Object.fromEntries(Object.entries(ledger.contest).filter(([id]) => id.startsWith(oldSlug))),
+      election: Object.fromEntries(Object.entries(ledger.election).filter(([id]) => id.startsWith(oldSlug))),
+    } }, entities, { keepOf: new Map() });
+    assert.deepEqual(aliases.unresolved, []);
+    const published = Object.entries({ ...ledger.contest, ...ledger.election }).filter(([id]) => id.startsWith(oldSlug));
+    assert.equal(published.length, contests.length * 2 + 3, 'the round, its overall results twice and each contest twice');
+    for (const type of ['contest', 'election']) {
+      for (const [id, s] of Object.entries(ledger[type]).filter(([i]) => i.startsWith(oldSlug))) {
+        const target = entities.find((e) => e.id === aliases.ids[`cg:${type}:${id}`]);
+        assert.equal(target?.browseSlug, resolveElectionSlugAlias(String(s === '=' ? id : s)), id);
+      }
+    }
+    for (const e of entities) {
+      if (!('candidature' in e) || !e.candidature) continue;
+      const { contestId, partyId, status, description } = e.candidature;
+      const oldContest = Object.keys(aliases.ids).find((id) => id.startsWith('cg:contest:') && aliases.ids[id] === contestId);
+      const party = partyId || (description.split(' / ').length > 2 ? description.split(' / ')[1] : '');
+      assert.equal(aliases.ids[makeEntityId('candidature', `${person}|${oldContest}|${party}|${status}`)], e.id);
+    }
+  }
+  // An id as the site published it: A. D. Sutherland's candidature for the Coleraine aldermen.
+  const at = (/** @type {string} */ date) => makeEntityId('candidature', `cg:person:a-d-sutherland-138929|cg:contest:coleraine-borough-council-${date}-coleraine-borough-council-${date}-aldermen||Elected`);
+  assert.equal(at('1946-09-18'), 'cg:candidature:cg-person-a-d-sutherland-138929-cg-contest-coleraine-borough-council-194-3fb79bc38eff');
 });

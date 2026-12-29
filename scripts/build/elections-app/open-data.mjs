@@ -73,7 +73,11 @@ const many = (/** @type {string} */ name) => args.flatMap((a, i) => (a === name 
  * release began (29 Nov 2026).
  * @type {Readonly<Record<string, readonly string[]>>}
  */
-export const OLD_FILE_KEYS = Object.freeze({ 'ireland-local__1999-06-11': ['ireland-local__1999-06-10'] });
+export const OLD_FILE_KEYS = Object.freeze({
+  'ireland-local__1999-06-11': ['ireland-local__1999-06-10'],
+  'coleraine-borough-council__1946-10-16': ['coleraine-borough-council__1946-09-18'],
+  'limavady-urban-district-council__1946-10-16': ['limavady-urban-district-council__1946-09-18'],
+});
 
 export const TERMS_FILE = 'data/elections/open-data-terms.json';
 export const DEFAULT_OUT = 'tmp/open-data/elections';

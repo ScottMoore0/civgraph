@@ -75,6 +75,10 @@ export const ELECTION_SLUG_ALIASES = [
   // The North Antrim recall petition of 2018, filed under 29 August until 23 Dec 2026: it is filed
   // by its last day of signing, 19 September (owner, 23 Dec 2026).
   ['house-of-commons-of-the-united-kingdom-2018-08-29', 'house-of-commons-of-the-united-kingdom-2018-09-19'],
+  // Coleraine and Limavady polled on 16 October 1946, not on the ordinary day, 18 September
+  // (election-date-renames.mjs; 29 Dec 2026).
+  ['coleraine-borough-council-1946-09-18', 'coleraine-borough-council-1946-10-16'],
+  ['limavady-urban-district-council-1946-09-18', 'limavady-urban-district-council-1946-10-16'],
   // Athlone "26 July 1803" was the History of Parliament's date for William Handcock's return at
   // the 1802 general election, filed as a by-election of its own until 4 Dec 2026 (owner
   // approval): the round and its one contest go to the 1802 general election.
