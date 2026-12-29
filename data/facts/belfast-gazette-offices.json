@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Appointments printed in the Belfast Gazette, 1922 to 2026, read by eye from the page and checked against its text: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette loads. \"tenures\" are terms Civgraph did not hold; \"notices\" are the notices by their mark; \"dated\" are terms it held with a year, a month or an \"in post by\" date, or without the notice, which keep their id. A date is the one the notice prints; startBy is the date of the notice where it prints none. No addresses. Written by hand-checked rows (w68-gazette); edit the rows here; and (w68-gazette-2) the commissioners who replaced councils, five dates of other books corrected (\"corrects\": the notice and a second source agree), and the notices of seven senators the honours list already has (\"honours\").",
+ "description": "Appointments printed in the Belfast Gazette, 1922 to 2026, read by eye from the page and checked against its text: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette loads. \"tenures\" are terms Civgraph did not hold; \"notices\" are the notices by their mark; \"dated\" are terms it held with a year, a month or an \"in post by\" date, or without the notice, which keep their id. A date is the one the notice prints; startBy is the date of the notice where it prints none. No addresses. Written by hand-checked rows (w68-gazette); edit the rows here; and (w68-gazette-2) the commissioners who replaced councils, five dates of other books corrected (\"corrects\": the notice and a second source agree), and the notices of seven senators the honours list already has (\"honours\"). \"withdrawn\" are terms another book gives that the notices show nobody held (w85-gaps-1).",
  "institutions": [
   {
    "id": "armagh-urban-district-council",
@@ -24135,6 +24135,19 @@
     {
      "notice": "bg-2663-p443"
     }
+   ]
+  }
+ ],
+ "withdrawn": [
+  {
+   "file": "books-office-holders.json",
+   "id": "ni-minister-of-commerce:27185:1969",
+   "personId": "27185",
+   "officeId": "ni-minister-of-commerce",
+   "why": "One almanac (Irish Almanac and Yearbook of Facts 1997, p. 57) lists P. R. H. O'Neill as Minister of Commerce in 1969. The notices have R. H. Bradford in that office from 24 January 1969 (issue 2530, p. 38) and O'Neill at Education from 12 March, the day he joined the Privy Council (issue 2539, p. 99), and at Agriculture from 3 May (issue 2548, p. 169); Elliott and Flackes (1999), p. 416, gives him Education and Agriculture only.",
+   "citations": [
+    "bg-2530-p38",
+    "bg-2539-p99"
    ]
   }
  ]

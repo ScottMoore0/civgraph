@@ -66,6 +66,14 @@ test('a term another import wrote gets the day and the notice in its own file, a
   }
 });
 
+test('Commerce in 1969: Faulkner to 24 January, Bradford from that day, and nobody between them', () => {
+  const held = fs.readdirSync(path.join(ROOT, 'data/offices/tenures')).filter((f) => f.endsWith('.json')).flatMap((f) => readJson(`data/offices/tenures/${f}`).tenures)
+    .filter((t) => t.officeId === 'ni-minister-of-commerce' && t.end >= '1969' && t.start < '1970');
+  assert.deepEqual(held.map((t) => [t.personId, t.start, t.end, t.ended]), [['54656', '1963-03-27', '1969-01-24', 'resigned'], ['56314', '1969-01-24', '1971-03', null]]);
+  assert.equal(rows.withdrawn.length, 1);
+  for (const r of rows.withdrawn) assert.ok(!readJson(`data/offices/tenures/${r.file}`).tenures.some((t) => t.id === r.id), r.id);
+});
+
 test('a senator the honours list has is not a second time here: the entry keeps its id and year and gets the notice', () => {
   const byId = new Map(readJson('data/elections/persons/honours.json').honours.map((h) => [h.id, h]));
   assert.equal(rows.honours.length, 7);

@@ -84,11 +84,11 @@ export function movedPath(parts) {
     const current = currentElectionKey(slug);
     return current === slug ? null : `/data/browse/details/${b}/${enc(current)}.json`;
   }
-  if (b === 'maps') {
-    // a retired map's page record
+  if (b === 'maps' || b === 'offices') {
+    // a retired map's page record, or a renamed office's
     const slug = /** @type {string} */ (json(c));
-    const current = resolveEntitySlugAlias('maps', slug);
-    return current === slug ? null : `/data/browse/details/maps/${enc(current)}.json`;
+    const current = resolveEntitySlugAlias(b, slug);
+    return current === slug ? null : `/data/browse/details/${b}/${enc(current)}.json`;
   }
   if (b === 'proni') return `/_api/proni/node?ref=${enc(/** @type {string} */ (json(c)).replace(/~/g, '/'))}`;
   return null;

@@ -59,6 +59,18 @@ BELFAST_OFFICES = {
 }
 COUNTY_OFFICES = {'lord-lieutenant': ('Lord Lieutenant', 'county-lieutenant'), 'vice-lieutenant': ('Vice-Lieutenant', 'county-lieutenant'), 'high-sheriff': ('High Sheriff', 'high-sheriff')}
 WIKIPEDIA_AREAS = {'kind': 'web', 'title': 'Wikipedia, List of Irish local government areas 1898–1921', 'publisher': 'Wikipedia', 'url': 'https://en.wikipedia.org/wiki/List_of_Irish_local_government_areas_1898%E2%80%931921'}
+CSO = 'https://www.cso.ie/en/media/csoie/census/census{}results/volume1/{}.pdf'
+
+
+def census_towns(page):
+    """The census tables that print a town under the Towns Improvement Act of 1854 by its old name, by both and by the new one."""
+    rows = (('1926', 'Saorstát Éireann, Census of Population 1926, volume I', 'Table 7', '15', 'C_1926_V1_T7_ocr'),
+            ('1936', 'Saorstát Éireann, Census of Population 1936, volume I', 'Table 13', page, 'C_1936_Vol_1_T13'),
+            ('1946', 'Census of Population of Ireland 1946, volume I', 'Table 7', '14', 'C_1946_V1_T7'))
+    return [{'kind': 'book', 'title': f'{title}, {table}, p. {p}', 'publisher': 'Stationery Office', 'page': p, 'url': CSO.format(year, file)}
+            for year, title, table, p, file in rows]
+
+
 # The rural districts of the Castleblayney union: the ids carry the names of 1899, and each council changed its name while it stood (they were never
 # joined). A renamed office keeps its id (docs/facts-model.md). council id -> its later name, the name before with its last date, its end, the sources.
 RENAMED = {
@@ -67,6 +79,11 @@ RENAMED = {
         {**WIKIPEDIA_AREAS, 'note': 'Belfast News-Letter, 13 June 1899, p. 6, for the name; as Wikipedia cites it'},
         {'kind': 'book', 'title': 'Census of Northern Ireland 1926: County of Armagh, p. vi', 'publisher': 'HMSO', 'page': 'vi',
          'url': 'https://www.nisra.gov.uk/sites/nisra.gov.uk/files/publications/1926-census-county-armagh-report.PDF'}]),
+    # one body under two names: the censuses of 1926 and 1946 print the towns under the Act of 1854 with the same nine members and
+    # the same acres (744; 507), first as Bagenalstown and Maryborough, then as Muine Beag (Bagenalstown) and Port Laoighise
+    # (Maryborough); the list of 1936 has the new names already (w85-gaps-1). The later name as Ireland: A Directory 1981 prints it.
+    'bagnalstown-town-commissioners': ('Muine Bheag Town Commissioners', {'name': 'Bagnalstown Town Commissioners', 'until': '1936', 'note': 'Renamed: by 1936'}, None, census_towns('141')),
+    'maryborough-town-commissioners': ('Portlaoise Town Commissioners', {'name': 'Maryborough Town Commissioners', 'until': '1936', 'note': 'Renamed: by 1936'}, None, census_towns('142')),
 }
 COUNCIL_OFFICES = {'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-Chairman of', 'council-vice-chair'),
                    'deputy-vice-chair': ('Deputy vice-chairman of', 'council-vice-chair'), 'councillor': ('Member of', 'councillor')}

@@ -65,18 +65,18 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length + Object.keys(candidates).length, 4977);
+  assert.equal(persons.length + Object.keys(candidates).length, 4975);
   assert.ok([0, 17].includes(Object.keys(candidates).length));
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   const joined = new Set();
   for (const t of tenures) {
-    // Patrick Ternan of Drogheda: the councillor of 1857 joined to the alderman of 1884, both registered here
-    if (t.personId === '918675') assert.match(t.matchedBy, /^(registered by this step|the person Civgraph holds): \S/, t.id);
+    // Patrick Ternan of Drogheda and John Campbell of Dublin: the man of 1857 joined to the alderman of 1884, both registered here
+    if (['918675', '918595'].includes(t.personId)) assert.match(t.matchedBy, /^(registered by this step|the person Civgraph holds): \S/, t.id);
     else if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
-  assert.equal(joined.size - new Set(Object.values(candidates)).size, 177);
+  assert.equal(joined.size - new Set(Object.values(candidates)).size, 178);
   // the letters T.D. beside the name: Peter Hughes, chairman of Dundalk Urban District Council and Teachta Dála
   assert.ok(tenures.some((t) => t.personId === '100501' && t.officeId === 'chair-dundalk-urban-district-council'));
 });
@@ -128,6 +128,22 @@ test('the two rural districts of Castleblayney union changed their names; each i
   const ulster = json('data/offices/tenures/ulster-directories.json').tenures;
   assert.equal(ulster.find((/** @type {any} */ t) => t.officeId === two.id).personId, '135348');
   assert.equal(tenures.find((t) => t.officeId === two.id)?.personId, '135348');
+});
+
+test('the town commissioners of Bagnalstown and Maryborough took the towns\' new names by 1936; each is one body with one id', () => {
+  const chairs = json('data/offices/tenures/directory-1981-whos-who-1973.json').tenures;
+  for (const [id, name, former, in1980] of [
+    ['bagnalstown-town-commissioners', 'Muine Bheag Town Commissioners', 'Chairman of Bagnalstown Town Commissioners', '131092'],
+    ['maryborough-town-commissioners', 'Portlaoise Town Commissioners', 'Chairman of Maryborough Town Commissioners', '916018']]) {
+    const of = offices.offices.filter((/** @type {any} */ o) => o.institution === id);
+    assert.deepEqual(of.map((/** @type {any} */ o) => o.id).sort(), [`chair-${id}`, `councillor-${id}`, `town-clerk-${id}`]);
+    for (const o of of) assert.ok(o.name.endsWith(name) && o.nameHistory[0].until === '1936' && o.citations.length === 3, o.id);
+    assert.equal(of.find((/** @type {any} */ o) => o.id === `chair-${id}`).nameHistory[0].name, former);
+    assert.equal(offices.institutions.find((/** @type {any} */ i) => i.id === id).name, name);
+    assert.equal(chairs.find((/** @type {any} */ t) => t.officeId === `chair-${id}`).personId, in1980);
+    assert.ok(tenures.some((t) => t.officeId === `chair-${id}` && t.startBy === '1884'), id);
+  }
+  assert.ok(!offices.institutions.some((/** @type {any} */ i) => /muine-bheag-town|portlaoise-town/.test(i.id)));
 });
 
 test("Dundalk's election of 15 January 1920: the return's candidates and members, which are the members Tempest's Annual prints", () => {

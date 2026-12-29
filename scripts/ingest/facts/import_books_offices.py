@@ -33,12 +33,30 @@ term gets the day and the pages of the minutes there. Run it after county-histor
 lord and vice lieutenants, high sheriffs, senators and judges of Northern Ireland. Its rows are in the repository,
 data/facts/belfast-gazette-offices.json, read by eye from the page and checked against its text. Its "dated" rows are terms other steps
 wrote: the term keeps its id and gets the day the notice prints and the notice as a source, and where the row "corrects" the year of another
-book, a second source that agrees with the notice. Its "honours" rows add a notice to an entry of honours.json. Run it after every step that
+book, a second source that agrees with the notice. Its "withdrawn" rows are terms another book gives that the notices show nobody held.
+Its "honours" rows add a notice to an entry of honours.json. Run it after every step that
 writes those terms, and after import_journal_person_facts.py.
 
 --set drogheda-articles (w79-gaps-votes): the mayors of Drogheda in 13 years for which D'Alton names nobody, 1354 to 1585, and two aldermen of 1664, from four articles in the
 Journal of the County Louth Archaeological and Historical Society. Its rows are in the repository, data/facts/drogheda-articles-offices.json. The
 same rule of names. Run it after county-histories, whose mayor of 1506 is the mayor of 1515 ("2d time Mayor").
+
+--set dublin-mayors (w85-gaps-1): the Lord Mayors and sheriffs of Dublin 1787 to 1883 in the years the sets before lack, from the list in Thom's
+Official Directory for 1884, p. 1328. Its rows are in the repository, data/facts/dublin-mayors-1787-1883.json. Run it after old-mayors and
+council-directories, whose people it uses.
+
+--set thom-1884-state (w85-gaps-1): the Lords Lieutenant, commanders of the forces, Lord Chancellors, Masters of the Rolls, judges and law
+officers of Ireland that pp. 750, 751 and 753 of the same directory list and no other step holds. Its rows are in the repository,
+data/facts/thom-1884-state-offices.json. Run it after the sets above and the Irish Parliament and journal steps, whose people it uses.
+
+--set almanacks-magistrates (w85-gaps-1): the heads, recorders, town clerks, deputies, sheriffs and bailiffs of the corporate towns of Ireland from
+the lists of "Magistrates of Towns" in the Dublin almanacks. Its rows are in the repository, data/facts/almanacks-magistrates.json. Run it after
+the sets above and the Irish Parliament step, whose people it uses.
+
+--set thom-lieutenants-judges (w85-gaps-1): the judges of the courts set up under Victoria and of the Admiralty, the serjeants-at-law and the
+recorders of Dublin from p. 752 of Thom's Official Directory for 1884, the lieutenants of counties and cities in Thom's for 1857 and 1884 that
+no other step holds, the lords lieutenant of counties in the Treble Almanack for 1832, and the chairman of Dungannon in 1884. Its rows are in the repository, data/facts/thom-lieutenants-judges.json. Run it after
+thom-1884-state and almanacks-magistrates, whose people it uses.
 
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
@@ -46,7 +64,7 @@ and listed there. A book shows a person in post on a date Civgraph reads from it
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 945001, 950001, 953001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 945001, 950001, 953001, 965001, 966001, 967001, 968001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
@@ -209,11 +227,67 @@ SETS = {
             'post. Each term has its issue, date and page. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette-bodies from '
             'data/facts/belfast-gazette-bodies.json (w80-gazette).'),
     },
+    'dublin-mayors': {
+        'out': os.path.join(TENURES_DIR, 'dublin-mayors-1787-1883.json'),
+        'register': os.path.join(FACTS_DIR, 'dublin-mayors-register.json'),
+        'ids': (965001, 965999),
+        'tag': '@w85-dublin-mayors',
+        'description': (
+            'Lord Mayors and sheriffs of Dublin from 1787 to 1883 in the years the Calendar of Ancient Records and the directories read before do '
+            "not give, from the list on p. 1328 of Thom's Official Directory for 1884. The list gives a year of office, not a day: startBy is the "
+            'year it began and the note says the year as printed. Of two sheriffs a year the last pair is that of 1840; from 1841 there is one. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set dublin-mayors from data/facts/dublin-mayors-1787-1883.json (w85-gaps-1).'),
+    },
+    'thom-1884-state': {
+        'out': os.path.join(TENURES_DIR, 'thom-1884-state-offices.json'),
+        'register': os.path.join(FACTS_DIR, 'thom-1884-state-register.json'),
+        'ids': (966001, 966999),
+        'tag': '@w85-thom-state',
+        'description': (
+            'Lords Lieutenant of Ireland, commanders of the forces, Lord Chancellors, Masters of the Rolls, judges of the three common-law courts '
+            "and law officers of Ireland, from the lists on pp. 750, 751 and 753 of Thom's Official Directory for 1884: only terms no other step "
+            'holds. The judges and law officers have the year on whose line the name stands; an end is given only where the list, the History of '
+            'Parliament or the Dictionary of Irish Biography gives one. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set thom-1884-state from data/facts/thom-1884-state-offices.json (w85-gaps-1).'),
+    },
+    'almanacks-magistrates': {
+        'out': os.path.join(TENURES_DIR, 'almanacks-magistrates.json'),
+        'register': os.path.join(FACTS_DIR, 'almanacks-magistrates-register.json'),
+        'ids': (967001, 967999),
+        'tag': '@w85-almanacks',
+        'description': (
+            'Sovereigns, mayors, provosts, portreeves, burgomasters, recorders, town clerks, deputies, sheriffs and bailiffs of the corporate towns of '
+            'Ireland, from the lists of "Magistrates of Towns" in the Dublin almanacks: only offices and years no other step holds. A list shows a man '
+            'in post in the year it is dated: startBy is the first list that names him, stillInPostOn the last of an unbroken run. The aldermen of Cork in 1778 are from a Cork almanack. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-magistrates from data/facts/almanacks-magistrates.json (w85-gaps-1).'),
+    },
+    'thom-lieutenants-judges': {
+        'out': os.path.join(TENURES_DIR, 'thom-lieutenants-judges.json'),
+        'register': os.path.join(FACTS_DIR, 'thom-lieutenants-judges-register.json'),
+        'ids': (968001, 968999),
+        'tag': '@w85-thom-judges',
+        'description': (
+            'Judges of the courts set up under Victoria and of the Admiralty, serjeants-at-law and recorders of Dublin, from p. 752 of '
+            "Thom's Official Directory for 1884; lieutenants of counties and cities in Thom's for 1857 and 1884 that no other step holds, and those of the "
+            "Treble Almanack for 1832; the chairman of Dungannon in 1884. The recorders have the dates of the Corporation's Assembly Rolls (Calendar of Ancient Records of "
+            'Dublin) where the rolls give them. A lieutenant or chairman was in post in the year of the book: startBy is that year. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set thom-lieutenants-judges from data/facts/thom-lieutenants-judges.json (w85-gaps-1).'),
+    },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).
 SETTLED_PERSONS = {
     ('100194', 'ie-minister-for-health', '1954'): (
         '100105', 'name, party (FG) and the seat held in 1954 | the son: his father of the same name, a minister of 1948-51, died in 1953'),
+}
+# A body the rows name as another step's body was called later: it is one body under the id of its first name (RENAMED in
+# import_ulster_directories.py gives the names and the proof), and so are its offices.
+SAME_BODY = {
+    'council-muine-bheag-town-commissioners': 'bagnalstown-town-commissioners',
+    'council-portlaoise-town-commissioners': 'maryborough-town-commissioners',
+}
+SAME_OFFICE = {
+    'chair-muine-bheag-town-commissioners': 'chair-bagnalstown-town-commissioners',
+    'chair-portlaoise-town-commissioners': 'chair-maryborough-town-commissioners',
 }
 REGISTER_ABOUT = (
     'The ids import_books_offices.py has given to people Civgraph holds only as office holders, by the key of the prepared '
@@ -341,6 +415,20 @@ def date_held_terms(rows, tag, write):
             dump(os.path.join(TENURES_DIR, name), doc)
 
 
+def withdraw_terms(rows, write):
+    """Take out terms another step wrote that an official notice shows nobody held: the row names the term, the person and why. A term
+    already out stays out."""
+    for r in rows:
+        path = os.path.join(TENURES_DIR, r['file'])
+        doc = load(path)
+        found = [t for t in doc['tenures'] if t['id'] == r['id']]
+        if any((t['personId'], t['officeId']) != (r['personId'], r['officeId']) for t in found):
+            fail(f"{r['id']}: the term is not the one the notice speaks against")
+        if found and write:
+            doc['tenures'] = [t for t in doc['tenures'] if t['id'] != r['id']]
+            dump(path, doc)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--rows', required=True)
@@ -353,6 +441,12 @@ def main():
     rows, words = load(a.rows), load(WORDING_FILE)['texts']
     # The Gazette's rows name a notice by its mark: one notice appoints eight sheriffs.
     notice = {k: dict(v, fact=k) for k, v in rows.get('notices', {}).items()}
+    rows['institutions'] = [i for i in rows['institutions'] if i['id'] not in SAME_BODY]
+    rows['offices'] = [o for o in rows['offices'] if o['id'] not in SAME_OFFICE]
+    for r in rows['tenures']:
+        r['officeId'] = SAME_OFFICE.get(r['officeId'], r['officeId'])
+    for p in rows['persons']:
+        p['basis'] = [SAME_OFFICE.get(b, b) for b in p['basis']]
     for r in [*rows['tenures'], *rows.get('dated', [])]:
         r['citations'] = [notice[c] if isinstance(c, str) else c for c in r['citations']]
     for p in rows['persons']:
@@ -427,6 +521,7 @@ def main():
                         'officialPersonIds': [], 'basis': p['basis'], 'citations': [dict(p['citation'], fact=p['citation']['fact'] + tag)]})
     persons.sort(key=lambda p: int(p['personId']))
     date_held_terms(rows.get('dated', []), tag, a.write)
+    withdraw_terms(rows.get('withdrawn', []), a.write)
     cite_honours(rows.get('honours'), notice, tag, a.write)
     print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered"
           + (f", {len(rows['dated'])} terms of other steps dated or cited" if rows.get('dated') else ''))
