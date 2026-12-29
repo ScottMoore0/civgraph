@@ -99,7 +99,7 @@ test('the density tables: each area once, its people those of the printed rows, 
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-28.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-29.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
 });
 
@@ -152,6 +152,12 @@ test('1821 and 1831: a printed row is with the parish whose ground it is, not th
     ['1831', 'Killea;Templemore', 5218 + 1491], ['1831', 'Killowen', 928 + 1978],
     // Aghiart is Ballynakill by another name (note in the 1821 census), and Moony is Mowney alone; Tullow in Rathdown is Tully.
     ['1821', 'Ballynakill', 1239], ['1831', 'Ballynakill', 1630], ['1831', 'Mowney', 390], ['1831', 'Tully', 1385], ['1821', 'Dunsany', 233], ['1831', 'Dunsany', 291],
+    // Two parishes of Kilcoleman in Mayo: one in Clanmorris (the census's note: 8,391), one in Costello and in Coolavin, Sligo (5,427).
+    ['1831', 'Kilcolman', 8391], ['1831', 'Kilcolman', 5427], ['1821', 'Kilcolman', 5128 + 1297], ['1821', 'Kilcolman', 2207 + 827 + 1106],
+    // Part of the borough of Athlone is bracketed with Kiltoom, not St. Peter's (the census's notes: 4,948 and 7,317).
+    ['1831', 'Kiltoom', 4948], ['1831', 'St. Peter\'s', 7317],
+    // The St. John's of Bantry barony is St. John's, Enniscorthy; the Wexford one is 260 and 2,758 in the town (the census's note: 3,018 in all).
+    ['1831', 'St. John\'s, Enniscorthy', 636], ['1831', 'St. John\'s', 3018], ['1821', 'St. John\'s, Enniscorthy', 572],
   ]) assert.ok(people(census, names).includes(figure), `${census} ${names}`);
   // Parishes joined in one year for a boundary that moved are joined in the other.
   for (const names of ['Ardstraw;Urney', 'Currin;Drummully;Galloon', 'Clogher;Errigal Trough']) for (const census of ['1821', '1831']) assert.deepEqual(at(census, names).map((a) => a.shown), ['yes']);
