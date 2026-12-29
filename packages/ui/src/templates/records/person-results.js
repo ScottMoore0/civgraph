@@ -11,8 +11,7 @@
 import { html, toHtmlString } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, slugify } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
-import { STAGE_OUTCOME_TEXT, contestCountWord } from '@civgraph/core/contest-outcomes.mjs';
-import { exclusionShownAt } from '@civgraph/core/stv-stages.mjs';
+import { contestCountWord, electedAtText, excludedAtText, stagesShown } from '@civgraph/core/contest-outcomes.mjs';
 import { notAPartyLabels } from '@civgraph/core/party-names.mjs';
 import { SITE } from '@civgraph/config';
 import { breadcrumbJsonLd, dataTable, link, recordHeader } from '../components/index.js';
@@ -42,7 +41,8 @@ import { candidacyLinks, candidacyOutcome, candidacyPrintedName, personResultsPa
  * @property {number | null} [excludedAt]
  * @property {string | null} [status]
  * @property {number | boolean | null} [unopposed]
- * @property {number | null} [stages]  how many stages the contest's count had
+ * @property {string | null} [countNumbers]  the numbers of the contest's counts, comma-separated, in any order
+ * @property {number | null} [lastRecorded]  the last count anyone in the contest was elected or excluded at
  *
  * @typedef {{ key?: string, constituency?: string, share?: number | null }} ResultsShare  one of the person record's elections
  * @typedef {{ name: string, slug: string, elections?: ResultsShare[] }} ResultsPerson
@@ -60,17 +60,22 @@ const stageNumber = (v) => (Number(v) > 0 ? Number(v) : null);
 /**
  * The stage a candidate was elected or excluded at, in the body's word ("Elected Stage 3",
  * "Excluded Count 3 of 6": the count that passes their votes on, decision O4, Elections benchmark of
- * 29 Nov 2026, fix 7): '' where the count had one stage, or the records give none.
+ * 29 Nov 2026, fix 7), numbered as the contest page numbers it (core stagesShown, over the contest's own
+ * count numbers): '' where the count had one stage, or the records give none.
  * @param {PersonResultRow} row
  */
 export function resultStage(row) {
-  const stages = Number(row.stages) || 0;
-  if (stages < 2) return '';
-  const text = STAGE_OUTCOME_TEXT[contestCountWord({ bodySlug: row.bodySlug || '', contest: row.contest || '' })];
-  const electedAt = stageNumber(row.electedAt);
-  const excludedAt = stageNumber(row.excludedAt);
-  if (isTrue(row.elected)) return electedAt ? text.electedBadge.replace('{n}', String(electedAt)) : '';
-  if (isTrue(row.excluded) && excludedAt) return text.excludedBadge.replace('{n}', String(exclusionShownAt(excludedAt, Array.from({ length: stages }, (_, i) => i + 1)))).replace('{total}', String(stages));
+  const countNumbers = String(row.countNumbers || '').split(',').filter(Boolean).map(Number);
+  // The stages in the row are the records' own (contestStages has read them): only their numbering is left.
+  // arch-ok R6: the field names of the stage rules' input (core stv-stages contestStages), not status values
+  const candidate = { elected: isTrue(row.elected), excluded: isTrue(row.excluded), electedAt: row.electedAt, excludedAt: row.excludedAt };
+  const { last, shown: [stage] } = stagesShown([candidate, { excludedAt: row.lastRecorded }], { countNumbers });
+  if (last < 2 || !stage) return '';
+  const word = contestCountWord({ bodySlug: row.bodySlug || '', contest: row.contest || '' });
+  const electedAt = stageNumber(stage.electedAt);
+  const excludedAt = stageNumber(stage.excludedAt);
+  if (isTrue(row.elected)) return electedAt ? electedAtText(word, electedAt) : '';
+  if (isTrue(row.excluded) && excludedAt) return excludedAtText(word, excludedAt, last);
   return '';
 }
 

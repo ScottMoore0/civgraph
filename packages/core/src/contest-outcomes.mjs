@@ -6,7 +6,7 @@
  * record-model.js re-exports these) and the server-rendered contest page
  * (packages/ui/src/templates/records/election.js) both show them.
  */
-import { contestStages, electionOrder, exclusionShownAt, ordinalKey } from './stv-stages.mjs';
+import { contestStages, electionOrder, exclusionShownAt, lastCountNumber, ordinalKey } from './stv-stages.mjs';
 import { countWordFor, nonTransferableNoteFor, paperValueFor } from '../../registries/src/browser/election-type-names.mjs';
 
 /** A value parsed from a record answer. @typedef {ReturnType<JSON['parse']>} Json */
@@ -35,6 +35,30 @@ export function contestCountWord({ bodySlug = '', contest = '' } = {}) {
 export const roundHeading = (contest) => (contestCountWord(contest) === 'stage' ? 'Stage' : 'Count');
 
 /**
+ * The stage each candidate was elected or excluded at as a page numbers it, and the contest's last
+ * stage: the stage they reached the quota at (contestStages), and the one that passes an excluded
+ * candidate's votes on (exclusionShownAt), always by the counts' own numbers. The contest page, the
+ * person's results page and the download's excluded_shown_at column all take their numbers here.
+ * @param {Json[]} candidates  the contest's candidates (elected, excluded, electedAt, excludedAt, counts)
+ * @param {{ quota?: Json, countNumbers?: Json }} [contest]
+ * @returns {{ last: number, shown: Array<{ electedAt: number | null, excludedAt: number | null, continuing: boolean }> }}
+ */
+export function stagesShown(candidates, { quota = null, countNumbers = null } = {}) {
+  const held = Array.isArray(countNumbers) && countNumbers.length ? countNumbers : candidates.flatMap((c) => (Array.isArray(c?.counts) ? c.counts : []).map((/** @type {Json} */ k) => k?.count));
+  const numbers = [...new Set(held.map(Number).filter(Number.isFinite))];
+  return {
+    last: lastCountNumber(numbers, candidates.flatMap((c) => [c?.electedAt ?? 0, c?.excludedAt ?? 0])),
+    shown: contestStages(candidates, { quota }).map((s) => ({ ...s, excludedAt: exclusionShownAt(s.excludedAt, numbers) })),
+  };
+}
+
+/** "Elected Stage 3". @param {'stage' | 'count'} word @param {number} at */
+export const electedAtText = (word, at) => STAGE_OUTCOME_TEXT[word].electedBadge.replace('{n}', String(at));
+
+/** "Excluded Stage 3 of 6". @param {'stage' | 'count'} word @param {number} at  the stage shown @param {number} last */
+export const excludedAtText = (word, at, last) => STAGE_OUTCOME_TEXT[word].excludedBadge.replace('{n}', String(at)).replace('{total}', String(last));
+
+/**
  * Each STV candidate's outcome with its stage, by the shared rules (packages/core/src/stv-stages.mjs):
  * "Elected Stage 1" (the stage they reached the quota), "Excluded Stage 3 of 6" (the stage that
  * passes their votes on, whose header names them: exclusionShownAt), "Not elected" for a candidate still in the count when the seats
@@ -46,18 +70,15 @@ export const roundHeading = (contest) => (contestCountWord(contest) === 'stage' 
  * @returns {Array<string | null>}
  */
 export function stageOutcomes(candidates, { quota = null, bodySlug = '', contest = '', countNumbers = null } = {}) {
-  const stages = contestStages(candidates, { quota });
+  const { last, shown } = stagesShown(candidates, { quota, countNumbers });
   const orders = electedOrders(candidates, { quota });
-  const numbers = Array.isArray(countNumbers) && countNumbers.length ? countNumbers.map(Number) : candidates.flatMap((c) => (Array.isArray(c?.counts) ? c.counts : []).map((/** @type {Json} */ k) => Number(k?.count)));
-  const total = Math.max(1, ...numbers.filter(Number.isFinite));
-  const stageNumbers = [...new Set(numbers.filter(Number.isFinite))];
-  const text = STAGE_OUTCOME_TEXT[contestCountWord({ bodySlug, contest })];
+  const word = contestCountWord({ bodySlug, contest });
   return candidates.map((c, i) => {
-    const s = stages[i];
+    const s = shown[i];
     if (!s) return null;
     const place = orders[i]?.order ? ` · ${ORDER_OUTCOME_TEXT[ordinalKey(/** @type {number} */ (orders[i]?.order))].replace('{n}', String(orders[i]?.order))}` : '';
-    if (c?.elected) return s.electedAt ? `${text.electedBadge.replace('{n}', String(s.electedAt))}${place}` : null;
-    if (s.excludedAt) return text.excludedBadge.replace('{n}', String(exclusionShownAt(s.excludedAt, stageNumbers))).replace('{total}', String(total));
+    if (c?.elected) return s.electedAt ? `${electedAtText(word, s.electedAt)}${place}` : null;
+    if (s.excludedAt) return excludedAtText(word, s.excludedAt, last);
     return c?.excluded || c?.excludedAt || s.continuing ? 'Not elected' : null;
   });
 }
