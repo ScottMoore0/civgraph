@@ -99,7 +99,7 @@ test('the density tables: each area once, its people those of the printed rows, 
     assert.ok(lines.every((r) => Number(r[entry.valueColumn]) > 0), entry.id);
   }
   // Conwall is in Kilmacrenan and Raphoe: both parts, and Letterkenny town.
-  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-29.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
+  const conwall = parseCsv(readFileSync('data/census/derived/ireland-1831-parish-2026-12-29-2.csv', 'utf8')).rows.find((r) => r.Geography === 'Conwal');
   assert.equal(conwall.Population_1831, String(8713 + 2098 + 2168));
 });
 
@@ -154,6 +154,12 @@ test('1821 and 1831: a printed row is with the parish whose ground it is, not th
     ['1821', 'Ballynakill', 1239], ['1831', 'Ballynakill', 1630], ['1831', 'Mowney', 390], ['1831', 'Tully', 1385], ['1821', 'Dunsany', 233], ['1831', 'Dunsany', 291],
     // Two parishes of Kilcoleman in Mayo: one in Clanmorris (the census's note: 8,391), one in Costello and in Coolavin, Sligo (5,427).
     ['1831', 'Kilcolman', 8391], ['1831', 'Kilcolman', 5427], ['1821', 'Kilcolman', 5128 + 1297], ['1821', 'Kilcolman', 2207 + 827 + 1106],
+    // The "Clone" of Galmoy is Rathbeagh (Lewis: 736); Sheffin was returned with Balleen (Lewis, the Parliamentary Gazetteer).
+    ['1831', 'Rathbeagh', 736], ['1821', 'Rathbeagh', 929], ['1831', 'Balleen;Coolcashin;Sheffin', 1629], ['1821', 'Balleen;Coolcashin;Sheffin', 1473],
+    // Counted with a neighbour: Lewis and the First Report on Public Instruction (1835) print the parts, and they add up to the census figure.
+    ['1831', 'Athnid;Rahelty;Shyane', 1174 + 253 + 313], ['1831', 'Cloneen;Isertkieran', 1680 + 416], ['1831', 'Baptistgrange;Donaghmore', 771 + 456], ['1831', 'Kiltegan;Lisronagh', 190 + 981], ['1831', 'Oola;Tuoghcluggin', 2735 + 217],
+    ['1831', 'Askeaton;Morgans;Tomdeely', 3799 + 470 + 430], ['1831', 'Bruree;Colmanswell', 3533 + 831], ['1831', 'Famma;Thomastown', 128 + 3054], ['1831', 'Owning;Tibberaghny;Whitechurch', 1281 + 283 + 778],
+    ['1831', 'Grange of Inispollan;Grange of Layd;Layd', 155 + 444 + 4056], ['1831', 'Glenbane;Lattin', 1430], ['1831', 'Kilcredane', 782],
     // Part of the borough of Athlone is bracketed with Kiltoom, not St. Peter's (the census's notes: 4,948 and 7,317).
     ['1831', 'Kiltoom', 4948], ['1831', 'St. Peter\'s', 7317],
     // The St. John's of Bantry barony is St. John's, Enniscorthy; the Wexford one is 260 and 2,758 in the town (the census's note: 3,018 in all).
