@@ -5,8 +5,10 @@
   font-size: var(--text-sm);
 }
 
+/* A source address printed in full breaks where the line ends; ordinary words stay whole. */
 .cg-citations li {
   margin-bottom: var(--space-2);
+  overflow-wrap: anywhere;
 }
 
 .cg-citations__licence {
