@@ -210,6 +210,8 @@ const QUALIFICATIONS = [
 ];
 /** The counties of the map are those of its own date (data/database/maps.json, counties-ireland). */
 const COUNTY_BOUNDARIES = '1977';
+/** The label the owner has seen, where the page gives the date more closely (the paper: "on the Registries in January, 1842"); the line goes when he has seen the page's words. @type {Record<string, string>} */
+const LABEL_SEEN = { '1842-electors-counties': 'registered and entitled to vote, 1842-43' };
 const TOPIC = {
   freeholders: { topic: 'registered-freeholders', topicLabel: 'Registered freeholders', name: 'Registered freeholders', column: 'Freeholders', words: ['freeholders', 'freehold', 'forty shilling freeholders'], domain: [400, 25000], breaks: [1000, 2000, 4000, 6000, 8000, 10000, 15000] },
   electors: { topic: 'parliamentary-electors', topicLabel: 'Parliamentary electors', name: 'Parliamentary electors', column: 'Electors', words: ['electors', 'electorate', 'voters', 'register'], domain: [400, 16000], breaks: [1000, 1500, 2000, 3000, 4000, 6000, 9000] },
@@ -243,7 +245,7 @@ function statistic(r, counties) {
   const none = counties.rows.filter((row) => row[counties.header.indexOf(kind.column)] === '').map((row) => row[1]);
   return {
     id, type: 'data-entry', name: `${kind.name} ${r.year} (by county)`, slug: id, category: 'data-population', description: '',
-    valueColumn: kind.column, valueLabel: first ? `Freeholders ${r.basis}` : `Electors of the county, outside its boroughs, ${r.basis}`, logarithmic: false, tableColumns,
+    valueColumn: kind.column, valueLabel: first ? `Freeholders ${r.basis}` : `Electors of the county, outside its boroughs, ${LABEL_SEEN[r.table] ?? r.basis}`, logarithmic: false, tableColumns,
     keywords: ['historic', 'data', 'county', 'westminster', ...kind.words, String(r.year)], table: paper.cite.replace(/,.*$/, ''),
     source: sourceOf(paper, r.paper.slice(0, 4)),
     geography: 'counties-ireland', csv: counties.file, joinKey: 'COUNTY', csvKeyColumn: 'COUNTY', areaType: 'County', jurisdiction: 'ireland', provider: 'House of Commons',

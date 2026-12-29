@@ -62,7 +62,7 @@ test('ELTAB-04 a county whose figure the same paper contradicts by more than a t
   }
   assert.equal(noted.length, 30);
   assert.ok(noted.includes('1844 Mayo county') && noted.includes('1846 Tyrone county') && noted.includes('1847 Armagh county'));
-  const wrong = text.replace(/^(Mayo county\|3\|)752 /m, '$1753 ');
+  const wrong = text.replace(/^(Mayo county\|4\|)752 /m, '$1753 ');
   assert.ok(wrong !== text);
   assert.ok(parseReturns(wrong).flatMap(faults).some((f) => /^1844-electors Mayo county: classes add to 752, 753 printed/.test(f)));
 });
@@ -205,6 +205,12 @@ test('ELTAB-16 the years a register covers, who could vote, and what a slip of t
   assert.match(of(1844).valueLabel, /registered from 1 February 1836 to 1 February 1844$/);
   assert.match(of(1835).valueLabel, /registered up to 1 February 1835$/);
   assert.match(of(1842).valueLabel, /registered and entitled to vote, 1842-43$/);
+  // The page has "in January, 1842"; the label waits for the owner, the rows do not.
+  assert.deepEqual(['1842-electors-counties', '1842-electors-boroughs', '1842-electors-barony'].map((name) => table(name).basis), Array(3).fill('registered and entitled to vote, January 1842'));
+  // H.C. 1844 (435) prints the counties of 1837 and 1844 on p. 4, their cities on p. 6, and the boroughs of 1837 on p. 7 and of 1844 on p. 8.
+  const pages = (/** @type {string} */ name) => ['Mayo county', 'Cork city', 'Armagh borough'].map((area) => table(name).lines.find((l) => l.area === area)?.page);
+  assert.deepEqual(['1835-electors', '1837-electors', '1844-electors'].map(pages), [['3', '5', '7'], ['4', '6', '7'], ['4', '6', '8']]);
+  assert.doesNotMatch(text, /H\.C\. 1844 \(435\), p\. 3\)|\|; /);
   assert.doesNotMatch(of(1884).valueLabel, /February/);
   assert.deepEqual([1825, 1831, 1849, 1851].map((y) => of(y).noteFields[1][1].split(/[ ;(]/)[0]), ['40s.', '£10', '£10', '£12']);
   assert.equal(of(1853).columnLabels.Freeholders_10_and_5, 'Freeholders, £10 and £5');
