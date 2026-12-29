@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { currentElectionKey } from '../../packages/core/src/election-date-renames.mjs';
 
 const REPO = new URL('../..', import.meta.url);
 
@@ -170,7 +171,9 @@ test('PJR-09 the re-key of 24 Dec 2026 moved person numbers only: no contest pai
   const before = spawnSync('git', ['show', '1c545182af:data/elections/persons/joins-before-the-rule.csv'], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 26 });
   if (before.status !== 0) return; // a checkout without that commit (a shallow clone): the checks above still hold
   const old = before.stdout.trim().split(/\r?\n/).slice(1);
-  const key = (l) => { const f = l.split(','); return f.slice(-2).sort().join(' ~ '); };
+  // A contest of an election since filed under its true date (Coleraine, 1946) is the same contest.
+  const renamed = (c) => { const [election, ...rest] = c.split('|'); return [currentElectionKey(election), ...rest].join('|'); };
+  const key = (l) => { const f = l.split(','); return f.slice(-2).map(renamed).sort().join(' ~ '); };
   const count = (ls) => ls.reduce((m, l) => m.set(key(l), (m.get(key(l)) || 0) + 1), new Map());
   const was = count(old);
   const now = count(readFileSync(new URL('data/elections/persons/joins-before-the-rule.csv', REPO), 'utf8').trim().split(/\r?\n/).slice(1));

@@ -104,7 +104,9 @@ def citation(council, c):
     book = next((v for k, v in COMMITTEE_BOOKS.items() if c['vol'].startswith(k)), BOOKS.get(council, name))
     title = f'Minutes of {book}, {when}'
     slug = re.sub(r'[^A-Za-z0-9]+', '-', f'{c["vol"]}-{c["image"]}')
-    return {'kind': 'official', 'title': f'{title} ({holder}, {where})', 'publisher': holder, 'url': c['url'], **({'page': c['page']} if c['page'] else {}),
+    # The page field takes a number or a range (data/schemas/citation.schema.json): of "257 (a)" it is 257, and the title keeps the rest.
+    leaf = re.match(r'[0-9ivxlc]+([-–][0-9ivxlc]+)?(?![\w])', c['page'] or '')
+    return {'kind': 'official', 'title': f'{title} ({holder}, {where})', 'publisher': holder, 'url': c['url'], **({'page': leaf[0]} if leaf else {}),
             'citation': f'{title}, {where}', 'fact': f'{slug}{TAG}'}
 
 
