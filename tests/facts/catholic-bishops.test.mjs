@@ -76,3 +76,14 @@ test('two bishops the site had keep their numbers; one man at two sees is one pe
     assert.deepEqual([ids.size, tenures.filter((t) => ids.has(t.personId)).length], [1, n], name);
   }
 });
+
+test('fifteen terms of the Dictionary of Irish Biography have a last year in post, or an end, that a directory prints; their starts are as they were', () => {
+  const given = others.filter((t) => t.citations.some((c) => String(c.fact).endsWith('@w80-catholic-bishops')));
+  assert.equal(given.length, 15);
+  for (const t of given) {
+    assert.match(t.citations[0].title, /^Dictionary of Irish Biography/, t.id);
+    assert.equal(t.id.split(':')[2].replace('by-', ''), t.start || t.startBy, t.id);
+    assert.ok(Boolean(t.end) !== Boolean(t.stillInPostOn), t.id);
+  }
+  assert.deepEqual(given.filter((t) => t.end).map((t) => `${nameOf.get(t.personId)} ${span(t)} ${t.ended}`), ['John Cantwell by 1830-09-21 to 1866 died']);
+});
