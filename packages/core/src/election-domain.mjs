@@ -2,6 +2,7 @@ import statuses from '../../registries/src/browser/statuses.mjs';
 import partyPalettes from '../../registries/src/browser/party-palettes.mjs';
 import { isUnionRollRecord, isUnopposedCandidate, isWinnersOnlyRecord, missingFirstPrefs, UNION_ROLL, WINNERS_ONLY } from './unopposed.mjs';
 import { contestStages, electionOrder } from './stv-stages.mjs';
+import { ballotCandidates, ballotOrder, ballotsOf } from './repeated-ballots.mjs';
 import { seatsWonBy, seatsWonByAll } from './election-seat-sums.mjs';
 import { withShownParties } from './raw-copy-parties.mjs';
 
@@ -1800,12 +1801,19 @@ export function summarizeResult(raw, fallbackConstituency) {
       return o.order === null ? rest : { ...rest, electedOrder: o.order, electedOrderBasis: o.basis };
     });
   }
+  // Repeated ballots (repeated-ballots.mjs): each ballot was a fresh vote on fewer names, so the
+  // contest has no first preferences, valid poll, leader, majority or order of election.
+  const ballots = ballotsOf(info);
+  if (ballots) {
+    candidates = ballotOrder(ballotCandidates(candidates, ballots), (c) => ({ elected: Boolean(c.elected), counts: c.counts || [] }))
+      .map((candidate) => ({ ...candidate, firstPrefs: null }));
+  }
   let elected = extractElected({ candidates, seatsTotal });
   // While some candidate's first preferences are not in the sources, the known ones are not the
   // valid poll, and who led and by how much is not known (missingFirstPrefs).
-  const votesMissing = missingFirstPrefs(candidates, seatsTotal).length > 0;
+  const votesMissing = ballots !== null || missingFirstPrefs(candidates, seatsTotal).length > 0;
   const leading = votesMissing ? null : ranked[0] || null;
-  const runnerUp = ranked[1] || null;
+  const runnerUp = votesMissing ? null : ranked[1] || null;
   const validPoll = parseNumber(info['Valid_Poll'] ?? raw?.['validPoll'] ?? raw?.meta?.['valid_poll'] ?? raw?.meta?.['validPoll']);
   const totalPoll = parseNumber(info['Total_Poll'] ?? raw?.['totalPoll'] ?? raw?.meta?.['total_poll'] ?? raw?.meta?.['totalPoll']);
   const spoiled = parseNumber(info['Spoiled'] ?? raw?.['spoiled'] ?? raw?.meta?.['spoiled']);
@@ -1864,8 +1872,10 @@ export function summarizeResult(raw, fallbackConstituency) {
     forum: source.forum || null,
     countNumbers,
     ...(recallPetition ? { recallPetition } : {}),
-    hasCountDetail: countNumbers.length > 1 || candidates.some((candidate) => (candidate.counts || []).length > 1),
-    animationPayload: withoutHarvestFields(withShownParties(mainPayload || raw || null, candidates)),
+    // The map panel's count table and animation are of one count's transfers: none here.
+    ...(ballots ? { ballots } : {}),
+    hasCountDetail: !ballots && (countNumbers.length > 1 || candidates.some((candidate) => (candidate.counts || []).length > 1)),
+    animationPayload: ballots ? null : withoutHarvestFields(withShownParties(mainPayload || raw || null, candidates)),
     constituencyId: raw?.['constituencyId'] || raw?.officialDail?.['constituencyId'] || null,
     constituencyNumber: raw?.['constituencyNumber'] || raw?.officialDail?.['constituencyNumber'] || info['Constituency_Number'] || null,
     officialDail: raw?.officialDail || null,

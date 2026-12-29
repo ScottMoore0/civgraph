@@ -14,6 +14,7 @@ import { localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { electedSeatCount, seatCountsByParty } from '@civgraph/core/election-domain.mjs';
 import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
 import { contestPollStatus, missingFirstPrefs } from '@civgraph/core/unopposed.mjs';
+import { ballotsOf } from '@civgraph/core/repeated-ballots.mjs';
 import { votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 
 const MANIFEST_PATH = ELECTION_MANIFEST;
@@ -101,6 +102,8 @@ function stagesFieldApplies(result) {
 
 /** A polled contest some of whose candidates' first preferences no source gives (core missingFirstPrefs). @param {ElectionResult} result */
 function votesPartlyRecorded(result) {
+  // Repeated ballots have no first preferences to be missing (core repeated-ballots.mjs).
+  if (ballotsOf(result)) return false;
   const candidates = /** @type {Array<Record<string, unknown>>} */ (Array.isArray(result?.candidates) ? result.candidates : []);
   return missingFirstPrefs(candidates, result['seatsTotal']).length > 0 && contestPollStatus({ ...result, candidates }) === 'polled';
 }
@@ -138,6 +141,8 @@ function summarizeResult(/** @type {ElectionResult} */ result) {
     // row reads "votes not recorded", never "returned unopposed".
     ...(result['candidatesRecorded'] ? { candidatesRecorded: result['candidatesRecorded'] } : {}),
     ...(votesPartlyRecorded(result) ? { votesPartlyRecorded: true } : {}),
+    // Decided by repeated ballots: how many (core repeated-ballots.mjs); there is no valid poll.
+    ...(ballotsOf(result) ? { ballots: ballotsOf(result)?.length } : {}),
     seatsByParty: partySeats(result),
     electorate: numberOrNull(result['electorate']) || null,
     totalPoll: numberOrNull(result['totalPoll']) || null

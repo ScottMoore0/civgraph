@@ -63,6 +63,8 @@ h2 { margin: var(--space-8) 0 var(--space-3); font-size: var(--text-xl); }
 .el-sheet .el-done { color: var(--text-muted); }
 .el-sheet .el-at-elected { box-shadow: inset 0 -3px 0 var(--success); font-weight: var(--weight-semibold); }
 .el-sheet .el-at-excluded { box-shadow: inset 0 -3px 0 var(--danger); }
+.el-sheet .cg-table__fact td.num { white-space: normal; }
+.el-sheet .el-absent { color: var(--text-muted); }
 .el-sheet .el-nt th { font-weight: var(--weight-normal); color: var(--text-muted); }
 .el-flow-stage { margin: 0 0 var(--space-3); }
 .el-flow-stage summary { cursor: pointer; font-weight: var(--weight-medium); padding: var(--space-2) 0; }

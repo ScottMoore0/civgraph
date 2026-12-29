@@ -24,6 +24,10 @@
    "about": "a party list, seats allocated by the D'Hondt divisors",
    "name": "party list (D'Hondt)"
   },
+  "repeated-ballot": {
+   "about": "the voters vote afresh on fewer names until one is chosen, and no vote is transferred (the Seanad's by-elections of 1923 to 1929); the contest file's countInfo lists its Ballots (packages/core/src/repeated-ballots.mjs)",
+   "name": "repeated ballots"
+  },
   "ordinal": {
    "about": "a referendum: the options are counted, not candidates",
    "name": "referendum"

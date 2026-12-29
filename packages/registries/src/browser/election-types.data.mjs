@@ -6,6 +6,7 @@ export default {
   "stv-gregory": "single transferable vote (Gregory method)",
   "stv-hare": "single transferable vote",
   "party-list-dhondt": "party list (D'Hondt)",
+  "repeated-ballot": "repeated ballots",
   "ordinal": "referendum"
  },
  "electionKindLabels": {

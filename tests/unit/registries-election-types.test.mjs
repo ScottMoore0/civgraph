@@ -29,7 +29,7 @@ test('election-types: the voting systems are the ones an election body may name'
   assert.ok(allowed, 'the election-bodies schema lists its voting systems');
   assert.deepEqual([...votingSystemIds(registry)].sort(), JSON.parse(allowed).sort());
   // The lists election-data-audit.mjs held before it read the registry (12 Nov 2026).
-  assert.deepEqual(votingSystemIds(registry), ['fptp', 'block-vote', 'stv-gregory', 'stv-hare', 'party-list-dhondt', 'ordinal']);
+  assert.deepEqual(votingSystemIds(registry), ['fptp', 'block-vote', 'stv-gregory', 'stv-hare', 'party-list-dhondt', 'repeated-ballot', 'ordinal']);
   assert.deepEqual(electionKindIds(registry), ['general', 'by-election', 'union']);
 });
 
