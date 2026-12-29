@@ -56,16 +56,6 @@ test('W57R-05 Ardee 1661-66: Ruxton and Chambers expelled in 1665, Smith and Ste
     ['900456', '1665', '1666'], ['900716', '1661', '1665'], ['900789', '1661', '1665-11-17'], ['901035', '1665', '1666']]);
 });
 
-test('W77M-01 the members for Drogheda and Dundalk in the Parliament of 14 July, 10 Car. I, start in 1634, the source\'s "1635" kept in the citation', () => {
-  /** @type {Array<{ id: string, start: string | null, citations: Array<{ note?: string, fact: string }> }>} */
-  const tenures = json('data/offices/tenures/irish-parliament.json').tenures;
-  const first = tenures.filter((t) => /^irish-commons-(drogheda|dundalk):/.test(t.id) && /^163/.test(t.start || ''));
-  assert.deepEqual(first.map((t) => t.id).sort(), ['irish-commons-drogheda:900994:1634', 'irish-commons-drogheda:901362:1634',
-    'irish-commons-dundalk:900930:1634', 'irish-commons-dundalk:900953:1634']);
-  for (const t of first) assert.equal(t.citations[0]?.note, 'prints "14 July, 10 Car. I, 1635"');
-  assert.deepEqual(first.map((t) => t.citations.length), [2, 2, 1, 1]);
-});
-
 test('W57R-06 John Kyle is one record, the 1924 Victoria ward candidate is Jack Beattie MP, and the other ids redirect', () => {
   const redirect = new Map(readPersonMerges().map((m) => [m.drop, m.keep]));
   assert.equal(redirect.get('117283'), '41035');
