@@ -3,81 +3,81 @@
  "about": "What is published behind each address the Downloads page links, as read from the public addresses on asOf (scripts/build/downloads/files.mjs; npm run build:download-files). files: a bucket key -> [bytes, the day it was last written, ETag]. missing: files the catalogue names that did not answer; the page does not offer them.",
  "asOf": "2026-12-29",
  "records": {
-  "version": "4acb61f06d058967",
+  "version": "306c2e9245f77906",
   "modified": "2026-12-29",
   "files": [
    {
-    "name": "civgraph-records-4acb61f06d058967.sqlite.gz",
-    "bytes": 783112535,
-    "sha256": "3e4c1116142ccb5569f95578c90c1f5b362b3dd3f4a73249d895c5d7dfda8a59"
+    "name": "civgraph-records-306c2e9245f77906.sqlite.gz",
+    "bytes": 785226832,
+    "sha256": "f7814df988575a38286dc8190d9f94439b3b38a0b311194d63da6c5cc9950d2b"
    },
    {
     "name": "civgraph-records-latest.sqlite.gz",
-    "bytes": 783112535,
-    "sha256": "3e4c1116142ccb5569f95578c90c1f5b362b3dd3f4a73249d895c5d7dfda8a59"
+    "bytes": 785226832,
+    "sha256": "f7814df988575a38286dc8190d9f94439b3b38a0b311194d63da6c5cc9950d2b"
    },
    {
     "name": "civgraph.jsonld.gz",
-    "bytes": 17011,
-    "sha256": "463377ba893a33bf94d2902c91f843520c24ac49d7235342dc42a28ec8ac22b8"
+    "bytes": 17044,
+    "sha256": "1a26eff020fe2367b04b21aa8b7db5a451d042262d31b61b8dc2ac6064d7b491"
    },
    {
     "name": "civgraph-rdf.ndjson.gz",
-    "bytes": 8126,
-    "sha256": "7b169a09a448aaf53e844bb8103b30773db916fd9b7f7cd26f7dc7c607385774"
+    "bytes": 8153,
+    "sha256": "bab29d21ffae8c51918f04d0949663180081ab747b2b770320521844bb1344cd"
    },
    {
     "name": "civgraph-provenance.json.gz",
-    "bytes": 5494,
-    "sha256": "ac49af501a1d44d2efa562e7f11a453047669e27b5d6ebfc587f22905b0f6fa9"
+    "bytes": 5519,
+    "sha256": "e043f27bec99b1f4c9ebc0d005fe1dc732f1866415cb67ea6b94af027d963b57"
    },
    {
     "name": "civgraph-graph-shards.tar.gz",
-    "bytes": 401266251,
-    "sha256": "86881a116f66bafbad22732d8c4bbb5c4648617fe438f815e300a76cfcba39b3"
+    "bytes": 401681742,
+    "sha256": "f3be686db0eda10cbfc775c6eb131eb641c855091ceab0ed5997a22ba02c76f7"
    }
   ]
  },
  "elections": {
-  "modified": "2026-12-28",
+  "modified": "2026-12-29",
   "totals": {
    "elections": 2765,
-   "contests": 18481,
-   "contestsShareAlike": 2778,
+   "contests": 18509,
+   "contestsShareAlike": 2752,
    "contestsWithheld": 0,
-   "candidacies": 59338,
-   "candidaciesShareAlike": 27230,
-   "countRows": 136283,
+   "candidacies": 59405,
+   "candidaciesShareAlike": 27203,
+   "countRows": 136549,
    "countRowsShareAlike": 157909
   },
   "files": [
    {
     "path": "bulk/civgraph-elections-elections.csv",
-    "bytes": 1401114,
-    "sha256": "aeea64a6ab6eb1540e96d0c34d745e27e5a1dac6e8cfc3c06e2bd1a7a32945fe",
+    "bytes": 1398481,
+    "sha256": "e0bf8f1999d2c2db2ec20a2f9e79a58fb62725febc8044d0ec071e063e9914f3",
     "licence": "CC-BY-4.0",
     "rows": 2765
    },
    {
     "path": "bulk/civgraph-elections-candidacies.csv.gz",
-    "bytes": 2148529,
-    "sha256": "192657208f3e7f5268f15746ae0283dac882d8d8318c0de25ebad003fba0f8a5",
+    "bytes": 2152307,
+    "sha256": "fa00271fe8037f75b5b9e5a4192d68931cad066967781c235c868221df9dd8b8",
     "licence": "CC-BY-4.0",
-    "rows": 59338
+    "rows": 59405
    },
    {
     "path": "bulk/civgraph-elections-contests.csv.gz",
-    "bytes": 547953,
-    "sha256": "17a52698568f52c482beff90402cbd8f0620e754fe7aaa6c0f7b96f60a580112",
+    "bytes": 550030,
+    "sha256": "10ea39724a20a1123c609b1f337412080c661841218ad49e6b0efff5db8028d7",
     "licence": "CC-BY-4.0",
-    "rows": 18481
+    "rows": 18509
    },
    {
     "path": "bulk/civgraph-elections-counts.csv.gz",
-    "bytes": 1299679,
-    "sha256": "5475a41300c639ec8c600b496251ad23415a235633a023e83bd81483ab87c12a",
+    "bytes": 1302132,
+    "sha256": "09bdbd079015fac5c5edce086f4714481d0125994a8f93dbbf72c8b696b97651",
     "licence": "CC-BY-4.0",
-    "rows": 136283
+    "rows": 136549
    },
    {
     "path": "bulk/civgraph-elections-withheld.csv",
@@ -89,7 +89,7 @@
    {
     "path": "README.txt",
     "bytes": 9021,
-    "sha256": "e5343a31fc94c209a71aace6658edf4f3c9f9c27410e83ff48a56b6bb6b506bb",
+    "sha256": "1f4a258f2a2023a3bc56d07fcd76df3a492ef022589604eda1a4ea0d0f7b78ba",
     "licence": "CC-BY-4.0"
    },
    {
@@ -100,17 +100,17 @@
    },
    {
     "path": "bulk/civgraph-elections-share-alike-candidacies.csv.gz",
-    "bytes": 1137288,
-    "sha256": "f8c3103a9cf26f1f8c92866245fb8d2fce00bcf699744393ecfde71ec4ee6f18",
+    "bytes": 1136023,
+    "sha256": "7cf91470f084ae1e7382365d2377e66cbb95e114a18a02eba3fdd3c03d60d506",
     "licence": "CC-BY-SA-4.0",
-    "rows": 27230
+    "rows": 27203
    },
    {
     "path": "bulk/civgraph-elections-share-alike-contests.csv.gz",
-    "bytes": 135637,
-    "sha256": "e21c9f8f6664ff1a56be86a76d9308e117594e953f1acb9fb0c9a09219a1179c",
+    "bytes": 134975,
+    "sha256": "fed5dce01e20140c210960b5abfd68db2cadebe8fafe1fa294bdb0f9c804b8bc",
     "licence": "CC-BY-SA-4.0",
-    "rows": 2778
+    "rows": 2752
    },
    {
     "path": "bulk/civgraph-elections-share-alike-counts.csv.gz",
@@ -123,8 +123,8 @@
  },
  "lists": {
   "elections": {
-   "bytes": 6990765,
-   "rows": 27491
+   "bytes": 6991309,
+   "rows": 27493
   },
   "maps": {
    "bytes": 707962,
