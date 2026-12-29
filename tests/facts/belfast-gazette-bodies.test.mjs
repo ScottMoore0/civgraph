@@ -87,7 +87,7 @@ test('each person joined is known dead, or is named in the post by a source that
       if (j.rule === 'M') assert.doesNotMatch(j.source, /Gazette/, id);
     }
   }
-  assert.deepEqual(Object.entries(rows.joinedOn).filter(([, j]) => ['M', 'notice'].includes(j.rule)).map(([id]) => id).sort(), ['100565', '139602', '142381', '48872', '60097', '905005', '910228', '950500']);
+  assert.deepEqual(Object.entries(rows.joinedOn).filter(([, j]) => ['M', 'notice'].includes(j.rule)).map(([id]) => id).sort(), ['100565', '134167', '139602', '142381', '48872', '60097', '905005', '910228', '950500']);
 });
 
 test('no address, honours letters or rank is taken with a name', () => {
@@ -117,9 +117,9 @@ test('resident magistrates read on the page', () => {
 
 test('the public boards, 1931 to 2001', () => {
   const boards = tenures.filter((t) => /^(chair|member)-|-vice-chair$|^police-authority-ni-chair$/.test(t.officeId));
-  assert.equal(boards.length, 524);
-  assert.equal(new Set(boards.map((t) => t.officeId)).size, 32);
-  assert.equal(boards.filter((t) => !mine(t.personId)).length, 73);
+  assert.equal(boards.length, 541);
+  assert.equal(new Set(boards.map((t) => t.officeId)).size, 34);
+  assert.equal(boards.filter((t) => !mine(t.personId)).length, 80);
   // a term runs on while each appointment follows the last: the Housing Trust's first chair, appointed in 1945, 1950 and 1955
   const [obrien] = of('chair-ni-housing-trust').filter((t) => t.start === '1945-02-14');
   assert.deepEqual([obrien.stillInPostOn, obrien.citations.length], ['1955-02-25', 3]);
@@ -130,6 +130,13 @@ test('the public boards, 1931 to 2001', () => {
   const [pope] = tenures.filter((t) => t.officeId === 'chair-ni-ulster-transport-authority' && t.end);
   assert.deepEqual([pope.startBy, pope.end, pope.ended], ['1951-04-27', '1951-04-30', 'resigned']);
   assert.deepEqual(of('member-ni-ulster-transport-authority', pope.personId).map((t) => t.start), ['1951-05-01']);
-  // the day an appointment was to run out is never an end
-  assert.equal(boards.filter((t) => t.end).length, 1);
+  // the day an appointment was to run out is never an end: only a resignation or a death that a later notice gives
+  assert.deepEqual(boards.filter((t) => t.end && t.officeId.endsWith('national-assistance-board')).map((t) => [t.start, t.end, t.ended]).sort(), [
+    ['1948-05-29', '1956-03-31', 'resigned'], // John Fawcett Gordon, chair (issue 1816)
+    ['1951-09-01', '1963-02-04', 'died'], // Henry Burdge (issue 2177)
+    ['1956-04-16', '1962-10-04', 'died'], // Sir Percival Brown, chair (issue 2159)
+    ['1961-04-01', '1964-11-30', 'died'], // Robert Getgood (issue 2282)
+    ['1963-03-01', '1963-10-02', 'died'], // James Dixon (issue 2215)
+  ]);
+  assert.equal(boards.filter((t) => t.end).length, 6);
 });

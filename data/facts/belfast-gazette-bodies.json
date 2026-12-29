@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Holders of public offices of Northern Ireland printed in the Belfast Gazette, each notice read by eye on the page: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette-bodies loads. Resident magistrates 1922 to 2007 and, by the name the office has now, District Judges (Magistrates' Courts) to 2025, with their deputies and temporary magistrates; the notices hold no complete list, and none of 1985 to 1990 is held. The chairs, vice-chairs and members of thirteen public boards, 1931 to 2001 (General Health Services Board, Hospitals Authority, Tourist Board, Housing Trust, Housing Executive, the development commissions of Antrim and Ballymena, Craigavon and Londonderry, Road Transport Board, Ulster Transport Authority, the Northern Ireland members of the Great Northern Railway Board, Transport Holding Company, Electricity Board) and the first chair of the Police Authority: a term runs on while each appointment follows the last within 45 days, a break is a notice the file does not hold or a real gap, and the day an appointment was to run out is not taken as an end. A start is the day of the warrant, the day the notice says it takes effect or the day of the oath; startBy is the date of the notice where it prints none; stillInPostOn is the last notice that has the person in the post. joinedAs is the name the notice prints of each person Civgraph held already, and joinedOn what lets him be joined: known dead or of age so early that he must be, a source other than the Gazette naming him in the post (decision rule M), or a notice that itself says who he is. No addresses. Edit the rows here (w80-gazette).",
+ "description": "Holders of public offices of Northern Ireland printed in the Belfast Gazette, each notice read by eye on the page: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette-bodies loads. Resident magistrates 1922 to 2007 and, by the name the office has now, District Judges (Magistrates' Courts) to 2025, with their deputies and temporary magistrates; the notices hold no complete list, and none of 1985 to 1990 is held. The chairs, vice-chairs and members of fourteen public boards, 1931 to 2001 (General Health Services Board, Hospitals Authority, Tourist Board, Housing Trust, Housing Executive, the development commissions of Antrim and Ballymena, Craigavon and Londonderry, Road Transport Board, Ulster Transport Authority, the Northern Ireland members of the Great Northern Railway Board, Transport Holding Company, Electricity Board, National Assistance Board) and the first chair of the Police Authority: a term runs on while each appointment follows the last within 45 days, a break is a notice the file does not hold or a real gap, and the day an appointment was to run out is not taken as an end; an end is given only where a later notice says that the holder resigned or died. A start is the day of the warrant, the day the notice says it takes effect or the day of the oath; startBy is the date of the notice where it prints none; stillInPostOn is the last notice that has the person in the post. joinedAs is the name the notice prints of each person Civgraph held already, and joinedOn what lets him be joined: known dead or of age so early that he must be, a source other than the Gazette naming him in the post (decision rule M), or a notice that itself says who he is. No addresses. Edit the rows here (w80-gazette).",
  "institutions": [
   {
    "id": "ni-general-health-services-board",
@@ -59,6 +59,12 @@
   {
    "id": "ni-electricity-board",
    "name": "Electricity Board for Northern Ireland",
+   "kind": "public-body",
+   "jurisdiction": "northern-ireland"
+  },
+  {
+   "id": "ni-national-assistance-board",
+   "name": "National Assistance Board for Northern Ireland",
    "kind": "public-body",
    "jurisdiction": "northern-ireland"
   }
@@ -292,6 +298,20 @@
    "id": "member-ni-electricity-board",
    "name": "Member of the Electricity Board for Northern Ireland",
    "institution": "ni-electricity-board",
+   "jurisdiction": "northern-ireland",
+   "kind": "member"
+  },
+  {
+   "id": "chair-ni-national-assistance-board",
+   "name": "Chair, National Assistance Board for Northern Ireland",
+   "institution": "ni-national-assistance-board",
+   "jurisdiction": "northern-ireland",
+   "kind": "chair"
+  },
+  {
+   "id": "member-ni-national-assistance-board",
+   "name": "Member of the National Assistance Board for Northern Ireland",
+   "institution": "ni-national-assistance-board",
    "jurisdiction": "northern-ireland",
    "kind": "member"
   }
@@ -4048,6 +4068,69 @@
     "police-authority-ni-chair"
    ],
    "citation": "bg-2634-p251"
+  },
+  {
+   "key": "martha ringland collis",
+   "name": "Martha Ringland Collis",
+   "aliases": [],
+   "basis": [
+    "member-ni-national-assistance-board"
+   ],
+   "citation": "bg-1449-p73"
+  },
+  {
+   "key": "robert heggarty coulter",
+   "name": "Robert Heggarty Coulter",
+   "aliases": [],
+   "basis": [
+    "member-ni-national-assistance-board"
+   ],
+   "citation": "bg-1449-p73"
+  },
+  {
+   "key": "robert ritchie bowman",
+   "name": "Robert Ritchie Bowman",
+   "aliases": [],
+   "basis": [
+    "member-ni-national-assistance-board"
+   ],
+   "citation": "bg-1449-p73"
+  },
+  {
+   "key": "henry burdge",
+   "name": "Henry Burdge",
+   "aliases": [],
+   "basis": [
+    "member-ni-national-assistance-board"
+   ],
+   "citation": "bg-1574-p199"
+  },
+  {
+   "key": "edward mcveigh",
+   "name": "Edward McVeigh",
+   "aliases": [],
+   "basis": [
+    "member-ni-national-assistance-board"
+   ],
+   "citation": "bg-2075-p103"
+  },
+  {
+   "key": "james dixon",
+   "name": "James Dixon",
+   "aliases": [],
+   "basis": [
+    "member-ni-national-assistance-board"
+   ],
+   "citation": "bg-2177-p73"
+  },
+  {
+   "key": "francis hughes",
+   "name": "Francis Hughes",
+   "aliases": [],
+   "basis": [
+    "member-ni-national-assistance-board"
+   ],
+   "citation": "bg-2282-p439"
   }
  ],
  "joinedAs": {
@@ -4063,11 +4146,13 @@
   "916297": "David Mitchell Anderson",
   "950045": "David Wilson Smyth",
   "950223": "E. D. R. Shearer",
+  "134167": "Frederick Robert Armstrong Hynds",
   "104272": "George Boyle Hanna",
   "77039": "H. Smyth",
   "139352": "Henry Fair",
   "145835": "Henry John Cromie",
   "146018": "James Patterson Duff",
+  "104189": "John Fawcett Gordon",
   "103895": "John Martin Mark",
   "73790": "John R. Gorman",
   "146042": "John Wilfrid Haughton",
@@ -4080,6 +4165,7 @@
   "137227": "Noel S. Smith",
   "950622": "Norman Kennedy",
   "24471": "P. J. Devlin",
+  "139055": "Percival Brown",
   "100374": "R. McKee",
   "48872": "R. T. William McCrea",
   "134367": "Raymond Evelyn Myles Humphreys",
@@ -4163,6 +4249,10 @@
    "died": "1999-07-09",
    "source": "Dictionary of Irish Biography, volume 8"
   },
+  "134167": {
+   "rule": "notice",
+   "source": "Belfast Gazette, issue 2215: Councillor Major Frederick Robert Armstrong Hynds"
+  },
   "104272": {
    "rule": "died",
    "died": "1964",
@@ -4187,6 +4277,11 @@
    "rule": "born",
    "born": "1906-01-03",
    "source": "Who's Who, What's What and Where in Ireland (1973), p. 560, which also names him in both posts"
+  },
+  "104189": {
+   "rule": "died",
+   "died": "1965-06-21",
+   "source": "Wikipedia, John Fawcett Gordon, which also names him as chairman of the Board"
   },
   "103895": {
    "rule": "died",
@@ -4246,6 +4341,11 @@
    "rule": "died",
    "died": "1999-08-15",
    "source": "Elliott and Flackes, p. 231"
+  },
+  "139055": {
+   "rule": "died",
+   "died": "1962-10-04",
+   "source": "Wikipedia, Percival Brown, and Belfast Gazette, issue 2159"
   },
   "100374": {
    "rule": "died",
@@ -13086,6 +13186,303 @@
     "bg-2634-p251",
     "bg-2900-p426"
    ]
+  },
+  {
+   "person": "104189",
+   "matchedBy": "the person Civgraph holds: member of the Northern Ireland Parliament 1921-43 and Minister of Labour: the notices call him The Right Honourable, and Wikipedia has him as chairman of the National Assistance Board until 1956; he died in 1965",
+   "officeId": "chair-ni-national-assistance-board",
+   "start": "1948-05-29",
+   "startPrecision": "day",
+   "began": "appointed",
+   "end": "1956-03-31",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "notes": [],
+   "title": "Appointed to the Assistance Board for Northern Ireland, renamed the National Assistance Board for Northern Ireland in 1948",
+   "citations": [
+    "bg-1449-p73",
+    "bg-1459-p134",
+    "bg-1512-p148",
+    "bg-1567-p161",
+    "bg-1614-p145",
+    "bg-1665-p119",
+    "bg-1718-p129",
+    "bg-1770-p161",
+    "bg-1816-p99"
+   ]
+  },
+  {
+   "person": "+martha ringland collis",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1948-05-29",
+   "startPrecision": "day",
+   "began": "appointed",
+   "stillInPostOn": "1963-12-06",
+   "notes": [],
+   "title": "Appointed to the Assistance Board for Northern Ireland, renamed the National Assistance Board for Northern Ireland in 1948",
+   "citations": [
+    "bg-1449-p73",
+    "bg-1459-p134",
+    "bg-1512-p148",
+    "bg-1567-p161",
+    "bg-1614-p145",
+    "bg-1665-p119",
+    "bg-1718-p129",
+    "bg-1770-p161",
+    "bg-1825-p159",
+    "bg-1876-p149",
+    "bg-1932-p217",
+    "bg-1981-p199",
+    "bg-2034-p232",
+    "bg-2086-p219",
+    "bg-2138-p225",
+    "bg-2220-p439"
+   ]
+  },
+  {
+   "person": "+martha ringland collis",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1966-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2337-p459"
+   ]
+  },
+  {
+   "person": "+robert heggarty coulter",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1948-05-29",
+   "startPrecision": "day",
+   "began": "appointed",
+   "stillInPostOn": "1960-06-17",
+   "notes": [],
+   "title": "Appointed to the Assistance Board for Northern Ireland, renamed the National Assistance Board for Northern Ireland in 1948",
+   "citations": [
+    "bg-1449-p73",
+    "bg-1459-p134",
+    "bg-1512-p148",
+    "bg-1567-p161",
+    "bg-1614-p145",
+    "bg-1665-p119",
+    "bg-1718-p129",
+    "bg-1770-p161",
+    "bg-1825-p159",
+    "bg-1876-p149",
+    "bg-1932-p217",
+    "bg-1981-p199",
+    "bg-2034-p232"
+   ]
+  },
+  {
+   "person": "+robert ritchie bowman",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1949-04-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "stillInPostOn": "1951-07-06",
+   "notes": [],
+   "citations": [
+    "bg-1449-p73",
+    "bg-1459-p134",
+    "bg-1512-p148",
+    "bg-1567-p161"
+   ]
+  },
+  {
+   "person": "+henry burdge",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1951-09-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "end": "1963-02-04",
+   "endPrecision": "day",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-1574-p199",
+    "bg-1614-p145",
+    "bg-1665-p119",
+    "bg-1718-p129",
+    "bg-1770-p161",
+    "bg-1825-p159",
+    "bg-1876-p149",
+    "bg-1932-p217",
+    "bg-1981-p199",
+    "bg-2034-p232",
+    "bg-2086-p219",
+    "bg-2138-p225",
+    "bg-2177-p73"
+   ]
+  },
+  {
+   "person": "139055",
+   "matchedBy": "the person Civgraph holds: Lord Mayor of Belfast 1953-55 and member of the Corporation from 1936: the notices have him as Sir Percival, C.B.E., and give his death on 4 October 1962 (issue 2159), the day the Lord Mayor died",
+   "officeId": "chair-ni-national-assistance-board",
+   "start": "1956-04-16",
+   "startPrecision": "day",
+   "began": "appointed",
+   "end": "1962-10-04",
+   "endPrecision": "day",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-1816-p99",
+    "bg-1825-p159",
+    "bg-1876-p149",
+    "bg-1932-p217",
+    "bg-1981-p199",
+    "bg-2034-p232",
+    "bg-2086-p219",
+    "bg-2138-p225",
+    "bg-2159-p409"
+   ]
+  },
+  {
+   "person": "104063",
+   "matchedBy": "the person Civgraph holds: member of the Northern Ireland Parliament for Oldpark, Belfast, 1945-49: the Robert Getgood, O.B.E., of the later notices died on 30 November 1964 (issue 2282), the day the member of Parliament died (Wikidata)",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1961-04-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "end": "1964-11-30",
+   "endPrecision": "day",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-2075-p103",
+    "bg-2086-p219",
+    "bg-2138-p225",
+    "bg-2220-p439",
+    "bg-2282-p439"
+   ]
+  },
+  {
+   "person": "+edward mcveigh",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1961-04-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "stillInPostOn": "1963-12-06",
+   "notes": [],
+   "citations": [
+    "bg-2075-p103",
+    "bg-2086-p219",
+    "bg-2138-p225",
+    "bg-2220-p439"
+   ]
+  },
+  {
+   "person": "+edward mcveigh",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1966-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2337-p459"
+   ]
+  },
+  {
+   "person": "104131",
+   "matchedBy": "the person Civgraph holds: Lord Mayor of Belfast from 1959; the notices of 1956 and 1961 have the same home, first as Robin George Caldwell and then as Sir Robin Kinahan, and those of the Tourist Board his names in full; he died in 1997 (Dictionary of Irish Biography)",
+   "officeId": "chair-ni-national-assistance-board",
+   "start": "1962-11-12",
+   "startPrecision": "day",
+   "began": "appointed",
+   "stillInPostOn": "1963-12-06",
+   "notes": [],
+   "citations": [
+    "bg-2159-p409",
+    "bg-2220-p439"
+   ]
+  },
+  {
+   "person": "104131",
+   "matchedBy": "the person Civgraph holds: Lord Mayor of Belfast from 1959; the notices of 1956 and 1961 have the same home, first as Robin George Caldwell and then as Sir Robin Kinahan, and those of the Tourist Board his names in full; he died in 1997 (Dictionary of Irish Biography)",
+   "officeId": "chair-ni-national-assistance-board",
+   "start": "1966-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2337-p459"
+   ]
+  },
+  {
+   "person": "+james dixon",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1963-03-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "end": "1963-10-02",
+   "endPrecision": "day",
+   "ended": "died",
+   "notes": [],
+   "citations": [
+    "bg-2177-p73",
+    "bg-2215-p385"
+   ]
+  },
+  {
+   "person": "134167",
+   "matchedBy": "the person Civgraph holds: member of Belfast Corporation from 1955, elected again in 1964: the notices of 1963 and 1965 call him Councillor and print all three of his forenames",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1963-11-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "stillInPostOn": "1963-12-06",
+   "notes": [],
+   "citations": [
+    "bg-2215-p385",
+    "bg-2220-p439"
+   ]
+  },
+  {
+   "person": "134167",
+   "matchedBy": "the person Civgraph holds: member of Belfast Corporation from 1955, elected again in 1964: the notices of 1963 and 1965 call him Councillor and print all three of his forenames",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1966-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2337-p459"
+   ]
+  },
+  {
+   "person": "+francis hughes",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1964-12-21",
+   "startPrecision": "day",
+   "began": "appointed",
+   "stillInPostOn": "1964-12-25",
+   "notes": [],
+   "citations": [
+    "bg-2282-p439"
+   ]
+  },
+  {
+   "person": "+francis hughes",
+   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "officeId": "member-ni-national-assistance-board",
+   "start": "1966-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "notes": [],
+   "citations": [
+    "bg-2337-p459"
+   ]
   }
  ],
  "notices": {
@@ -13521,6 +13918,14 @@
    "page": "73",
    "citation": "Belfast Gazette, issue 1449, 1 April 1949, p. 73"
   },
+  "bg-1459-p134": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1459, 10 June 1949, p. 134",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1459/page/134",
+   "page": "134",
+   "citation": "Belfast Gazette, issue 1459, 10 June 1949, p. 134"
+  },
   "bg-1495-p41": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1495, 17 February 1950, p. 41",
@@ -13544,6 +13949,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1501/page/73",
    "page": "73",
    "citation": "Belfast Gazette, issue 1501, 31 March 1950, p. 73"
+  },
+  "bg-1512-p148": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1512, 16 June 1950, p. 148",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1512/page/148",
+   "page": "148",
+   "citation": "Belfast Gazette, issue 1512, 16 June 1950, p. 148"
   },
   "bg-1517-p173": {
    "kind": "official",
@@ -13593,6 +14006,22 @@
    "page": "99",
    "citation": "Belfast Gazette, issue 1557, 27 April 1951, p. 99"
   },
+  "bg-1567-p161": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1567, 6 July 1951, p. 161",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1567/page/161",
+   "page": "161",
+   "citation": "Belfast Gazette, issue 1567, 6 July 1951, p. 161"
+  },
+  "bg-1574-p199": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1574, 24 August 1951, p. 199",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1574/page/199",
+   "page": "199",
+   "citation": "Belfast Gazette, issue 1574, 24 August 1951, p. 199"
+  },
   "bg-1575-p205": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1575, 31 August 1951, p. 205",
@@ -13608,6 +14037,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1605/page/87",
    "page": "87",
    "citation": "Belfast Gazette, issue 1605, 28 March 1952, p. 87"
+  },
+  "bg-1614-p145": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1614, 30 May 1952, p. 145",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1614/page/145",
+   "page": "145",
+   "citation": "Belfast Gazette, issue 1614, 30 May 1952, p. 145"
   },
   "bg-1628-p233": {
    "kind": "official",
@@ -13657,6 +14094,14 @@
    "page": "113",
    "citation": "Belfast Gazette, issue 1664, 15 May 1953, p. 113"
   },
+  "bg-1665-p119": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1665, 22 May 1953, p. 119",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1665/page/119",
+   "page": "119",
+   "citation": "Belfast Gazette, issue 1665, 22 May 1953, p. 119"
+  },
   "bg-1677-p191": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1677, 14 August 1953, p. 191",
@@ -13696,6 +14141,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1711/page/87",
    "page": "87",
    "citation": "Belfast Gazette, issue 1711, 9 April 1954, p. 87"
+  },
+  "bg-1718-p129": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1718, 28 May 1954, p. 129",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1718/page/129",
+   "page": "129",
+   "citation": "Belfast Gazette, issue 1718, 28 May 1954, p. 129"
   },
   "bg-1727-p185": {
    "kind": "official",
@@ -13737,6 +14190,14 @@
    "page": "91",
    "citation": "Belfast Gazette, issue 1761, 25 March 1955, p. 91"
   },
+  "bg-1770-p161": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1770, 27 May 1955, p. 161",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1770/page/161",
+   "page": "161",
+   "citation": "Belfast Gazette, issue 1770, 27 May 1955, p. 161"
+  },
   "bg-1787-p267": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1787, 23 September 1955, p. 267",
@@ -13769,6 +14230,14 @@
    "page": "91",
    "citation": "Belfast Gazette, issue 1814, 30 March 1956, p. 91"
   },
+  "bg-1816-p99": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1816, 13 April 1956, p. 99",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1816/page/99",
+   "page": "99",
+   "citation": "Belfast Gazette, issue 1816, 13 April 1956, p. 99"
+  },
   "bg-1817-p108": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1817, 20 April 1956, p. 108",
@@ -13776,6 +14245,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1817/page/108",
    "page": "108",
    "citation": "Belfast Gazette, issue 1817, 20 April 1956, p. 108"
+  },
+  "bg-1825-p159": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1825, 15 June 1956, p. 159",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1825/page/159",
+   "page": "159",
+   "citation": "Belfast Gazette, issue 1825, 15 June 1956, p. 159"
   },
   "bg-1839-p249": {
    "kind": "official",
@@ -13809,6 +14286,14 @@
    "page": "89",
    "citation": "Belfast Gazette, issue 1867, 5 April 1957, p. 89"
   },
+  "bg-1876-p149": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1876, 7 June 1957, p. 149",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1876/page/149",
+   "page": "149",
+   "citation": "Belfast Gazette, issue 1876, 7 June 1957, p. 149"
+  },
   "bg-1888-p237": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1888, 30 August 1957, p. 237",
@@ -13840,6 +14325,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/1919/page/95",
    "page": "95",
    "citation": "Belfast Gazette, issue 1919, 4 April 1958, p. 95"
+  },
+  "bg-1932-p217": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1932, 4 July 1958, p. 217",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1932/page/217",
+   "page": "217",
+   "citation": "Belfast Gazette, issue 1932, 4 July 1958, p. 217"
   },
   "bg-1943-p289": {
    "kind": "official",
@@ -13897,6 +14390,14 @@
    "page": "105",
    "citation": "Belfast Gazette, issue 1970, 27 March 1959, p. 105"
   },
+  "bg-1981-p199": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 1981, 12 June 1959, p. 199",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1981/page/199",
+   "page": "199",
+   "citation": "Belfast Gazette, issue 1981, 12 June 1959, p. 199"
+  },
   "bg-1995-p323": {
    "kind": "official",
    "title": "Belfast Gazette, issue 1995, 18 September 1959, p. 323",
@@ -13936,6 +14437,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/2023/page/117",
    "page": "117",
    "citation": "Belfast Gazette, issue 2023, 1 April 1960, p. 117"
+  },
+  "bg-2034-p232": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2034, 17 June 1960, p. 232",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2034/page/232",
+   "page": "232",
+   "citation": "Belfast Gazette, issue 2034, 17 June 1960, p. 232"
   },
   "bg-2048-p343": {
    "kind": "official",
@@ -13993,6 +14502,14 @@
    "page": "207",
    "citation": "Belfast Gazette, issue 2085, 9 June 1961, p. 207"
   },
+  "bg-2086-p219": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2086, 16 June 1961, p. 219",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2086/page/219",
+   "page": "219",
+   "citation": "Belfast Gazette, issue 2086, 16 June 1961, p. 219"
+  },
   "bg-2101-p349": {
    "kind": "official",
    "title": "Belfast Gazette, issue 2101, 29 September 1961, p. 349",
@@ -14049,6 +14566,14 @@
    "page": "123",
    "citation": "Belfast Gazette, issue 2128, 6 April 1962, p. 123"
   },
+  "bg-2138-p225": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2138, 15 June 1962, p. 225",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2138/page/225",
+   "page": "225",
+   "citation": "Belfast Gazette, issue 2138, 15 June 1962, p. 225"
+  },
   "bg-2154-p361": {
    "kind": "official",
    "title": "Belfast Gazette, issue 2154, 5 October 1962, p. 361",
@@ -14064,6 +14589,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/2154/page/362",
    "page": "362",
    "citation": "Belfast Gazette, issue 2154, 5 October 1962, p. 362"
+  },
+  "bg-2159-p409": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2159, 9 November 1962, p. 409",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2159/page/409",
+   "page": "409",
+   "citation": "Belfast Gazette, issue 2159, 9 November 1962, p. 409"
   },
   "bg-2163-p463": {
    "kind": "official",
@@ -14088,6 +14621,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/2170/page/29",
    "page": "29",
    "citation": "Belfast Gazette, issue 2170, 18 January 1963, p. 29"
+  },
+  "bg-2177-p73": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2177, 1 March 1963, p. 73",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2177/page/73",
+   "page": "73",
+   "citation": "Belfast Gazette, issue 2177, 1 March 1963, p. 73"
   },
   "bg-2181-p111": {
    "kind": "official",
@@ -14128,6 +14669,22 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/2212/page/363",
    "page": "363",
    "citation": "Belfast Gazette, issue 2212, 11 October 1963, p. 363"
+  },
+  "bg-2215-p385": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2215, 1 November 1963, p. 385",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2215/page/385",
+   "page": "385",
+   "citation": "Belfast Gazette, issue 2215, 1 November 1963, p. 385"
+  },
+  "bg-2220-p439": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2220, 6 December 1963, p. 439",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2220/page/439",
+   "page": "439",
+   "citation": "Belfast Gazette, issue 2220, 6 December 1963, p. 439"
   },
   "bg-2239-p121": {
    "kind": "official",
@@ -14193,6 +14750,14 @@
    "page": "355",
    "citation": "Belfast Gazette, issue 2271, 16 October 1964, p. 355"
   },
+  "bg-2282-p439": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2282, 25 December 1964, p. 439",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2282/page/439",
+   "page": "439",
+   "citation": "Belfast Gazette, issue 2282, 25 December 1964, p. 439"
+  },
   "bg-2283-p4": {
    "kind": "official",
    "title": "Belfast Gazette, issue 2283, 1 January 1965, p. 4",
@@ -14248,6 +14813,14 @@
    "url": "https://www.thegazette.co.uk/Belfast/issue/2330/page/372",
    "page": "372",
    "citation": "Belfast Gazette, issue 2330, 5 November 1965, p. 372"
+  },
+  "bg-2337-p459": {
+   "kind": "official",
+   "title": "Belfast Gazette, issue 2337, 24 December 1965, p. 459",
+   "publisher": "The Stationery Office",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2337/page/459",
+   "page": "459",
+   "citation": "Belfast Gazette, issue 2337, 24 December 1965, p. 459"
   },
   "bg-2340-p5": {
    "kind": "official",
