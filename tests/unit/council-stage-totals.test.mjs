@@ -21,7 +21,7 @@ const fixed = (file) => applySourceCheckedFixes(file, JSON.parse(readFileSync(fi
 const byName = (rows) => Map.groupBy([...rows].sort((a, b) => a.Count_Number - b.Count_Number), (r) => r.candidateName ?? `${r.Firstname} ${r.Surname}`);
 
 test('each corrected count follows from stage to stage, and names the sheet', () => {
-  assert.equal(records.length, 133);
+  assert.equal(records.length, 138);
   for (const r of records) {
     assert.ok([r.source, ...(r.additionalSources || [])].some((s) => /^Local (?:Government|Council) Election.*\(PDF pp?\. /.test(s?.title)), r.sourceFile);
     for (const [name, rows] of byName(fixed(r.sourceFile).Constituency.countGroup)) rows.slice(1).forEach((row, i) => {
