@@ -77,3 +77,24 @@ test('dates two works give, or the minutes of the man\'s own council', () => {
   assert.equal(term.end, quinlivan.died, 'his seat as alderman ends the same day');
   assert.match(quinlivan.citations.at(-1).title, /^Minutes of Limerick Corporation, 13 April 1876/);
 });
+
+test('thirty-seven people: the Dictionary of Irish Biography before a date Wikidata took from an old version of Wikipedia', () => {
+  const TAG = 'dib-dates@w81-disagreements';
+  /** @type {string[]} */
+  const mine = [];
+  for (const [id, e] of Object.entries(/** @type {Record<string, any>} */ (dates.people))) {
+    const from = [e.facts?.includes(TAG) && e, ...Object.values(e.also || {}).filter((a) => a.facts.includes(TAG))].filter(Boolean);
+    if (!from.length || ['109578', '100461'].includes(id)) continue;   // two works each, above
+    mine.push(id);
+    for (const [field, was] of Object.entries(e.preferOver)) {
+      const [value, first, source] = shown(id, field) || [];
+      assert.ok(first && source, `${id} ${field}`);
+      assert.match(String(source), /^James McGuire and James Quinn \(eds\), Dictionary of Irish Biography \(9 volumes, 2009\), vol\. \d, pp?\. \d+/, `${id} ${field}`);
+      assert.match(String(was), /^Wikidata gives \d{4}/);
+      assert.ok(!String(was).startsWith(`Wikidata gives ${value};`) && was !== `Wikidata gives ${value}`, `${id} ${field}`);
+    }
+  }
+  assert.equal(mine.length, 37);
+  assert.deepEqual(['100039', '134642', '100217', '100050'].map((id) => shown(id, id === '100039' || id === '134642' ? 'died' : 'born')?.[0]), ['1969-05-29', '1932-02-14', '1876', '1889-11-19'], 'Briscoe, Reynolds, Thomas Burke, Moylan');
+  assert.equal(referenceDate(dates, '101133', 'born')?.approx, true, 'Colohan: about 1870');
+});
