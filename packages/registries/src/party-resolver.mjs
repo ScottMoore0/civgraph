@@ -387,25 +387,25 @@ export function electionColoursById(registry) {
 
 /**
  * The names the registry knows parties by, each with the party it resolves to with no election to
- * hand: for each of the ids given, its own name, short name and spellings; then every label the
- * results print. A name that resolves to another party is left out.
+ * hand: the names of the ids given; every record's own name, short name and spellings; then every
+ * label the results print and every label folded or merged into a party ("Communist
+ * (Marxist-Leninist)").
  * @param {PartyResolverRegistry} registry
  * @param {Iterable<string>} ids
  * @returns {Array<{ name: string, id: string }>}
  */
 function registryNames(registry, ids) {
   const { resolve, nameOf } = createPartyResolver(registry);
-  const entities = new Map(registry.entities.entities.map((entity) => [entity.id, entity]));
   /** @type {Set<string>} */
   const labels = new Set();
-  for (const id of ids) {
-    const entity = entities.get(id);
-    for (const value of [nameOf(id), entity?.name, entity?.shortName, ...(entity?.aliases || []).filter((alias) => typeof alias === 'string')]) {
-      const name = clean(value);
-      if (name && resolve(name).id === id) labels.add(name);
-    }
+  const add = (/** @type {unknown} */ value) => { const name = clean(value); if (name) labels.add(name); };
+  for (const id of ids) if (resolve(nameOf(id)).id === id) add(nameOf(id));
+  // Every record of the registry, one folded into another party too ("Irish Independence Party" into iip).
+  for (const { name, shortName, aliases } of registry.entities.entities) {
+    for (const value of [name, shortName, ...(aliases || []).map((alias) => (typeof alias === 'string' ? alias : alias.string))]) add(value);
   }
-  for (const record of registry.labelIds.party_ids || []) if (clean(record.canonical_name)) labels.add(clean(record.canonical_name));
+  for (const record of registry.labelIds.party_ids || []) add(record.canonical_name);
+  for (const { labels: folded } of [...Object.values(registry.labelFolds.folds), ...Object.values(registry.labelFolds.merges || {})]) folded.forEach(add);
   return [...labels].map((name) => ({ name, id: resolve(name).id }));
 }
 

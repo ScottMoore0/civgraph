@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { colourForMode as paletteColourForMode, knownPartyColour as paletteKnownPartyColour, mainPanePartyColour as paletteMainPanePartyColour, partyColourForResult as palettePartyColourForResult, usesMainRoiPartyPalette as paletteUsesMainRoiPartyPalette } from './palette.mjs';
+import { stampedPartyColour, colourForMode as paletteColourForMode, knownPartyColour as paletteKnownPartyColour, mainPanePartyColour as paletteMainPanePartyColour, partyColourForResult as palettePartyColourForResult, usesMainRoiPartyPalette as paletteUsesMainRoiPartyPalette } from './palette.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').ElectionResult} ElectionResult */
@@ -33,12 +33,14 @@ export class PaletteMethods {
   }
 
   /**
+   * A party's colour, which a name alone does not always settle ("Nationalist Party" is one party in
+   * 1918 and another in 1973): with no colour given, the one the build gave its candidates here.
    * @param {unknown} party
    * @param {unknown} [explicit]
    * @this {ElectionManager}
    */
   mainPanePartyColour(party, explicit = '') {
-    return paletteMainPanePartyColour(party, explicit, this.usesMainRoiPartyPalette());
+    return paletteMainPanePartyColour(party, explicit || stampedPartyColour(this.activeBundle, party), this.usesMainRoiPartyPalette());
   }
 
   /**

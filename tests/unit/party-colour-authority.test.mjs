@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { partyColour, partyColourForId, resolvePartyColour, summaryPartyColour } from '@civgraph/core/election-domain.mjs';
-import { knownPartyColour, mainPanePartyColour } from '@civgraph/map/election/palette.mjs';
+import { knownPartyColour, mainPanePartyColour, stampedPartyColour } from '@civgraph/map/election/palette.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { createPartyColours, createPartyResolver, electionNameColours, mapFillColours, paletteColours } from '@civgraph/registries/party-resolver.mjs';
 import { mapFillColour } from '@civgraph/core/election-domain.mjs';
@@ -159,4 +159,35 @@ test('an unknown party falls back cleanly everywhere', () => {
   assert.match(String(summaryPartyColour({ partyId: resolve(label).id, party: label })), /^#[0-9a-f]{6}$/i);
   assert.match(String(mainPanePartyColour(label, '')), /^#[0-9a-f]{6}$/i);
   assert.ok(!partyColourForId('no-such-party-id'));
+});
+
+test('every row of a contest that names a party has the candidates\' colour, not the result file\'s', () => {
+  const label = 'Nationalist Party (Northern Ireland)';
+  const row = () => [{ Party_Name: label, Party_Colour: '#B9A8F0' }, { Party_Name: 'Alliance Party of Northern Ireland', Party_Colour: '#123456' }, { Party_Name: '', Party_Colour: '#abcdef' }];
+  const result = /** @type {any} */ ({
+    candidates: [{ name: 'A Candidate', party: label, colour: '#B9A8F0' }],
+    countGroup: row(),
+    animationPayload: { Constituency: { countGroup: row() } },
+    elected: [{ name: 'A Candidate', party: label, colour: '#B9A8F0' }],
+  });
+  stampCandidateParties([result], { bodySlug: 'local-government', date: '1973-05-30' });
+  assert.equal(result.candidates[0].colour, '#32cd32');
+  // A party of the count with no candidate row of its label takes the registry's; a row with no party is left.
+  const want = ['#32cd32', colourOf(resolve('Alliance Party of Northern Ireland').id), '#abcdef'];
+  assert.deepEqual(result.countGroup.map((/** @type {any} */ r) => r.Party_Colour), want);
+  assert.deepEqual(result.animationPayload.Constituency.countGroup.map((/** @type {any} */ r) => r.Party_Colour), want);
+  assert.equal(result.elected[0].colour, '#32cd32');
+});
+
+test('the map pane: a name two parties have shows the colour its candidates have in the election open', () => {
+  const election = (/** @type {string} */ party, /** @type {string} */ body, /** @type {string} */ date) => ({ results: [stamped(party, body, date)] });
+  const of1918 = election('Nationalist Party', 'dail-eireann', '1918-12-14');
+  const of1973 = election('Nationalist Party', 'local-government', '1973-05-30');
+  assert.equal(stampedPartyColour(of1918, 'Nationalist Party'), '#99ff66');
+  assert.equal(stampedPartyColour(of1973, 'nationalist party'), '#32cd32');
+  assert.equal(stampedPartyColour(of1973, 'Sinn Féin'), '');
+  assert.equal(stampedPartyColour(null, 'Nationalist Party'), '');
+  // A label folded into a party, with no election to hand.
+  assert.equal(mainPanePartyColour('Communist (Marxist-Leninist)', '', false), '#660000');
+  assert.equal(mainPanePartyColour('Irish Independence Party', '', false), '#32cd32');
 });

@@ -657,7 +657,8 @@ function tiedText(result) {
 
 /**
  * The constituencies table's party cell: the winning party, or a tie for most seats written as one
- * ("Tie (UUP, SF)", owner 13 Dec 2026) with a neutral bar, never one of the tied parties.
+ * ("Tie (UUP, SF)", owner 13 Dec 2026) with a neutral bar, never one of the tied parties. The
+ * contest's own colour first: the build gave it by the party's id and the election.
  * @param {Record<string, unknown>} result
  * @param {(party: unknown) => string} partyColour
  */
@@ -665,5 +666,5 @@ function winnerPartyCell(result, partyColour) {
   const tied = tiedOf(result);
   if (tied) return `<td class="election-party-cell" style="--party-colour:${escapeHtml(MAP_COLOURS.partyGrey)}">${tieLabelHtml(tied, escapeHtml)}</td>`;
   const party = /** @type {string} */ (result['winnerParty'] || result['leadingParty'] || '');
-  return `<td class="election-party-cell" style="--party-colour:${escapeHtml(partyColour(party))}">${partyLabelHtml(party, escapeHtml)}</td>`;
+  return `<td class="election-party-cell" style="--party-colour:${escapeHtml(result['colour'] || partyColour(party))}">${partyLabelHtml(party, escapeHtml)}</td>`;
 }
