@@ -252,7 +252,8 @@ test('on a phone the long sections start folded, the key one open; on a desktop 
 const NARROW_ORDER = [
   { url: '/browse/persons/john-hume-58368', lead: 'career', key: ['Born', 'Died'], photo: true, jump: true, firstRow: 700 },
   { url: '/browse/persons/tom-french-99076', lead: 'career', key: ['Died'], photo: true, jump: true, firstRow: 700 },
-  { url: '/browse/persons/vincent-jackson-110915', lead: 'career', key: [], photo: true, jump: true, firstRow: 640 },
+  // a photo and no dates: his list is taller than the screen at every width here, so the link shows
+  { url: '/browse/persons/claud-hamilton-123765', lead: 'career', key: [], photo: true, jump: true, firstRow: 640 },
   { url: '/browse/persons/a-adair-143965', lead: 'career', key: [], photo: false, jump: true, firstRow: 500 },
   { url: '/browse/persons/tommy-herron-28030', lead: 'career', key: ['Died'], photo: false, jump: false, firstRow: 500 },
   { url: '/browse/parties/sdlp', lead: 'elections', key: ['Founded'], photo: false, jump: true, firstRow: 530 },
