@@ -44,7 +44,13 @@ test('a term has a first day or an "in post by" date, never both, and nobody is 
 
 test('nobody is joined on the name alone, and everybody registered holds an office here', () => {
   for (const t of tenures) assert.match(t.matchedBy, mine(t.personId) ? /^registered by this step: / : /^the person Civgraph holds: .{40}/, t.id);
-  assert.deepEqual(persons.map((p) => p.personId), Object.values(register).map(String).sort((a, b) => a - b));
+  // an id given here to someone later joined to a person Civgraph holds stays in the register and is never used again
+  const retired = rows.retiredIds;
+  assert.deepEqual(persons.map((p) => p.personId), Object.values(register).map(String).filter((id) => !retired[id]).sort((a, b) => a - b));
+  for (const [id, held] of Object.entries(retired)) {
+    assert.ok(Object.values(register).map(String).includes(id), id);
+    assert.ok(rows.joinedAs[held], `${id}: ${held}`);
+  }
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
 });
@@ -81,7 +87,7 @@ test('each person joined is known dead, or is named in the post by a source that
       if (j.rule === 'M') assert.doesNotMatch(j.source, /Gazette/, id);
     }
   }
-  assert.deepEqual(Object.entries(rows.joinedOn).filter(([, j]) => ['M', 'notice'].includes(j.rule)).map(([id]) => id).sort(), ['139602', '142381', '48872', '910228', '950500']);
+  assert.deepEqual(Object.entries(rows.joinedOn).filter(([, j]) => ['M', 'notice'].includes(j.rule)).map(([id]) => id).sort(), ['100565', '139602', '142381', '48872', '60097', '905005', '910228', '950500']);
 });
 
 test('no address, honours letters or rank is taken with a name', () => {
@@ -113,7 +119,7 @@ test('the public boards, 1931 to 2001', () => {
   const boards = tenures.filter((t) => /^(chair|member)-|-vice-chair$|^police-authority-ni-chair$/.test(t.officeId));
   assert.equal(boards.length, 524);
   assert.equal(new Set(boards.map((t) => t.officeId)).size, 32);
-  assert.equal(boards.filter((t) => !mine(t.personId)).length, 56);
+  assert.equal(boards.filter((t) => !mine(t.personId)).length, 74);
   // a term runs on while each appointment follows the last: the Housing Trust's first chair, appointed in 1945, 1950 and 1955
   const [obrien] = of('chair-ni-housing-trust').filter((t) => t.start === '1945-02-14');
   assert.deepEqual([obrien.stillInPostOn, obrien.citations.length], ['1955-02-25', 3]);
