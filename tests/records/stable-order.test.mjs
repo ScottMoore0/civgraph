@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createDatabase, TableWriter, transaction } from '@civgraph/loader/db.mjs';
 import { buildDelta } from '@civgraph/loader/diff-load.mjs';
 import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
-import { GRID, longestIncreasing, placeGroup, STABLE_ORDER_TABLES, stabiliseOrder } from '@civgraph/loader/stable-order.mjs';
+import { compareGroups, GRID, longestIncreasing, placeGroup, STABLE_ORDER_TABLES, stabiliseOrder } from '@civgraph/loader/stable-order.mjs';
 
 const TMP = path.join(REPO_ROOT, 'tmp', 'records', 'test-stable-order');
 
@@ -145,5 +145,38 @@ test('without a seed the build keeps the positions the ingests wrote', () => {
   assert.equal(stabiliseOrder(db, null), null);
   assert.equal(stabiliseOrder(db, path.join(TMP, 'missing.sqlite')), null);
   db.close();
+  rmSync(TMP, { recursive: true, force: true });
+});
+
+test('groups are compared as SQLite sorts them: NULL, numbers, then text by its bytes', () => {
+  const values = [null, -1.5, 0, 7, '', 'A', 'Z', 'a', 'e\u0301', '\u00e9', '\uffee', '\u{1f600}'];
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE t (v)');
+  const add = db.prepare('INSERT INTO t VALUES (?)');
+  for (const v of [...values].reverse()) add.run(v);
+  const sorted = db.prepare('SELECT v FROM t ORDER BY v').all().map((r) => r.v);
+  db.close();
+  assert.deepEqual([...values].sort((a, b) => compareGroups([a], [b])), sorted);
+  assert.equal(compareGroups(['a', 2], ['a', 10]), -1);
+  assert.equal(compareGroups(['a', 2], ['a', 2]), 0);
+});
+
+test('a grouped table keeps its keys when groups are only in the build, only in the seed, or sort by their bytes', () => {
+  mkdirSync(TMP, { recursive: true });
+  const seedFile = path.join(TMP, 'groups-seed.sqlite');
+  const newFile = path.join(TMP, 'groups-new.sqlite');
+  build(seedFile, { statements: { b: ['1', '2', '3'], c: ['1'], '\uffee': ['1', '2'], '\u{1f600}': ['1', '2', '3'] } }).close();
+  const db = build(newFile, { statements: { a: ['9', '8'], b: ['2', '3'], '\uffee': ['0', '1', '2'], '\u{1f600}': ['3'], z: ['1'] } });
+  stabiliseOrder(db, seedFile);
+  const keys = {};
+  for (const r of db.prepare('SELECT subject_id, ord, statement_id FROM graph_statements ORDER BY subject_id, ord').all()) (keys[r.subject_id] ||= []).push([r.statement_id, r.ord]);
+  db.close();
+  assert.deepEqual(keys, {
+    a: [['9', 0], ['8', 1]], // not in the seed: positions kept
+    b: [['2', 1], ['3', 2]],
+    z: [['1', 0]],
+    '\uffee': [['0', -1], ['1', 0], ['2', 1]],
+    '\u{1f600}': [['3', 2]],
+  });
   rmSync(TMP, { recursive: true, force: true });
 });
