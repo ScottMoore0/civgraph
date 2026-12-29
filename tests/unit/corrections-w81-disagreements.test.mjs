@@ -67,8 +67,6 @@ const shown = (id, field) => { const d = referenceDate(dates, id, field); return
 test('dates two works give, or the minutes of the man\'s own council', () => {
   assert.deepEqual(shown('109578', 'born')?.slice(0, 2), ['1936-09-14', true], 'Kemmy: the Dictionary of Irish Biography and Potter');
   assert.match(String(shown('109578', 'born')?.[2]), /vol\. 5, p\. 102; Matthew Potter/);
-  assert.deepEqual(shown('100461', 'born')?.slice(0, 2), ['1874-01-28', true], 'Larkin: the Dictionary, which lists Nevin\'s book; Boylan gives 21 January 1876, which Nevin says Larkin believed');
-  assert.equal(dates.people['100461'].also.born.first.born, '1876-01-21');
   assert.deepEqual(shown('101174', 'died')?.slice(0, 2), ['1966-03', true], 'Joseph McGrath: 25 March in the Dictionary, 26 March in Wikipedia, March in Boylan');
   assert.deepEqual(shown('900076', 'born')?.slice(0, 2), ['1927-09-25', true], 'Gordon Wilson: Wikipedia, and September 1927 in Boylan');
   const quinlivan = json('data/elections/persons/non-candidate-persons.json').persons.find((/** @type {any} */ p) => p.personId === '915008');
@@ -78,33 +76,34 @@ test('dates two works give, or the minutes of the man\'s own council', () => {
   assert.match(quinlivan.citations.at(-1).title, /^Minutes of Limerick Corporation, 13 April 1876/);
 });
 
-test('thirty-seven people: the Dictionary of Irish Biography before a date Wikidata took from an old version of Wikipedia', () => {
-  const TAG = 'dib-dates@w81-disagreements';
-  /** @type {string[]} */
-  const mine = [];
-  for (const [id, e] of Object.entries(/** @type {Record<string, any>} */ (dates.people))) {
-    const from = [e.facts?.includes(TAG) && e, ...Object.values(e.also || {}).filter((a) => a.facts.includes(TAG))].filter(Boolean);
-    if (!from.length || ['109578', '100461'].includes(id)) continue;   // above
-    mine.push(id);
-    for (const [field, was] of Object.entries(e.preferOver)) {
-      const [value, first, source] = shown(id, field) || [];
-      assert.ok(first && source, `${id} ${field}`);
-      assert.match(String(source), /^James McGuire and James Quinn \(eds\), Dictionary of Irish Biography \(9 volumes, 2009\), vol\. \d, pp?\. \d+/, `${id} ${field}`);
-      assert.match(String(was), /^Wikidata gives \d{4}/);
-      assert.ok(!String(was).startsWith(`Wikidata gives ${value};`) && was !== `Wikidata gives ${value}`, `${id} ${field}`);
-    }
+test('a date Wikidata has wrong gives way to one that two independent sources give, both named', () => {
+  /** @type {[string, string, string, RegExp][]} */
+  const two = [
+    ['100063', 'born', '1913-02-14', /vol\. 1, p\. 808; Who's Who, What's What and Where in Ireland \(1973\), p\. 37$/],
+    ['113162', 'died', '1923-10-22', /vol\. 2, p\. 880; Houses of the Oireachtas, membership of the 4th Dáil, ended 22 October 1923$/],
+    ['134642', 'died', '1932-02-14', /vol\. 8, p\. 462; Dáil Éireann debate, 9 March 1932$/],
+    ['100490', 'born', '1926-07-21', /, p\. 183; Wikipedia \(English\), Patrick Lalor$/],
+    ['103562', 'born', '1926-06-26', /, p\. 25; Wikipedia \(English\), Paddy Belton$/],
+    ['100686', 'born', '1912-04-09', /, p\. 314; Wikipedia \(English\), Ted Russell \(Irish politician\)$/],
+    ['105038', 'born', '1871-03-31', /^Henry Boylan.*pp\. 156–157; Wikipedia \(English\), Arthur Griffith$/],
+    ['900138', 'born', '1865-06-13', /^Wikipedia \(English\), W\. B\. Yeats.*; Henry Boylan.*pp\. 454–456$/],
+    ['900017', 'died', '1999-07-01', /^Wikipedia \(English\), William Whitelaw.*; CAIN, A Chronology of the Conflict, 1999$/],
+    ['130647', 'died', '2011-12-21', /^Wikipedia \(English\), Michael Doherty.*; Seanad Éireann debate, 12 January 2012$/],
+  ];
+  for (const [id, field, value, source] of two) {
+    const [date, first, cited] = shown(id, field) || [];
+    assert.deepEqual([date, first], [value, true], `${id} ${field}`);
+    assert.match(String(cited), source, `${id} ${field}`);
+    assert.doesNotMatch(String(dates.people[id].preferOver[field]), new RegExp(`${value}$`), id);
   }
-  assert.equal(mine.length, 37);
-  assert.deepEqual(['100039', '134642', '100217', '100050'].map((id) => shown(id, id === '100039' || id === '134642' ? 'died' : 'born')?.[0]), ['1969-05-29', '1932-02-14', '1876', '1889-11-19'], 'Briscoe, Reynolds, Thomas Burke, Moylan');
-  assert.equal(referenceDate(dates, '101133', 'born')?.approx, true, 'Colohan: about 1870');
+  // John Carroll: his sources share only the month
+  assert.deepEqual(shown('900104', 'died')?.slice(0, 2), ['2018-04', true]);
 });
 
-test('four senators: the date the Wikipedia article gives now, where Wikidata has another; John Carroll, the month his sources share', () => {
-  /** @type {[string, string, string][]} */
-  const now = [['900098', 'died', '2000-04-02'], ['900133', 'born', '1855-02-09'], ['900133', 'died', '1934-08-25'], ['900118', 'born', '1942-12-23'], ['900141', 'born', '1865-11-09'], ['900104', 'died', '2018-04']];
-  for (const [id, field, value] of now) {
-    const [date, first, source] = shown(id, field) || [];
-    assert.deepEqual([date, first], [value, true], `${id} ${field}`);
-    assert.match(String(source), /^Wikipedia \(English\), /);
-  }
+test('every date this work put first names a second source', () => {
+  const TAGS = ['dib-dates@w81-disagreements', 'two-sources@w81-disagreements'];
+  const mine = Object.entries(/** @type {Record<string, any>} */ (dates.people))
+    .filter(([, e]) => [e, ...Object.values(e.also || {})].some((a) => a.facts?.some((/** @type {string} */ f) => TAGS.includes(f))));
+  assert.equal(mine.length, 11);
+  for (const [id, e] of mine) for (const field of Object.keys(e.preferOver)) assert.ok(e.checkedAgainst?.[field]?.length, `${id} ${field}`);
 });
