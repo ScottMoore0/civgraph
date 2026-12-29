@@ -16,6 +16,7 @@ import {
   backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, quotations, recordHeader, recordLayout, recordSection,
   refList, refMarks,
 } from '../components/index.js';
+import { anyParty, BALLOT_TEXT, ballotsOf, ballotTable, REPEATED_BALLOT } from '@civgraph/core/repeated-ballots.mjs';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
 import { cardReferences, countGrid, providerGroups } from './page-facts.js';
@@ -106,15 +107,45 @@ function candidateName(c) {
 
 /**
  * A field of a contest's stored meta: its `contestStatus` ('uncontested' for a ward with no poll)
- * or its `candidatesRecorded` ('union' for a seat filed at the Union, owner decision #5).
+ * or its `candidatesRecorded` ('union' for a seat filed at the Union, owner decision #5)
+ * or its `ballots` (a contest decided by repeated ballots).
  * @param {ElectionPageContest} contest
- * @param {'contestStatus' | 'candidatesRecorded'} field
+ * @param {'contestStatus' | 'candidatesRecorded' | 'ballots'} field
  */
 function contestMetaOf(contest, field) {
   const meta = /** @type {unknown} */ (contest?.meta);
   if (meta && typeof meta === 'object') return /** @type {Record<string, unknown>} */ (meta)[field];
   if (typeof meta !== 'string') return undefined;
   try { return JSON.parse(meta)?.[field]; } catch { return undefined; }
+}
+
+/** The ballots of a contest decided by repeated ballots, from its stored meta; null for any other. @param {ElectionPageContest} contest */
+const contestBallots = (contest) => ballotsOf({ ballots: contestMetaOf(contest, 'ballots') });
+
+/**
+ * The candidates of a contest decided by repeated ballots: their votes at each ballot, and under
+ * them what the source gives of each. A name not on a ballot is a dash, read as BALLOT_TEXT.absent.
+ * @param {readonly ElectionPageCandidate[]} candidates
+ * @param {import('@civgraph/core/repeated-ballots.mjs').Ballot[]} ballots
+ * @param {Map<number, { count: number, total: number | null }[]>} countsByOrd
+ */
+function ballotsTable(candidates, ballots, countsByOrd) {
+  const table = ballotTable(candidates, ballots, (c) => ({ elected: elected(c.elected), counts: countsByOrd.get(c.ord) || [] }));
+  const party = anyParty(candidates.map((c) => c.party));
+  const absent = html`<span role="img" aria-label="${BALLOT_TEXT.absent}">&ndash;</span>`;
+  return html`${dataTable({
+    label: BALLOT_TEXT.heading,
+    className: 'cg-table--ballots',
+    columns: [{ label: 'Candidate', rowHeader: true }, ...(party ? [{ label: 'Party' }] : []), ...table.columns.map((label) => ({ label, num: true })), { label: 'Result' }],
+    rows: [
+      ...table.rows.map(({ row, votes }) => ({
+        className: elected(row.elected) ? 'cg-elected' : null,
+        cells: [candidateName(row), ...(party ? [partyChip(row.party || '', row.colour)] : []), ...votes.map((v) => (v === null ? absent : typeof v === 'number' ? numberText(v) : v)),
+          elected(row.elected) ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> Elected` : 'Not elected'],
+      })),
+      ...table.facts.map((f) => ({ className: 'cg-table__fact', cells: [f.label, ...(party ? [''] : []), ...f.cells.map((v) => (v === null ? BALLOT_TEXT.notRecorded : typeof v === 'number' ? numberText(v) : v)), ''] })),
+    ],
+  })}<p class="cg-record-section__note">&ndash; ${BALLOT_TEXT.absent}</p>`;
 }
 
 /** The voting system in words, from the election-types registry. @param {string | null | undefined} id */
@@ -245,7 +276,9 @@ export function electionBody(page, { canonical, links } = {}) {
   const refs = createRefs();
   const card = page.card || null;
   const mapUrl = card?.interactiveUrl || ('electionCard' in page ? page.electionCard?.interactiveUrl : '') || `/maps/#layers=election-${election.slug}`;
-  const actions = [{ href: mapUrl, label: 'Open on the map', primary: true }];
+  // Repeated ballots are the votes of a House's own members: there is no map to open.
+  const noMap = election.votingSystem === REPEATED_BALLOT || (page.kind === 'contest' && contestBallots(page.contest));
+  const actions = noMap ? [] : [{ href: mapUrl, label: 'Open on the map', primary: true }];
   // The references of the card (the overview articles and Wikidata, the result pages and printed
   // works), numbered after the results' sources: a source both give is numbered once.
   const citeCard = () => cardReferences(card?.references, refs.items().map((i) => i.label)).map((r) => refs.cite(r));
@@ -259,13 +292,14 @@ export function electionBody(page, { canonical, links } = {}) {
     // No poll held: every candidate returned unopposed. No turnout, and a row saying so.
     const union = isUnionRollRecord({ candidatesRecorded: contestMetaOf(contest, 'candidatesRecorded') });
     const uncontested = union || isUncontestedResult({ contestStatus: contestMetaOf(contest, 'contestStatus'), candidates });
-    const poll = sharePoll(candidates, { seats: contest.seatsTotal, votingSystem: election.votingSystem, polled: !uncontested });
+    const ballots = contestBallots(contest);
+    const poll = ballots ? null : sharePoll(candidates, { seats: contest.seatsTotal, votingSystem: election.votingSystem, polled: !uncontested });
     const grid = countGrid(candidates, page.counts);
     // STV: each candidate's outcome with its stage, in the body's word, and the order of election,
     // by the shared rules (core contest-outcomes.mjs, as Browse's client page). The candidates'
     // count figures by their candidacy.
     const bodySlug = String(election.meta.bodySlug || '');
-    const stv = votingSystemsWithTransfers.includes(String(election.votingSystem || '')) || (Number(contest.quota) > 0 && grid.counts > 1);
+    const stv = !ballots && (votingSystemsWithTransfers.includes(String(election.votingSystem || '')) || (Number(contest.quota) > 0 && grid.counts > 1));
     /** @type {Map<number, { count: number, total: number | null, transfers: number | null }[]>} */
     const countsByOrd = new Map();
     for (const k of page.counts || []) {
@@ -300,7 +334,8 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Electorate', value: contest.electorate ? numberText(contest.electorate) : '', refs: sources.first },
         { label: 'Valid poll', value: poll ? infoFigure(poll) : '', refs: sources.first },
         { label: 'Quota', value: contest.quota ? infoFigure(Number(contest.quota)) : '' },
-        { label: 'Counts', value: grid.counts > 1 ? numberText(grid.counts) : '' },
+        { label: 'Electoral system', value: ballots ? systemName(REPEATED_BALLOT) : '' },
+        ballots ? { label: BALLOT_TEXT.heading, value: numberText(ballots.length) } : { label: 'Counts', value: grid.counts > 1 ? numberText(grid.counts) : '' },
         { label: 'Turnout', value: !uncontested && contest.turnoutPct ? percentText(contest.turnoutPct) : '' },
         { label: 'Poll', value: union ? 'None: members at the Union' : uncontested ? 'None: returned unopposed' : '' },
       ],
@@ -328,7 +363,7 @@ export function electionBody(page, { canonical, links } = {}) {
     const byOrd = new Map(candidates.map((c) => [c.ord, c]));
     // A round of the count in the contest's word: Stage (Northern Ireland) or Count (core contest-outcomes roundHeading).
     const roundWord = roundHeading({ bodySlug, contest: name });
-    const countTable = grid.counts > 1 ? dataTable({
+    const countTable = grid.counts > 1 && !ballots ? dataTable({
       label: 'Count by count',
       cards: true,
       columns: [{ label: 'Candidate', rowHeader: true }, ...Array.from({ length: grid.counts }, (_, i) => ({ label: `${roundWord} ${numberText(i + 1)}`, num: true }))],
@@ -344,8 +379,8 @@ export function electionBody(page, { canonical, links } = {}) {
       infobox: box,
       main: [
         reviewNote(page),
-        recordSection({ id: 'candidates', title: 'Candidates', count: candidates.length || null, body: candidateTable ? candidatesBody : '' }),
-        recordSection({ id: 'counts', title: 'Count by count', count: grid.counts > 1 ? grid.counts : null, open: false, body: countTable }),
+        recordSection({ id: 'candidates', title: 'Candidates', count: candidates.length || null, body: ballots ? ballotsTable(candidates, ballots, countsByOrd) : candidateTable ? candidatesBody : '' }),
+        recordSection({ id: 'counts', title: 'Count by count', count: countTable ? grid.counts : null, open: false, body: countTable }),
         recordSection({ id: 'seat', title: 'This seat over time', body: seat }),
         sources.section,
         // Links to the contest's election literature (w40-leaflets).

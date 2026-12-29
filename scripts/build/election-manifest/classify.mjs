@@ -5,6 +5,7 @@ import { scrubUnopposedPlaceholderVotes } from '../../lib/unopposed-placeholders
 import { electionBody, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
+import { ballotsOf, REPEATED_BALLOT } from '@civgraph/core/repeated-ballots.mjs';
 import { ELECTION_BODIES, ELECTION_TYPES, PRE1973_COUNCIL_BODY_SLUGS } from './context.mjs';
 import { normalizeName, slugify, parseNumber, compactObject } from './records.mjs';
 import { COUNCIL_BY_ELECTION_KEYS } from './corrections.mjs';
@@ -97,6 +98,8 @@ function votingSystemForElection(entry, result = null) {
   const bodySlug = String(entry?.bodySlug || '');
   const year = Number(String(entry?.date || '').slice(0, 4));
   const resultName = normalizeName(result?.constituency || result?.featureName || result?.matchName || '');
+  // A contest file that lists its ballots was decided by them, whatever its body's system.
+  if (ballotsOf(result?.countInfo)) return REPEATED_BALLOT;
   // A registered body's system, or its contest's where the body counts some contests otherwise
   // (the Seanad's university constituencies), or its date's (the Dail's 1918 election, held as
   // the UK general election: first past the post).

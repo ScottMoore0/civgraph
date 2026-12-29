@@ -25,13 +25,14 @@ const SPAN = {
   'high-sheriff-county-westmeath': ['1727', '1853', 127],
   'high-sheriff-waterford-city': ['1844', '1891', 47],
   'mayor-clonmel-corporation': ['1843', '1894', 51],
-  'mayor-drogheda-corporation': ['1285', '1842', 247],
+  // Drogheda: the terms of 1649 to 1841 its corporation's minutes also have are in drogheda-corporation-1649-1842.json (183 mayors, 352 sheriffs)
+  'mayor-drogheda-corporation': ['1285', '1842', 64],
   'mayor-galway-corporation': ['1485', '1819', 345],
   'mayor-kilkenny-corporation': ['1611', '1883', 44],
   'mayor-waterford-corporation': ['1377', '1891', 495],
   'portreeve-kilkenny': ['1345', '1390', 5],
   'provost-galway': ['1274', '1485', 8],
-  'sheriff-drogheda-town': ['1418', '1842', 375],
+  'sheriff-drogheda-town': ['1418', '1842', 23],
   'sheriff-galway-town': ['1610', '1819', 422],
   'sheriff-kilkenny-city': ['1613', '1635', 4],
   'sheriff-waterford-city': ['1575', '1842', 511],
@@ -72,7 +73,7 @@ test('years the lists lack stay blank, and a year entered from the directories i
 });
 
 test('nobody is joined on the name alone', () => {
-  const FACT = /the list says|the same father|the same seat|the book says he was the mayor/;
+  const FACT = /the list says|the same father|the same seat|the book says he was the mayor|is joined to \d+ in person_id_confirmed_merges\.csv, which gives the proof/;
   const people = new Map();
   for (const t of tenures) {
     if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the (member for|person Civgraph holds: the same (office in the same year|office, and Baronet in both|corporation, and Sir in both|city, and Sir in both))/, t.id); continue; }
@@ -84,5 +85,5 @@ test('nobody is joined on the name alone', () => {
     assert.equal(new Set(list.map((t) => t.officeId)).size, 1, id);
     for (let i = 1; i < list.length; i++) assert.ok(list[i].startBy - list[i - 1].startBy <= 1, `${id}: ${list[i].startBy}`);
   }
-  assert.equal(persons.length, 3703);
+  assert.equal(persons.length, 3591);
 });

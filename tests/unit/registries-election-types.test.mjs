@@ -29,7 +29,7 @@ test('election-types: the voting systems are the ones an election body may name'
   assert.ok(allowed, 'the election-bodies schema lists its voting systems');
   assert.deepEqual([...votingSystemIds(registry)].sort(), JSON.parse(allowed).sort());
   // The lists election-data-audit.mjs held before it read the registry (12 Nov 2026).
-  assert.deepEqual(votingSystemIds(registry), ['fptp', 'block-vote', 'stv-gregory', 'stv-hare', 'party-list-dhondt', 'ordinal']);
+  assert.deepEqual(votingSystemIds(registry), ['fptp', 'block-vote', 'stv-gregory', 'stv-hare', 'party-list-dhondt', 'repeated-ballot', 'ordinal']);
   assert.deepEqual(electionKindIds(registry), ['general', 'by-election', 'union']);
 });
 
@@ -77,7 +77,7 @@ test('election-types: the word for one round of an STV count, by body (owner, 28
 
 test('election-types: the Seanad panels are on their own pages only, out of the tools (owner O7, 29 Nov 2026)', async () => {
   const { pagesOnlyContest, bodiesWithPagesOnlyContests } = await import('@civgraph/registries/browser/election-type-names.mjs');
-  for (const panel of ['Administrative Panel', 'Agricultural Panel', 'Cultural and Educational Panel', 'Industrial and Commercial Panel', 'Labour Panel', 'LABOUR PANEL']) {
+  for (const panel of ['Administrative Panel', 'Agricultural Panel', 'Agricultural Panel (Oireachtas Sub-Panel)', 'Agricultural Panel (Nominating Bodies Sub-Panel)', 'Cultural and Educational Panel', 'Industrial and Commercial Panel', 'Labour Panel', 'LABOUR PANEL']) {
     assert.equal(pagesOnlyContest('seanad-eireann', panel), true, panel);
   }
   // The university seats stay in the tools, and so does every other body's contest.

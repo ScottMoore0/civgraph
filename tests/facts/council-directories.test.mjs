@@ -29,12 +29,13 @@ const listed = (officeId, year) => tenures.filter((t) => {
 test('a directory shows who was in post, never when he took the office or left it', () => {
   assert.equal(tenures.length, 5531);
   assert.equal(tenures.length - directoryOnly.length, 280);
-  // the Belfast Gazette gives the days of the four commissioners' terms (belfast-gazette.test.mjs)
-  const byGazette = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w68-gazette')));
-  assert.deepEqual(byGazette.map((t) => t.id), ['commissioner-newry-board-of-guardians:918585:by-1924', 'commissioner-newry-no-1-rural-district-council:918585:by-1924',
-    'commissioner-newry-no-2-rural-district-council:918585:by-1924', 'commissioner-warrenpoint-urban-district-council:918581:by-1923']);
+  // the Belfast Gazette gives the days of the four commissioners' terms (belfast-gazette.test.mjs), and the minutes of Drogheda
+  // Corporation the day its High Sheriff of 1883 had the chain (drogheda-minutes.test.mjs)
+  const dated = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => /@(w68-gazette|w75-drogheda)$/.test(c.fact || '')));
+  assert.deepEqual(dated.map((t) => t.id), ['commissioner-newry-board-of-guardians:918585:by-1924', 'commissioner-newry-no-1-rural-district-council:918585:by-1924',
+    'commissioner-newry-no-2-rural-district-council:918585:by-1924', 'commissioner-warrenpoint-urban-district-council:918581:by-1923', 'high-sheriff-drogheda-town:918671:by-1883']);
   for (const t of directoryOnly) {
-    if (byGazette.includes(t)) continue;
+    if (dated.includes(t)) continue;
     assert.ok(t.start === null && t.end === null && t.startBy, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
     if (t.stillInPostOn) assert.ok(YEARS.includes(t.stillInPostOn) && t.stillInPostOn > t.startBy, t.id);

@@ -6,6 +6,7 @@ export default {
   "stv-gregory": "single transferable vote (Gregory method)",
   "stv-hare": "single transferable vote",
   "party-list-dhondt": "party list (D'Hondt)",
+  "repeated-ballot": "repeated ballots",
   "ordinal": "referendum"
  },
  "electionKindLabels": {
@@ -191,6 +192,8 @@ export default {
     "contests": [
      "Administrative Panel",
      "Agricultural Panel",
+     "Agricultural Panel (Nominating Bodies Sub-Panel)",
+     "Agricultural Panel (Oireachtas Sub-Panel)",
      "Cultural and Educational Panel",
      "Industrial and Commercial Panel",
      "Labour Panel"

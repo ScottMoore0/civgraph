@@ -17,7 +17,7 @@ test('every row is on its institution, cited to a page, and restored or abolishe
   for (const d of held) {
     assert.equal(Boolean(d.restored) !== Boolean(d.abolished), true);
     assert.match(d.citations[0].title, /^Matthew Potter, The Municipal Revolution in Ireland \(2011\), p\. 44[45]$/);
-    for (const c of d.citations) assert.ok(c.page, c.title);
+    for (const c of d.citations) assert.ok(c.page || /, image \d+$/.test(c.title), c.title); // an image has no page number
   }
 });
 

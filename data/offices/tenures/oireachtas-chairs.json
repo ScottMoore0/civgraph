@@ -1,0 +1,3514 @@
+{
+ "schemaVersion": 1,
+ "description": "The chairs and deputy chairs of the two Houses of the Oireachtas: the Ceann Comhairle from 1919 to 26 June 1997 (those from that day are in ireland-governments.json), the Leas-Cheann Comhairle from 1919, and the Cathaoirleach and Leas-Chathaoirleach of Seanad Éireann from 1922. Each election is cited to the Official Report of its day, with the list in a Wikipedia article as the second source. Facts only. Written by scripts/ingest/facts/import_oireachtas_chairs.py. Schema: data/schemas/tenures.schema.json.",
+ "tenures": [
+  {
+   "id": "ceann-comhairle:101817:1919-01-21",
+   "personId": "101817",
+   "officeId": "ceann-comhairle",
+   "start": "1919-01-21",
+   "startPrecision": "day",
+   "end": "1919-01-22",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected for the day.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 21 January 1919: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1919-01-21/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:100032:1919-01-22",
+   "personId": "100032",
+   "officeId": "ceann-comhairle",
+   "start": "1919-01-22",
+   "startPrecision": "day",
+   "end": "1921-08-16",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 1 April 1919.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 22 January 1919: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1919-01-22/10/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 April 1919: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1919-04-01/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:100504:1921-08-16",
+   "personId": "100504",
+   "officeId": "ceann-comhairle",
+   "start": "1921-08-16",
+   "startPrecision": "day",
+   "end": "1922-09-09",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 16 August 1921: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1921-08-16/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:100205:1922-09-09",
+   "personId": "100205",
+   "officeId": "ceann-comhairle",
+   "start": "1922-09-09",
+   "startPrecision": "day",
+   "end": "1932-03-09",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 6 December 1922, on 19 September 1923, on 23 June 1927 and on 11 October 1927.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 September 1922: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-09-09/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 December 1922: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-12-06/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 19 September 1923: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1923-09-19/5/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 June 1927: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-06-23/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 October 1927: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-10-11/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 147",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "147",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 147",
+     "fact": "iww1973-p147@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:112715:1932-03-09",
+   "personId": "112715",
+   "officeId": "ceann-comhairle",
+   "start": "1932-03-09",
+   "startPrecision": "day",
+   "end": "1951-06-13",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 78 votes to 71. Re-elected on 8 February 1933, on 21 July 1937, on 30 June 1938, on 1 July 1943, on 9 June 1944 and on 18 February 1948.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 1932: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1932-03-09/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 8 February 1933: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1933-02-08/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 21 July 1937: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1937-07-21/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 30 June 1938: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1938-06-30/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 July 1943: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-07-01/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 June 1944: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1944-06-09/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 18 February 1948: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-18/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:112142:1951-06-13",
+   "personId": "112142",
+   "officeId": "ceann-comhairle",
+   "start": "1951-06-13",
+   "startPrecision": "day",
+   "end": "1967-11-07",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "note": "Re-elected on 2 June 1954, on 20 March 1957, on 11 October 1961 and on 21 April 1965.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 13 June 1951: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-06-13/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 June 1954: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 20 March 1957: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 October 1961: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-10-11/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 21 April 1965: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1965-04-21/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 7 November 1967: Retirement of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1967-11-07/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:100086:1967-11-14",
+   "personId": "100086",
+   "officeId": "ceann-comhairle",
+   "start": "1967-11-14",
+   "startPrecision": "day",
+   "end": "1973-03-14",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Appointed for the time being on 7 November 1967. Re-elected on 2 July 1969.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 November 1967: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1967-11-14/40/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 July 1969: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1969-07-02/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 7 November 1967: Appointment of Ceann Comhairle for time being",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1967-11-07/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 37",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "37",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 37",
+     "fact": "iww1973-p37@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:101274:by-1973-05",
+   "personId": "101274",
+   "officeId": "ceann-comhairle",
+   "start": "1973-03-14",
+   "startPrecision": "day",
+   "end": "1977-07-05",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 March 1973: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1973-03-14/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 371",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "371",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 371",
+     "fact": "iww1973-p371@w65-directory-whoswho",
+     "readerNote": "Preface: “the major changes occasioned by the General Election … are incorporated in this book”"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:100063:1977-07-05",
+   "personId": "100063",
+   "officeId": "ceann-comhairle",
+   "start": "1977-07-05",
+   "startPrecision": "day",
+   "end": "1980-07-13",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "note": "Elected by 84 votes to 60.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 5 July 1977: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-07-05/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 October 1980: Death of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1980-10-15/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:101229:by-1980-11",
+   "personId": "101229",
+   "officeId": "ceann-comhairle",
+   "start": "1980-10-16",
+   "startPrecision": "day",
+   "end": "1981-06-30",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 16 October 1980: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1980-10-16/15/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 8",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "8",
+     "citation": "Ireland: A Directory 1981, p. 8",
+     "fact": "iad1981-p8@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:109100:1981-06",
+   "personId": "109100",
+   "officeId": "ceann-comhairle",
+   "start": "1981-06-30",
+   "startPrecision": "day",
+   "end": "1982-12-14",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 9 March 1982.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 30 June 1981: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-06-30/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 1982: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-03-09/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Cornelius, 'Notes on Recent Elections The Irish general elections of 1981 and 1982', Electoral Studies 1(3) (1982), pp. 363-374",
+     "page": "367",
+     "url": "https://doi.org/10.1016/0261-3794(82)90225-6",
+     "fact": "0261-3794%2882%2990225-6#14"
+    },
+    {
+     "kind": "academic",
+     "title": "'The 1981 Irish general election', Parliamentary Affairs (1982)",
+     "page": "56",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a054291",
+     "fact": "oxfordjournals.pa.a054291#19@w64-papers"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:103751:1982-12-14",
+   "personId": "103751",
+   "officeId": "ceann-comhairle",
+   "start": "1982-12-14",
+   "startPrecision": "day",
+   "end": "1987-03-10",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 86 votes to 80.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 December 1982: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-12-14/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:101274:1989-06-29",
+   "personId": "101274",
+   "officeId": "ceann-comhairle",
+   "start": "1987-03-10",
+   "startPrecision": "day",
+   "end": "1997-06-26",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 29 June 1989 by 87 votes to 78 and on 14 December 1992.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 March 1987: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1987-03-10/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 29 June 1989: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1989-06-29/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 December 1992: Election of Ceann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1992-12-14/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "'The Irish constitution and the political crisis of 1989', Parliamentary Affairs (1990)",
+     "page": "376",
+     "url": "https://doi.org/10.1093/oxfordjournals.pa.a052258",
+     "fact": "oxfordjournals.pa.a052258#17@w64-papers-new"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#67"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:101265:1919-04-01",
+   "personId": "101265",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1919-04-01",
+   "startPrecision": "day",
+   "end": "1921-08-26",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "note": "Re-elected on 16 August 1921.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 April 1919: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1919-04-01/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 16 August 1921: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1921-08-16/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 August 1921: Resignation of Deputy Speaker",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1921-08-26/9/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100650:1921-08-26",
+   "personId": "100650",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1921-08-26",
+   "startPrecision": "day",
+   "end": "1922-02-28",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 August 1921: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1921-08-26/9/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 28 February 1922: Resignation of the Deputy Speaker",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-02-28/10/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100320:1922-09-09",
+   "personId": "100320",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1922-09-09",
+   "startPrecision": "day",
+   "end": "1927",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 6 December 1922 and on 25 September 1923.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 September 1922: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-09-09/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 December 1922: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-12-06/4/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 25 September 1923: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1923-09-25/19/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13",
+     "note": "gives 6 December 1922 to 23 May 1927"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100139:1927-07-01",
+   "personId": "100139",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1927-07-01",
+   "startPrecision": "day",
+   "end": "1927",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 54 votes to 20.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 July 1927: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-07-01/6/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:112142:1927-10-27",
+   "personId": "112142",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1927-10-27",
+   "startPrecision": "day",
+   "end": "1928-03-08",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "note": "Elected by 90 votes to 58.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 27 October 1927: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-10-27/30/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 8 March 1928: Resignation of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1928-03-08/42/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100035:1928-05-02",
+   "personId": "100035",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1928-05-02",
+   "startPrecision": "day",
+   "end": "1932",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 79 votes to 49.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 May 1928: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1928-05-02/28/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:112142:1932-03-15",
+   "personId": "112142",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1932-03-15",
+   "startPrecision": "day",
+   "end": "1938",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 1 March 1933 and on 21 July 1937.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 March 1932: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1932-03-15/28/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 March 1933: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1933-03-01/39/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 21 July 1937: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1937-07-21/16/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100043:1938-07-05",
+   "personId": "100043",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1938-07-05",
+   "startPrecision": "day",
+   "end": "1939-05-12",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 5 July 1938: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1938-07-05/7/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 12 May 1939: Resignation of the Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1939-05-12/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100195:1939-05-31",
+   "personId": "100195",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1939-05-31",
+   "startPrecision": "day",
+   "end": "1943",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 31 May 1939: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1939-05-31/20/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100034:1943-10-20",
+   "personId": "100034",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1943-10-20",
+   "startPrecision": "day",
+   "end": "1944",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 20 October 1943: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-10-20/58/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13",
+     "note": "gives 20 October 1943 to 12 January 1948"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100195:1944-09-19",
+   "personId": "100195",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1944-09-19",
+   "startPrecision": "day",
+   "end": "1948",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 19 September 1944: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1944-09-19/53/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13",
+     "note": "gives Daniel McMenamin in office until 12 January 1948"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:112142:1948-02-25",
+   "personId": "112142",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1948-02-25",
+   "startPrecision": "day",
+   "end": "1951",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 25 February 1948: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-25/14/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100086:1951-07-04",
+   "personId": "100086",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1951-07-04",
+   "startPrecision": "day",
+   "end": "1967-11",
+   "endPrecision": "month",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 73 votes to 59. Re-elected on 16 June 1954, on 26 March 1957, on 15 November 1961 and on 27 April 1965.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 4 July 1951: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-07-04/64/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 16 June 1954: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-16/7/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 March 1957: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-26/25/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 November 1961: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-11-15/66/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 27 April 1965: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1965-04-27/33/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 37",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "37",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 37",
+     "fact": "iww1973-p37@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:101105:by-1973-05",
+   "personId": "101105",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1967-11-15",
+   "startPrecision": "day",
+   "end": "1977",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 8 July 1969 and on 28 March 1973.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 November 1967: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1967-11-15/14/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 8 July 1969: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1969-07-08/55/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 28 March 1973: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1973-03-28/61/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 369",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "369",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 369",
+     "fact": "iww1973-p369@w65-directory-whoswho",
+     "readerNote": "Preface: “the major changes occasioned by the General Election … are incorporated in this book”"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100509:by-1980-11",
+   "personId": "100509",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1977-07-06",
+   "startPrecision": "day",
+   "end": "1981",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 83 votes to 56.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 July 1977: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-07-06/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 8",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "8",
+     "citation": "Ireland: A Directory 1981, p. 8",
+     "fact": "iad1981-p8@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100701:1981-07-07",
+   "personId": "100701",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1981-07-07",
+   "startPrecision": "day",
+   "end": "1982",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 80 votes to 79. Re-elected on 23 March 1982 by 81 votes to 80.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 7 July 1981: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-07-07/19/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 March 1982: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-03-23/9/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:109682:1982-12-15",
+   "personId": "109682",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1982-12-15",
+   "startPrecision": "day",
+   "end": "1987",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 83 votes to 76.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 December 1982: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-12-15/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100701:1987-03-24",
+   "personId": "100701",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1987-03-24",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 79 votes to 75. Re-elected on 18 July 1989 by 78 votes to 72.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 24 March 1987: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1987-03-24/22/"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 18 July 1989: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1989-07-18/6/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13",
+     "note": "gives 24 March 1987 to 4 January 1993"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:109609:1993-02-10",
+   "personId": "109609",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1993-02-10",
+   "startPrecision": "day",
+   "end": "1997",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 94 votes to 59.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 February 1993: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1993-02-10/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "232",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#59"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:110554:1997-07-09",
+   "personId": "110554",
+   "officeId": "leas-cheann-comhairle",
+   "start": "1997-07-09",
+   "startPrecision": "day",
+   "end": "2002",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 July 1997: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1997-07-09/20/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:101267:by-2004-10",
+   "personId": "101267",
+   "officeId": "leas-cheann-comhairle",
+   "start": "2002-06-18",
+   "startPrecision": "day",
+   "end": "2007",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 18 June 2002: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2002-06-18/16/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland [data section, Oct. 2004]', Irish Political Studies 21(1) (2006), pp. 15-84",
+     "page": "16",
+     "url": "https://doi.org/10.1080/07907180500525554",
+     "fact": "r13-0055"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland [data section, Oct. 2005]', Irish Political Studies 22(2) (2007), pp. 139-225",
+     "page": "141",
+     "url": "https://doi.org/10.1080/07907180701419292",
+     "fact": "r14-0055"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2006 [and 2007]', Irish Political Studies 23(2) (2008), pp. 197-339",
+     "page": "199",
+     "url": "https://doi.org/10.1080/07907180802042423",
+     "fact": "r04-0055"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100647:by-2007-10",
+   "personId": "100647",
+   "officeId": "leas-cheann-comhairle",
+   "start": "2007-06-26",
+   "startPrecision": "day",
+   "end": "2011",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 106 votes to 49.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 June 2007: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2007-06-26/27/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2006 [and 2007]', Irish Political Studies 23(2) (2008), pp. 197-339",
+     "page": "248",
+     "url": "https://doi.org/10.1080/07907180802042423",
+     "fact": "r04-0139"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2008', Irish Political Studies 24(2) (2009), pp. 137-187",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907180902823870",
+     "fact": "07907180902823870#72"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear, 'Republic of Ireland 2009', Irish Political Studies 25(2) (2010), pp. 155-226",
+     "page": "157",
+     "url": "https://doi.org/10.1080/07907181003703565",
+     "fact": "07907181003703565#67"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear; Liston, Vanessa, 'Republic of Ireland 2010', Irish Political Studies 26(2) (2011), pp. 137-199",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907184.2011.571950",
+     "fact": "07907184.2011.571950#39"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:102015:by-2011-12-31",
+   "personId": "102015",
+   "officeId": "leas-cheann-comhairle",
+   "start": "2011-03-31",
+   "startPrecision": "day",
+   "end": "2016",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 31 March 2011: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2011-03-31/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Philip, 'Republic of Ireland 2011', Irish Political Studies 27(2) (2012), pp. 171-249",
+     "page": "173",
+     "url": "https://doi.org/10.1080/07907184.2012.675168",
+     "fact": "r09-0083"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Philip, 'Republic of Ireland 2012', Irish Political Studies 28(2) (2013), pp. 159-229",
+     "page": "161",
+     "url": "https://doi.org/10.1080/07907184.2013.786567",
+     "fact": "07907184.2013.786567#77"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2014', Irish Political Studies 30(3) (2015), pp. 321-391",
+     "page": "326",
+     "url": "https://doi.org/10.1080/07907184.2015.1058787",
+     "fact": "r07-0088"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2013', Irish Political Studies 29(3) (2014), pp. 333-392",
+     "page": "335",
+     "url": "https://doi.org/10.1080/07907184.2014.937908",
+     "fact": "07907184.2014.937908#97"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2015', Irish Political Studies 31(3) (2016), pp. 364-417",
+     "page": "368",
+     "url": "https://doi.org/10.1080/07907184.2016.1198108",
+     "fact": "07907184.2016.1198108#16"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100151:2016-07-07",
+   "personId": "100151",
+   "officeId": "leas-cheann-comhairle",
+   "start": "2016-07-07",
+   "startPrecision": "day",
+   "end": "2020",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 7 July 2016: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2016-07-07/6/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100652:2020-07-23",
+   "personId": "100652",
+   "officeId": "leas-cheann-comhairle",
+   "start": "2020-07-23",
+   "startPrecision": "day",
+   "end": "2024",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 July 2020: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2020-07-23/30/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-cheann-comhairle:100303:2025-02-19",
+   "personId": "100303",
+   "officeId": "leas-cheann-comhairle",
+   "start": "2025-02-19",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 19 February 2025: Election of Leas-Cheann Comhairle",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2025-02-19/19/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Ceann Comhairle\"",
+     "url": "https://en.wikipedia.org/wiki/Ceann_Comhairle",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:124108:1922-12-12",
+   "personId": "124108",
+   "officeId": "cathaoirleach",
+   "start": "1922-12-12",
+   "startPrecision": "day",
+   "end": "1928-12",
+   "endPrecision": "month",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 12 December 1923 and on 9 December 1925 by 34 votes to 18.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 December 1922: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1922-12-12/5/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 December 1923: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1923-12-12/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 9 December 1925: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1925-12-09/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 6 December 1922 to 6 December 1928"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:123502:1928-12-12",
+   "personId": "123502",
+   "officeId": "cathaoirleach",
+   "start": "1928-12-12",
+   "startPrecision": "day",
+   "end": "1936-05",
+   "endPrecision": "month",
+   "began": "elected",
+   "ended": "office-abolished",
+   "note": "Elected by 41 votes to 12. Re-elected on 9 December 1931 and on 12 December 1934 on the casting vote after 28 votes each.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 December 1928: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1928-12-12/5/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 9 December 1931: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1931-12-09/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 December 1934: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1934-12-12/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 6 December 1928 to 19 May 1936"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:101270:1938-04-27",
+   "personId": "101270",
+   "officeId": "cathaoirleach",
+   "start": "1938-04-27",
+   "startPrecision": "day",
+   "end": "1943-09-08",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 29 votes to 26. Re-elected on 7 September 1938.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 27 April 1938: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1938-04-27/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 7 September 1938: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1938-09-07/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:100336:1943-09-08",
+   "personId": "100336",
+   "officeId": "cathaoirleach",
+   "start": "1943-09-08",
+   "startPrecision": "day",
+   "end": "1948-04-21",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 18 August 1944.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 8 September 1943: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1943-09-08/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 18 August 1944: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1944-08-18/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:100155:1948-04-21",
+   "personId": "100155",
+   "officeId": "cathaoirleach",
+   "start": "1948-04-21",
+   "startPrecision": "day",
+   "end": "1951-08-14",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 21 April 1948: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1948-04-21/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158563:1951-08-14",
+   "personId": "158563",
+   "officeId": "cathaoirleach",
+   "start": "1951-08-14",
+   "startPrecision": "day",
+   "end": "1954-07-22",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 14 August 1951: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1951-08-14/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:100322:1954-07-22",
+   "personId": "100322",
+   "officeId": "cathaoirleach",
+   "start": "1954-07-22",
+   "startPrecision": "day",
+   "end": "1957-05-22",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 35 votes to 20.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 22 July 1954: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1954-07-22/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158563:1957-05-22",
+   "personId": "158563",
+   "officeId": "cathaoirleach",
+   "start": "1957-05-22",
+   "startPrecision": "day",
+   "end": "1969-11-05",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 32 votes to 22. Re-elected on 14 December 1961 and on 23 June 1965.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 22 May 1957: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1957-05-22/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 14 December 1961: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1961-12-14/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 23 June 1965: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1965-06-23/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:102026:1969",
+   "personId": "102026",
+   "officeId": "cathaoirleach",
+   "start": "1969-11-05",
+   "startPrecision": "day",
+   "end": "1973-01-01",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 5 November 1969: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1969-11-05/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 3 January 1973: Vacancy in Office of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1973-01-03/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 5 November 1969 to 3 January 1973"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 363",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "363",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 363",
+     "fact": "iww1973-p363@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158646:1973-01-03",
+   "personId": "158646",
+   "officeId": "cathaoirleach",
+   "start": "1973-01-03",
+   "startPrecision": "day",
+   "end": "1973-06-01",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 28 votes to 14.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 3 January 1973: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1973-01-03/7/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158566:1973-06-01",
+   "personId": "158566",
+   "officeId": "cathaoirleach",
+   "start": "1973-06-01",
+   "startPrecision": "day",
+   "end": "1977-10-27",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 1 June 1973: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1973-06-01/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:100778:by-1980-11",
+   "personId": "100778",
+   "officeId": "cathaoirleach",
+   "start": "1977-10-27",
+   "startPrecision": "day",
+   "end": "1981-10-08",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 27 October 1977: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1977-10-27/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 9",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "9",
+     "citation": "Ireland: A Directory 1981, p. 9",
+     "fact": "iad1981-p9@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:101821:1981-10-08",
+   "personId": "101821",
+   "officeId": "cathaoirleach",
+   "start": "1981-10-08",
+   "startPrecision": "day",
+   "end": "1982-05-13",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 8 October 1981: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1981-10-08/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158567:1982-05-13",
+   "personId": "158567",
+   "officeId": "cathaoirleach",
+   "start": "1982-05-13",
+   "startPrecision": "day",
+   "end": "1983-02-23",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 13 May 1982: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1982-05-13/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:101246:1983-02-23",
+   "personId": "101246",
+   "officeId": "cathaoirleach",
+   "start": "1983-02-23",
+   "startPrecision": "day",
+   "end": "1987-04-25",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 23 February 1983: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1983-02-23/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158567:1987-04-25",
+   "personId": "158567",
+   "officeId": "cathaoirleach",
+   "start": "1987-04-25",
+   "startPrecision": "day",
+   "end": "1989-11-01",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 25 April 1987: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1987-04-25/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:103683:to-1992-01-21",
+   "personId": "103683",
+   "officeId": "cathaoirleach",
+   "start": "1989-11-01",
+   "startPrecision": "day",
+   "end": "1992-01-22",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "note": "Elected by 32 votes to 25.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 1 November 1989: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1989-11-01/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 22 January 1992: Resignation of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1992-01-22/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 1 November 1989 to 23 January 1992"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "204",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#66"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:112252:1992-01-23",
+   "personId": "112252",
+   "officeId": "cathaoirleach",
+   "start": "1992-01-23",
+   "startPrecision": "day",
+   "end": "1995-07-04",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "note": "Re-elected on 17 February 1993.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 23 January 1992: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1992-01-23/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 17 February 1993: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1993-02-17/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 4 July 1995: Death of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1995-07-04/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:112278:to-1996-11-18",
+   "personId": "112278",
+   "officeId": "cathaoirleach",
+   "start": "1995-07-12",
+   "startPrecision": "day",
+   "end": "1996-11-16",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 July 1995: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1995-07-12/2/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 20 November 1996: Death of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1996-11-20/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "209",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#77"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:109894:1996-11",
+   "personId": "109894",
+   "officeId": "cathaoirleach",
+   "start": "1996-11-27",
+   "startPrecision": "day",
+   "end": "1997-09-17",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 31 votes to 28.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 27 November 1996: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1996-11-27/8/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "208",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#79"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:120937:1997-09-17",
+   "personId": "120937",
+   "officeId": "cathaoirleach",
+   "start": "1997-09-17",
+   "startPrecision": "day",
+   "end": "2002-09-12",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 17 September 1997: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1997-09-17/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:110553:2002-09-12",
+   "personId": "110553",
+   "officeId": "cathaoirleach",
+   "start": "2002-09-12",
+   "startPrecision": "day",
+   "end": "2007-09-13",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 13 September 2002: the appointment of the Cathaoirleach on the day before",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2002-09-13/6/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:118817:by-2008-12-31",
+   "personId": "118817",
+   "officeId": "cathaoirleach",
+   "start": "2007-09-13",
+   "startPrecision": "day",
+   "end": "2011-05-25",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 13 September 2007: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2007-09-13/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2008', Irish Political Studies 24(2) (2009), pp. 137-187",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907180902823870",
+     "fact": "07907180902823870#73"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear, 'Republic of Ireland 2009', Irish Political Studies 25(2) (2010), pp. 155-226",
+     "page": "158",
+     "url": "https://doi.org/10.1080/07907181003703565",
+     "fact": "07907181003703565#68"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear; Liston, Vanessa, 'Republic of Ireland 2010', Irish Political Studies 26(2) (2011), pp. 137-199",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907184.2011.571950",
+     "fact": "07907184.2011.571950#40"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:119411:by-2011-12-31",
+   "personId": "119411",
+   "officeId": "cathaoirleach",
+   "start": "2011-05-25",
+   "startPrecision": "day",
+   "end": "2016-06-08",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 25 May 2011: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2011-05-25/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Philip, 'Republic of Ireland 2011', Irish Political Studies 27(2) (2012), pp. 171-249",
+     "page": "173",
+     "url": "https://doi.org/10.1080/07907184.2012.675168",
+     "fact": "r09-0084"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Philip, 'Republic of Ireland 2012', Irish Political Studies 28(2) (2013), pp. 159-229",
+     "page": "161",
+     "url": "https://doi.org/10.1080/07907184.2013.786567",
+     "fact": "07907184.2013.786567#83"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2014', Irish Political Studies 30(3) (2015), pp. 321-391",
+     "page": "326",
+     "url": "https://doi.org/10.1080/07907184.2015.1058787",
+     "fact": "r07-0089"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2013', Irish Political Studies 29(3) (2014), pp. 333-392",
+     "page": "335",
+     "url": "https://doi.org/10.1080/07907184.2014.937908",
+     "fact": "07907184.2014.937908#98"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2015', Irish Political Studies 31(3) (2016), pp. 364-417",
+     "page": "368",
+     "url": "https://doi.org/10.1080/07907184.2016.1198108",
+     "fact": "07907184.2016.1198108#17"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:101847:by-2016-12-31",
+   "personId": "101847",
+   "officeId": "cathaoirleach",
+   "start": "2016-06-08",
+   "startPrecision": "day",
+   "end": "2020-06-29",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 44 votes to 6.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 8 June 2016: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2016-06-08/6/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2016', Irish Political Studies 32(4) (2017), pp. 550-587",
+     "page": "553",
+     "url": "https://doi.org/10.1080/07907184.2017.1395203",
+     "fact": "07907184.2017.1395203#64"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2018', Irish Political Studies 34(2) (2019), pp. 154-260",
+     "page": "165",
+     "url": "https://doi.org/10.1080/07907184.2019.1594625",
+     "fact": "r05-0116"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2019', Irish Political Studies 35(2) (2020), pp. 159-260",
+     "page": "168",
+     "url": "https://doi.org/10.1080/07907184.2020.1762293",
+     "fact": "r06-0136"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2017', Irish Political Studies 33(4) (2018), pp. 470-543",
+     "page": "475",
+     "url": "https://doi.org/10.1080/07907184.2018.1507700",
+     "fact": "07907184.2018.1507700#126"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158023:by-2020-12-31",
+   "personId": "158023",
+   "officeId": "cathaoirleach",
+   "start": "2020-06-29",
+   "startPrecision": "day",
+   "end": "2022-12-15",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "note": "Elected by 46 votes to 6.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 29 June 2020: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2020-06-29/6/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 16 December 2022: the resignation of the Cathaoirleach on 15 December",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2022-12-16/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 29 June 2020 to 16 December 2022"
+    },
+    {
+     "kind": "academic",
+     "title": "Duggan, Alan, 'Republic of Ireland 2020', Irish Political Studies 36(3) (2021), pp. 327-443",
+     "page": "332",
+     "url": "https://doi.org/10.1080/07907184.2021.1938360",
+     "fact": "07907184.2021.1938360#64"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:100699:2022-12-16",
+   "personId": "100699",
+   "officeId": "cathaoirleach",
+   "start": "2022-12-16",
+   "startPrecision": "day",
+   "end": "2024-11",
+   "endPrecision": "month",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 35 votes to 8.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 16 December 2022: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2022-12-16/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "cathaoirleach:158023:2025-02-12",
+   "personId": "158023",
+   "officeId": "cathaoirleach",
+   "start": "2025-02-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 February 2025: Election of Cathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2025-02-12/7/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:158608:1922-12-12",
+   "personId": "158608",
+   "officeId": "leas-chathaoirleach",
+   "start": "1922-12-12",
+   "startPrecision": "day",
+   "end": "1925-12-09",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 12 December 1923.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 December 1922: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1922-12-12/6/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 December 1923: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1923-12-12/5/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:123502:1925-12-09",
+   "personId": "123502",
+   "officeId": "leas-chathaoirleach",
+   "start": "1925-12-09",
+   "startPrecision": "day",
+   "end": "1928-12-12",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 9 December 1925: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1925-12-09/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:159134:1928-12-12",
+   "personId": "159134",
+   "officeId": "leas-chathaoirleach",
+   "start": "1928-12-12",
+   "startPrecision": "day",
+   "end": "1931-04-22",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "note": "Elected by 27 votes to 21.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 December 1928: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1928-12-12/6/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 23 April 1931: Death of the Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1931-04-23/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:159013:1931-05-06",
+   "personId": "159013",
+   "officeId": "leas-chathaoirleach",
+   "start": "1931-05-06",
+   "startPrecision": "day",
+   "end": "1931-09-06",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "note": "Elected by 28 votes to 18.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 6 May 1931: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1931-05-06/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 14 October 1931: Death of the Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1931-10-14/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:159131:1932-01-20",
+   "personId": "159131",
+   "officeId": "leas-chathaoirleach",
+   "start": "1932-01-20",
+   "startPrecision": "day",
+   "end": "1934",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 20 January 1932: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1932-01-20/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:159010:1934-12-19",
+   "personId": "159010",
+   "officeId": "leas-chathaoirleach",
+   "start": "1934-12-19",
+   "startPrecision": "day",
+   "end": "1936-02-24",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 26 votes to 25.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 19 December 1934: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1934-12-19/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 26 February 1936: Announcement of Casual Vacancy",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1936-02-26/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 12 December 1934 to 24 February 1936"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:159113:1936-03-11",
+   "personId": "159113",
+   "officeId": "leas-chathaoirleach",
+   "start": "1936-03-11",
+   "startPrecision": "day",
+   "end": "1936-05",
+   "endPrecision": "month",
+   "began": "elected",
+   "ended": "office-abolished",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 11 March 1936: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1936-03-11/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100320:1938-05-11",
+   "personId": "100320",
+   "officeId": "leas-chathaoirleach",
+   "start": "1938-05-11",
+   "startPrecision": "day",
+   "end": "1938",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 30 votes to 23.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 11 May 1938: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1938-05-11/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:102083:1938-11-30",
+   "personId": "102083",
+   "officeId": "leas-chathaoirleach",
+   "start": "1938-11-30",
+   "startPrecision": "day",
+   "end": "1944",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 34 votes to 12. Re-elected on 27 October 1943.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 30 November 1938: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1938-11-30/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 27 October 1943: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1943-10-27/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100155:1944-10-25",
+   "personId": "100155",
+   "officeId": "leas-chathaoirleach",
+   "start": "1944-10-25",
+   "startPrecision": "day",
+   "end": "1948",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 25 October 1944: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1944-10-25/5/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 18 August 1944 to 21 April 1948"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100336:1948-06-02",
+   "personId": "100336",
+   "officeId": "leas-chathaoirleach",
+   "start": "1948-06-02",
+   "startPrecision": "day",
+   "end": "1951",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 2 June 1948: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1948-06-02/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 21 April 1948 to 14 August 1951"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100155:1951-11-07",
+   "personId": "100155",
+   "officeId": "leas-chathaoirleach",
+   "start": "1951-11-07",
+   "startPrecision": "day",
+   "end": "1954",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 7 November 1951: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1951-11-07/5/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:158563:1954-07-27",
+   "personId": "158563",
+   "officeId": "leas-chathaoirleach",
+   "start": "1954-07-27",
+   "startPrecision": "day",
+   "end": "1957",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 27 July 1954: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1954-07-27/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100322:1957-05-29",
+   "personId": "100322",
+   "officeId": "leas-chathaoirleach",
+   "start": "1957-05-29",
+   "startPrecision": "day",
+   "end": "1959-04-03",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 29 May 1957: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1957-05-29/3/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 29 April 1959: Death of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1959-04-29/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100715:1959-05-30",
+   "personId": "100715",
+   "officeId": "leas-chathaoirleach",
+   "start": "1959-05-30",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 30 May 1959: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1959-05-30/7/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 30 May 1959 to 3 January 1962"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100152:1961",
+   "personId": "100152",
+   "officeId": "leas-chathaoirleach",
+   "start": "1962-01-03",
+   "startPrecision": "day",
+   "end": "1965",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 19 votes to 7.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 3 January 1962: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1962-01-03/10/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 190",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "190",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 190",
+     "fact": "iww1973-p190@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:158566:1965",
+   "personId": "158566",
+   "officeId": "leas-chathaoirleach",
+   "start": "1965-06-30",
+   "startPrecision": "day",
+   "end": "1973",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 18 votes to 6. Re-elected on 12 November 1969.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 30 June 1965: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1965-06-30/9/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 12 November 1969: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1969-11-12/9/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "book",
+     "title": "Who's Who, What's What and Where in Ireland (1973), p. 92",
+     "publisher": "Geoffrey Chapman, London, in association with The Irish Times",
+     "url": null,
+     "page": "92",
+     "citation": "Who's Who, What's What and Where in Ireland (1973), p. 92",
+     "fact": "iww1973-p92@w65-directory-whoswho"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:158686:1973-06-20",
+   "personId": "158686",
+   "officeId": "leas-chathaoirleach",
+   "start": "1973-06-20",
+   "startPrecision": "day",
+   "end": "1977",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 30 votes to 18.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 20 June 1973: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1973-06-20/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100708:1977-11-02",
+   "personId": "100708",
+   "officeId": "leas-chathaoirleach",
+   "start": "1977-11-02",
+   "startPrecision": "day",
+   "end": "1979-07-12",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 2 November 1977: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1977-11-02/4/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 17 July 1979: Resignation of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1979-07-17/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:101821:by-1980-11",
+   "personId": "101821",
+   "officeId": "leas-chathaoirleach",
+   "start": "1979-07-18",
+   "startPrecision": "day",
+   "end": "1981",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 18 July 1979: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1979-07-18/5/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 18 July 1979 to 13 May 1982"
+    },
+    {
+     "kind": "book",
+     "title": "Ireland: A Directory 1981, p. 9",
+     "publisher": "Institute of Public Administration",
+     "url": null,
+     "page": "9",
+     "citation": "Ireland: A Directory 1981, p. 9",
+     "fact": "iad1981-p9@w65-directory-whoswho",
+     "readerNote": "The book’s lists are undated. We take them as November 1980."
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100778:1981-10-09",
+   "personId": "100778",
+   "officeId": "leas-chathaoirleach",
+   "start": "1981-10-09",
+   "startPrecision": "day",
+   "end": "1982",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 9 October 1981: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1981-10-09/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:101821:1982-05-19",
+   "personId": "101821",
+   "officeId": "leas-chathaoirleach",
+   "start": "1982-05-19",
+   "startPrecision": "day",
+   "end": "1983",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 19 May 1982: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1982-05-19/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:158567:1983-03-09",
+   "personId": "158567",
+   "officeId": "leas-chathaoirleach",
+   "start": "1983-03-09",
+   "startPrecision": "day",
+   "end": "1987",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 9 March 1983: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1983-03-09/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:101821:1987-05-20",
+   "personId": "101821",
+   "officeId": "leas-chathaoirleach",
+   "start": "1987-05-20",
+   "startPrecision": "day",
+   "end": "1989",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 20 May 1987: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1987-05-20/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:112278:1989-11-08",
+   "personId": "112278",
+   "officeId": "leas-chathaoirleach",
+   "start": "1989-11-08",
+   "startPrecision": "day",
+   "end": "1995-07-12",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 15 votes to 10. Re-elected on 25 February 1993 by 19 votes to 6.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 8 November 1989: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1989-11-08/6/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 25 February 1993: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1993-02-25/5/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:120937:1995-07-19",
+   "personId": "120937",
+   "officeId": "leas-chathaoirleach",
+   "start": "1995-07-19",
+   "startPrecision": "day",
+   "end": "1997",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 19 July 1995: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1995-07-19/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:109894:1997-09-18",
+   "personId": "109894",
+   "officeId": "leas-chathaoirleach",
+   "start": "1997-09-18",
+   "startPrecision": "day",
+   "end": "2002",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 18 September 1997: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1997-09-18/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:119411:by-2008-12-31",
+   "personId": "119411",
+   "officeId": "leas-chathaoirleach",
+   "start": "2002-09-13",
+   "startPrecision": "day",
+   "end": "2011",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected on 26 September 2007.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 13 September 2002: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2002-09-13/5/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 26 September 2007: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2007-09-26/7/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2008', Irish Political Studies 24(2) (2009), pp. 137-187",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907180902823870",
+     "fact": "07907180902823870#74"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear, 'Republic of Ireland 2009', Irish Political Studies 25(2) (2010), pp. 155-226",
+     "page": "158",
+     "url": "https://doi.org/10.1080/07907181003703565",
+     "fact": "07907181003703565#69"
+    },
+    {
+     "kind": "web",
+     "title": "23rd Seanad (Wikipedia, Leas-Chathaoirleach)",
+     "url": "https://en.wikipedia.org/wiki/23rd_Seanad",
+     "accessed": "2026-12-17",
+     "fact": "07907181003703565#69",
+     "note": "second source checking a medium-confidence fact: Paddy Burke, Leas-Chathaoirleach of the 23rd Seanad"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear; Liston, Vanessa, 'Republic of Ireland 2010', Irish Political Studies 26(2) (2011), pp. 137-199",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907184.2011.571950",
+     "fact": "07907184.2011.571950#41"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:101847:by-2011-12-31",
+   "personId": "101847",
+   "officeId": "leas-chathaoirleach",
+   "start": "2011-06-01",
+   "startPrecision": "day",
+   "end": "2016",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 1 June 2011: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2011-06-01/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 25 May 2011 to 8 June 2016"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Philip, 'Republic of Ireland 2011', Irish Political Studies 27(2) (2012), pp. 171-249",
+     "page": "173",
+     "url": "https://doi.org/10.1080/07907184.2012.675168",
+     "fact": "r09-0085"
+    },
+    {
+     "kind": "academic",
+     "title": "Murphy, Philip, 'Republic of Ireland 2012', Irish Political Studies 28(2) (2013), pp. 159-229",
+     "page": "161",
+     "url": "https://doi.org/10.1080/07907184.2013.786567",
+     "fact": "07907184.2013.786567#84"
+    },
+    {
+     "kind": "web",
+     "title": "24th Seanad (Wikipedia, Leas-Chathaoirleach)",
+     "url": "https://en.wikipedia.org/wiki/24th_Seanad",
+     "accessed": "2026-12-17",
+     "fact": "07907184.2013.786567#84",
+     "note": "second source checking a medium-confidence fact: Denis O'Donovan, Leas-Chathaoirleach of the 24th Seanad"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2014', Irish Political Studies 30(3) (2015), pp. 321-391",
+     "page": "326",
+     "url": "https://doi.org/10.1080/07907184.2015.1058787",
+     "fact": "r07-0092"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2013', Irish Political Studies 29(3) (2014), pp. 333-392",
+     "page": "335",
+     "url": "https://doi.org/10.1080/07907184.2014.937908",
+     "fact": "07907184.2014.937908#99"
+    },
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2015', Irish Political Studies 31(3) (2016), pp. 364-417",
+     "page": "368",
+     "url": "https://doi.org/10.1080/07907184.2016.1198108",
+     "fact": "07907184.2016.1198108#18"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:112372:2016-06-15",
+   "personId": "112372",
+   "officeId": "leas-chathaoirleach",
+   "start": "2016-06-15",
+   "startPrecision": "day",
+   "end": "2020",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 36 votes to 11.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 15 June 2016: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2016-06-15/10/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:100699:to-2020-08-21",
+   "personId": "100699",
+   "officeId": "leas-chathaoirleach",
+   "start": "2020-07-07",
+   "startPrecision": "day",
+   "end": "2020-08-21",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "note": "Elected by 43 votes to 6.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 7 July 2020: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2020-07-07/6/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 10 September 2020: Resignation of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2020-09-10/4/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    },
+    {
+     "kind": "academic",
+     "title": "Duggan, Alan, 'Republic of Ireland 2020', Irish Political Studies 36(3) (2021), pp. 327-443",
+     "page": "417",
+     "url": "https://doi.org/10.1080/07907184.2021.1938360",
+     "fact": "07907184.2021.1938360#65"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:101154:2020-09-18",
+   "personId": "101154",
+   "officeId": "leas-chathaoirleach",
+   "start": "2020-09-18",
+   "startPrecision": "day",
+   "end": "2022-12-15",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 18 September 2020: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2020-09-18/11/"
+    },
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 16 December 2022: the resignation of the Leas-Chathaoirleach on 15 December",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2022-12-16/2/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 22 August 2020 to 16 December 2022"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:158023:2022-12-16",
+   "personId": "158023",
+   "officeId": "leas-chathaoirleach",
+   "start": "2022-12-16",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 16 December 2022: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2022-12-16/6/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13",
+     "note": "gives 16 December 2022 to 12 February 2025"
+    }
+   ]
+  },
+  {
+   "id": "leas-chathaoirleach:103474:2025-02-19",
+   "personId": "103474",
+   "officeId": "leas-chathaoirleach",
+   "start": "2025-02-19",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by 36 votes to 15.",
+   "matchedBy": "member of the House on that day; Oireachtas member code, held with the person record; name, constituency or panel, and party",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Seanad Éireann debate, 19 February 2025: Election of Leas-Chathaoirleach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2025-02-19/3/"
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Cathaoirleach\"",
+     "url": "https://en.wikipedia.org/wiki/Cathaoirleach",
+     "accessed": "2026-09-13"
+    }
+   ]
+  }
+ ]
+}

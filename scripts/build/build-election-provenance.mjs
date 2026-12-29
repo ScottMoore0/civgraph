@@ -104,6 +104,8 @@ const COUNT_BOOK_HOST = 'opendata.housing.gov.ie';
 // licence follows it (open-data-terms.json bindsCounts; owner approval of 7 Dec 2026). A count file
 // replaced by one from an official source names that source, and the citation goes with the old file.
 const WIKIPEDIA_COUNTS = { body: 'dail-eireann', root: path.join('data', 'elections', 'dail-wikipedia-counts'), host: 'en.wikipedia.org' };
+// The Dail count files read from a returning officer's own result sheet (import_dail_byelection_sheets.py, OWN_SHEETS).
+const RETURNING_OFFICERS = new Set(['dublincountyreturningofficer.com', 'corkreturningofficer.com']);
 /** @param {string | null | undefined} url a citation's address without its page */
 const bookOf = (url) => String(url || '').replace(/#.*$/, '');
 // The results compilations used with credit to their compiler (owner, 29 Nov 2026): the public
@@ -153,7 +155,7 @@ const CHECK = process.argv.includes('--check');
  * @typedef {{ id?: string, title: string, publisher?: string, url?: string, archiveUrl?: string, kind?: string, editor?: string,
  *   year?: number | string, rules?: VolumeRule[] }} Volume
  */
-/** A contest read against a volume. @typedef {{ file?: string, status?: string, figuresAgreed?: number }} VerifiedRecord */
+/** A contest read against a volume. @typedef {{ file?: string, status?: string, figuresAgreed?: number, page?: number, unopposed?: boolean }} VerifiedRecord */
 /**
  * A record of the corrections overlays (data/elections/corrections/*.json): each file's records carry the fields its
  * overlay reads.
@@ -482,8 +484,8 @@ function bibliographyLayer() {
       "Richard Holohan's result and Denis Gorey's final count restored from this volume (p. 126); the Wikipedia table lost them");
   }
 
-  // Elliott, Northern Ireland Parliamentary Election Results 1921-1972: contests whose first
-  // preferences were read from the volume and agreed (data/elections/elliott-verified-contests.json).
+  // Elliott, Northern Ireland Parliamentary Election Results 1921-1972: contests whose results
+  // were read from the volume and agreed (data/elections/elliott-verified-contests.json).
   /** @type {Map<string, string>} */
   const elliottChecked = new Map();
   const elliottVolume = (doc.volumes ?? []).find((v) => v.id === 'elliott-1921-72');
@@ -494,9 +496,9 @@ function bibliographyLayer() {
   if (existsSync(ELLIOTT_VERIFIED)) {
     for (const r of /** @type {{ records?: VerifiedRecord[] }} */ (readJson(ELLIOTT_VERIFIED)).records ?? []) {
       // a missing count compares as none
-      if (r.file && /** @type {number} */ (r.figuresAgreed) > 0) {
+      if (r.file && (r.unopposed || /** @type {number} */ (r.figuresAgreed) > 0)) {
         elliottChecked.set(String(r.file).replace('data/elections-source/data/elections/', ''),
-          `${r.figuresAgreed} figure(s) read from the volume and agreed with ours`);
+          `${r.unopposed ? 'unopposed' : `${r.figuresAgreed} figures`}, p. ${r.page}`);
       }
     }
   }
@@ -536,9 +538,9 @@ function bibliographyLayer() {
   // The bye-election sheets of the 1954-69 volumes, read by eye (import_dail_byelection_sheets.py).
   const OIREACHTAS_BYES = path.join('data', 'elections', 'oireachtas-dail-byelection-sheets.json');
   if (existsSync(OIREACHTAS_BYES)) {
-    /** @type {{ records: { file: string, pdfPage: number }[], singleCount: { file: string, pdfPage: number }[] }} */
+    /** @type {{ records: { file: string, pdfPage: number, issuedBy?: string }[], singleCount: { file: string, pdfPage: number }[] }} */
     const byes = readJson(OIREACHTAS_BYES);
-    for (const r of byes.records) oireachtasChecked.set(r.file, `every count read by eye from the volume (PDF page ${r.pdfPage}) and checked by the sheet's own arithmetic; the counts shown are taken from it`);
+    for (const r of byes.records.filter((x) => !x.issuedBy)) oireachtasChecked.set(r.file, `every count read by eye from the volume (PDF page ${r.pdfPage}) and checked by the sheet's own arithmetic; the counts shown are taken from it`);
     for (const r of byes.singleCount) oireachtasChecked.set(r.file, `first preferences read from the volume (PDF page ${r.pdfPage}), which prints one count only, and agreed with ours`);
   }
   // The Dail electorates of 1948-89 (the official volumes, and Walker for 1948 and 1951).
@@ -796,22 +798,25 @@ function countBooksLayer() {
   for (const date of readdirSync(root).filter((d) => /^\d{4}-/.test(d))) {
     for (const name of readdirSync(path.join(root, date))) {
       const table = /** @type {{ source: string, pageTitle: string, pageUrl: string }} */ (readJson(path.join(root, date, name)));
-      if (hostOf(table.pageUrl) !== host) continue;
+      const from = hostOf(table.pageUrl);
+      const official = RETURNING_OFFICERS.has(String(from));
+      if (from !== host && !official) continue;
       map.set(`${body}/${date}/${name}`, {
         title: table.pageTitle,
         publisher: table.source,
         url: table.pageUrl,
         archiveUrl: null,
-        host,
-        kind: null,
+        host: from,
+        kind: official ? 'official' : null,
         origin: 'import',
         basis: 'transcribed',
         scope: 'this contest',
-        checked: false,
-        check: 'the counts shown are taken from this article; not checked against an official count sheet',
+        checked: official,
+        check: official ? "every count read from this sheet and checked by the sheet's own arithmetic; the counts shown are taken from it"
+          : 'the counts shown are taken from this article; not checked against an official count sheet',
         match: null,
         document: null,
-        supplies: ['every count'],
+        supplies: official ? ['every count', 'electorate, valid poll, spoilt votes and quota'] : ['every count'],
       });
     }
   }

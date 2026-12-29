@@ -7,7 +7,10 @@ import * as esbuild from 'esbuild';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { bundleStamp } from '../lib/app-bundle-stamp.mjs';
 
+/** Every source this build reads, for the stamp in metafile.json (scripts/lib/app-bundle-stamp.mjs). */
+const sources = ['scripts/build/app-bundle.mjs'];
 const APP_BASE = '/app';
 const BUILD_DIR = 'site/app/build';
 const ENTRY_JS = `${BUILD_DIR}/app.bundle.js`;
@@ -102,11 +105,6 @@ const result = await esbuild.build({
 
 if (result.errors.length) process.exit(1);
 
-// Persist the metafile: build-third-party-notices.mjs reads it to determine what
-// actually landed in the bundle, which is not the same as the dependency list.
-// Output paths are written as served (app/build/...): site/ is the served root (8 Nov 2026).
-writeFileSync(`${BUILD_DIR}/metafile.json`, JSON.stringify(result.metafile, null, 2).replaceAll('"site/app/build/', '"app/build/'));
-
 if (!emitSourceMaps) {
   for (const outputPath of outputFiles(BUILD_DIR)) {
     if (/\.map$/.test(outputPath)) rmSync(outputPath, { force: true });
@@ -118,6 +116,18 @@ for (const outputPath of outputFiles(BUILD_DIR)) {
   const content = readFileSync(outputPath, 'utf8').replace(/[ \t]+$/gm, '');
   writeFileSync(outputPath, content);
 }
+
+// Persist the metafile: build-third-party-notices.mjs reads it to determine what
+// actually landed in the bundle, which is not the same as the dependency list.
+// Output paths are written as served (app/build/...): site/ is the served root (8 Nov 2026).
+// `built` is what the browser suites compare with the files (scripts/lib/app-bundle-stamp.mjs), its
+// paths from the repository root; written last, so a build that stopped halfway does not match.
+sources.push(...Object.keys(result.metafile.inputs), ...STV_VIEWER_ASSETS.map(([, source]) => source));
+const outputs = outputFiles(BUILD_DIR).filter((file) => /\.(js|css|woff2)$/.test(file));
+writeFileSync(`${BUILD_DIR}/metafile.json`, JSON.stringify({
+  ...JSON.parse(JSON.stringify(result.metafile).replaceAll('"site/app/build/', '"app/build/')),
+  built: bundleStamp(process.cwd(), { sources, outputs }),
+}, null, 2));
 
 const jsBytes = statSync(ENTRY_JS).size;
 const cssBytes = existsSync(ENTRY_CSS)
@@ -166,10 +176,12 @@ async function buildLazyStylesheets(names) {
       bundle: true,
       minify: true,
       write: false,
+      metafile: true,
       outdir: BUILD_DIR,
       legalComments: 'eof',
       logLevel: 'warning'
     });
+    sources.push(...Object.keys(built.metafile.inputs));
     const css = built.outputFiles.map((file) => file.text).join('').replace(/[ \t]+$/gm, '');
     const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);
     const file = `chunks/${name}-${hash}.css`;
@@ -259,6 +271,7 @@ function copyAnimationRuntimeAssets() {
     if (!existsSync(source)) {
       throw new Error(`Missing election animation runtime source asset: ${source}`);
     }
+    sources.push(source);
     mkdirSync(path.dirname(target), { recursive: true });
     copyFileSync(source, target);
     const content = readFileSync(target, 'utf8').replace(/[ \t]+$/gm, '');

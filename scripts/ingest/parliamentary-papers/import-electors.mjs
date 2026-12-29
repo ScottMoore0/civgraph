@@ -35,7 +35,7 @@ const WEB_CHECKED = path.join(REPO_ROOT, 'data', 'elections', 'web-checked-sourc
 const FIXES = path.join(REPO_ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 const ROWS = path.join(REPO_ROOT, 'scripts', 'ingest', 'parliamentary-papers', 'electors-returns.csv');
 const AGREES_NOTE = "House of Commons returns of the electors of Ireland's counties and boroughs, 1833 to 1884: each contest whose electorate a return prints the same, for the register in force or the last one returned before the election. Read from the printed pages, each figure twice; a figure that differs is listed for the owner and changes nothing. Facts and citations only.";
-const FILLS_NOTE = 'The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
+const FILLS_NOTE = 'The number of electors at 25 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 24 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
 
 /**
  * The papers. `paper` is the citation in the form the site uses; `counts` is what the figure is a number of.
@@ -47,14 +47,19 @@ const RETURNS = {
   '1841-108': { item: 'op1245778', title: 'Returns of the number of electors on the register for each county, city, town and borough in Ireland', paper: 'H.C. 1841 (108), xx, 559', counts: 'electors who could vote at any election before 1 May 1841' },
   '1843-203': { item: 'op1246004', title: 'Return of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1843', paper: 'H.C. 1843 (203), l, 259', counts: 'electors registered on 1 February 1843' },
   '1844-435': { item: 'op1246131', title: 'Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844', paper: 'H.C. 1844 (435), xliii, 503', counts: 'electors registered on 1 February 1844' },
+  '1844-435-years': { item: 'op1246131', title: 'Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844', paper: 'H.C. 1844 (435), xliii, 503', counts: 'electors registered from 1 February 1836 to 1 February 1844' },
   '1844-xliii-323': { item: 'op1246130', title: 'Returns of parliamentary electors in Ireland, 1842-3', paper: 'Parliamentary Papers 1844, xliii, 323', counts: 'electors on the register in January 1842 who could vote then or within six months' },
   '1846-469-1845': { item: 'op1246370', title: 'Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846', paper: 'H.C. 1846 (469), xlii, 215', counts: 'electors registered on 1 February 1845' },
   '1846-469-1846': { item: 'op1246370', title: 'Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846', paper: 'H.C. 1846 (469), xlii, 215', counts: 'electors registered on 1 February 1846' },
+  '1846-469-1845-years': { item: 'op1246370', title: 'Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846', paper: 'H.C. 1846 (469), xlii, 215', counts: 'electors registered from 1 February 1837 to 1 February 1845' },
+  '1846-469-1845-entitled': { item: 'op1246370', title: 'Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846', paper: 'H.C. 1846 (469), xlii, 215', counts: 'electors entitled to vote on 2 February 1845' },
+  '1846-469-1846-entitled': { item: 'op1246370', title: 'Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846', paper: 'H.C. 1846 (469), xlii, 215', counts: 'electors entitled to vote on 2 February 1846' },
   '1847-470-1837': { item: 'op1246664', title: 'Returns of the number of electors registered in Ireland in 1837 and 1847', paper: 'H.C. 1847 (470), lvi, 189', counts: 'electors registered on 1 February 1837' },
   '1847-470-1847': { item: 'op1246664', title: 'Returns of the number of electors registered in Ireland in 1837 and 1847', paper: 'H.C. 1847 (470), lvi, 189', counts: 'electors registered on 1 February 1847' },
   '1847-470-1839-47': { item: 'op1246664', title: 'Returns of the number of electors registered in Ireland in 1837 and 1847', paper: 'H.C. 1847 (470), lvi, 189', counts: 'electors registered from 1 February 1839 to 1 February 1847' },
   '1848-691-1837': { item: 'op1246518', title: 'Returns of the number of electors registered in Ireland in 1837 and 1848', paper: 'H.C. 1847-8 (691), lvii, 203', counts: 'electors registered on 1 February 1837' },
   '1848-691-1847': { item: 'op1246518', title: 'Returns of the number of electors registered in Ireland in 1837 and 1848', paper: 'H.C. 1847-8 (691), lvii, 203', counts: 'electors registered on 1 February 1847' },
+  '1849-210': { item: 'op1246862', title: 'Abstract of return of the number of persons on the registries in Ireland as parliamentary electors in January 1849', paper: 'H.C. 1849 (210), xlix, 465', counts: 'electors on the registers in January 1849 who could vote then' },
   '1851-383': { item: 'op1247203', title: 'Abstract return of the number of registered electors in each county, city, town and borough in Ireland', paper: 'H.C. 1851 (383), l, 879', counts: 'electors registered under the Act of 1850, returned in 1851' },
   '1853-957': { item: 'op1247322', title: 'Abstract of return of the number of electors on the register of 1852-53 in each county, city and borough in Ireland', paper: 'H.C. 1852-3 (957), lxxxiii, 413', counts: 'electors on the register of 1852-53' },
   '1859-140': { item: 'op1248227', title: 'Return of the number of electors in every county, city and borough in Ireland', paper: 'H.C. 1859 (140-I), xxiii, 145', counts: 'electors on the register in force in March 1859' },
@@ -92,14 +97,14 @@ const CORRECTED = {
   },
 };
 
-/** `date`: the day a borough's own return was signed, in the paper of 1830; empty elsewhere. @typedef {{ use: string, ret: string, contest: string, area: string, figure: number, basis: string, page: string, date: string }} Row */
+/** `date`: the day a borough's own return was signed, in the paper of 1830; empty elsewhere; `read`: the day the page was read. @typedef {{ use: string, ret: string, contest: string, area: string, figure: number, basis: string, page: string, date: string, read: string }} Row */
 
 /** @param {string} text @returns {Row[]} */
 export function rowsOf(text) {
   return text.trim().split(/\r?\n/).slice(1).map((line) => {
-    const [use = '', ret = '', contest = '', area = '', figure = '', basis = '', page = '', date = ''] = line.split(',');
+    const [use = '', ret = '', contest = '', area = '', figure = '', basis = '', page = '', date = '', read = ''] = line.split(',');
     if (!['agrees', 'fills', 'last', 'entitled', 'corrects'].includes(use) || !RETURNS[ret] || !/^\d+$/.test(figure) || !/^\d+$/.test(page) || !BASES[basis] || (use === 'entitled') !== (ret === '1830-522' && Boolean(date)) || (use === 'corrects' && !CORRECTED[contest])) throw new Error(`electors-returns.csv: ${line}`);
-    return { use, ret, contest, area, figure: Number(figure), basis, page, date };
+    return { use, ret, contest, area, figure: Number(figure), basis, page, date, read: read || READ };
   });
 }
 
@@ -122,7 +127,7 @@ export const agreement = (row) => ({
   compared: ['electorate'],
   disagreements: [],
   check: `All agree: electorate ${row.figure.toLocaleString('en-GB')} (${countsOf(row)}).`,
-  accessed: READ,
+  accessed: row.read,
 });
 
 /** @param {Row} row */
@@ -132,8 +137,8 @@ export function fill(row) {
   return {
     batch: BATCH,
     sourceFile: `${PREFIX}${BODY}/${row.contest}.json`,
-    source: { ...sourceOf(row), accessed: READ },
-    ...(why ? { additionalSources: why.also.map((s) => ({ ...s, accessed: READ })), figureSources: { electorate: 1 }, reason: why.reason } : {}),
+    source: { ...sourceOf(row), accessed: row.read },
+    ...(why ? { additionalSources: why.also.map((s) => ({ ...s, accessed: row.read })), figureSources: { electorate: 1 }, reason: why.reason } : {}),
     category: 'electorate',
     operations: [
       { op: 'set', path: 'Constituency.countInfo.Total_Electorate', value: String(row.figure) },
@@ -191,18 +196,24 @@ function shownIn(file) {
 
 /**
  * The corrections file with this batch's note and records put in, the rest of its text as it was: its
- * accents are written two ways, so writing the whole of it anew would touch thousands of other lines.
+ * accents are written two ways, so writing the whole of it anew would touch thousands of other lines. The
+ * batch keeps its place, so a later batch stays after it.
  * @param {string} text @param {ReturnType<typeof fill>[]} fills
  */
 export function withFills(text, fills) {
   const own = `    {\n      "batch": ${JSON.stringify(BATCH)},`;
-  let out = text.split('\n').filter((line) => !line.startsWith(`    ${JSON.stringify(BATCH)}: `)).join('\n');
-  for (let at = out.indexOf(own); at >= 0; at = out.indexOf(own)) {
+  const note = `    ${JSON.stringify(BATCH)}: `;
+  const said = `${note}${JSON.stringify(FILLS_NOTE)}`;
+  let out = text.includes(`\n${note}`)
+    ? text.split('\n').map((line) => (line.startsWith(note) ? `${said}${line.endsWith(',') ? ',' : ''}` : line)).join('\n')
+    : text.replace(/^  "batches": \{\n/m, (open) => `${open}${said},\n`);
+  const place = out.indexOf(own);
+  for (let at = place; at >= 0; at = out.indexOf(own)) {
     const end = out.indexOf('\n    }', at) + '\n    }'.length;
     out = out[end] === ',' ? out.slice(0, at) + out.slice(end + 2) : out.slice(0, at).replace(/,\n$/, '\n') + out.slice(end + 1);
   }
   const block = fills.map(written).join(',\n');
-  out = out.replace(/^  "batches": \{\n/m, (open) => `${open}    ${JSON.stringify(BATCH)}: ${JSON.stringify(FILLS_NOTE)},\n`);
+  if (place >= 0 && out.startsWith('    {', place)) return `${out.slice(0, place)}${block},\n${out.slice(place)}`;
   const close = out.lastIndexOf('\n  ]\n}');
   if (close < 0 || out[close - 1] !== '}') throw new Error('source-checked-fixes.json: its last record was not found');
   return `${out.slice(0, close)},\n${block}${out.slice(close)}`;
@@ -219,7 +230,7 @@ function main() {
   const fixes = JSON.parse(fixesText);
   const others = /** @type {Array<{ batch: string, sourceFile: string }>} */ (fixes.records).filter((r) => r.batch !== BATCH);
   const corrected = new Set(others.map((r) => r.sourceFile));
-  const ours = new Set(/** @type {Array<{ batch: string, sourceFile: string }>} */ (fixes.records).filter((r) => r.batch === BATCH).map((r) => r.sourceFile));
+  const ours = new Set(/** @type {Array<{ batch: string, sourceFile: string, alsoBatches?: string[] }>} */ (fixes.records).filter((r) => r.batch === BATCH || r.alsoBatches?.includes(BATCH)).map((r) => r.sourceFile));
   /** @type {string[]} */
   const wrong = [];
   const seen = new Set();

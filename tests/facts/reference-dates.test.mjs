@@ -58,7 +58,7 @@ test('a date another work adds to an entry is cited to that work, and the first 
 
 test('the officials: every date with its address and the evidence for the person; those only Wikipedia or Wikidata gives are marked', () => {
   const mine = of(OFFICIALS);
-  assert.equal(mine.length, 393);
+  assert.equal(mine.length, 392); // 393 until w80-gaps (29 Dec 2026) joined the two records of the 7th Earl of Mayo: the Dictionary has his dates
   assert.equal(people.filter(([, e]) => Object.values(e.also || {}).some((a) => a.facts.includes(OFFICIALS))).length, 4);
   for (const [id, e] of mine) {
     assert.ok(doc.sources[e.source] && (e.url || e.page) && e.matchedBy && (e.born || e.died), id);

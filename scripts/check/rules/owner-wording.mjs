@@ -50,8 +50,20 @@ const rowFacts = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/row-fac
 /** Every kind of source's label by id. */
 const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [kind.id, kind.label]));
 
-/** @type {Map<string, string>} the note of every term from the council minute books, by the term's id */
-const tenureNotes = new Map(/** @type {{ tenures: { id: string, note?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/offices/tenures/council-minute-books.json'), 'utf8'))).tenures.map((t) => [t.id, t.note || '']));
+/** Every voting system's name by id. */
+const votingSystems = /** @type {Record<string, { name: string }>} */ (loadRegistry('election-types').votingSystems);
+
+/** @type {Map<string, string>} the note of every term from the council minute books and the books on Drogheda and of every chair of the Dáil and Seanad, by the term's id */
+const tenureNotes = new Map(['council-minute-books', 'books-county-histories', 'drogheda-corporation-1649-1842', 'oireachtas-chairs'].flatMap((file) =>
+  /** @type {{ tenures: { id: string, note?: string | null }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, `data/offices/tenures/${file}.json`), 'utf8'))).tenures.map((t) => /** @type {[string, string]} */ ([t.id, t.note || '']))));
+/** @type {Map<string, string>} every office's name by id */
+const officeNames = new Map(/** @type {{ offices: { id: string, name: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/offices/offices.json'), 'utf8'))).offices.map((o) => [o.id, o.name]));
+/** @type {Map<string, { reason?: string, operations?: { path?: string, value?: unknown }[] }[]>} the correction records of a contest, by its place under data/elections */
+const corrections = new Map();
+for (const record of /** @type {{ records: { sourceFile: string, reason?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/corrections/source-checked-fixes.json'), 'utf8'))).records) {
+  const contest = record.sourceFile.replace(/^data\/elections-source\/data\/elections\//, '').replace(/\.json$/, '');
+  corrections.set(contest, [...(corrections.get(contest) || []), record]);
+}
 /** @type {Record<string, { label: string }>} the classes of source in the election downloads' terms */
 const electionTerms = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/open-data-terms.json'), 'utf8')).classes;
 
@@ -89,18 +101,27 @@ function textAt(place) {
   if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
   if (kind === 'map-orders') return ordersText(maps.get(rest.join(':')));
   if (kind === 'election-terms') return electionTerms[rest.join(':')]?.label ?? null;
+  if (kind === 'voting-system') return votingSystems[rest.join(':')]?.name ?? null;
   if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
   // The listed sources' one sentence (check:medium-priority-publication holds each record to it).
   if (kind === 'listed-source-note') return NO_MAP_SENTENCE;
-  if (kind === 'contest-source-check') {
-    // contest-source-check:<body>/<date>/<contest file, without .json>: the check note of the contest's own source.
+  if (kind === 'contest-correction') {
+    // contest-correction:<body>/<date>/<contest file, without .json>:<field>: the reason, or a text the record sets.
+    const [contest, field] = rest;
+    const texts = (corrections.get(String(contest)) || []).flatMap((r) => field === 'reason' ? [r.reason] : (r.operations || []).filter((o) => o.path === field).map((o) => o.value));
+    return typeof texts[0] === 'string' && texts.length === 1 ? texts[0] : null;
+  }
+  if (kind === 'contest-source-check' || kind === 'contest-source-note' || kind === 'contest-name') {
+    // <kind>:<body>/<date>/<contest file, without .json>: the check note of the contest's own source, the note on how the contest is held, or its name.
     const contest = rest.join(':');
     const at = path.join(ROOT, 'data/elections-source/data/elections', `${contest}.json`);
     if (!/^[a-z0-9-]+\/[0-9-]+\/[a-z0-9-]+$/.test(contest) || !existsSync(at)) return null;
-    const check = /** @type {{ source?: { check?: string } }} */ (JSON.parse(readFileSync(at, 'utf8'))).source?.check;
+    const held = /** @type {{ constituency?: string, source?: { check?: string }, sourceNote?: string }} */ (JSON.parse(readFileSync(at, 'utf8')));
+    const check = kind === 'contest-name' ? held.constituency : kind === 'contest-source-note' ? held.sourceNote : held.source?.check;
     return typeof check === 'string' ? check : null;
   }
   if (kind === 'tenure-note') return notePart(tenureNotes.get(rest.slice(0, -1).join(':')), String(rest.at(-1))); // a term's id has colons of its own
+  if (kind === 'office-name') return officeNames.get(rest.join(':')) ?? null;
   if (kind === 'code-label') {
     // code-label:<a page's code, under site or packages>:<the words>.
     const at = path.join(ROOT, String(rest[0]));

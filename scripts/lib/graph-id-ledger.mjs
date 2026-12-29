@@ -29,6 +29,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RENAMED_ELECTION_DATES } from '@civgraph/core/election-date-renames.mjs';
 import { ELECTION_SLUG_ALIASES, RETIRED_CONTEST_SLUGS, resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import { makeEntityId, slugify } from './graph-entity-id.mjs';
 import { resolvePersonId } from './person-address-ledger.mjs';
@@ -37,6 +38,9 @@ import { RETIRED_PERSON_GRAPH_ELECTION, isRetiredPersonId } from '@civgraph/core
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const GRAPH_LEDGER_FILE = path.join(ROOT, 'data', 'elections', 'published-graph-ids.json');
 export const GRAPH_LEDGER_DESCRIPTION = 'Every contest, election and person id the semantic graph published, by type: the id after cg:<type>: with the Browse slug its entity had ("=" the same text, "" none). Entries are only added (scripts/build/build-graph-id-ledger.mjs, after each records build); the graph build answers an id it no longer has with the entity it became (through the retired election slugs and the person-id merges), and the records check fails when an id stops answering (scripts/lib/graph-id-ledger.mjs).';
+
+/** The re-dated elections' old keys, as the graph's ids write them. */
+const RENAMED_KEY_SLUGS = RENAMED_ELECTION_DATES.map(([body, from]) => slugify(`${body}__${from}`));
 
 /** The entity types whose ids the ledger keeps. */
 export const LEDGER_TYPES = /** @type {const} */ (['contest', 'election', 'person']);
@@ -54,6 +58,16 @@ export const LEDGER_TYPES = /** @type {const} */ (['contest', 'election', 'perso
  * @property {string} id
  * @property {string | undefined} [browseSlug]
  * @property {string | undefined} [electionKey]  a contest's election key (attributes.electionKey)
+ * @property {GraphCandidature | undefined} [candidature]  a candidature's parts, as its id was made from them
+ */
+
+/**
+ * @typedef {object} GraphCandidature
+ * @property {string} personId
+ * @property {string} contestId
+ * @property {string} [partyId]
+ * @property {string} [status]
+ * @property {string} [description]  "<election title> / <party> / <status>", whose party is part of the id where it has no page
  */
 
 /**
@@ -213,7 +227,8 @@ export function retiredSlugPairs(liveSlugs, { retiredContestSlugs = RETIRED_CONT
  * What every id of the ledger answers with in this build: itself while the build has it, else
  * the entity it became (a contest or election through its Browse slug and the retired-slug
  * tables, a person through the person-id merges), plus the ids a retired slug had before the
- * ledger began. Each old id's readable slug answers with the same entity.
+ * ledger began, plus the candidatures of a re-dated election (redatedCandidatureAliases). Each
+ * old id's readable slug answers with the same entity.
  * @param {GraphLedger} ledger
  * @param {GraphEntityRow[]} entities  the built graph's entities (at least its contests, elections and persons)
  * @param {{ keepOf: Map<string, string>, nameKeepOf?: Map<string, string>, moves?: Map<string, string>, resolveSlug?: (slug: string) => string, retiredContestSlugs?: readonly (readonly string[])[], electionSlugAliases?: readonly (readonly string[])[] }} options
@@ -274,7 +289,38 @@ export function graphEntityAliases(ledger, entities, { keepOf, nameKeepOf = new 
     const entity = liveForSlug(live, 'contest', to, (s) => s);
     if (entity) addSlug(from, entity.id);
   }
+  for (const [old, id] of redatedCandidatureAliases(entities, ids)) if (!liveIds.has(old)) ids[old] = id;
   return { ids: sortKeys(ids), slugs: sortKeys(slugs), unresolved: unresolved.sort() };
+}
+
+/**
+ * The ids the candidatures of a re-dated election had under its old date (election-date-renames.mjs).
+ * A candidature's id is made from its person's, its contest's, its party and its status
+ * (semantic-graph/persons.mjs) and the ledger does not hold it, so it is made again with the
+ * contest's old id. A candidature whose own id these parts do not give is left out.
+ * @param {GraphEntityRow[]} entities
+ * @param {Record<string, string>} ids  old contest id -> live contest id
+ * @returns {[string, string][]} [old candidature id, live candidature id]
+ */
+export function redatedCandidatureAliases(entities, ids) {
+  /** @type {Map<string, string[]>} live contest id -> its ids under another date */
+  const oldContests = new Map();
+  for (const [old, id] of Object.entries(ids)) {
+    const slug = old.startsWith('cg:contest:') ? old.slice('cg:contest:'.length) : '';
+    if (!slug || !RENAMED_KEY_SLUGS.some((key) => slug.startsWith(`${key}-`))) continue;
+    oldContests.set(id, [...(oldContests.get(id) || []), old]);
+  }
+  /** @type {[string, string][]} */
+  const out = [];
+  for (const { id, candidature: parts } of entities) {
+    const olds = parts && oldContests.get(parts.contestId);
+    if (!parts || !olds) continue;
+    const make = (/** @type {string} */ contest, /** @type {string} */ party) => makeEntityId('candidature', `${parts.personId}|${contest}|${party}|${parts.status || ''}`);
+    const party = [parts.partyId || '', ...String(parts.description || '').split(' / ')].find((text) => make(parts.contestId, text) === id);
+    if (party === undefined) continue;
+    for (const old of olds) out.push([make(old, party), id]);
+  }
+  return out;
 }
 
 /**

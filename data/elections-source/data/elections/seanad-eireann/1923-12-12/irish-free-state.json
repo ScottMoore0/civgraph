@@ -3,43 +3,121 @@
   "date": "1923-12-12",
   "constituency": "Irish Free State",
   "seats": 1,
-  "source_url": "https://en.wikipedia.org/wiki/1922_Seanad",
+  "source_url": "https://www.oireachtas.ie/en/debates/debate/seanad/1923-12-12/6/",
   "source": {
-    "title": "Wikipedia, \"1922 Seanad\"",
-    "publisher": "Wikimedia Foundation",
-    "url": "https://en.wikipedia.org/wiki/1922_Seanad",
-    "kind": "web",
-    "check": "The winners are the members the Houses of the Oireachtas seat from this day (api.oireachtas.ie, member codes); the article names them."
+    "title": "Seanad Éireann debates, 12 December 1923",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1923-12-12/6/",
+    "kind": "official"
   },
   "sources": [
+    {
+      "title": "Seanad Éireann debates, 28 November 1923",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1923-11-28/",
+      "kind": "official"
+    },
     {
       "title": "Houses of the Oireachtas, members of the Seanad of 1922, 1925, 1928, 1931 and 1934",
       "publisher": "Houses of the Oireachtas",
       "url": "https://api.oireachtas.ie/",
       "kind": "official"
+    },
+    {
+      "title": "Wikipedia, \"1922 Seanad\"",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/1922_Seanad",
+      "kind": "web"
     }
   ],
+  "partyLabels": "none-recorded",
+  "cause": "To fill the seat of Sir Horace Plunkett (Seanad Éireann debates, 28 November 1923)",
   "sourceNote": "Filed under 1923-12-12, the day the Houses of the Oireachtas give as the start of the winner's membership.",
   "Constituency": {
     "countInfo": {
       "Constituency_Name": "Irish Free State",
       "Number_Of_Seats": "1",
       "Seat_Type": "Senator",
-      "Candidates_Recorded": "winners"
+      "Ballots": [
+        {
+          "number": 1,
+          "votesEach": 2
+        },
+        {
+          "number": 2,
+          "votesEach": 1
+        }
+      ]
     },
     "countGroup": [
       {
         "Candidate_Id": "1",
         "Count_Number": "1",
-        "Firstname": "Samuel",
-        "Surname": "Lombard Brown",
+        "Firstname": "Samuel Lombard",
+        "Surname": "Brown",
         "candidateName": "Samuel Lombard Brown",
         "Party_Name": "Independent",
         "Candidate_First_Pref_Votes": "",
         "Transfers": "",
         "Total_Votes": "",
         "Status": "Elected",
-        "Occurred_On_Count": "1",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "1",
+        "Firstname": "Denis",
+        "Surname": "McCullough",
+        "candidateName": "Denis McCullough",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "3",
+        "Count_Number": "1",
+        "Firstname": "Marquis",
+        "Surname": "MacSwiney",
+        "candidateName": "Marquis MacSwiney",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "1",
+        "Count_Number": "2",
+        "Firstname": "Samuel Lombard",
+        "Surname": "Brown",
+        "candidateName": "Samuel Lombard Brown",
+        "Party_Name": "Independent",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "27",
+        "Status": "Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "2",
+        "Firstname": "Denis",
+        "Surname": "McCullough",
+        "candidateName": "Denis McCullough",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "26",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
         "source_person_id": ""
       }
     ]

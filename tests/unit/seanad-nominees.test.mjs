@@ -41,6 +41,16 @@ test('SN-02 the Taoiseach nominees span 1938 to the present; the 1922 nominees a
   }
 });
 
+test('SN-02b four of the thirty resigned: the month, and the debate at which the Seanad heard of it', () => {
+  const resigned = tenures.filter((/** @type {{ ended: string | null }} */ t) => t.ended === 'resigned');
+  assert.deepEqual(resigned.map((/** @type {any} */ t) => [t.personId, t.end, t.endPrecision, t.citations.at(-1).title]).sort(), [
+    ['122839', '1923-11', 'month', 'Seanad Éireann debates, 28 November 1923'],
+    ['123533', '1924-12', 'month', 'Seanad Éireann debates, 9 December 1924'],
+    ['900145', '1929-06', 'month', 'Seanad Éireann debates, 5 June 1929'],
+    ['900149', '1926-01', 'month', 'Seanad Éireann debates, 27 January 1926'],
+  ]);
+});
+
 test('SN-03 a held-back nominee has no tenure, and a joined one is the person the check names or the member code holds', () => {
   const holders = new Map();
   for (const t of tenures) holders.set(t.citations[0].url, String(t.personId));

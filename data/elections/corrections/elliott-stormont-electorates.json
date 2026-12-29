@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Electorates for Northern Ireland House of Commons contests 1921-69, which the imported files recorded none of. Each figure is printed in Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and is given identically on David Boothroyd's Northern Ireland House of Commons Election Results site (the full-results source ARK Northern Ireland Elections links to, read from the Internet Archive copies of January-August 2020). Boothroyd's tables follow Elliott's layout and are probably compiled from him, so the two are not fully independent; the check catches transcription slips, not an error in Elliott himself. Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where the contest has none and names both sources in the result panel's Electorate note. Not filled, and listed under notFilled: contests the site shows unopposed or without votes although both sources print an electorate (the site's result is probably incomplete; owner to review), figures Boothroyd gives that could not yet be read in the scanned Elliott pages, and two contests the site does not hold. Compiled 2026-10-31.",
+ "about": "Electorates for Northern Ireland House of Commons contests 1921-69, which the imported files recorded none of. Each figure is printed in Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), and is given identically on David Boothroyd's Northern Ireland House of Commons Election Results site (the full-results source ARK Northern Ireland Elections links to, read from the Internet Archive copies of January-August 2020). Boothroyd's tables follow Elliott's layout and are probably compiled from him, so the two are not fully independent; the check catches transcription slips, not an error in Elliott himself. Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where the contest has none and names both sources in the result panel's Electorate note. All 328 agree with Elliott's printed page, read in full from page images on 2026-12-28; the last 31 were added then. Enniskillen 1969 and Mid Tyrone 1953, where the two sources differ, are in source-checked-fixes.json with another source beside them. Walker prints 18,136 for Belfast Shankill 1969, where Elliott and Boothroyd print 18,186. Compiled 2026-10-31.",
  "sources": {
   "elliott": {
    "volume": "elliott-1921-72",
@@ -20,128 +20,25 @@
  },
  "licence": "Figures only; neither work's text or tables are reproduced.",
  "counts": {
-  "filled": 297,
+  "filled": 328,
   "shownWithoutVotes": 0,
-  "elliottNotYetRead": 28,
+  "elliottNotYetRead": 0,
   "contestNotHeld": 0
  },
  "notFilled": {
   "shownWithoutVotes": [],
-  "elliottNotYetRead": [
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-clifton.json",
-    "boothroydElectorate": 17039
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-dock.json",
-    "boothroydElectorate": 7212
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-oldpark.json",
-    "boothroydElectorate": 17817
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-pottinger.json",
-    "boothroydElectorate": 14641
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-pottinger.json",
-    "boothroydElectorate": 10404
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-pottinger.json",
-    "boothroydElectorate": 9415
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-shankill.json",
-    "boothroydElectorate": 18186
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-willowfield.json",
-    "boothroydElectorate": 15976
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-willowfield.json",
-    "boothroydElectorate": 13589
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-willowfield.json",
-    "boothroydElectorate": 13255
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-willowfield.json",
-    "boothroydElectorate": 12427
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-windsor.json",
-    "boothroydElectorate": 20482
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-woodvale.json",
-    "boothroydElectorate": 20703
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/north-armagh.json",
-    "boothroydElectorate": 17553
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/north-armagh.json",
-    "boothroydElectorate": 20083
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-armagh.json",
-    "boothroydElectorate": 20652
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/iveagh.json",
-    "boothroydElectorate": 15903
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/iveagh.json",
-    "boothroydElectorate": 16389
-   },
+  "elliottNotYetRead": [],
+  "contestNotHeld": [],
+  "inSourceCheckedFixes": [
    {
     "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/enniskillen.json",
-    "boothroydElectorate": 11965
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/foyle.json",
-    "boothroydElectorate": 14774
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/foyle.json",
-    "boothroydElectorate": 16071
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/foyle.json",
-    "boothroydElectorate": 17379
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/foyle.json",
-    "boothroydElectorate": 18744
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/foyle.json",
-    "boothroydElectorate": 19607
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/foyle.json",
-    "boothroydElectorate": 19875
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-londonderry.json",
-    "boothroydElectorate": 15798
-   },
-   {
-    "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mid-londonderry.json",
-    "boothroydElectorate": 16411
+    "note": "Elliott (p. 74) and Walker (p. 80) print 11,695; Boothroyd's 11,965 is a slip."
    },
    {
     "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-tyrone.json",
-    "boothroydElectorate": 13698
+    "note": "Elliott (p. 83) prints 12,811, the figure of 1958 repeated by mistake (his turnout belongs to 1958 too). Walker (p. 68) and Boothroyd give 13,698, which is shown."
    }
-  ],
-  "contestNotHeld": []
+  ]
  },
  "records": [
   {
@@ -4391,6 +4288,471 @@
    "constituency": "Belfast Falls",
    "electorate": 17633,
    "note": "Polled 6 Nov 1942; the record was misdated 2 Apr 1942 until 2026-10-31."
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-clifton.json",
+   "election": "parliament-of-northern-ireland__1938-02-09",
+   "constituency": "Belfast Clifton",
+   "electorate": 17039,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, CLIFTON [4]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-dock.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Belfast Dock",
+   "electorate": 7212,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, DOCK [6]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-oldpark.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Belfast Oldpark",
+   "electorate": 17817,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, OLDPARK [9]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-pottinger.json",
+   "election": "parliament-of-northern-ireland__1929-05-22",
+   "constituency": "Belfast Pottinger",
+   "electorate": 14641,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, POTTINGER [10]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-pottinger.json",
+   "election": "parliament-of-northern-ireland__1962-05-31",
+   "constituency": "Belfast Pottinger",
+   "electorate": 10404,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, POTTINGER [10]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-pottinger.json",
+   "election": "parliament-of-northern-ireland__1965-11-25",
+   "constituency": "Belfast Pottinger",
+   "electorate": 9415,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, POTTINGER [10]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-pottinger.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Belfast Pottinger",
+   "electorate": 8328,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, POTTINGER [10]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-shankill.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Belfast Shankill",
+   "electorate": 18186,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, SHANKILL [12]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-willowfield.json",
+   "election": "parliament-of-northern-ireland__1953-10-22",
+   "constituency": "Belfast Willowfield",
+   "electorate": 15976,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, WILLOWFIELD [14]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-willowfield.json",
+   "election": "parliament-of-northern-ireland__1962-05-31",
+   "constituency": "Belfast Willowfield",
+   "electorate": 13589,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, WILLOWFIELD [14]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/belfast-willowfield.json",
+   "election": "parliament-of-northern-ireland__1965-11-25",
+   "constituency": "Belfast Willowfield",
+   "electorate": 13255,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, WILLOWFIELD [14]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/belfast-willowfield.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Belfast Willowfield",
+   "electorate": 12427,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, WILLOWFIELD [14]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/belfast-windsor.json",
+   "election": "parliament-of-northern-ireland__1945-06-14",
+   "constituency": "Belfast Windsor",
+   "electorate": 20482,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, WINDSOR [15]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-woodvale.json",
+   "election": "parliament-of-northern-ireland__1929-05-22",
+   "constituency": "Belfast Woodvale",
+   "electorate": 20703,
+   "boothroyd": {
+    "page": "belfast.html",
+    "heading": "BELFAST, WOODVALE [16]",
+    "url": "http://www.election.demon.co.uk/stormont/belfast.html",
+    "archiveUrl": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/bannside.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Bannside",
+   "electorate": 20635,
+   "boothroyd": {
+    "page": "antrim.html",
+    "heading": "ANTRIM, BANN SIDE [20]",
+    "url": "http://www.election.demon.co.uk/stormont/antrim.html",
+    "archiveUrl": "https://web.archive.org/web/20200116134056/http://www.election.demon.co.uk/stormont/antrim.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/carrick.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Carrick",
+   "electorate": 22905,
+   "boothroyd": {
+    "page": "antrim.html",
+    "heading": "ANTRIM, CARRICK [21]",
+    "url": "http://www.election.demon.co.uk/stormont/antrim.html",
+    "archiveUrl": "https://web.archive.org/web/20200116134056/http://www.election.demon.co.uk/stormont/antrim.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/south-antrim.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "South Antrim",
+   "electorate": 24693,
+   "boothroyd": {
+    "page": "antrim.html",
+    "heading": "ANTRIM, SOUTH ANTRIM [27]",
+    "url": "http://www.election.demon.co.uk/stormont/antrim.html",
+    "archiveUrl": "https://web.archive.org/web/20200116134056/http://www.election.demon.co.uk/stormont/antrim.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/north-armagh.json",
+   "election": "parliament-of-northern-ireland__1945-06-14",
+   "constituency": "North Armagh",
+   "electorate": 17553,
+   "boothroyd": {
+    "page": "armagh.html",
+    "heading": "ARMAGH, NORTH ARMAGH [30]",
+    "url": "http://www.election.demon.co.uk/stormont/armagh.html",
+    "archiveUrl": "https://web.archive.org/web/20200116124923/http://www.election.demon.co.uk/stormont/armagh.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/north-armagh.json",
+   "election": "parliament-of-northern-ireland__1965-11-25",
+   "constituency": "North Armagh",
+   "electorate": 20083,
+   "boothroyd": {
+    "page": "armagh.html",
+    "heading": "ARMAGH, NORTH ARMAGH [30]",
+    "url": "http://www.election.demon.co.uk/stormont/armagh.html",
+    "archiveUrl": "https://web.archive.org/web/20200116124923/http://www.election.demon.co.uk/stormont/armagh.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-armagh.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "North Armagh",
+   "electorate": 20652,
+   "boothroyd": {
+    "page": "armagh.html",
+    "heading": "ARMAGH, NORTH ARMAGH [30]",
+    "url": "http://www.election.demon.co.uk/stormont/armagh.html",
+    "archiveUrl": "https://web.archive.org/web/20200116124923/http://www.election.demon.co.uk/stormont/armagh.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/iveagh.json",
+   "election": "parliament-of-northern-ireland__1938-02-09",
+   "constituency": "Iveagh",
+   "electorate": 15903,
+   "boothroyd": {
+    "page": "down.html",
+    "heading": "DOWN, IVEAGH [35]",
+    "url": "http://www.election.demon.co.uk/stormont/down.html",
+    "archiveUrl": "https://web.archive.org/web/20200116171329/http://www.election.demon.co.uk/stormont/down.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/iveagh.json",
+   "election": "parliament-of-northern-ireland__1949-02-10",
+   "constituency": "Iveagh",
+   "electorate": 16389,
+   "boothroyd": {
+    "page": "down.html",
+    "heading": "DOWN, IVEAGH [35]",
+    "url": "http://www.election.demon.co.uk/stormont/down.html",
+    "archiveUrl": "https://web.archive.org/web/20200116171329/http://www.election.demon.co.uk/stormont/down.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/north-down.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "North Down",
+   "electorate": 18408,
+   "boothroyd": {
+    "page": "down.html",
+    "heading": "DOWN, NORTH DOWN [39]",
+    "url": "http://www.election.demon.co.uk/stormont/down.html",
+    "archiveUrl": "https://web.archive.org/web/20200116171329/http://www.election.demon.co.uk/stormont/down.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/foyle.json",
+   "election": "parliament-of-northern-ireland__1933-11-30",
+   "constituency": "Foyle",
+   "electorate": 14774,
+   "boothroyd": {
+    "page": "ldrcity.html",
+    "heading": "LONDONDERRY, FOYLE [18]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcity.html",
+    "archiveUrl": "https://web.archive.org/web/20200730064819/http://www.election.demon.co.uk/stormont/ldrcity.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1945-06-14/foyle.json",
+   "election": "parliament-of-northern-ireland__1945-06-14",
+   "constituency": "Foyle",
+   "electorate": 16071,
+   "boothroyd": {
+    "page": "ldrcity.html",
+    "heading": "LONDONDERRY, FOYLE [18]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcity.html",
+    "archiveUrl": "https://web.archive.org/web/20200730064819/http://www.election.demon.co.uk/stormont/ldrcity.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/foyle.json",
+   "election": "parliament-of-northern-ireland__1953-10-22",
+   "constituency": "Foyle",
+   "electorate": 17379,
+   "boothroyd": {
+    "page": "ldrcity.html",
+    "heading": "LONDONDERRY, FOYLE [18]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcity.html",
+    "archiveUrl": "https://web.archive.org/web/20200730064819/http://www.election.demon.co.uk/stormont/ldrcity.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/foyle.json",
+   "election": "parliament-of-northern-ireland__1962-05-31",
+   "constituency": "Foyle",
+   "electorate": 18744,
+   "boothroyd": {
+    "page": "ldrcity.html",
+    "heading": "LONDONDERRY, FOYLE [18]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcity.html",
+    "archiveUrl": "https://web.archive.org/web/20200730064819/http://www.election.demon.co.uk/stormont/ldrcity.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1965-11-25/foyle.json",
+   "election": "parliament-of-northern-ireland__1965-11-25",
+   "constituency": "Foyle",
+   "electorate": 19607,
+   "boothroyd": {
+    "page": "ldrcity.html",
+    "heading": "LONDONDERRY, FOYLE [18]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcity.html",
+    "archiveUrl": "https://web.archive.org/web/20200730064819/http://www.election.demon.co.uk/stormont/ldrcity.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/foyle.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Foyle",
+   "electorate": 19875,
+   "boothroyd": {
+    "page": "ldrcity.html",
+    "heading": "LONDONDERRY, FOYLE [18]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcity.html",
+    "archiveUrl": "https://web.archive.org/web/20200730064819/http://www.election.demon.co.uk/stormont/ldrcity.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-londonderry.json",
+   "election": "parliament-of-northern-ireland__1953-10-22",
+   "constituency": "Mid Londonderry",
+   "electorate": 15798,
+   "boothroyd": {
+    "page": "ldrcounty.html",
+    "heading": "LONDONDERRY, MID LONDONDERRY [45]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcounty.html",
+    "archiveUrl": "https://web.archive.org/web/20200116130123/http://www.election.demon.co.uk/stormont/ldrcounty.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
+  },
+  {
+   "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/mid-londonderry.json",
+   "election": "parliament-of-northern-ireland__1969-02-24",
+   "constituency": "Mid Londonderry",
+   "electorate": 16411,
+   "boothroyd": {
+    "page": "ldrcounty.html",
+    "heading": "LONDONDERRY, MID LONDONDERRY [45]",
+    "url": "http://www.election.demon.co.uk/stormont/ldrcounty.html",
+    "archiveUrl": "https://web.archive.org/web/20200116130123/http://www.election.demon.co.uk/stormont/ldrcounty.html"
+   },
+   "elliott": {
+    "agrees": true
+   }
   }
  ]
 }

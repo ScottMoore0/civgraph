@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 180787,
+ "idHighWater": 180788,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -1159229,6 +1159229,31 @@
    "provisional": true
   },
   {
+   "id": "p180788",
+   "personId": 180788,
+   "displayName": "Lord Farnham",
+   "aliases": [
+    "Lord Farnham"
+   ],
+   "matchKeys": [
+    "lord farnham"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1929,
+   "lastYear": 1929,
+   "bodies": [
+    "seanad-eireann"
+   ],
+   "parties": [],
+   "keyedBy": "name",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1169754,31 +1169779,6 @@
    ],
    "matchKeys": [
     "faithful fortescue"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900464",
-   "personId": 900464,
-   "displayName": "Farnham, 11th Baron",
-   "aliases": [
-    "Farnham, 11th Baron",
-    "Farnham, 11 L."
-   ],
-   "matchKeys": [
-    "farnham 11 l",
-    "farnham 11th baron"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],

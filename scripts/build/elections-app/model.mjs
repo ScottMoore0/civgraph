@@ -15,6 +15,7 @@
  *   carry one; a build without party ids folds the label through party_label_map (lowercased
  *   label -> party slug), as before (partyOf).
  */
+import { ballotsOf } from '@civgraph/core/repeated-ballots.mjs';
 
 export const NO_PARTY = 'No party recorded';
 
@@ -117,6 +118,8 @@ export function candidacyGender(c, personGender) {
  */
 export function contestFacts(contest, contestMeta, cands, opts = {}) {
   const labelMap = opts.labelMap || new Map();
+  // Repeated ballots: fresh votes, so no transfer and no order of election, and no first preferences.
+  const ballots = ballotsOf(contestMeta);
   let stages = 0;
   let transfers = false;
   let order = false;
@@ -149,20 +152,21 @@ export function contestFacts(contest, contestMeta, cands, opts = {}) {
     if (c.person_id) persons += 1;
     if (c.gender === 'M' || c.gender === 'F') gender += 1;
   }
+  if (ballots) { transfers = false; order = false; votes = stages > 0; }
   const n = cands.length;
   const unopposed = n > 0 && !votes
     && (unopposedCands > 0 || opts.contestStatus === 'uncontested');
   // A count padded to several stages with unchanged totals (the scraper-style "synthetic
   // stages" of some Irish sources) carries the order of election and exclusion, not stage
   // totals: it is one stage of figures here.
-  if (!transfers) stages = Math.min(stages, 1);
+  if (!transfers && !ballots) stages = Math.min(stages, 1);
   return {
     candidates: n,
     votes,
     stages,
     hasStages: stages > 1,
     transfers,
-    order: order || stages > 1,
+    order: order || (stages > 1 && !ballots),
     electorate: isNum(num(contest.electorate)),
     turnout: isNum(num(contest.turnout_pct)),
     quota: isNum(num(contest.quota)),

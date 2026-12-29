@@ -30,6 +30,16 @@ test('IPW41-01 900463 (Farnham, 10th Baron) redirects to 125377 and its represen
   assert.deepEqual(facts(peer), ['1750-0206.12129#98']);
 });
 
+test('IPW41-01b 900464 (Farnham, 11th Baron) is the Lord Farnham of the Seanad ballot of 20 June 1929', () => {
+  // Seanad debates, 20 June 1929: "Irish Representative Peer since 1908" (w81-people, 29 Dec 2026)
+  const id = redirect.get('900464');
+  const peer = commons.filter((t) => t.officeId === 'irish-representative-peer' && t.personId === id);
+  assert.deepEqual(peer.map((t) => [t.id, t.end]), [[`irish-representative-peer:${id}:1908-12-18`, '1957-02-05']]);
+  assert.ok(!persons.has('900464') && !commons.some((t) => t.personId === '900464'));
+  const held = JSON.parse(read('data/elections/persons/person_registry.json')).entities.filter((/** @type {{ matchKeys: string[] }} */ e) => e.matchKeys.includes('lord farnham'));
+  assert.deepEqual(held.map((/** @type {{ personId: number, bodies: string[] }} */ e) => [String(e.personId), e.bodies]), [[id, ['seanad-eireann']]]);
+});
+
 // group 82 (Loftus) was settled by w42-ip-mcgrath (McGrath's 1640-41 dictionary): irish-parliament-w42.test.mjs
 test('IPW41-02 groups 44 and 105 stay apart', () => {
   for (const pid of ['900643', '900644', '901409', '901410']) {
