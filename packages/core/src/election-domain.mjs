@@ -1276,8 +1276,8 @@ function completeElectedCandidateSet(candidates = [], seatsTotal = null, quota =
   const inferredIds = new Set(inferred.map((candidate) => candidate.id || `${candidate.name}|${candidate.party}`));
   const isInferred = (/** @type {ResultCandidate} */ candidate) => inferredIds.has(candidate.id || `${candidate.name}|${candidate.party}`);
   const stages = contestStages(candidates.map((candidate) => (isInferred(candidate)
-    ? { elected: true, electedAt: candidate.electedAt || candidateLastCount(candidate), counts: candidate.counts }
-    : { counts: candidate.counts })), { quota });
+    ? { elected: true, electedAt: candidate.electedAt || candidateLastCount(candidate), counts: candidate.counts || null }
+    : { counts: candidate.counts || null })), { quota });
   return candidates.map((candidate, i) => {
     if (!isInferred(candidate)) return candidate;
     const electedAt = stages[i]?.electedAt || candidateLastCount(candidate);
