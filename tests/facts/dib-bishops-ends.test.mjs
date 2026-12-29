@@ -27,13 +27,13 @@ test('117 terms have the end their row gives, cited to its page, and no last yea
   }
 });
 
-test('an end is a death, a resignation, a deprivation, or no word where the man moved on', () => {
+test('an end is a death, a resignation, or no word where the man moved on or was deprived', () => {
   const kinds = {};
   for (const r of dated) kinds[r.ended] = (kinds[r.ended] || 0) + 1;
-  assert.deepEqual(kinds, { died: 108, resigned: 2, dismissed: 1, null: 6 });
+  assert.deepEqual(kinds, { died: 108, resigned: 2, null: 7 });
   assert.deepEqual(dated.filter((r) => !r.ended).map((r) => `${r.officeId} ${r.end}`).sort(), [
     'catholic-auxiliary-or-coadjutor-bishop-cloyne-and-ross 1791-06-04', 'catholic-auxiliary-or-coadjutor-bishop-ferns 1786', 'catholic-auxiliary-or-coadjutor-bishop-kerry 1856-07-22',
-    'catholic-bishop-ardagh-and-clonmacnois 1758-04-21', 'catholic-bishop-killala 1834-08', 'church-of-ireland-bishop-raphoe 1671']);
+    'catholic-bishop-ardagh-and-clonmacnois 1758-04-21', 'catholic-bishop-killala 1834-08', 'church-of-ireland-bishop-kildare 1554', 'church-of-ireland-bishop-raphoe 1671']);
 });
 
 test('no other bishop of the see begins before the end, nor lasts past the start', () => {
