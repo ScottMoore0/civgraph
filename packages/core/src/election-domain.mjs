@@ -1,6 +1,6 @@
 import statuses from '../../registries/src/browser/statuses.mjs';
 import partyPalettes from '../../registries/src/browser/party-palettes.mjs';
-import { isUnionRollRecord, isUnopposedCandidate, isWinnersOnlyRecord, UNION_ROLL, WINNERS_ONLY } from './unopposed.mjs';
+import { isUnionRollRecord, isUnopposedCandidate, isWinnersOnlyRecord, missingFirstPrefs, UNION_ROLL, WINNERS_ONLY } from './unopposed.mjs';
 import { contestStages, electionOrder } from './stv-stages.mjs';
 import { seatsWonBy, seatsWonByAll } from './election-seat-sums.mjs';
 import { withShownParties } from './raw-copy-parties.mjs';
@@ -135,10 +135,10 @@ export const isPartyListCandidacy = (candidate) => /** @type {{ candidacyKind?: 
  *   name: string,
  *   party: string,
  *   colour: string,
- *   firstPrefs: number,
- *   votes: number,
- *   constPct: number,
- *   firstPrefPct: number,
+ *   firstPrefs: number | null,
+ *   votes: number | null,
+ *   constPct: number | null,
+ *   firstPrefPct: number | null,
  *   finalVotes: number,
  *   elected: boolean,
  *   electedAt: number | null,
@@ -176,7 +176,9 @@ export const isPartyListCandidacy = (candidate) => /** @type {{ candidacyKind?: 
  * `unopposedSeats` (present only when above 0) counts the seats returned without a poll: they
  * are in `seats` and `stood` but add nothing to `votes`, and a party whose every candidate was
  * returned unopposed has a `share` of null, not 0 (no vote was cast for or against it).
- * @typedef {{ party: string, partyId?: string, labels?: string[], seats: number, stood: number, votes: number, colour: string, share: number | null, unopposedSeats?: number }} PartySummaryRow
+ * `votesNotRecorded` (present only when above 0) counts the polled candidates whose votes no source
+ * gives: `votes` is then only what is known, and `share` is null.
+ * @typedef {{ party: string, partyId?: string, labels?: string[], seats: number, stood: number, votes: number, colour: string, share: number | null, unopposedSeats?: number, votesNotRecorded?: number }} PartySummaryRow
  */
 
 // The election palette: the parties registry's (data/registries/parties/palettes.json, through
@@ -1132,6 +1134,7 @@ export function buildMainLikePartySummaryFromRawResults(rawEntries = []) {
     const blankParty = (entry.raw?.['partyLabels'] || entry.raw?.Constituency?.['partyLabels']) === 'none-recorded'
       ? NO_PARTY_RECORDED : NO_LABEL;
     const seenCandidates = new Set();
+    const missing = rowsWithoutVotes(cg, info);
     for (const row of cg) {
       if (!isValidCandidateRow(row)) continue;
       const countNum = parseInt(String(row['Count_Number']), 10) || 1;
@@ -1152,6 +1155,7 @@ export function buildMainLikePartySummaryFromRawResults(rawEntries = []) {
         totals.stood += 1;
         // An unopposed return: a seat (counted below) and a candidate, but no votes.
         if (isUnopposedCandidate(row)) totals.unopposedSeats = (totals.unopposedSeats || 0) + 1;
+        else if (missing.has(candidateId)) totals.votesNotRecorded = (totals.votesNotRecorded || 0) + 1;
         else totals.votes += numberOrZero(row['Total_Votes']);
       }
     }
@@ -1346,10 +1350,11 @@ function extractMainLikeElected(payload = {}) {
     }
   });
 
+  // The seats left go to those the source says were elected, then to those with most votes.
   if (elected.length < numSeats) {
     const finalRound = cg
       .filter((row) => (parseInt(String(row['Count_Number']), 10) || 0) === lastCount)
-      .sort((a, b) => numberOrZero(b['Total_Votes']) - numberOrZero(a['Total_Votes']));
+      .sort((a, b) => Number(statusKind(b['Status']) === 'elected') - Number(statusKind(a['Status']) === 'elected') || numberOrZero(b['Total_Votes']) - numberOrZero(a['Total_Votes']));
     for (const row of finalRound) {
       if (!seen.has(row['Candidate_Id'])
         && !excluded.has(row['Candidate_Id'])
@@ -1411,7 +1416,26 @@ function inferMainLikeCandidateLifecycle(candidate, info, lastCount) {
 }
 
 /**
- * The valid poll the file states, else the first preferences counted, else poll less spoiled.
+ * The ids of a count-group contest's candidates whose first preferences no source gives
+ * (missingFirstPrefs), read from the rows of its first count.
+ * @param {SourceRow[]} countGroup
+ * @param {SourceRow} info  the contest's countInfo
+ * @returns {Set<string>}
+ */
+function rowsWithoutVotes(countGroup, info) {
+  /** @type {Map<string, { id: string, firstPrefs: number | null, status: unknown }>} */
+  const first = new Map();
+  for (const row of countGroup) {
+    const id = String(row['Candidate_Id'] || '');
+    if (!isValidCandidateRow(row) || first.has(id) || (parseInt(String(row['Count_Number']), 10) || 1) !== 1) continue;
+    first.set(id, { id, firstPrefs: parseNumber(row['Total_Votes']), status: row['Status'] });
+  }
+  return new Set(missingFirstPrefs([...first.values()], parseNumber(info['Number_Of_Seats'])).map((c) => c.id));
+}
+
+/**
+ * The valid poll the file states, else the first preferences counted (none while some are
+ * missing), else poll less spoiled.
  * @param {SourceRow} [info]
  * @param {SourceRow[]} [countGroup]
  * @returns {number}
@@ -1428,7 +1452,10 @@ function safeValidPoll(info = {}, countGroup = []) {
     seen.add(cid);
     total += numberOrZero(row['Total_Votes']);
   }
-  if (total > 0) return total;
+  if (rowsWithoutVotes(countGroup, info).size) {
+    // The known votes are not the poll, and the poll is not the valid poll while the spoiled votes are not known.
+    if (total > 0 || parseNumber(info['Spoiled']) === null) return 0;
+  } else if (total > 0) return total;
   const fallback = numberOrZero(info['Total_Poll']) - numberOrZero(info['Spoiled']);
   return Number.isFinite(fallback) && fallback > 0 ? fallback : 0;
 }
@@ -1572,6 +1599,8 @@ export function buildMainLikeCandidateSummaryFromRawResults(rawEntries = []) {
     const countNums = unique(cg.map((row) => parseInt(String(row['Count_Number']), 10) || 1)).sort((a, b) => a - b);
     const lastCount = countNums[countNums.length - 1] || 1;
     const totalCountCount = countNums.length || 1;
+    const missing = rowsWithoutVotes(cg, info);
+    const decidedAt = new Map(cg.map((row) => [String(row['Candidate_Id'] || ''), parseNumber(row['Occurred_On_Count'])]));
 
     for (const row of cg) {
       if (!isValidCandidateRow(row)) continue;
@@ -1608,10 +1637,15 @@ export function buildMainLikeCandidateSummaryFromRawResults(rawEntries = []) {
       }
       const candidate = /** @type {MainLikeCandidateRow & { counts: CountStages }} */ (byCandidate.get(cid)); // set above
       const total = numberOrZero(row['Total_Votes']);
-      if (countNum === 1) {
+      if (countNum === 1 && missing.has(cid)) {
+        candidate.firstPrefs = null;
+        candidate.votes = null;
+        candidate.constPct = null;
+        candidate.firstPrefPct = null;
+      } else if (countNum === 1) {
         candidate.firstPrefs = total;
         candidate.votes = total;
-        candidate.constPct = constValid > 0 ? (total / constValid * 100) : 0;
+        candidate.constPct = constValid > 0 ? (total / constValid * 100) : missing.size ? null : 0;
         candidate.firstPrefPct = candidate.constPct;
       }
       candidate.counts[countNum] = {
@@ -1631,9 +1665,11 @@ export function buildMainLikeCandidateSummaryFromRawResults(rawEntries = []) {
     const explicitElected = [...byCandidate.values()].filter((candidate) => !!candidate.electedAt).length;
     if (seatCount > 0 && explicitElected < seatCount) {
       const needed = seatCount - explicitElected;
+      // Those the source says were elected first: a file may lack the votes that show it.
+      const saidElected = (/** @type {{ counts: CountStages }} */ candidate) => Object.values(candidate.counts).some((stage) => statusKind(stage.status) === 'elected');
       [...byCandidate.values()]
         .filter((candidate) => !candidate.electedAt && !candidate.excludedAt)
-        .sort((a, b) => numberOrZero(b.finalVotes) - numberOrZero(a.finalVotes))
+        .sort((a, b) => Number(saidElected(b)) - Number(saidElected(a)) || numberOrZero(b.finalVotes) - numberOrZero(a.finalVotes))
         .slice(0, needed)
         .forEach((candidate) => {
           candidate.electedAt ||= lastCount;
@@ -1649,7 +1685,8 @@ export function buildMainLikeCandidateSummaryFromRawResults(rawEntries = []) {
       candidate.elected = Boolean(candidate.electedAt);
       candidate.excluded = Boolean(candidate.excludedAt);
       candidate.status = candidate.electedAt ? 'Elected' : (candidate.excludedAt ? 'Excluded' : 'Not Elected');
-      candidate.countDisplay = `${candidate.resolvedCount}/${totalCountCount}`;
+      // Decided at a later count than the file has: which of how many is not known.
+      candidate.countDisplay = (decidedAt.get(candidate.id) || 0) > lastCount ? '' : `${candidate.resolvedCount}/${totalCountCount}`;
       candidate.candidateKey = candidateKey(candidate.name, candidate.party);
       rows.push(candidate);
     });
@@ -1764,13 +1801,16 @@ export function summarizeResult(raw, fallbackConstituency) {
     });
   }
   let elected = extractElected({ candidates, seatsTotal });
-  const leading = ranked[0] || null;
+  // While some candidate's first preferences are not in the sources, the known ones are not the
+  // valid poll, and who led and by how much is not known (missingFirstPrefs).
+  const votesMissing = missingFirstPrefs(candidates, seatsTotal).length > 0;
+  const leading = votesMissing ? null : ranked[0] || null;
   const runnerUp = ranked[1] || null;
   const validPoll = parseNumber(info['Valid_Poll'] ?? raw?.['validPoll'] ?? raw?.meta?.['valid_poll'] ?? raw?.meta?.['validPoll']);
   const totalPoll = parseNumber(info['Total_Poll'] ?? raw?.['totalPoll'] ?? raw?.meta?.['total_poll'] ?? raw?.meta?.['totalPoll']);
   const spoiled = parseNumber(info['Spoiled'] ?? raw?.['spoiled'] ?? raw?.meta?.['spoiled']);
   const electorate = parseNumber(info['Total_Electorate'] ?? raw?.['electorate'] ?? raw?.meta?.['electorate']);
-  const totalVotes = validPoll || candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs), 0);
+  const totalVotes = validPoll || (votesMissing ? 0 : candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs), 0));
   const turnoutPct = parseNumber(info['Turnout_Pct'] ?? raw?.['turnoutPct'] ?? raw?.['turnout_pct'] ?? raw?.meta?.['turnout_pct'] ?? raw?.meta?.['turnoutPct'])
     || (electorate && totalPoll ? round((totalPoll / electorate) * 100, 2) : null);
   const majority = leading && runnerUp ? numberOrZero(leading.firstPrefs) - numberOrZero(runnerUp.firstPrefs) : null;
@@ -1887,6 +1927,7 @@ export function buildPartySummary(results = []) {
   /** @type {Map<Omit<PartySummaryRow, 'share'>, Map<string, number>>} a row's candidates' file colours */
   const fileColours = new Map();
   let totalVotes = 0;
+  let sharesKnown = false;
   const rowOf = (/** @type {ResultCandidate} */ candidate) => {
     // A member with no label is counted as such, never as the winning party of the contest.
     const label = candidate.party || NO_LABEL;
@@ -1899,6 +1940,9 @@ export function buildPartySummary(results = []) {
   };
   for (const result of results) {
     const regionalPool = isRegionalListPool(result);
+    const missing = new Set(missingFirstPrefs(result.candidates || [], result.seatsTotal));
+    if (!missing.size) sharesKnown = true;
+    let known = 0;
     for (const candidate of result.candidates || []) {
       if (candidate.elected) rowOf(candidate).seats += seatsWonBy(candidate);
       if (candidate.autoReturnedCeannComhairle || regionalPool) continue;
@@ -1914,11 +1958,20 @@ export function buildPartySummary(results = []) {
         if (candidate.elected !== false) row.unopposedSeats = (row.unopposedSeats || 0) + 1;
         continue;
       }
+      if (missing.has(candidate)) {
+        row.votesNotRecorded = (row.votesNotRecorded || 0) + 1;
+        continue;
+      }
       const votes = numberOrZero(candidate.firstPrefs ?? candidate.votes);
       row.votes += votes;
-      totalVotes += votes;
+      known += votes;
     }
+    // The valid poll counts the missing votes too, where the source states it.
+    const valid = missing.size ? numberOrZero(result.validPoll) : 0;
+    if (valid) sharesKnown = true;
+    totalVotes += Math.max(known, valid);
   }
+  if (!sharesKnown) totalVotes = 0;
   return [...rows.values()]
     .map((row) => ({ ...row, ...(row.labels ? { labels: [...row.labels].sort() } : {}), colour: summaryPartyColour(row, fileColours.get(row)), share: partyShare(row, totalVotes) }))
     .sort((a, b) => b.seats - a.seats || b.votes - a.votes || a.party.localeCompare(b.party));
@@ -1932,7 +1985,7 @@ export function buildPartySummary(results = []) {
  * @returns {number | null}
  */
 function partyShare(row, totalVotes) {
-  if (!totalVotes) return null;
+  if (!totalVotes || row.votesNotRecorded) return null;
   if (row.unopposedSeats && row.stood <= row.unopposedSeats && !row.votes) return null;
   return row.votes / totalVotes * 100;
 }
@@ -1946,11 +1999,12 @@ export function buildCandidateSummary(results = []) {
   /** @type {Array<ResultCandidate & { constituency: string | undefined, firstPrefPct: number | null }>} */
   const rows = [];
   for (const result of results) {
+    const missing = new Set(missingFirstPrefs(result.candidates || [], result.seatsTotal));
     for (const candidate of result.candidates || []) {
       rows.push({
         ...candidate,
         constituency: result.constituency,
-        firstPrefPct: result.validPoll ? numberOrZero(candidate.firstPrefs) / result.validPoll * 100 : null
+        firstPrefPct: result.validPoll && !missing.has(candidate) ? numberOrZero(candidate.firstPrefs) / result.validPoll * 100 : null
       });
     }
   }

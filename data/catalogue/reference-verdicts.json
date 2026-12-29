@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "What becomes of each of our own references (maps.json) on a map that has sources of Phelim Birch's: repeat (one of theirs, numbered `of`, is the same source; not shown), download (a file; in the Download menu; on a map with none of theirs too, owner 23 Dec 2026, item 1h), keep (shown under Further sources). Judged on 23 Dec 2026 (owner: \"Do this\"). Read by scripts/lib/map-sources.mjs; the catalogue check fails on a reference with no verdict, so none is dropped unseen. The references themselves stay in maps.json.",
+ "about": "What becomes of each of our own references (maps.json) on a map that has sources of Phelim Birch's: repeat (one of theirs, numbered `of`, is the same source; not shown), download (a file; in the Download menu; on a map with none of theirs too, owner 23 Dec 2026, item 1h), keep (shown in the same list, after theirs). Judged on 23 Dec 2026 (owner: \"Do this\"). Read by scripts/lib/map-sources.mjs; the catalogue check fails on a reference with no verdict, so none is dropped unseen. The references themselves stay in maps.json. Sources of the Westminster, Northern Ireland, district electoral area, ward and DED maps judged on 28 Dec 2026, by the same rules.",
  "verdicts": [
   {
    "map": "admin-areas-1969-04-01",
@@ -1922,8 +1922,9 @@
    "map": "counties-ireland",
    "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
    "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
-   "verdict": "keep",
-   "reason": "the source of the Northern Ireland counties, which their list leaves blank"
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
   },
   {
    "map": "counties-county-boroughs-1915",
@@ -4154,42 +4155,6 @@
    "reason": "the same Civgraph map"
   },
   {
-   "map": "nuts-2-2003-2013",
-   "url": "https://eur-lex.europa.eu/eli/reg/2003/1059/oj",
-   "label": "Regulation (EC) No 1059/2003 on the establishment of a common classification of territorial units for statistics (NUTS), Annex I",
-   "verdict": "keep",
-   "reason": "a source their list does not name"
-  },
-  {
-   "map": "nuts-2-2003-2013",
-   "url": "https://ec.europa.eu/eurostat/web/nuts/history",
-   "label": "Eurostat — NUTS: history",
-   "verdict": "repeat",
-   "of": "2",
-   "reason": "the same address"
-  },
-  {
-   "map": "nuts-2-2003-2013",
-   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/",
-   "label": "Eurostat GISCO — NUTS unit lists for each version",
-   "verdict": "keep",
-   "reason": "a source their list does not name"
-  },
-  {
-   "map": "nuts-2-2003-2013",
-   "url": "https://civgraph.net/maps/#layers=local-authorities-2008",
-   "label": "Civgraph — Local Authorities 2008 (CSO)",
-   "verdict": "keep",
-   "reason": "a Civgraph map this one was made from, not in their list"
-  },
-  {
-   "map": "nuts-2-2003-2013",
-   "url": "https://civgraph.net/maps/#layers=lgd-1993",
-   "label": "Civgraph — Local Government Districts 1993 (OSNI)",
-   "verdict": "keep",
-   "reason": "a Civgraph map this one was made from, not in their list"
-  },
-  {
    "map": "nuts-3-2003-2013",
    "url": "https://eur-lex.europa.eu/eli/reg/2003/1059/oj",
    "label": "Regulation (EC) No 1059/2003 on the establishment of a common classification of territorial units for statistics (NUTS), Annex I",
@@ -4576,14 +4541,6 @@
    "label": "Rail Points — GeoJSON download",
    "verdict": "download",
    "reason": "a file of the data, not a source"
-  },
-  {
-   "map": "roi-gaeltacht-areas",
-   "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/",
-   "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
-   "verdict": "repeat",
-   "of": "1",
-   "reason": "the same address"
   },
   {
    "map": "tailte-gaeltacht-boundaries-generalised-20m",
@@ -5020,8 +4977,9 @@
    "map": "elb-1993",
    "url": "https://www.legislation.gov.uk/nisi/1986/594/schedules/2009-04-01",
    "label": "The Education and Libraries (Northern Ireland) Order 1986 (S.I. 1986 No. 594 (N.I. 3)), Schedule 1",
-   "verdict": "keep",
-   "reason": "a law, order or gazette notice their list does not name"
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
   },
   {
    "map": "elb-1984",
@@ -7773,13 +7731,6 @@
    "reason": "a file of the data, not a source"
   },
   {
-   "map": "tailte-airports",
-   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/d9caefb25af842f4a583c65ecd70cf1a/geojson?layers=0",
-   "label": "Airports — GeoJSON download",
-   "verdict": "download",
-   "reason": "a file of the data, not a source"
-  },
-  {
    "map": "tailte-hvd-water-points",
    "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/6f863f6e4bdc4b65850c3976688fd0eb/geojson?layers=7",
    "label": "water points — GeoJSON download",
@@ -7815,18 +7766,1573 @@
    "reason": "a file of the data, not a source"
   },
   {
-   "map": "tailte-road-rail-intersections",
-   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/848e8326a4844d94bebe4049f3f78025/geojson?layers=0",
-   "label": "Road & Rail Intersections — GeoJSON download",
-   "verdict": "download",
-   "reason": "a file of the data, not a source"
+   "map": "provinces-1955",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+   "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
   },
   {
-   "map": "tailte-settlements-generalised-20m",
-   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/7936f206e10a4260ab6fe7891a7021c1/geojson?layers=0",
-   "label": "Settlements Generalised 20m — GeoJSON download",
-   "verdict": "download",
-   "reason": "a file of the data, not a source"
+   "map": "provinces-1955",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
+   "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/dca132e91eb94f0ba7c9568b60f0e15a",
+   "label": "ONS Open Geography — International Territorial Levels Level 3 (January 2025) Names and Codes in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/6b9e75300d464335a4164b3da52f5ba1",
+   "label": "ONS Open Geography — Local Authority District (April 2025) to LAU1 to ITL3 to ITL2 to ITL1 (January 2025) Lookup in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/8c4d546ee4a446819b5ff39ff81cf009",
+   "label": "ONS Open Geography — Local Authority District (April 2021) to LAU1 to ITL3 to ITL2 to ITL1 (January 2021) Lookup in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://geoportal.statistics.gov.uk/datasets/dd4fcbccc7e144b3addf4e053e54941f",
+   "label": "ONS Open Geography — ITL Level 3 (2021) to ITL Level 3 (2025) Lookup in the UK",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://civgraph.net/maps/#layers=lgd-2012",
+   "label": "Civgraph — Local Government Districts 2012 (OSNI)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "itl-3-2021-2025",
+   "url": "https://civgraph.net/maps/#layers=nuts-3-2016-2021",
+   "label": "Civgraph — NUTS 3 Regions 2016–2021",
+   "verdict": "keep",
+   "reason": "a Civgraph map this one was made from, not in their list"
+  },
+  {
+   "map": "env-noise-major-roads-lden",
+   "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping",
+   "label": "OSNI Open Data — Environmental Noise Directive (Round 3)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "env-noise-agglomeration-lden",
+   "url": "https://admin.opendatani.gov.uk/dataset/environmental-noise-directive-noise-mapping",
+   "label": "OSNI Open Data — Environmental Noise Directive (Round 3)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tailte-gaeltacht-boundaries-ungeneralised",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/da1eb0efe35546c3ad951c87bb67cb03",
+   "label": "Tailte Éireann — Gaeltacht Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/2171ff392dd24185ba7be46339a4fcd7",
+   "label": "Tailte Éireann — Gaeltacht Language Planning Area Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "ni-1921",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+   "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-2023",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-parliamentary-constituencies-2023",
+   "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Parliamentary Constituencies 2023 - Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "bcn-final-recommendations",
+   "url": "https://admin.opendatani.gov.uk/dataset/boundary-commision-for-northern-ireland-final-recommendations",
+   "label": "admin.opendatani.gov.uk — Boundary Commission for Northern Ireland - Final Recommendations",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "bcn-revised-proposals",
+   "url": "https://admin.opendatani.gov.uk/dataset/boundary-commission-for-northern-ireland-revised-proposals",
+   "label": "admin.opendatani.gov.uk — Boundary Commission for Northern Ireland - Revised Proposals",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "bcni2018",
+   "url": "https://admin.opendatani.gov.uk/dataset/bcni2018",
+   "label": "Parliamentary Constituencies — Provisional Proposals (BCNI 2018) — Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-2008",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-parliamentary-constituencies-2008",
+   "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Parliamentary Constituencies (2008) - Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-2008",
+   "url": "https://www.legislation.gov.uk/uksi/2008/1486",
+   "label": "Parliamentary Constituencies (Northern Ireland) Order 2008 (S.I. 2008 No. 1486)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "osni-open-data-50k-boundaries-parliamentary-constituencies",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-boundaries-parliamentary-constituencies",
+   "label": "Parliamentary Constituencies — OSNI 1:50,000 — Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-1995",
+   "label": "Boundary Commission for Northern Ireland: Fourth Periodical Report on Parliamentary Constituencies and Second Supplementary Report (Cm 2949, HMSO, October 1995)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same report"
+  },
+  {
+   "map": "pc-1995",
+   "url": "https://www.legislation.gov.uk/uksi/1995/2992/contents/made",
+   "label": "Parliamentary Constituencies (Northern Ireland) Order 1995 (S.I. 1995 No. 2992)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-1995",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/5488/page/93",
+   "label": "Belfast Gazette issue 5488 (Belfast (parliamentary boundaries))",
+   "verdict": "repeat",
+   "of": "4",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-1982",
+   "url": "https://www.legislation.gov.uk/uksi/1982/1838",
+   "label": "Parliamentary Constituencies (Northern Ireland) Order 1982 (S.I. 1982 No. 1838)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same order"
+  },
+  {
+   "map": "pc-1982",
+   "url": "https://doi.org/10.1080/00750778109478897",
+   "label": "J. N. H. Douglas and R. D. Osborne, 'Northern Ireland's Increased Representation in the Westminster Parliament', Irish Geography 14(1) (1981), pp. 27-40",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1970",
+   "url": "https://www.legislation.gov.uk/uksi/1970/1678",
+   "label": "Parliamentary Constituencies (Northern Ireland) Order 1970 (S.I. 1970 No. 1678)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same order"
+  },
+  {
+   "map": "pc-1970",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2463/page/26",
+   "label": "Belfast Gazette issue 2463 (Antrim (parliamentary boundaries))",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-1970",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2481/page/159",
+   "label": "Belfast Gazette issue 2481 (Londonderry (parliamentary boundaries))",
+   "verdict": "repeat",
+   "of": "4",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-1970",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2559/page/235",
+   "label": "Belfast Gazette issue 2559 (Belfast (parliamentary boundaries))",
+   "verdict": "repeat",
+   "of": "5",
+   "reason": "the same address"
+  },
+  {
+   "map": "pc-1970",
+   "url": "https://doi.org/10.1080/00750777609478949",
+   "label": "Robert D. Osborne, 'Northern Ireland: Representation at Westminster and the Boundary Commission', Irish Geography 9(1) (1976), pp. 115-120",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1970",
+   "url": "https://doi.org/10.1080/00750778109478897",
+   "label": "J. N. H. Douglas and R. D. Osborne, 'Northern Ireland's Increased Representation in the Westminster Parliament', Irish Geography 14(1) (1981), pp. 27-40",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1948",
+   "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "pc-1948",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "pc-1948",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+   "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1948",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+   "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1948",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+   "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1948",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+   "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1948",
+   "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "pc-1948",
+   "url": "https://doi.org/10.1080/00750777609478949",
+   "label": "Robert D. Osborne, 'Northern Ireland: Representation at Westminster and the Boundary Commission', Irish Geography 9(1) (1976), pp. 115-120",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1948",
+   "url": "https://doi.org/10.1080/00750778109478897",
+   "label": "J. N. H. Douglas and R. D. Osborne, 'Northern Ireland's Increased Representation in the Westminster Parliament', Irish Geography 14(1) (1981), pp. 27-40",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1920",
+   "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "pc-1920",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+   "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+   "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+   "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+   "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1920",
+   "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://doi.org/10.1080/00750777609478949",
+   "label": "Robert D. Osborne, 'Northern Ireland: Representation at Westminster and the Boundary Commission', Irish Geography 9(1) (1976), pp. 115-120",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://doi.org/10.1080/00750778109478897",
+   "label": "J. N. H. Douglas and R. D. Osborne, 'Northern Ireland's Increased Representation in the Westminster Parliament', Irish Geography 14(1) (1981), pp. 27-40",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://www.legislation.gov.uk/changes/chron-tables/local/144",
+   "label": "legislation.gov.uk, Chronological Tables of Local Acts: 1914",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1920",
+   "url": "https://api.parliament.uk/historic-hansard/acts/local-government-board-ireland-provisional-order-confirmation-no-3-act-1914",
+   "label": "Hansard: Local Government Board (Ireland) Provisional Order Confirmation (No. 3) Act 1914",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1920",
+   "label": "Census of Population of Northern Ireland 1926: General Report",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "pc-1918-ireland",
+   "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "pc-1918-ireland",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "pc-1918-ireland",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+   "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1918-ireland",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+   "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1918-ireland",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+   "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1918-ireland",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+   "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "pc-1918-ireland",
+   "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "pc-1885-ireland",
+   "url": "https://doi.org/10.1017/S0021121400025864",
+   "label": "Brian M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18(71) (1973), pp. 359-406",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1885-ireland",
+   "url": "https://doi.org/10.2307/27699243",
+   "label": "James H. Murnane, 'Dr James Donnelly, Bishop of Clogher (1865-1893) and the Ascendancy in Monaghan', Clogher Record 12(3) (1987), pp. 265 ff.",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1885-ireland",
+   "url": "https://doi.org/10.2307/27729722",
+   "label": "Gerard Moran, 'Philip Callan: The Rise and Fall of an Irish Nationalist MP, 1868-1885', Journal of the County Louth Archaeological and Historical Society 22(4) (1992), pp. 395 ff.",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "pc-1885-ireland",
+   "url": "https://doi.org/10.1017/S0021121400026638",
+   "label": "Stephen A. Royle, 'The Lisburn by-elections of 1863', Irish Historical Studies 25(99) (1987), pp. 277-292",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "wards-2022-final-recommendations",
+   "url": "https://osni-spatialni.hub.arcgis.com/apps/a350095c9c7e49ff8daf78d9f8f80edc/explore",
+   "label": "LGBC 21/22 Public Consultation app",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-2022-final-recommendations",
+   "url": "https://www.lgbc-ni.org.uk/news/final-recommendations-report-forwarded-department-communities",
+   "label": "LGBC-NI, Final Recommendations Report forwarded to the Department for Communities (31 May 2022)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-2022-final-recommendations",
+   "url": "https://www.agendani.com/minister-confirms-executive-decision-pending-on-long-delayed-local-government-boundaries-review/",
+   "label": "agendaNi, 'Minister confirms Executive decision pending on long-delayed Local Government Boundaries Review' (17 Apr 2025)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "wards-2022-final-recommendations",
+   "url": "https://www.lgbc-ni.org.uk/crown-copyright",
+   "label": "LGBC-NI — Crown copyright",
+   "verdict": "keep",
+   "reason": "the licence page of the body whose data it is"
+  },
+  {
+   "map": "wards-2012",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-2012",
+   "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (2012) - Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-2012",
+   "url": "https://www.legislation.gov.uk/nia/2008/7",
+   "label": "Local Government (Boundaries) Act (Northern Ireland) 2008 (2008 c. 7)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-2012",
+   "url": "https://www.legislation.gov.uk/nisr/2012/421",
+   "label": "Local Government (Boundaries) Order (Northern Ireland) 2012 (S.R. 2012 No. 421)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+   "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Wards (1993) - Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-1993",
+   "label": "Review of Local Government Boundaries: Report by the Local Government Boundaries Commissioner, Dr M N Hayes (HMSO, June 1992)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same report"
+  },
+  {
+   "map": "wards-1993",
+   "url": "https://www.legislation.gov.uk/nisr/1992/303/contents/made",
+   "label": "Local Government (Boundaries) Order (Northern Ireland) 1992 (S.R. 1992 No. 303)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-1993",
+   "url": "https://www.legislation.gov.uk/uksi/1990/2149",
+   "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
+   "verdict": "repeat",
+   "of": "4",
+   "reason": "the same order"
+  },
+  {
+   "map": "osni-open-data-50k-boundaries-wards-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-boundaries-wards-1993",
+   "label": "Wards (1993) — OSNI 1:50,000 — Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made",
+   "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://www.legislation.gov.uk/nisr/1984/209",
+   "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same order"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://archive.org/details/1985-electoral-wards",
+   "label": "Internet Archive — 1985 electoral wards (scans)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://archive.org/details/local-government-boundaries-1974-1984",
+   "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy",
+   "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+   "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+   "verdict": "repeat",
+   "of": "5",
+   "reason": "the dataset the map theirs names is made from"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+   "label": "OSNI Open Data — Largescale Boundaries — Townlands",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "wards-1984",
+   "url": "https://www.openstreetmap.org/copyright",
+   "label": "OpenStreetMap contributors (ODbL)",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "wards-1984",
+   "label": "Parlconst.org",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "wards-1972",
+   "label": "Local Government Boundaries Commission for Northern Ireland: Provisional Recommendations (1971)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same report"
+  },
+  {
+   "map": "wards-1972",
+   "label": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972)",
+   "verdict": "keep",
+   "reason": "the report that recommended the boundaries"
+  },
+  {
+   "map": "wards-1972",
+   "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy",
+   "label": "Ordnance Survey of Northern Ireland: Local Government District maps showing wards and townlands (Belfast, 1974)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "wards-1972",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+   "label": "OSNI Open Data — Largescale Boundaries — Townlands",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "wards-1972",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+   "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "wards-1972",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-transport-transport-lines",
+   "label": "OSNI Open Data — 1:50,000 Transport — Transport lines",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "wards-1972",
+   "url": "https://admin.opendatani.gov.uk/dataset/https-www-daera-ni-gov-uk-sites-default-files-publications-doe-riversegmentgml-zip",
+   "label": "NIEA: Northern Ireland River Segments",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "wards-1972",
+   "url": "https://www.legislation.gov.uk/nisro/1972/131/contents/made",
+   "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "wards-1972",
+   "url": "https://www.legislation.gov.uk/apni/1971/9",
+   "label": "Local Government (Boundaries) Act (Northern Ireland) 1971 (1971 c. 9)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "mid-ulster-council-wards2",
+   "url": "https://admin.opendatani.gov.uk/dataset/mid-ulster-council-wards2",
+   "label": "Wards — Mid Ulster — Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-2012",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-district-electoral-areas-2012",
+   "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (2012) - Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-2012",
+   "url": "https://www.legislation.gov.uk/nisi/2007/612",
+   "label": "District Electoral Areas Commissioner (Northern Ireland) (Amendment) Order 2007 (S.I. 2007 No. 612 (N.I. 4))",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-2012",
+   "url": "https://www.legislation.gov.uk/uksi/2009/3016",
+   "label": "District Electoral Areas Commissioner (Northern Ireland) (Amendment) Order 2009 (S.I. 2009 No. 3016)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same order"
+  },
+  {
+   "map": "deas-2012",
+   "url": "https://www.legislation.gov.uk/uksi/2012/3074",
+   "label": "District Electoral Areas Commissioner (Northern Ireland) Order 2012 (S.I. 2012 No. 3074)",
+   "verdict": "repeat",
+   "of": "4",
+   "reason": "the same order"
+  },
+  {
+   "map": "deas-2012",
+   "url": "https://www.legislation.gov.uk/uksi/2014/270",
+   "label": "District Electoral Areas (Northern Ireland) Order 2014 (S.I. 2014 No. 270)",
+   "verdict": "repeat",
+   "of": "5",
+   "reason": "the same order"
+  },
+  {
+   "map": "deas-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-district-electoral-areas-1993",
+   "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (1993) - Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-1993",
+   "label": "Recommendations for the Grouping of Wards into District Electoral Areas for the purpose of Local Government Elections in Northern Ireland: Report by the District Electoral Areas Commissioner, Dr Maurice Hayes (Belfast: HMSO, December 1992)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same report"
+  },
+  {
+   "map": "deas-1993",
+   "url": "https://www.legislation.gov.uk/uksi/1993/226/contents/made",
+   "label": "District Electoral Areas (Northern Ireland) Order 1993 (S.I. 1993 No. 226)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-1993",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/5330/page/689",
+   "label": "Belfast Gazette issue 5330 (Local Government (Boundaries) Order (Northern Ireland) 1992)",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "osni-open-data-50k-boundaries-district-electoral-areas-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-boundaries-district-electoral-areas-1993",
+   "label": "District Electoral Areas (1993) — OSNI 1:50,000 — Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-1992-provisional",
+   "label": "District Electoral Areas Commissioner: Provisional Recommendations, Local Government District Electoral Areas (August 1992)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same report"
+  },
+  {
+   "map": "deas-1992-provisional",
+   "label": "Recommendations for the Grouping of Wards into District Electoral Areas for the purpose of Local Government Elections in Northern Ireland: Report by the District Electoral Areas Commissioner, Dr Maurice Hayes (Belfast: HMSO, December 1992)",
+   "verdict": "keep",
+   "reason": "the report that recommended the boundaries"
+  },
+  {
+   "map": "deas-1992-provisional",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+   "label": "OSNI Open Data - Largescale Boundaries - Wards (1993)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the dataset the map theirs names is made from"
+  },
+  {
+   "map": "deas-1992-provisional",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/5330/page/689",
+   "label": "Belfast Gazette issue 5330 (Local Government (Boundaries) Order (Northern Ireland) 1992)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-1984",
+   "label": "District Electoral Areas Commissioner (Sir Frank Harrison): final recommendations, 1984",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same report"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://www.legislation.gov.uk/uksi/1985/169/contents/made",
+   "label": "District Electoral Areas (Northern Ireland) Order 1985 (S.I. 1985 No. 169)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://www.legislation.gov.uk/uksi/1984/360",
+   "label": "District Electoral Areas Commissioner (Northern Ireland) Order 1984 (S.I. 1984 No. 360)",
+   "verdict": "repeat",
+   "of": "4",
+   "reason": "the same order"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://archive.org/details/1985-electoral-wards",
+   "label": "Internet Archive — 1985 electoral wards (scans)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://archive.org/details/local-government-boundaries-1974-1984",
+   "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy",
+   "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+   "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+   "label": "OSNI Open Data — Largescale Boundaries — Townlands",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "deas-1984",
+   "url": "https://www.openstreetmap.org/copyright",
+   "label": "OpenStreetMap contributors (ODbL)",
+   "verdict": "keep",
+   "reason": "a dataset the map used that their list does not name"
+  },
+  {
+   "map": "deas-1984",
+   "label": "Parlconst.org",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "deas-1972",
+   "url": "https://www.legislation.gov.uk/nisi/1972/1264",
+   "label": "Electoral Law (Northern Ireland) Order 1972 (S.I. 1972 No. 1264 (N.I. 13))",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "deas-1972",
+   "url": "https://www.legislation.gov.uk/nisro/1973/94",
+   "label": "Local Government (District Electoral Areas) Regulations (Northern Ireland) 1973 (S.R. & O. 1973 No. 94)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same order"
+  },
+  {
+   "map": "deas-1972",
+   "label": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972)",
+   "verdict": "keep",
+   "reason": "the report that recommended the boundaries"
+  },
+  {
+   "map": "deas-1972",
+   "url": "https://doi.org/10.1080/00750777809555732",
+   "label": "Robert D. Osborne, 'Local government electoral areas in Northern Ireland', Irish Geography 11(1) (1978), pp. 183-186",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "mid-ulster-council-district-electoral-areas2",
+   "url": "https://admin.opendatani.gov.uk/dataset/mid-ulster-council-district-electoral-areas2",
+   "label": "Mid Ulster District Electoral Areas — Open Data NI",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "roi-settlements-2011",
+   "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/",
+   "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tellus-mag-tmi",
+   "url": "https://admin.opendatani.gov.uk/dataset/gsni-tellus-regional-airborne-geophysical-survey-magnetic-grids",
+   "label": "OSNI Open Data — Tellus Magnetic Grids",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tellus-mag-rtp",
+   "url": "https://admin.opendatani.gov.uk/dataset/gsni-tellus-regional-airborne-geophysical-survey-magnetic-grids",
+   "label": "OSNI Open Data — Tellus Magnetic Grids",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tellus-mag-rtp-tilt",
+   "url": "https://admin.opendatani.gov.uk/dataset/gsni-tellus-regional-airborne-geophysical-survey-magnetic-grids",
+   "label": "OSNI Open Data — Tellus Magnetic Grids",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "label": "Census of Population of Northern Ireland 1937: Supplement to the 1926 Topographical Index",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same report"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "label": "Census of Population of Northern Ireland 1926: County of Down",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same report"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/482/page/1089",
+   "label": "Belfast Gazette, issue 482, 19 September 1930, pp. 1089–1090",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+   "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+   "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+   "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+   "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "ded-1930-04-01",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://data.civgraph.net/data/documents/ded-1921-05-03/enniskillen-electoral-divisions-order.pdf",
+   "label": "Alteration of Electoral Divisions in the Rural District of Enniskillen — Local Government Board for Ireland order (transcript)",
+   "verdict": "repeat",
+   "reason": "the same order",
+   "of": "1"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/104/page/245",
+   "label": "Belfast Gazette, issue 104, 22 June 1923, pp. 245–247 (Portstewart)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same gazette notice"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/541",
+   "label": "Belfast Gazette, issue 128, 7 December 1923, p. 541 (Ballycastle)",
+   "verdict": "repeat",
+   "of": "6",
+   "reason": "the same gazette notice"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1916-01-26.pdf",
+   "label": "Local Government Board Order 26/01/1916 (Portstewart) (transcript)",
+   "verdict": "repeat",
+   "of": "5",
+   "reason": "the same address"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1921-03-21.pdf",
+   "label": "Local Government Board Order 21/03/1921 (Ballycastle) (transcript)",
+   "verdict": "repeat",
+   "of": "7",
+   "reason": "the same address"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+   "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+   "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+   "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+   "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "label": "Source notes",
+   "verdict": "keep",
+   "reason": "our note of which notice each change came from"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "ded-1921-05-03",
+   "label": "Census of Ireland 1911, Area, houses and population: County of Antrim, Table VII, p. 48",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "tailte-nuts2-boundaries-ungeneralised",
+   "url": "https://data.gov.ie/dataset/nuts2-boundaries-ungeneralised-national-statistical-boundaries-2015",
+   "label": "data.gov.ie — NUTS2 Boundaries Ungeneralised — Tailte Éireann",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "nuts-2-all-ireland",
+   "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/",
+   "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "nuts-2-all-ireland",
+   "url": "https://eur-lex.europa.eu/eli/reg/2003/1059/oj",
+   "label": "Regulation (EC) No 1059/2003 on the establishment of a common classification of territorial units for statistics (NUTS), Annex I",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "nuts-2-all-ireland",
+   "url": "https://ec.europa.eu/eurostat/web/nuts/history",
+   "label": "Eurostat — NUTS: history",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "nuts-2-all-ireland",
+   "url": "https://www.opendatani.gov.uk/@land-property-services/osni-open-data-largescale-boundaries-ni-outline",
+   "label": "Open Data NI — OSNI Open Data Largescale Boundaries NI Outline (Land & Property Services)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the dataset the map theirs names is made from"
+  },
+  {
+   "map": "tailte-nuts3-boundaries-generalised-20m",
+   "url": "https://data.gov.ie/dataset/nuts3-boundaries-generalised-20m-national-statistical-boundaries-2015",
+   "label": "data.gov.ie — NUTS3 Boundaries Generalised 20m — Tailte Éireann",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tailte-rail-network",
+   "url": "https://data.gov.ie/dataset/rail-network-national-250k-map-of-ireland",
+   "label": "data.gov.ie — Rail Network — Tailte Éireann",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "assembly-areas-2023",
+   "label": "2023",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "assembly-areas-2008",
+   "label": "2008",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "assembly-areas-2008",
+   "url": "https://www.legislation.gov.uk/uksi/2008/1486",
+   "label": "Parliamentary Constituencies (Northern Ireland) Order 2008 (S.I. 2008 No. 1486)",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "assembly-areas-1995",
+   "label": "1998",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "assembly-areas-1995",
+   "url": "https://doi.org/10.1080/00344899808523026",
+   "label": "Paul Wilder, 'A Pluralist Parliament for a Pluralist People? The New Northern Ireland Assembly Elections, 25 June 1998', Representation 35(2-3) (1998), pp. 97-105",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "forum-1995",
+   "label": "1996 Forum",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "assembly-areas-1982",
+   "url": "https://www.legislation.gov.uk/uksi/1970/1678",
+   "label": "Parliamentary Constituencies (Northern Ireland) Order 1970 (S.I. 1970 No. 1678)",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "assembly-areas-1982",
+   "url": "https://www.legislation.gov.uk/uksi/1982/1135",
+   "label": "Northern Ireland Assembly Elections Order 1982 (S.I. 1982 No. 1135)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same order"
+  },
+  {
+   "map": "assembly-areas-1982",
+   "url": "https://doi.org/10.1016/0261-3794(83)90063-X",
+   "label": "Paul Hainsworth, 'The Northern Ireland assembly election of 1982', Electoral Studies 2(2) (1983), pp. 177-183",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "constitutional-convention-1975",
+   "label": "1975 Constitutional Convention",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "assembly-areas-1970",
+   "url": "https://www.legislation.gov.uk/uksi/1970/1678",
+   "label": "Parliamentary Constituencies (Northern Ireland) Order 1970 (S.I. 1970 No. 1678)",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1969",
+   "label": "Interim Boundary Commission for Northern Ireland, Report (1967): map showing proposed constituencies and summary of proposals",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same report"
+  },
+  {
+   "map": "stormont-1969",
+   "url": "https://www.legislation.gov.uk/apni/1968/20",
+   "label": "Electoral Law Act (Northern Ireland) 1968 (1968 c. 20), section 2 and Schedule 1",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1969",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2394/page/465",
+   "label": "Bangor Borough (Extension) Order (Northern Ireland) 1966",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1969",
+   "url": "https://civgraph.net/proni/CAB/9/B/13/6",
+   "label": "PRONI CAB/9/B/13/6: Redistribution: electoral law in Northern Ireland; Interim Boundary Commission for Northern Ireland (1967-1973)",
+   "verdict": "repeat",
+   "of": "4",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1969",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2463/page/26",
+   "label": "Belfast Gazette, issue 2463, 19 January 1968, p. 26",
+   "verdict": "repeat",
+   "of": "5",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1969",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2445/page/355",
+   "label": "Belfast Gazette issue 2445 (Newtownabbey Urban District (parliamentary boundaries))",
+   "verdict": "repeat",
+   "of": "6",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1969",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2481/page/159",
+   "label": "Belfast Gazette issue 2481 (Londonderry (parliamentary boundaries))",
+   "verdict": "repeat",
+   "of": "7",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1969",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2559/page/235",
+   "label": "Belfast Gazette issue 2559 (Belfast (parliamentary boundaries))",
+   "verdict": "repeat",
+   "of": "8",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1969",
+   "label": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)",
+   "verdict": "repeat",
+   "of": "9",
+   "reason": "the same printed map"
+  },
+  {
+   "map": "stormont-1929",
+   "label": "Interim Boundary Commission for Northern Ireland, Report (1967): figures for existing seats",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same report"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/408/page/453",
+   "label": "House of Commons (Method of Voting and Redistribution of Seats) Act (Northern Ireland) 1929 (19 Geo. 5 c. 5)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://civgraph.net/proni/CAB/9/B/13/2",
+   "label": "PRONI CAB/9/B/13/2: Redistribution: House of Commons (Method of Voting and Redistribution of Seats) Bill (Northern Ireland) 1929 (1910-1934)",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://civgraph.net/proni/CAB/9/B/13/1",
+   "label": "PRONI CAB/9/B/13/1: Redistribution: abolition of proportional representation and the redistribution of electoral areas in Northern Ireland (1921-1927)",
+   "verdict": "repeat",
+   "of": "4",
+   "reason": "the same address"
+  },
+  {
+   "map": "stormont-1929",
+   "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "stormont-1929",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+   "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+   "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+   "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+   "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1929",
+   "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "stormont-1929",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "stormont-1929",
+   "url": "https://doi.org/10.1080/00750777909555742",
+   "label": "Robert D. Osborne, 'The Northern Ireland parliamentary electoral system: the 1929 reapportionment', Irish Geography 12(1) (1979), pp. 42-56",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "stormont-1920",
+   "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "stormont-1920",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "stormont-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+   "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+   "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+   "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1920",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+   "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1920",
+   "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "stormont-1920",
+   "url": "https://doi.org/10.1080/00750777909555742",
+   "label": "Robert D. Osborne, 'The Northern Ireland parliamentary electoral system: the 1929 reapportionment', Irish Geography 12(1) (1979), pp. 42-56",
+   "verdict": "keep",
+   "reason": "an academic article that checks the map"
+  },
+  {
+   "map": "stormont-1920",
+   "url": "https://www.legislation.gov.uk/changes/chron-tables/local/144",
+   "label": "legislation.gov.uk, Chronological Tables of Local Acts: 1914",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1920",
+   "url": "https://api.parliament.uk/historic-hansard/acts/local-government-board-ireland-provisional-order-confirmation-no-3-act-1914",
+   "label": "Hansard: Local Government Board (Ireland) Provisional Order Confirmation (No. 3) Act 1914",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "stormont-1920",
+   "label": "Census of Population of Northern Ireland 1926: General Report",
+   "verdict": "keep",
+   "reason": "a census report their list does not name"
+  },
+  {
+   "map": "county-ed-1924-06-20",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/536",
+   "label": "Belfast Gazette issue 128 (county electoral division schemes for the six counties)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "county-ed-1924-06-20",
+   "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
+   "verdict": "repeat",
+   "of": "2",
+   "reason": "the same Civgraph map"
+  },
+  {
+   "map": "county-ed-1924-06-20",
+   "label": "Census of Population of Northern Ireland 1926: Topographical Index",
+   "verdict": "repeat",
+   "of": "3",
+   "reason": "the same report"
+  },
+  {
+   "map": "county-ed-1924-06-20",
+   "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+   "verdict": "keep",
+   "reason": "names the map sheets a line was traced from"
+  },
+  {
+   "map": "highlands-without-settlements",
+   "url": "https://admin.opendatani.gov.uk/dataset/settlement-development-limits-2015",
+   "label": "admin.opendatani.gov.uk — Settlement Development Limits 2015",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the dataset the map theirs names is made from"
+  },
+  {
+   "map": "av-referendum-2011",
+   "url": "https://www.ark.ac.uk/elections/fr11.htm#:~:text=Frustratingly%2C%20the%20detail%20of%20the%20results%20has%20been%20published%20in%20two%20completely%20different%20geographical%20configurations",
+   "label": "ark.ac.uk — Northern Ireland referendum 2011",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "av-referendum-2011",
+   "url": "https://www.legislation.gov.uk/ukpga/2011/1/section/1",
+   "label": "Parliamentary Voting System and Constituencies Act 2011, section 1(2)",
+   "verdict": "keep",
+   "reason": "a law, order or gazette notice their list does not name"
+  },
+  {
+   "map": "oda-map-00093-boundaries",
+   "url": "https://data.gov.ie/dataset/boundaries",
+   "label": "data.gov.ie — Boundaries",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "eoni-polling-stations",
+   "url": "https://osni-spatialni.hub.arcgis.com/apps/d37660935b1645a696f50ac086bc0eff/explore",
+   "label": "EONI Polling Stations app (interactive)",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "oda-map-00205-4dublin-pipeline-all",
+   "url": "https://data.gov.ie/dataset/4dublin_pipeline_all",
+   "label": "data.gov.ie — 4Dublin Pipeline All",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "roi-1938",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+   "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+   "verdict": "keep",
+   "reason": "a source their list does not name"
+  },
+  {
+   "map": "oda-map-00808-treelines",
+   "url": "https://data.gov.ie/dataset/treelines1",
+   "label": "data.gov.ie — Treelines",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
+  },
+  {
+   "map": "tailte-hvd-water-points",
+   "url": "https://data.gov.ie/dataset/high-value-dataset-water-points1",
+   "label": "data.gov.ie — water points — Tailte Éireann HVD",
+   "verdict": "repeat",
+   "of": "1",
+   "reason": "the same address"
   }
  ]
 }

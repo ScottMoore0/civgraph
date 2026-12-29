@@ -922,6 +922,10 @@ export default {
    "#6b7280"
   ],
   [
+   "East Antrim Loyalist Front",
+   "#6b7280"
+  ],
+  [
    "Independent SDLP",
    "#6b7280"
   ],
@@ -2424,6 +2428,10 @@ export default {
   [
    "dup",
    "#d46a4c"
+  ],
+  [
+   "east-antrim-loyalist-front",
+   "#6b7280"
   ],
   [
    "east-belfast-labour",

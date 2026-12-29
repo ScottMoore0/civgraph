@@ -8,6 +8,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { recordPaths, REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { MAX_VALUE_BYTES, TABLES } from '@civgraph/schema';
 import { partyAsPrintedLabel } from '@civgraph/core/party-names.mjs';
+import { publicText } from '@civgraph/core/internal-notes.mjs';
+import { internalNotesIn } from '@civgraph/loader/internal-notes-scan.mjs';
 import { bundleChunks, bundleObject } from '@civgraph/api/handlers/_records.js';
 import { d1 } from './d1-shim.mjs';
 
@@ -36,10 +38,25 @@ test('row counts are at least the 2026-11-06 figures', { skip: !built && 'no rec
   }
 });
 
+test('every old address of a register entry leads to the entry it became', { skip: !built && 'no records build' }, () => {
+  const dir = path.join(REPO_ROOT, 'data/database/ni-register-browse-records');
+  const expected = readdirSync(dir).filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8')).interests || [])
+    .flatMap((/** @type {{ id: string, previousSlugs?: string[] }} */ r) => (r.previousSlugs || []).map((alias) => `${alias} ${r.id.replace(':', '-')}`));
+  assert.ok(expected.length > 200, `${expected.length} old addresses in the source records`);
+  const db = open();
+  const held = db.prepare('SELECT a.alias, a.slug FROM register_entries_aliases a JOIN register_entries r ON r.slug = a.slug').all().map((r) => `${r.alias} ${r.slug}`);
+  assert.deepEqual(held.sort(), expected.sort());
+});
+
 test('no register entry holds a payer\'s or donor\'s address field (owner, 29 Nov 2026)', { skip: !built && 'no records build' }, () => {
   const db = open();
   const n = db.prepare("SELECT COUNT(*) AS n FROM register_entries WHERE card LIKE '%Public Address:%' OR detail LIKE '%Public Address:%' OR card LIKE '%Address of donor:%' OR detail LIKE '%Address of donor:%'").get().n;
   assert.equal(n, 0);
+});
+
+test('no record holds a working note, a job\'s name or a path on a computer (owner, 28 Dec 2026)', { skip: !built && 'no records build' }, () => {
+  assert.deepEqual(internalNotesIn(open()), []);
 });
 
 test('no value reaches D1\'s row limit (ireland-local 2004 and 2014 included)', { skip: !built && 'no records build' }, () => {
@@ -92,8 +109,8 @@ test('every bundle rebuilds from the rows exactly (deep-equal), and the stream i
   const sample = files.filter((_, i) => i % 23 === 0).concat(['northern-ireland-assembly__2022-05-05.json', 'northern-ireland-forum__1996-05-30.json'].filter((f) => files.includes(f)));
   for (const file of sample) {
     const key = file.slice(0, -5);
-    const text = readFileSync(path.join(P.ELECTION_BUNDLE_DIR, file), 'utf8');
-    const expected = JSON.parse(text);
+    // As the loader stores it: working notes taken out by the one rule, everything else as written.
+    const expected = JSON.parse(publicText(readFileSync(path.join(P.ELECTION_BUNDLE_DIR, file), 'utf8')));
     assert.deepEqual(await bundleObject(shim, key), expected, key);
     let streamed = '';
     for await (const chunk of await bundleChunks(shim, key)) streamed += chunk;

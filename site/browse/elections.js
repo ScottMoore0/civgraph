@@ -2,7 +2,7 @@
 // moved verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { personRecordKey, slugify } from '../pkg/core/src/format.js';
-import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
+import { candidateReturnWithoutPoll, missingFirstPrefs, partyHadNoPoll, partyVotesNotRecorded } from '../pkg/core/src/unopposed.mjs';
 import {
   countFigures, electedOrders, NT_NOTE_TEXT, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes,
 } from './record-model.js';
@@ -256,7 +256,9 @@ export async function renderContestResultPanel(item) {
   // No poll: the candidates were returned unopposed, and 0 votes, 0.0% and a valid poll of 0
   // would read as nobody voting for them (QA H4, Falls 1946).
   const uncontested = contestWasUncontested(constituency, sorted);
-  const valid = uncontested ? 0 : Number(constituency.validPoll || constituency.totalVotes) || sorted.reduce((sum, candidate) => sum + firstPrefs(candidate), 0);
+  // Votes no source gives are left blank, never 0.
+  const missing = new Set(uncontested ? [] : missingFirstPrefs(sorted, constituency.seatsTotal));
+  const valid = uncontested ? 0 : Number(constituency.validPoll || constituency.totalVotes) || (missing.size ? 0 : sorted.reduce((sum, candidate) => sum + firstPrefs(candidate), 0));
   // The stage of each STV outcome by the shared rules, in the body's word (record-model.js stageOutcomes).
   const bodySlug = item['bodySlug'] || String(item['parentElectionKey'] || '').split('__')[0];
   // The contest's own word where the registry names it (the university seats, 1918-45).
@@ -277,8 +279,8 @@ export async function renderContestResultPanel(item) {
   };
   const rows = sorted.map((candidate) => {
     const noPoll = candidateReturnWithoutPoll(candidate);
-    const share = noPoll ? '&ndash;' : valid ? `${(firstPrefs(candidate) / valid * 100).toFixed(1)}%` : '';
-    const votes = noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : votesOrValues(firstPrefs(candidate));
+    const share = noPoll ? '&ndash;' : valid && !missing.has(candidate) ? `${(firstPrefs(candidate) / valid * 100).toFixed(1)}%` : '';
+    const votes = noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : missing.has(candidate) ? '' : votesOrValues(firstPrefs(candidate));
     // Nothing printed and nothing inferred reads "No label", in grey, with no party page:
     // never "Independent", which is a label someone stood under.
     const party = !candidate.party || candidate.party === NO_LABEL
@@ -503,7 +505,7 @@ function renderPartySummaryTable(partySummary) {
       formatNumber(party['stood']),
       formatNumber(party['seats']),
       ...(anyUnopposed ? [unopposed ? formatNumber(unopposed) : ''] : []),
-      noPoll ? '&ndash;' : formatNumber(party['votes']),
+      noPoll ? '&ndash;' : partyVotesNotRecorded(party) ? '' : formatNumber(party['votes']),
       noPoll || party['share'] === undefined || party['share'] === null ? (noPoll ? '&ndash;' : '') : `${Number(party['share']).toFixed(2)}%`
     ];
   });

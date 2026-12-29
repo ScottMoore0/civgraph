@@ -12,7 +12,7 @@ const entries = JSON.parse(read('data/database/data-entries/history-deds.json'))
 const PROVINCES = ['connacht', 'leinster', 'munster', 'ulster'];
 const TOTALS = { 1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 2898264, 1961: 2818341, 1966: 2884002, 1971: 2978248, 1979: 3368217, 1981: 3443405, 1986: 3540643, 1991: 3525719 };
 // Year: the features drawn in each province, the areas no map draws.
-const DRAWN = { 1936: [[646, 1024, 1073, 312], 0], 1946: [[646, 1023, 1076, 312], 0], 1951: [[646, 1023, 1077, 312], 0], 1956: [[646, 1031, 1081, 312], 0], 1961: [[646, 1032, 1081, 312], 4], 1966: [[646, 1032, 1081, 312], 1], 1971: [[646, 1163, 1187, 312], 1], 1981: [[646, 1164, 1190, 312], 0], 1986: [[664, 1265, 1200, 312], 0], 1991: [[664, 1265, 1200, 312], 0] };
+const DRAWN = { 1936: [[646, 1024, 1073, 312], 0], 1946: [[646, 1023, 1076, 312], 0], 1951: [[646, 1023, 1077, 312], 0], 1956: [[646, 1031, 1082, 312], 0], 1961: [[646, 1032, 1082, 312], 4], 1966: [[646, 1032, 1081, 312], 1], 1971: [[646, 1163, 1187, 312], 1], 1981: [[646, 1164, 1190, 312], 0], 1986: [[664, 1265, 1200, 312], 0], 1991: [[664, 1265, 1200, 312], 0] };
 // Divisions with one 1981 figure in the book of 1981 and another in that of 1986: new bounds (Dublin, Galway), ground added to a town
 // counted another way (Enniscorthy, Bray, Killarney, Clones), and Lismore, where the books disagree. The same name in the same district.
 const DIFFER_1981 = ['Ballintemple', 'Barna', 'Cabra West A', 'Carrowbrowne', 'Clones Rural', 'Clones Urban', 'Clontarf East A', 'Clontarf East B', 'Enniscorthy Rural', 'Enniscorthy Urban', 'Galway Rural', 'Killarney Rural', 'Killarney Urban', 'Kilmacanoge', 'Kimmage E', 'Lismore Rural', 'Lismore Urban', 'Pembroke East D', 'Phoenix Park'];
@@ -53,6 +53,14 @@ for (const [year, [drawn, off]] of Object.entries(DRAWN)) {
     assert.equal(new Set(rows.map((r) => r.County)).size, 26);
   });
 }
+
+test('Rathcooney, one division in the book and two parts on the map of 1957, has its figure on both', () => {
+  for (const [year, people] of [[1956, '2550'], [1961, '2490']]) {
+    const rows = rowsOf(year).filter((r) => r.Geography === 'Rathcooney');
+    assert.deepEqual(rows.map((r) => [r.fid_munster, r[`Population_${year}`], r.District]), [['90', people, 'Cork Rural District'], ['1081', people, 'Cork Rural District']]);
+    assert.ok(!entries.some((e) => e.year === year && /Cork/.test(e.legendNote)), 'the note is about towns whose divisions share a figure');
+  }
+});
 
 test('the books of 1986 and 1991 agree on every division they both count', () => {
   // The 1991 book prints the 1986 figure beside its own.

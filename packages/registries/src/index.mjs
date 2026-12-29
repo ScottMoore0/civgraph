@@ -27,6 +27,7 @@
  * | legislature-terms | data/registries/legislature-terms.json | packages/registries/src/legislature-terms.mjs |
  * | election-context | data/registries/election-context.json   | packages/registries/src/election-context.mjs |
  * | election-text | data/registries/election-text.json         | packages/registries/src/election-text.mjs |
+ * | statistic-groupings | data/registries/statistic-groupings.json | packages/registries/src/statistic-groupings.mjs |
  *
  * Node only (reads files). The views modules are pure and take the loaded value, so a Worker or
  * the browser can use them over a generated copy. `node packages/registries/src/check.mjs` validates them all.
@@ -52,6 +53,7 @@ import { checkJurisdictions } from './jurisdictions.mjs';
 import { checkLegislatureTerms } from './legislature-terms.mjs';
 import { checkElectionContext } from './election-context.mjs';
 import { checkElectionText } from './election-text.mjs';
+import { checkStatisticGroupings } from './statistic-groupings.mjs';
 
 /** The repository root (this file is packages/registries/src/index.mjs). */
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -70,6 +72,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 /** @typedef {import('@civgraph/types').LegislatureTermsRegistry} LegislatureTermsRegistry */
 /** @typedef {import('@civgraph/types').SourceKindsRegistry} SourceKindsRegistry */
 /** @typedef {import('@civgraph/types').JurisdictionsRegistry} JurisdictionsRegistry */
+/** @typedef {import('@civgraph/types').StatisticGroupingsRegistry} StatisticGroupingsRegistry */
 /** @typedef {import('@civgraph/types').ProvidersRegistry} ProvidersRegistry */
 /** @typedef {import('@civgraph/types').ElectionContextRegistry} ElectionContextRegistry */
 /** @typedef {import('@civgraph/types').ElectionTextRegistry} ElectionTextRegistry */
@@ -90,6 +93,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
  *   'catalogue-kinds': CatalogueKindsRegistry,
  *   'census-dates': CensusDatesRegistry,
  *   'source-kinds': SourceKindsRegistry,
+ *   'statistic-groupings': StatisticGroupingsRegistry,
  *   jurisdictions: JurisdictionsRegistry,
  *   providers: ProvidersRegistry,
  *   'legislature-terms': LegislatureTermsRegistry,
@@ -173,6 +177,11 @@ export const REGISTRIES = {
     schema: 'packages/registries/schemas/source-kinds.schema.json',
     load: (root) => readJson(root, 'data/registries/source-kinds.json'),
     check: (data) => checkSourceKinds(/** @type {SourceKindsRegistry} */ (data))
+  },
+  'statistic-groupings': {
+    schema: 'packages/registries/schemas/statistic-groupings.schema.json',
+    load: (root) => readJson(root, 'data/registries/statistic-groupings.json'),
+    check: (data) => checkStatisticGroupings(/** @type {StatisticGroupingsRegistry} */ (data))
   },
   jurisdictions: {
     schema: 'packages/registries/schemas/jurisdictions.schema.json',

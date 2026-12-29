@@ -126,6 +126,9 @@ const rows = catalogueRows(paragraphs, {
   stop: (p) => plain(p.runs).trim() === 'Handy references' || (p.style === 'Heading3' && /general election$/.test(plain(p.runs).trim())),
 });
 
+/** Row headings his document has with a slip in them, by the hand list (`headingSlips`). */
+for (const slip of JSON.parse(readFileSync(HAND, 'utf8')).headingSlips || []) for (const row of rows) if (row.heading === slip.heading) row.heading = slip.row;
+
 // The rows this run imports: all, or those from --from to --to.
 const headings = rows.map((r) => r.heading);
 const [first, last] = [FROM ? headings.indexOf(FROM) : 0, TO ? headings.indexOf(TO) : rows.length - 1];
@@ -139,7 +142,7 @@ const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
 /** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[], details?: import('./map-description-match.mjs').KeptDetails[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
 const descriptions = JSON.parse(descriptionsText);
 const author = String(descriptions.author || '').trim();
-/** @type {{ apply?: boolean, matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string }, mapTextsTheirs?: { rows: string[], why: string }, groups?: import('./map-description-match.mjs').VersionGroup[] }} */
+/** @type {{ apply?: boolean, rowNames?: { name: string, row: string }[], matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string }, mapTextsTheirs?: { rows: string[], why: string }, groups?: import('./map-description-match.mjs').VersionGroup[] }} */
 const hand = JSON.parse(readFileSync(HAND, 'utf8'));
 /** Whether the hand list's matches are imported, or wait for Phelim's confirmation (its `apply`). */
 const handApplied = hand.apply === true;
@@ -147,7 +150,7 @@ const handApplied = hand.apply === true;
 const rowMatches = matchRows(rows, catalogue, descriptions, handApplied ? hand.rows : []);
 /** Rows of his document whose own text waits (the hand list's `rowTextsHeld`): their maps' texts do not. */
 const heldText = new Set(hand.rowTextsHeld?.rows || []);
-const names = rowNameIndex(rowMatches, catalogue);
+const names = rowNameIndex(rowMatches, catalogue, hand.rowNames);
 /** The maps by the name their details lists give each ("Administrative Counties (Éire), 1942"), which their sources use. @type {Map<string, string>} */
 const listNames = new Map();
 const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue) || listNames.get(squash(text)) || null;
@@ -172,7 +175,7 @@ const taken = new Map();
 const rowSources = {};
 /** @type {Record<string, import('./map-description-match.mjs').KeptDetails[]>} */
 const rowDetails = {};
-/** The sources under a row of one map that has no description on the site: that map's. @type {{ row: DocRow, id: string, rowId: string }[]} */
+/** The sources under a row of one map that has no description on the site: that map's; with its text, where the site has no such row to show it. @type {{ row: DocRow, id: string, rowId: string, text?: boolean }[]} */
 const soleMapSources = [];
 const account = {
   document: { file: path.basename(DOCX), sha256, rows: rows.length, maps: rows.reduce((n, r) => n + r.maps.length, 0) },
@@ -241,7 +244,7 @@ for (const row of rows) {
   // The row's own source lists (its text is on the site already, rows).
   if (row.sources.some((g) => g.items.length)) {
     const sole = !rm.id && !row.maps.length && handApplied ? matchByHand(row.heading, '', hand.matches, catalogue) : null;
-    if (sole?.id) soleMapSources.push({ row, id: sole.id, rowId: sole.rowId || '' });
+    if (sole?.id) soleMapSources.push({ row, id: sole.id, rowId: sole.rowId || '', text: !row.red.length && !heldText.has(row.heading) });
     else if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
     else if (row.red.length) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `red (${row.red.join(', ')})` });
     else if (heldMaps(rm.id) && writerOf(row) !== descriptions.rows[rm.id]?.by) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `row described by ${descriptions.rows[rm.id]?.by}: credit to be settled` });
@@ -297,13 +300,14 @@ for (const row of rows) {
   }
 }
 
-for (const { row, id, rowId } of soleMapSources) {
+for (const { row, id, rowId, text } of soleMapSources) {
   if (claims.has(id)) { account.rowSourcesLeft.push({ row: row.heading, rowId, why: `its one map ${id} has a text under another heading` }); continue; }
+  const words = text ? row.paragraphs.filter((p) => !isRedundantNote(plain(p).trim())) : [];
   /** @type {DocMap} */
-  const dm = { heading: '', order: row.order, paragraphs: [], sources: row.sources, details: [], trailing: [], red: [] };
+  const dm = { heading: '', order: row.order, paragraphs: words.every(isLinkLine) ? [] : words, sources: row.sources, details: [], trailing: [], red: [] };
   claims.set(id, [dm]);
   taken.set(dm, { row, id });
-  account.imported.push({ row: row.heading, heading: '', id, rowId, how: 'the sources under a row of one map' });
+  account.imported.push({ row: row.heading, heading: '', id, rowId, how: text ? 'the text and sources under a row of one map' : 'the sources under a row of one map' });
 }
 
 // A map two headings name: neither is imported, unless what they say is the same word for word

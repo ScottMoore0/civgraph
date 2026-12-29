@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
-import { ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { codeLabel, notePart, ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 
 const texts = new Map([['i18n:a', 'One.'], ['i18n:b', 'Two.'], ['data-entry:x:legendNote', 'Two.'], ['data-entry:y:legendNote', 'Two, changed.']]);
 const textAt = (/** @type {string} */ place) => texts.get(place) ?? null;
@@ -27,6 +27,14 @@ test('a draft, a changed text, places that differ and a missing place each refus
     'unused: used nowhere (at is empty)',
   ]);
   assert.deepEqual(wordingList({ schemaVersion: 1, items: [{ id: 'draft', status: 'draft', at: ['i18n:a'] }] }, textAt), [{ id: 'draft', status: 'draft', at: ['i18n:a'], text: 'One.' }]);
+});
+
+test('a part of a term\'s note is found by its first words, and a label only as a whole label of the page\'s code', () => {
+  assert.equal(notePart('In place of: A B; Disqualified: reason not given', 'Disqualified'), 'Disqualified: reason not given');
+  assert.deepEqual([notePart('In place of: A B', 'Disqualified'), notePart(undefined, 'Disqualified')], [null, null]);
+  const code = "return x ? 'Commissioner, not named in the source' : html`<small>(abolished)</small>`;";
+  assert.deepEqual([codeLabel(code, 'Commissioner, not named in the source'), codeLabel(code, '(abolished)')], ['Commissioner, not named in the source', '(abolished)']);
+  assert.deepEqual([codeLabel(code, 'Commissioner'), codeLabel(code, 'Until')], [null, null]);
 });
 
 test('the register finds every place it names, and refuses the publish while any of them is a draft', () => {

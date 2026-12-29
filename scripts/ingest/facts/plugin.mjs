@@ -216,6 +216,11 @@ export default definePlugin({
       title: 'Load the members, chairmen and secretaries of county councils from their minute books (data/offices/tenures/council-minute-books.json, persons from 940001)',
       argv: ['python', 'scripts/ingest/facts/import_council_minutes.py', '--rows', '{input:councilMinutes}', '--write'],
     },
+    // The owner's answer of 27 Dec 2026 to question 133: the councils the state dissolved. After council-minutes, which registers a commissioner.
+    'council-dissolutions': {
+      title: 'Record the councils the state dissolved, and who took their place (data/facts/council-dissolutions.json, `dissolutions` of an institution in data/offices/offices.json)',
+      argv: ['python', 'scripts/ingest/facts/import_council_dissolutions.py', '--write'],
+    },
     // The owner's approvals of 23 Dec 2026 (w64-papers). First the heads of government and the Presidents of Ireland,
     // complete from the start, each term on two sources read for this step (the table is in the importer). After every
     // step above that writes a tenure file: it takes the held terms over under their published ids.

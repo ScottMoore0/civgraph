@@ -12,7 +12,7 @@
  *   'none'      no votes recorded and not known to be unopposed ("votes not recorded").
  * (state-machines.js SHEET_KINDS, EL-12; whether a contest was unopposed is core's one rule.)
  */
-import { candidateReturnWithoutPoll, contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { candidateReturnWithoutPoll, contestPollStatus, missingFirstPrefs } from '../../../pkg/core/src/unopposed.mjs';
 import { contestStages, electionOrder } from '../../../pkg/core/src/stv-stages.mjs';
 import { nonTransferableNoteFor, paperValueFor, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { contestCountWord } from '../../../pkg/core/src/contest-outcomes.mjs';
@@ -147,7 +147,7 @@ export function countSheet(candidates, contest = {}) {
     stages: kind === 'stages' ? stages : stages.slice(0, 1),
     rows: sorted,
     quota: scaled(num(contest.quota)),
-    validPoll: scaled(num(contest.validPoll)) ?? (votes ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
+    validPoll: scaled(num(contest.validPoll)) ?? (votes && !missingFirstPrefs(rows.filter((r) => !r.autoReturned), contest.seatsTotal).length ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
     nonTransferable: ntByCount,
     seats: num(contest.seatsTotal),
     word: contestCountWord({ bodySlug: /** @type {string} */ (contest.bodySlug ?? ''), contest: /** @type {string} */ (contest.name ?? '') }),

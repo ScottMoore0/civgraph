@@ -177,6 +177,9 @@ export function topicMeasures(s, t) {
   return (s.measures || []).slice(t.from, next?.from);
 }
 
+/** What each of a topic's measures shows (views/statistic-choices.mjs SHOWS). @param {CatalogueRow} s @param {CatalogueTopic} t */
+export const topicShows = (s, t) => topicMeasures(s, t).map((_, i) => s.shows?.[t.from + i] ?? 0);
+
 /** A statistic's label within its topic: "Catholic, NI 2021, by council", or "NI 2021, by ward" where the topic has one measure. @param {CatalogueRow} s @param {CatalogueRowMember} m */
 export function statisticLabel(s, m) {
   const topic = topicOf(s, m);
@@ -304,6 +307,8 @@ export function mapTitle(s, id) {
   // A statistic goes by its topic, not by the series the topic is in: "Religion: Catholic, NI 2021, by council".
   const topic = member && topicOf(s, member);
   if (topic) return `${topic.fullName || topic.name}${topicMeasures(s, topic).length > 1 ? ': ' : ', '}${statisticLabel(s, member)}`;
+  // The name Phelim Birch's document gives the map (its details list, "Layer list/details page/tab name").
+  if (member?.title) return member.title;
   // A row that shares its name with another goes by its full one; some maps go by another name than
   // their row's ("District Electoral Divisions/Wards, 1994"), or by their own alone ("Garda Regions").
   const name = member?.rowName || s.fullName || s.name;

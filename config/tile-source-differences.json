@@ -19,41 +19,13 @@
    "source": "911f11105cf5ece9ac68671bce5184adfd2139d9c183ed9dadcaba39774a3bf3",
    "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
   },
-  "baronies-all-island-vector": {
-   "source": "90d3e12517a0242f7c75d3ce310ceeb756567420d1d69184f860fcdd718c7b27",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
-  "baronies-ni-vector": {
-   "source": "02071c46f84e5927c1f04bfe1affcaf51526f57e5682246d427c6c167046bcc0",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
-  "baronies-roi-20m-vector": {
-   "source": "952e47891106e146489f3f68d5b1fb3988e0776b0f4e9579b3f2e422e0644857",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
-  "baronies-roi-vector": {
-   "source": "4e3fdd69afb66dee539e4d3981d5e66fbcb8fabddb03b25d35255e33c76ab180",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
   "catholic-dublin-parishes-vector": {
    "source": "04f082b09cad9809f98c5221ebb82005608598919ceb0e418e0908ce5bca4222",
    "why": "The same areas and columns as the download, as GeoJSON."
   },
-  "civil-parishes-all-island-vector": {
-   "source": "375444a5e75fc167d9d09607f7bbc63ab53502ef173e497b758d653637ce4819",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
   "civil-parishes-connacht-vector": {
    "source": "41342e1249e5646a9bc86864d3b99798c83116c1ef53061d1c79c7fda729588c",
    "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
-  },
-  "civil-parishes-ni-vector": {
-   "source": "902a02e344ff7decc3e2801ad8cd29f3cfc952d2a9e62cb71924395fab48c352",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
-  "civil-parishes-roi-vector": {
-   "source": "babb1f4af69f8984daed191770d31096ee5c34f611ad428a99e06ba957ae6e56",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "civil-parishes-ulster-vector": {
    "source": "ff184c2742acc73d9c5003c900f5e151187f466497a9acb37ca04f87721fe80c",
@@ -86,10 +58,6 @@
   "dcc-public-toilets-vector": {
    "source": "676d7cf517e8c2f74fb60069d3d1b61d9ad493170858518c3bf0642ae9c1b58a",
    "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
-  },
-  "deas-1972-vector": {
-   "source": "c936f51599c1f20b8425ac0e73c38092c3b414f52fc44c0b616f4df16ef3e574",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (24 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "ded-1921-05-03-vector": {
    "source": "43a19c337a70ca3f739e4eab3165f4718491f93f94d66b9fa09e57ad0675e908",
@@ -175,10 +143,6 @@
    "source": "a6699efe0190ad9fbc31712ef057cffc6bc77b62f66dc9473b7f242a240131ea",
    "why": "The same areas as the download, with a column added that names each noise band."
   },
-  "env-noise-belfast-international-airport-lden-vector": {
-   "source": "ed06fc4dc233e7138c98b9db0f6079747f6448be282c372520ce786183da0908",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
   "env-noise-major-roads-lden-vector": {
    "source": "feea6c598ca98d2f004ee0277e0c80e8da8a418ec2fb3206beb5cffefc796fb2",
    "why": "The same areas as the download, with a column added that names each noise band."
@@ -190,10 +154,6 @@
   "habitat-wetland-grouped-vector": {
    "source": "e1c27040310334799ca8de72fb3d49dcf9e56baab1e40940215cbe414f107023",
    "why": "By design: the merged, simplified file (lod1) made from the download, as config/tile-download-mismatches.json says."
-  },
-  "lgd-1972-vector": {
-   "source": "3278b21afbc0854135d7a8882e531a2a75e41b0d895ab1b0c08a1db4456095f0",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (24 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "local-authorities-1930-vector": {
    "source": "45c5f7201b4ef89be55b6eac3d2c33544e2b4917ee50c99237f0c9011db8ef23",
@@ -302,14 +262,6 @@
   "translink-bus-stops-2024-vector": {
    "source": "191ab1e57ad5b8c9cc120cc591cb4af01dc6e5da1ffb33081df99ed01a336132",
    "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
-  },
-  "translink-bus-stops-2026-11-vector": {
-   "source": "7f4d0aca3581f651df767417e3c3c47f6d9cdba086027f9af0dea2a0bf1e852d",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (26 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
-  },
-  "wards-1972-vector": {
-   "source": "c772429d93d71b2f90be91d36694d02912e9b720f5b1213b002fa0c554960d8e",
-   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built (24 Dec 2026). Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   },
   "wq-rwq-alkalinity-vector": {
    "source": "74db9ad7c8d6582eefa10022dae225deb26eb50de945b543d8455487174c0953",

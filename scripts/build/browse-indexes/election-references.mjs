@@ -430,6 +430,8 @@ function derivedElectionReferenceUrl(election, detail) {
     return wikiUrl(`${year} United Kingdom general election in Northern Ireland`);
   }
   if (bodySlug === 'local-government') {
+    // A by-election is not in the article on a year's local elections, and most years have none.
+    if (/by-election/i.test(title)) return null;
     if (/northern ireland/i.test(body) || /Northern Ireland/i.test(title)) return wikiUrl(`${year} Northern Ireland local elections`);
     return wikiUrl(`${year} Irish local elections`);
   }

@@ -9,7 +9,9 @@
 
 /**
  * The maps' descriptions with each credit in its map's list. A number the list already has (he has
- * since filled it in himself) is left as he wrote it; a map without a description gets none.
+ * since filled it in himself) is left as he wrote it; where what he wrote there is another source and
+ * the list names Paddy Matthews nowhere, the credit goes to the next free number, since what a map
+ * takes from Paddy is credited to him (26 Dec 2026). A map without a description gets none.
  * @template {Described} T
  * @param {Record<string, T>} maps @param {Credit[]} credits
  * @returns {Record<string, T>}
@@ -20,9 +22,12 @@ export function withCredits(maps, credits) {
     const described = out[map];
     if (!described) continue;
     const groups = described.sources?.length ? described.sources : [{ items: [] }];
-    if (groups.some((g) => g.items.some((item) => item.n === n))) continue;
+    const items = groups.flatMap((g) => g.items);
+    const filled = items.some((item) => item.n === n);
+    if (filled && items.some((item) => /Paddy Matthews/.test(JSON.stringify(item.text)))) continue;
     const last = groups.length - 1;
-    const item = { n, text, ...(to ? { map: to } : {}) };
+    const free = filled ? String(Math.max(...items.map((item) => Number(item.n) || 0)) + 1) : n;
+    const item = { n: free, text, ...(to ? { map: to } : {}) };
     const sources = groups.map((g, i) => (i === last ? { ...g, items: [...g.items, item].sort((a, b) => Number(a.n) - Number(b.n)) } : g));
     out[map] = { ...described, sources };
   }

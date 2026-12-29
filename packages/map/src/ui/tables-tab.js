@@ -6,6 +6,7 @@
  */
 
 import dataService from '../data-service.js';
+import { isLocalPath } from '../../../core/src/internal-notes.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('../ui-controller-types.d.ts').ViewElement} ViewElement */
@@ -190,6 +191,7 @@ export class TablesTabMethods {
                     if (props && typeof props === 'object' && !Array.isArray(props)) {
                         // New format: object with key-value pairs
                         for (const [propName, propValue] of Object.entries(props)) {
+                            if (isLocalPath(propValue)) continue; // a folder on a publisher's computer
                             mapProperties.add(propName);
                             // Add property value to feature object for display
                             featureObj[propName] = propValue;

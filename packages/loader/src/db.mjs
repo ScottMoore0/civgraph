@@ -11,6 +11,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
+import { publicText } from '@civgraph/core/internal-notes.mjs';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { REPO_ROOT } from './paths.mjs';
 import { TABLE } from '@civgraph/schema';
@@ -120,7 +121,9 @@ export const bool = (/** @type {unknown} */ v) => (v === null || v === undefined
 /**
  * Writes rows into one table. `add(row)` takes an object keyed by column name
  * (row_hash/row_hash_n are computed); unknown keys throw, so a typo cannot drop a value
- * silently. Transactions are the caller's: wrap an ingest in transaction().
+ * silently. Every text goes in without Civgraph's working notes (packages/core/src/internal-notes.mjs):
+ * what this database holds, the site and the records download make public. Transactions are the
+ * caller's: wrap an ingest in transaction().
  */
 export class TableWriter {
   /**
@@ -142,7 +145,7 @@ export class TableWriter {
   /** @param {RowObject} row */
   add(row) {
     for (const key of Object.keys(row)) if (!this.known.has(key)) throw new Error(`${this.spec.name}: unknown column ${key}`);
-    const values = this.valueColumns.map((name) => bindable(row[name]));
+    const values = this.valueColumns.map((name) => { const v = bindable(row[name]); return typeof v === 'string' ? publicText(v) : v; });
     for (const col of this.spec.columns) {
       if (col.notNull && col.name !== 'row_hash' && col.name !== 'row_hash_n' && values[this.valueColumns.indexOf(col.name)] === null) {
         throw new Error(`${this.spec.name}: ${col.name} is null in ${JSON.stringify(row).slice(0, 300)}`);

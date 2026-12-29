@@ -8,7 +8,7 @@
  */
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
-import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
+import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
 import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
@@ -410,7 +410,7 @@ export function electionBody(page, { canonical, links } = {}) {
             numberText(p.stood),
             numberText(p.seats),
             ...(anyUnopposed ? [Number(p.unopposedSeats) > 0 ? numberText(p.unopposedSeats) : ''] : []),
-            noPoll ? '' : numberText(p.votes),
+            noPoll || partyVotesNotRecorded(p) ? '' : numberText(p.votes),
             noPoll ? '' : percentText(p.share),
           ];
         }),

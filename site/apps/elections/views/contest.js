@@ -77,7 +77,7 @@ export async function render(root, route, ctx) {
   // contest has no runner-up, so no majority.
   const limits = contestLimits(sheet, c);
   const votesNote = votesMissingNote(limits.votesMissing, fmtInt);
-  const majority = !stv && !list && !limits.losersMissing ? (num(c['majority']) ?? fptpMajority(sheet)) : null;
+  const majority = !stv && !list && !limits.losersMissing && !limits.votesMissing ? (num(c['majority']) ?? fptpMajority(sheet)) : null;
   // The source's turnout, else worked out from the total or the valid poll (lib/format.js turnoutOf).
   const turnoutFigure = turnoutOf({ ...c, validPoll: num(c['validPoll']) ?? (limits.losersMissing || limits.votesMissing ? null : num(c['totalVotes'])) }, c['votingSystem'] || detail.votingSystem);
   const turnout = turnoutFigure ? turnoutFigure.pct : null;

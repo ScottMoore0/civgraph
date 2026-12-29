@@ -581,6 +581,7 @@ export class TimelineControlMethods {
     const activeIds = this.getLoadedLayerIds()
       .filter((id) => dataService.getMapById(id))
       .filter((id) => this.isMapVisible(id));
+    dataService.noteTimelineColumns?.(activeIds);
     /** @type {import('../../data-service.js').CatalogueSeries[]} */
     const chains = [];
     /** @type {Set<string>} */
@@ -615,9 +616,10 @@ export class TimelineControlMethods {
         // A map dated only by its year reads "2023", not "01 Jan 2023" (UX review L4).
         displayLabel: yearOnly || '',
         mapId,
-        // The date is the label; under it, the catalogue category the map is in, unless it would
-        // only repeat the date (dates.mjs timelineSublabel).
-        sublabel: mapId ? timelineSublabel(this.mapCategoryName(mapId) || dataService.getMapById(mapId)?.name, label) : ''
+        // The date is the label; under it, the timeline's name (messages.js timelineName: the
+        // catalogue category, or "NUTS 2" where one category has several timelines), unless it
+        // would only repeat the date (dates.mjs timelineSublabel).
+        sublabel: mapId ? timelineSublabel(this.timelineName(mapId) || dataService.getMapById(mapId)?.name, label) : ''
       };
     }).filter((item) => this.isTimelineMapPlayable(item.mapId));
     const activeIndex = items.findIndex((item) => item.timestamp === currentTimestamp);

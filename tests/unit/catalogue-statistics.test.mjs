@@ -189,3 +189,17 @@ test('a shown statistic whose area type has no plain name is reported, as its Ar
   assert.match(String(out.statisticProblems), /area type "Townland" has no plain name.*\(p\)/);
   assert.equal(withStatistics(planned(), PLANNED).statisticProblems, undefined);
 });
+
+test('a "Most common" row and a card of averages are marked as such through their topic to the series row; a version must be a statistic of its series', () => {
+  const src = source();
+  src.subjects[1].cards = [{ topic: 'size', show: 'average' }];
+  src.subjects[1].themes = [{ id: 'homes', name: 'Homes', themes: [], statistics: [
+    { id: 'census-statistics-homes', name: 'Homes', rows: ['census-statistics-homes', 'census-statistics-size', 'census-statistics-most'], versions: ['census-statistics-people'] },
+    { name: 'People', rows: ['census-statistics-people'], versions: ['census-statistics-homes', 'gone'] },
+  ] }];
+  const out = withStatistics(src, [people, stat('a', 'homes'), stat('s', 'size'), stat('m', 'most', { mode: 'most-common' })]);
+  const row = out.series.find((s) => s.topics);
+  assert.deepEqual(row.shows, { 1: 2, 2: 1 });
+  assert.deepEqual(row.topics.map((t) => t.versions), [['census-statistics-people'], ['census-statistics-homes', 'gone']]);
+  assert.deepEqual(out.statisticProblems.filter((p) => /version/.test(p)), ['statistic "People" (homes) names the version gone, which is not a statistic of its series']);
+});

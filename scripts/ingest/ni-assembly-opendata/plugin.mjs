@@ -22,4 +22,5 @@ export default definePlugin({
       needs: ['tmp/ni-assembly-registers/register-document-inventory.json'],
     },
   },
+  helpers: ['register-reader.mjs', 'register-title-dates.mjs'],
 });

@@ -122,7 +122,7 @@ const ELECTION_ROW = obj({
 }, ['key', 'body', 'bodySlug', 'displayTitle', 'date', 'year']);
 /** A party's seats and votes in an election (buildPartySummary): share is absent, or null, where no vote was cast. */
 // localGroup added 22 Dec 2026 (w62-1901-cork): a party-totals row whose label is kept as printed, matched to no party.
-const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, partyId: str, labels: arr(str), localGroup: bool }, ['party', 'seats', 'stood', 'votes', 'colour']);
+const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, votesNotRecorded: num, partyId: str, labels: arr(str), localGroup: bool }, ['party', 'seats', 'stood', 'votes', 'colour']);
 /** A council's row of the Department of Housing's statistics (packages/core/src/council-statistics.mjs CouncilRow). */
 const COUNCIL_ROW = obj({
   name: str, electorate: numOrNull, votesCast: numOrNull, poll: numOrNull, turnoutPct: numOrNull,

@@ -205,6 +205,7 @@ export interface ElectionsDetailAnswer {
       colour: string;
       share?: number | null;
       unopposedSeats?: number;
+      votesNotRecorded?: number;
       partyId?: string;
       labels?: string[];
       localGroup?: boolean;

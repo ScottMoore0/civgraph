@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
+import { combinedDerivedFromLines, compactRowCreditLine, creditLine, creditMakers, derivedFromLines, derivedFromSources, makersNamed, mapCredit, mapCreditNames, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
 
 // A layer built for Civgraph from other people's maps credits its builder as provider and says what it
 // was derived from in sourceCredits; every place that shows the credit shows both (owner, 17 Nov 2026).
@@ -94,7 +94,7 @@ test('the catalogue rows whose maps have different makers carry their groups', (
   const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
   const admin = rowCreditLine(row('local-government-administrative-areas'));
-  assert.match(admin, /^Scott Moore; derived from Paddy Matthews' .*; derived from XrysD's .* · XrysD \(04 Jul 1966 edition\) · Scott Moore; derived from Paddy Matthews' .* \(01 Apr 1930 edition\)$/);
+  assert.match(admin, /^Scott Moore; derived from Paddy Matthews' .*; derived from XrysD's .* · XrysD \(1966 edition\) · Scott Moore; derived from Paddy Matthews' .* \(01 Apr 1930 edition\)$/);
   assert.doesNotMatch(admin, /XrysD; derived/);
   const nuts = row('census-nuts-2-regions');
   assert.ok(nuts.credits.length >= 3, 'the NUTS row: Tailte Éireann and OSNI, Tailte Éireann, the CSO and OSNI');
@@ -158,7 +158,7 @@ test('every catalogue row and map keeps, collapsed, each person its full credit 
   for (const [id, m] of Object.entries(catalogue.maps)) check(/** @type {{ provider?: string[], derivedFrom?: string[] }} */ (m), id);
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
   assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'Birch, TÉ, LPS (OSNI), CSO');
-  assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews and XrysD · XrysD (04 Jul 1966 edition) · Moore; derived from Paddy Matthews (01 Apr 1930 edition)');
+  assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews and XrysD · XrysD (1966 edition) · Moore; derived from Paddy Matthews (01 Apr 1930 edition)');
 });
 
 test("a row's own short credit is its collapsed line; without one the compact credit stands", () => {
@@ -172,4 +172,22 @@ test("a row's own short credit is its collapsed line; without one the compact cr
   assert.equal(admin.name, 'Rural and Urban Districts');
   assert.equal(shortRowCredit(admin), 'Moore, XrysD, Matthews');
   assert.match(rowCreditLine(admin), /^Scott Moore; derived from Paddy Matthews' /);
+});
+
+test('a map has one credit wherever it is shown: names alone, its creator and everyone its lines were derived from', () => {
+  // The owner's rule of 26 Dec 2026: names on the map, every source in one list on the Details page.
+  const makers = creditMakers([['Scott Moore'], ['Paddy Matthews'], ['Phelim Birch'], ['CSO', 'Central Statistics Office'], ['Land & Property Services'], ['Land & Property Services (OSNI)'], ['Tailte Éireann']]);
+  const paddy = "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs";
+  assert.equal(mapCredit({ creator: 'Scott Moore', provider: ['Scott Moore'], derivedFrom: [paddy] }, makers), 'Scott Moore, Paddy Matthews');
+  assert.equal(mapCredit({ provider: ['Scott Moore'], derivedFrom: [PLU, 'Derived from the townland boundaries of Tailte Éireann (CC BY 4.0) and OSNI (OGL)'] }, makers),
+    'Scott Moore, Phelim Birch, Paddy Matthews, Tailte Éireann, Land & Property Services (OSNI)', 'in the order the lines name them, OSNI by its own name');
+  assert.equal(mapCredit({ provider: ['Scott Moore'], derivedFrom: ['Derived from the Wards map of the same date'] }, makers), 'Scott Moore');
+  assert.equal(mapCredit({ creator: 'Central Statistics Office', provider: ['CSO'], derivedFrom: ['Derived from the council boundaries of the CSO'] }, makers), 'Central Statistics Office', 'nobody twice, by whichever name');
+  assert.equal(mapCredit({ provider: ['CSO', 'Land & Property Services (OSNI)'], derivedFrom: ["Assembled from OSNI's Largescale Boundaries NI Outline"] }, makers), 'CSO, Land & Property Services (OSNI)');
+  assert.deepEqual(mapCreditNames({ provider: [' CSO ', '', null, 'CSO'] }, makers), ['CSO']);
+  assert.equal(mapCredit({}, makers), '');
+  // whole names only, and the longest of two that overlap
+  assert.deepEqual(makersNamed(['Derived from maps of Paddy Matthewson and OSNIX'], makers), []);
+  assert.deepEqual(makersNamed(['Derived from Land & Property Services (OSNI) boundaries'], makers), ['Land & Property Services (OSNI)']);
+  assert.deepEqual(derivedFromSources(['Scott Moore', paddy]), [{ label: paddy }], 'the line itself goes to the sources, word for word');
 });

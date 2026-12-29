@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "description": "Sets of census categories the statistics maps' \"Most common\" mode shows (docs: packages/map/src/most-common.mjs): each grouping as the census tables print it, with what each category is called and the hue it is drawn in (colours.json palettes.mostCommon), the same in every census. A category's id is its column in the figures (scripts/ingest/census/category_sets.py says which table and column it is read from).",
+  "nearTie": 5,
+  "shades": [30, 50, 70],
+  "groupings": [
+    {
+      "id": "religion",
+      "name": "Religion",
+      "title": "Most common religion",
+      "categories": [
+        {"id": "Catholic", "label": "Catholic", "colour": "green"},
+        {"id": "Presbyterian", "label": "Presbyterian Church in Ireland", "short": "Presbyterian", "colour": "indigo"},
+        {"id": "ChurchOfIreland", "label": "Church of Ireland", "colour": "pink"},
+        {"id": "Methodist", "label": "Methodist Church in Ireland", "short": "Methodist", "colour": "purple"},
+        {"id": "OtherChristian", "label": "Other Christian", "colour": "wine"},
+        {"id": "OtherReligions", "label": "Other religions", "colour": "rose"},
+        {"id": "OtherReligion", "label": "Other religion", "colour": "rose"},
+        {"id": "NoReligion", "label": "No religion", "colour": "orange"},
+        {"id": "NoReligionOrNotStated", "label": "No religion or not stated", "short": "None or not stated", "colour": "orange"},
+        {"id": "ReligionNotStated", "label": "Not stated", "aside": true}
+      ]
+    },
+    {
+      "id": "community-background",
+      "name": "Community background",
+      "title": "Most common community background",
+      "categories": [
+        {"id": "Catholic", "label": "Catholic", "colour": "green"},
+        {"id": "Protestant", "label": "Protestant and other Christian", "short": "Protestant", "colour": "indigo"},
+        {"id": "OtherReligions", "label": "Other religions", "colour": "rose"},
+        {"id": "NoReligion", "label": "None", "colour": "orange"}
+      ]
+    },
+    {
+      "id": "national-identity",
+      "name": "National identity",
+      "title": "Most common national identity",
+      "categories": [
+        {"id": "British", "label": "British only", "short": "British", "colour": "indigo"},
+        {"id": "Irish", "label": "Irish only", "short": "Irish", "colour": "green"},
+        {"id": "NorthernIrish", "label": "Northern Irish only", "short": "Northern Irish", "colour": "orange"},
+        {"id": "BritishIrish", "label": "British and Irish", "colour": "steel"},
+        {"id": "BritishNorthernIrish", "label": "British and Northern Irish", "colour": "yellow"},
+        {"id": "IrishNorthernIrish", "label": "Irish and Northern Irish", "colour": "lime"},
+        {"id": "AllThree", "label": "British, Irish and Northern Irish", "colour": "purple"},
+        {"id": "OtherIdentity", "label": "Other", "colour": "wine"}
+      ]
+    },
+    {
+      "id": "birthplace",
+      "name": "Birthplace",
+      "title": "Most common birthplace",
+      "categories": [
+        {"id": "NorthernIreland", "label": "Northern Ireland", "colour": "teal"},
+        {"id": "England", "label": "England", "colour": "indigo"},
+        {"id": "Scotland", "label": "Scotland", "colour": "yellow"},
+        {"id": "Wales", "label": "Wales", "colour": "purple"},
+        {"id": "RepublicOfIreland", "label": "Republic of Ireland", "colour": "green"},
+        {"id": "Ireland", "label": "Ireland", "colour": "green"},
+        {"id": "UnitedKingdom", "label": "United Kingdom", "colour": "indigo"},
+        {"id": "Poland", "label": "Poland", "colour": "wine"},
+        {"id": "Lithuania", "label": "Lithuania", "colour": "purple"},
+        {"id": "India", "label": "India", "colour": "gold"},
+        {"id": "OtherEU", "label": "Other EU countries", "short": "Other EU", "colour": "orange"},
+        {"id": "EUBefore2004", "label": "EU members before 2004", "colour": "orange"},
+        {"id": "EUFrom2004", "label": "EU members from 2004", "colour": "brown"},
+        {"id": "OtherEurope", "label": "Other European countries", "short": "Other Europe", "colour": "olive"},
+        {"id": "Africa", "label": "Africa", "colour": "brown"},
+        {"id": "MiddleEastAsia", "label": "Middle East and Asia", "colour": "rose"},
+        {"id": "NorthAmerica", "label": "North and Central America and the Caribbean", "short": "North America", "colour": "violet"},
+        {"id": "SouthAmerica", "label": "South America", "colour": "lime"},
+        {"id": "Oceania", "label": "Oceania, Antarctica and other", "short": "Oceania and other", "colour": "pink"},
+        {"id": "Elsewhere", "label": "Elsewhere", "colour": "rose"},
+        {"id": "RestOfWorld", "label": "Rest of the world", "colour": "rose"}
+      ]
+    },
+    {
+      "id": "citizenship",
+      "name": "Citizenship",
+      "title": "Most common citizenship",
+      "categories": [
+        {"id": "Ireland", "label": "Ireland", "colour": "green"},
+        {"id": "UnitedKingdom", "label": "United Kingdom", "colour": "indigo"},
+        {"id": "Poland", "label": "Poland", "colour": "wine"},
+        {"id": "Lithuania", "label": "Lithuania", "colour": "purple"},
+        {"id": "India", "label": "India", "colour": "gold"},
+        {"id": "OtherEU", "label": "Other EU countries", "short": "Other EU", "colour": "orange"},
+        {"id": "RestOfWorld", "label": "Rest of the world", "colour": "rose"}
+      ]
+    },
+    {
+      "id": "passports",
+      "name": "Passport",
+      "title": "Most common passport",
+      "categories": [
+        {"id": "UnitedKingdom", "label": "United Kingdom only", "short": "United Kingdom", "colour": "indigo"},
+        {"id": "Ireland", "label": "Ireland only", "short": "Ireland", "colour": "green"},
+        {"id": "UnitedKingdomIreland", "label": "United Kingdom and Ireland", "colour": "yellow"},
+        {"id": "UnitedKingdomOther", "label": "United Kingdom and other", "colour": "purple"},
+        {"id": "IrelandOther", "label": "Ireland and other", "colour": "lime"},
+        {"id": "UnitedKingdomIrelandOther", "label": "United Kingdom, Ireland and other", "colour": "violet"},
+        {"id": "EuropeanEconomicArea", "label": "EU or EEA, not United Kingdom or Ireland", "short": "Other EU or EEA", "colour": "wine"},
+        {"id": "OtherPassport", "label": "Other", "colour": "rose"},
+        {"id": "NoPassport", "label": "No passport", "colour": "orange"}
+      ]
+    },
+    {
+      "id": "ethnic-group",
+      "name": "Ethnic group",
+      "title": "Most common ethnic group",
+      "categories": [
+        {"id": "White", "label": "White", "colour": "teal"},
+        {"id": "WhiteIrish", "label": "White Irish", "colour": "teal"},
+        {"id": "OtherWhite", "label": "Other White", "colour": "orange"},
+        {"id": "IrishTraveller", "label": "Irish Traveller", "colour": "wine"},
+        {"id": "Roma", "label": "Roma", "colour": "pink"},
+        {"id": "Mixed", "label": "Mixed", "colour": "violet"},
+        {"id": "Indian", "label": "Indian", "colour": "indigo"},
+        {"id": "Pakistani", "label": "Pakistani", "colour": "steel"},
+        {"id": "Bangladeshi", "label": "Bangladeshi", "colour": "lime"},
+        {"id": "Chinese", "label": "Chinese", "colour": "purple"},
+        {"id": "Filipino", "label": "Filipino", "colour": "yellow"},
+        {"id": "OtherAsian", "label": "Other Asian", "colour": "olive"},
+        {"id": "Arab", "label": "Arab", "colour": "gold"},
+        {"id": "BlackCaribbean", "label": "Black Caribbean", "colour": "rose"},
+        {"id": "BlackAfrican", "label": "Black African", "colour": "brown"},
+        {"id": "BlackOther", "label": "Other Black", "colour": "slate"},
+        {"id": "Black", "label": "Black", "colour": "brown"},
+        {"id": "Asian", "label": "Asian", "colour": "indigo"},
+        {"id": "BlackOrBlackIrish", "label": "Black or Black Irish", "colour": "brown"},
+        {"id": "AsianOrAsianIrish", "label": "Asian or Asian Irish", "colour": "indigo"},
+        {"id": "OtherEthnicGroup", "label": "Other", "colour": "green"}
+      ]
+    },
+    {
+      "id": "main-language",
+      "name": "Main language",
+      "title": "Most common main language",
+      "categories": [
+        {"id": "English", "label": "English", "colour": "indigo"},
+        {"id": "Polish", "label": "Polish", "colour": "wine"},
+        {"id": "Lithuanian", "label": "Lithuanian", "colour": "purple"},
+        {"id": "IrishLanguage", "label": "Irish", "colour": "green"},
+        {"id": "Romanian", "label": "Romanian", "colour": "orange"},
+        {"id": "Portuguese", "label": "Portuguese", "colour": "teal"},
+        {"id": "Arabic", "label": "Arabic", "colour": "gold"},
+        {"id": "Bulgarian", "label": "Bulgarian", "colour": "brown"},
+        {"id": "ChineseNotSpecified", "label": "Chinese, not specified", "short": "Chinese", "colour": "rose"},
+        {"id": "Chinese", "label": "Chinese", "colour": "rose"},
+        {"id": "Slovak", "label": "Slovak", "colour": "yellow"},
+        {"id": "Hungarian", "label": "Hungarian", "colour": "olive"},
+        {"id": "Spanish", "label": "Spanish", "colour": "pink"},
+        {"id": "Latvian", "label": "Latvian", "colour": "violet"},
+        {"id": "Russian", "label": "Russian", "colour": "steel"},
+        {"id": "Tetun", "label": "Tetun", "colour": "lime"},
+        {"id": "Malayalam", "label": "Malayalam", "colour": "slate"},
+        {"id": "Tagalog", "label": "Tagalog or Filipino", "short": "Filipino"},
+        {"id": "Cantonese", "label": "Cantonese"},
+        {"id": "OtherLanguage", "label": "Other languages"}
+      ]
+    },
+    {
+      "id": "irish-ability",
+      "name": "Irish (ability)",
+      "title": "Most common ability in Irish",
+      "categories": [
+        {"id": "UnderstandsOnly", "label": "Understands, does not read, write or speak", "short": "Understands only", "colour": "yellow"},
+        {"id": "SpeaksOnly", "label": "Speaks, does not read or write", "short": "Speaks only", "colour": "teal"},
+        {"id": "SpeaksReads", "label": "Speaks and reads, does not write", "short": "Speaks and reads", "colour": "lime"},
+        {"id": "SpeaksReadsWrites", "label": "Speaks, reads, writes and understands", "short": "Speaks, reads, writes", "colour": "green"},
+        {"id": "OtherSkills", "label": "Other combination of skills", "short": "Other skills", "colour": "olive"},
+        {"id": "NoAbility", "label": "No ability", "colour": "indigo"},
+        {"id": "SpeaksIrish", "label": "Can speak Irish", "short": "Can speak", "colour": "green"},
+        {"id": "DoesNotSpeakIrish", "label": "Cannot speak Irish", "short": "Cannot speak", "colour": "indigo"}
+      ]
+    },
+    {
+      "id": "ulster-scots-ability",
+      "name": "Ulster-Scots (ability)",
+      "title": "Most common ability in Ulster-Scots",
+      "categories": [
+        {"id": "UnderstandsOnly", "label": "Understands, does not read, write or speak", "short": "Understands only", "colour": "yellow"},
+        {"id": "SpeaksOnly", "label": "Speaks, does not read or write", "short": "Speaks only", "colour": "teal"},
+        {"id": "SpeaksReads", "label": "Speaks and reads, does not write", "short": "Speaks and reads", "colour": "lime"},
+        {"id": "SpeaksReadsWrites", "label": "Speaks, reads, writes and understands", "short": "Speaks, reads, writes", "colour": "green"},
+        {"id": "OtherSkills", "label": "Other combination of skills", "short": "Other skills", "colour": "olive"},
+        {"id": "NoAbility", "label": "No ability", "colour": "indigo"}
+      ]
+    },
+    {
+      "id": "general-health",
+      "name": "General health",
+      "title": "Most common general health",
+      "categories": [
+        {"id": "VeryGood", "label": "Very good", "colour": "teal"},
+        {"id": "Good", "label": "Good", "colour": "indigo"},
+        {"id": "Fair", "label": "Fair", "colour": "orange"},
+        {"id": "Bad", "label": "Bad", "colour": "wine"},
+        {"id": "VeryBad", "label": "Very bad", "colour": "purple"},
+        {"id": "GoodHealth", "label": "Good", "colour": "indigo"},
+        {"id": "FairlyGood", "label": "Fairly good", "colour": "orange"},
+        {"id": "NotGood", "label": "Not good", "colour": "wine"}
+      ]
+    },
+    {
+      "id": "day-to-day-activities",
+      "name": "Day-to-day activities",
+      "title": "Most common limit on day-to-day activities",
+      "categories": [
+        {"id": "NotLimited", "label": "Not limited", "colour": "teal"},
+        {"id": "LimitedALittle", "label": "Limited a little", "colour": "orange"},
+        {"id": "LimitedALot", "label": "Limited a lot", "colour": "wine"}
+      ]
+    },
+    {
+      "id": "unpaid-care",
+      "name": "Unpaid care",
+      "title": "Most common amount of unpaid care",
+      "categories": [
+        {"id": "NoCare", "label": "No unpaid care", "colour": "teal"},
+        {"id": "Care1To19", "label": "1 to 19 hours a week", "short": "1–19 hours", "colour": "yellow"},
+        {"id": "Care20To49", "label": "20 to 49 hours a week", "short": "20–49 hours", "colour": "orange"},
+        {"id": "Care20To34", "label": "20 to 34 hours a week", "short": "20–34 hours", "colour": "orange"},
+        {"id": "Care35To49", "label": "35 to 49 hours a week", "short": "35–49 hours", "colour": "purple"},
+        {"id": "Care50Plus", "label": "50 or more hours a week", "short": "50 or more hours", "colour": "wine"}
+      ]
+    },
+    {
+      "id": "qualifications",
+      "name": "Highest qualification",
+      "title": "Most common highest qualification",
+      "categories": [
+        {"id": "NoQualifications", "label": "No qualifications", "short": "None", "colour": "wine"},
+        {"id": "Level1", "label": "Level 1", "colour": "rose"},
+        {"id": "Level2", "label": "Level 2", "colour": "orange"},
+        {"id": "Apprenticeship", "label": "Apprenticeship", "colour": "brown"},
+        {"id": "Level3", "label": "Level 3", "colour": "yellow"},
+        {"id": "Level4Plus", "label": "Level 4 and above", "colour": "indigo"},
+        {"id": "Level4", "label": "Level 4", "colour": "indigo"},
+        {"id": "Level5", "label": "Level 5", "colour": "purple"},
+        {"id": "OtherQualifications", "label": "Other qualifications", "short": "Other", "colour": "slate"},
+        {"id": "NoFormalEducation", "label": "No formal education", "colour": "slate"},
+        {"id": "PrimaryEducation", "label": "Primary education", "short": "Primary", "colour": "wine"},
+        {"id": "LowerSecondary", "label": "Lower secondary", "colour": "orange"},
+        {"id": "UpperSecondary", "label": "Upper secondary", "colour": "yellow"},
+        {"id": "TechnicalOrVocational", "label": "Technical or vocational", "colour": "brown"},
+        {"id": "AdvancedCertificate", "label": "Advanced certificate or apprenticeship", "short": "Advanced certificate", "colour": "olive"},
+        {"id": "HigherCertificate", "label": "Higher certificate", "colour": "teal"},
+        {"id": "OrdinaryDegree", "label": "Ordinary degree or national diploma", "short": "Ordinary degree", "colour": "green"},
+        {"id": "HonoursDegree", "label": "Honours degree or professional qualification", "short": "Honours degree", "colour": "indigo"},
+        {"id": "PostgraduateDegree", "label": "Postgraduate diploma or degree", "short": "Postgraduate", "colour": "purple"},
+        {"id": "Doctorate", "label": "Doctorate", "colour": "pink"}
+      ]
+    },
+    {
+      "id": "economic-activity",
+      "name": "Economic activity",
+      "title": "Most common economic activity",
+      "categories": [
+        {"id": "Employee", "label": "Employee", "colour": "indigo"},
+        {"id": "EmployeeFullTime", "label": "Full-time employee", "short": "Full-time employee", "colour": "indigo"},
+        {"id": "EmployeePartTime", "label": "Part-time employee", "colour": "yellow"},
+        {"id": "SelfEmployed", "label": "Self-employed", "colour": "green"},
+        {"id": "Unemployed", "label": "Unemployed", "colour": "wine"},
+        {"id": "WorkingStudent", "label": "Student, working or seeking work", "short": "Working student", "colour": "lime"},
+        {"id": "AtWork", "label": "At work", "colour": "indigo"},
+        {"id": "FirstJob", "label": "Looking for a first job", "colour": "pink"},
+        {"id": "LostJob", "label": "Unemployed", "colour": "wine"},
+        {"id": "ShortTermUnemployed", "label": "Unemployed for a short time", "short": "Short-term unemployed", "colour": "wine"},
+        {"id": "LongTermUnemployed", "label": "Unemployed for a long time", "short": "Long-term unemployed", "colour": "brown"},
+        {"id": "Retired", "label": "Retired", "colour": "orange"},
+        {"id": "Student", "label": "Student", "colour": "teal"},
+        {"id": "LookingAfterHome", "label": "Looking after home or family", "short": "Looking after home", "colour": "purple"},
+        {"id": "LongTermSick", "label": "Long-term sick or disabled", "colour": "rose"},
+        {"id": "OtherInactive", "label": "Other", "colour": "slate"}
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "Industry",
+      "title": "Most common industry",
+      "categories": [
+        {"id": "Farming", "label": "Agriculture, forestry and fishing", "short": "Farming", "colour": "green"},
+        {"id": "Mining", "label": "Mining and quarrying", "short": "Mining"},
+        {"id": "Manufacturing", "label": "Manufacturing", "colour": "wine"},
+        {"id": "Energy", "label": "Electricity, gas and air conditioning", "short": "Energy"},
+        {"id": "Water", "label": "Water, sewerage and waste", "short": "Water and waste"},
+        {"id": "Construction", "label": "Construction", "colour": "orange"},
+        {"id": "MiningConstruction", "label": "Mining, quarrying and construction", "short": "Mining, construction", "colour": "orange"},
+        {"id": "Retail", "label": "Wholesale and retail trade", "short": "Wholesale and retail", "colour": "indigo"},
+        {"id": "CommerceTrade", "label": "Commerce and trade", "colour": "indigo"},
+        {"id": "Transport", "label": "Transport and storage", "colour": "brown"},
+        {"id": "TransportCommunication", "label": "Transport and communications", "colour": "brown"},
+        {"id": "Hospitality", "label": "Accommodation and food", "short": "Hotels and food", "colour": "pink"},
+        {"id": "Information", "label": "Information and communication", "colour": "yellow"},
+        {"id": "Finance", "label": "Finance and insurance", "colour": "gold"},
+        {"id": "Property", "label": "Real estate"},
+        {"id": "PropertyBusiness", "label": "Property and business services", "short": "Property and business", "colour": "purple"},
+        {"id": "Professional", "label": "Professional, scientific and technical", "short": "Professional", "colour": "purple"},
+        {"id": "Administrative", "label": "Administrative and support services", "short": "Administrative", "colour": "olive"},
+        {"id": "PublicAdministration", "label": "Public administration and defence", "short": "Public administration", "colour": "slate"},
+        {"id": "Education", "label": "Education", "colour": "violet"},
+        {"id": "Health", "label": "Health and social work", "colour": "teal"},
+        {"id": "ProfessionalServices", "label": "Professional services", "colour": "teal"},
+        {"id": "OtherIndustry", "label": "Other", "colour": "lime"}
+      ]
+    },
+    {
+      "id": "socio-economic-class",
+      "name": "Socio-economic class",
+      "title": "Most common socio-economic class",
+      "categories": [
+        {"id": "LargeEmployers", "label": "Large employers and higher managers", "colour": "olive"},
+        {"id": "HigherProfessional", "label": "Higher professional", "colour": "violet"},
+        {"id": "HigherManagerial", "label": "Higher managers and professionals", "colour": "violet"},
+        {"id": "LowerProfessional", "label": "Lower managers and professionals", "colour": "indigo"},
+        {"id": "Intermediate", "label": "Intermediate occupations", "short": "Intermediate", "colour": "yellow"},
+        {"id": "SmallEmployers", "label": "Small employers and own account workers", "short": "Small employers", "colour": "green"},
+        {"id": "LowerSupervisory", "label": "Lower supervisory and technical", "colour": "brown"},
+        {"id": "SemiRoutine", "label": "Semi-routine occupations", "short": "Semi-routine", "colour": "orange"},
+        {"id": "Routine", "label": "Routine occupations", "short": "Routine", "colour": "wine"},
+        {"id": "NeverWorked", "label": "Never worked", "colour": "slate"},
+        {"id": "LongTermUnemployed", "label": "Long-term unemployed", "colour": "pink"},
+        {"id": "NeverWorkedOrUnemployed", "label": "Never worked or long-term unemployed", "colour": "slate"},
+        {"id": "FullTimeStudents", "label": "Full-time students", "colour": "teal"}
+      ]
+    },
+    {
+      "id": "social-class",
+      "name": "Social class",
+      "title": "Most common social class",
+      "categories": [
+        {"id": "ProfessionalWorkers", "label": "Professional workers", "colour": "purple"},
+        {"id": "ManagerialTechnical", "label": "Managerial and technical", "colour": "indigo"},
+        {"id": "NonManual", "label": "Non-manual", "colour": "yellow"},
+        {"id": "SkilledManual", "label": "Skilled manual", "colour": "orange"},
+        {"id": "SemiSkilled", "label": "Semi-skilled", "colour": "wine"},
+        {"id": "Unskilled", "label": "Unskilled", "colour": "brown"},
+        {"id": "AllOthers", "label": "All others in work, and unknown", "short": "Others and unknown", "colour": "slate"}
+      ]
+    },
+    {
+      "id": "travel-to-work",
+      "name": "Travel to work",
+      "title": "Most common travel to work",
+      "categories": [
+        {"id": "Home", "label": "Works mainly at or from home", "short": "Works from home", "colour": "orange"},
+        {"id": "CarDriver", "label": "Driving a car or van", "short": "Car driver", "colour": "indigo"},
+        {"id": "CarPassenger", "label": "Passenger in a car or van", "short": "Car passenger", "colour": "steel"},
+        {"id": "CarPool", "label": "Car or van pool", "colour": "violet"},
+        {"id": "Van", "label": "Van", "colour": "violet"},
+        {"id": "CarOrVan", "label": "Car or van", "colour": "indigo"},
+        {"id": "Bus", "label": "Bus, minibus or coach", "short": "Bus", "colour": "wine"},
+        {"id": "Train", "label": "Train", "colour": "purple"},
+        {"id": "TrainOrTram", "label": "Train, DART or Luas", "colour": "purple"},
+        {"id": "Taxi", "label": "Taxi", "colour": "gold"},
+        {"id": "Motorcycle", "label": "Motorcycle, scooter or moped", "short": "Motorcycle", "colour": "brown"},
+        {"id": "Bicycle", "label": "Bicycle", "colour": "lime"},
+        {"id": "Walk", "label": "On foot", "colour": "teal"},
+        {"id": "OtherTravel", "label": "Other", "colour": "slate"}
+      ]
+    },
+    {
+      "id": "journey-time",
+      "name": "Journey time",
+      "title": "Most common journey time",
+      "categories": [
+        {"id": "Under15Minutes", "label": "Under 15 minutes", "colour": "teal"},
+        {"id": "Minutes15To30", "label": "15 minutes to under 30", "short": "15–30 minutes", "colour": "indigo"},
+        {"id": "Minutes30To45", "label": "30 minutes to under 45", "short": "30–45 minutes", "colour": "orange"},
+        {"id": "Minutes45To60", "label": "45 minutes to under an hour", "short": "45–60 minutes", "colour": "wine"},
+        {"id": "Minutes60To90", "label": "An hour to under an hour and a half", "short": "60–90 minutes", "colour": "purple"},
+        {"id": "Over90Minutes", "label": "An hour and a half or more", "short": "90 minutes or more", "colour": "slate"}
+      ]
+    },
+    {
+      "id": "tenure",
+      "name": "Ownership",
+      "title": "Most common housing tenure",
+      "categories": [
+        {"id": "OwnedOutright", "label": "Owned outright", "colour": "indigo"},
+        {"id": "OwnedMortgage", "label": "Owned with a mortgage or loan", "short": "Owned with a mortgage", "colour": "yellow"},
+        {"id": "OwnedMortgageOrShared", "label": "Owned with a mortgage or loan, or shared ownership", "short": "Owned with a mortgage", "colour": "yellow"},
+        {"id": "SharedOwnership", "label": "Shared ownership", "colour": "violet"},
+        {"id": "HousingExecutive", "label": "Rented from the Housing Executive", "short": "Housing Executive", "colour": "wine"},
+        {"id": "HousingAssociation", "label": "Rented from a housing association", "short": "Housing association", "colour": "purple"},
+        {"id": "LocalAuthority", "label": "Rented from a local authority", "short": "Local authority", "colour": "wine"},
+        {"id": "PublicLandlord", "label": "Rented from a council or the Housing Executive", "short": "Council or Housing Executive", "colour": "wine"},
+        {"id": "VoluntaryBody", "label": "Rented from a voluntary body", "short": "Voluntary body", "colour": "purple"},
+        {"id": "PrivateLandlord", "label": "Rented from a private landlord", "short": "Private landlord", "colour": "orange"},
+        {"id": "PrivateLandlordOrAgency", "label": "Rented from a private landlord or letting agency", "short": "Private landlord", "colour": "orange"},
+        {"id": "LettingAgency", "label": "Rented from a letting agency", "short": "Letting agency", "colour": "rose"},
+        {"id": "Employer", "label": "Rented from an employer", "short": "Employer", "colour": "slate"},
+        {"id": "RelativeOrFriend", "label": "Rented from a relative or friend", "short": "Relative or friend", "colour": "brown"},
+        {"id": "OtherPrivateRented", "label": "Other private rented", "colour": "pink"},
+        {"id": "OtherRented", "label": "Other rented", "colour": "rose"},
+        {"id": "RentFree", "label": "Rent free", "colour": "green"}
+      ]
+    },
+    {
+      "id": "home-type",
+      "name": "Home type",
+      "title": "Most common home type",
+      "categories": [
+        {"id": "Detached", "label": "Detached house", "colour": "indigo"},
+        {"id": "SemiDetached", "label": "Semi-detached house", "colour": "orange"},
+        {"id": "Terraced", "label": "Terraced house", "colour": "wine"},
+        {"id": "House", "label": "House or bungalow", "colour": "indigo"},
+        {"id": "PurposeBuiltFlat", "label": "Flat in a purpose-built block", "short": "Purpose-built flat", "colour": "teal"},
+        {"id": "ConvertedFlat", "label": "Flat in a converted or shared house", "short": "Converted flat", "colour": "yellow"},
+        {"id": "CommercialFlat", "label": "Flat in a commercial building", "colour": "olive"},
+        {"id": "Flat", "label": "Flat or apartment", "colour": "teal"},
+        {"id": "BedSit", "label": "Bed-sit", "colour": "purple"},
+        {"id": "Caravan", "label": "Caravan or other mobile home", "short": "Caravan", "colour": "brown"},
+        {"id": "SharedDwelling", "label": "Shared dwelling", "colour": "slate"}
+      ]
+    },
+    {
+      "id": "household-size",
+      "name": "Household size",
+      "title": "Most common household size",
+      "categories": [
+        {"id": "People1", "label": "1 person", "colour": "wine"},
+        {"id": "People2", "label": "2 people", "colour": "yellow"},
+        {"id": "People3", "label": "3 people", "colour": "orange"},
+        {"id": "People4", "label": "4 people", "colour": "indigo"},
+        {"id": "People5", "label": "5 people", "colour": "purple"},
+        {"id": "People6", "label": "6 people", "colour": "slate"},
+        {"id": "People7", "label": "7 people", "colour": "brown"},
+        {"id": "People8Plus", "label": "8 or more people", "colour": "pink"},
+        {"id": "People6Plus", "label": "6 or more people", "colour": "slate"},
+        {"id": "People5Plus", "label": "5 or more people", "colour": "purple"}
+      ]
+    },
+    {
+      "id": "household-composition",
+      "name": "Household composition",
+      "title": "Most common household composition",
+      "categories": [
+        {"id": "OnePerson", "label": "One person", "colour": "wine"},
+        {"id": "OnePersonPensioner", "label": "One pensioner", "colour": "purple"},
+        {"id": "OnePersonAged65", "label": "One person aged 65 or over", "colour": "purple"},
+        {"id": "OnePersonAged66", "label": "One person aged 66 or over", "colour": "purple"},
+        {"id": "OnePersonOther", "label": "One person under pension age", "colour": "wine"},
+        {"id": "AllPensioner", "label": "Family, all pensioners", "colour": "violet"},
+        {"id": "AllAged65", "label": "Family all aged 65 or over", "colour": "violet"},
+        {"id": "AllAged66", "label": "Family all aged 66 or over", "colour": "violet"},
+        {"id": "MarriedNoChildren", "label": "Married couple, no children", "colour": "yellow"},
+        {"id": "MarriedDependentChildren", "label": "Married couple, dependent children", "colour": "indigo"},
+        {"id": "MarriedAdultChildren", "label": "Married couple, adult children", "colour": "steel"},
+        {"id": "MarriedCouple", "label": "Married couple", "colour": "yellow"},
+        {"id": "MarriedWithChildren", "label": "Married couple with children", "colour": "indigo"},
+        {"id": "CoupleFamily", "label": "Couple family", "colour": "indigo"},
+        {"id": "CoupleNoChildren", "label": "Couple without children", "colour": "yellow"},
+        {"id": "CoupleWithChildren", "label": "Couple with children", "colour": "indigo"},
+        {"id": "CohabitingNoChildren", "label": "Cohabiting couple, no children", "colour": "teal"},
+        {"id": "CohabitingDependentChildren", "label": "Cohabiting couple, dependent children", "colour": "green"},
+        {"id": "CohabitingAdultChildren", "label": "Cohabiting couple, adult children", "colour": "lime"},
+        {"id": "CohabitingCouple", "label": "Cohabiting couple", "colour": "teal"},
+        {"id": "CohabitingWithChildren", "label": "Cohabiting couple with children", "colour": "green"},
+        {"id": "LoneParentDependentChildren", "label": "Lone parent, dependent children", "colour": "orange"},
+        {"id": "LoneParentAdultChildren", "label": "Lone parent, adult children", "colour": "gold"},
+        {"id": "LoneParentFamily", "label": "Lone parent family", "colour": "orange"},
+        {"id": "FatherWithChildren", "label": "Father with children", "colour": "gold"},
+        {"id": "MotherWithChildren", "label": "Mother with children", "colour": "orange"},
+        {"id": "OtherFamily", "label": "Other family", "colour": "pink"},
+        {"id": "OtherFamilyOrAged66", "label": "Other family, or all aged 66 or over", "colour": "violet"},
+        {"id": "CoupleAndOthers", "label": "Couple with others", "colour": "steel"},
+        {"id": "CoupleChildrenAndOthers", "label": "Couple with children and others", "colour": "purple"},
+        {"id": "FatherChildrenAndOthers", "label": "Father with children and others"},
+        {"id": "MotherChildrenAndOthers", "label": "Mother with children and others"},
+        {"id": "TwoOrMoreFamilies", "label": "Two or more families"},
+        {"id": "NonFamilyRelations", "label": "Relations who are not a family", "colour": "brown"},
+        {"id": "NonRelated", "label": "People not related", "colour": "slate"},
+        {"id": "OtherDependentChildren", "label": "Other household with dependent children", "colour": "brown"},
+        {"id": "OtherStudents", "label": "All full-time students", "colour": "rose"},
+        {"id": "OtherAllPensioner", "label": "Other household, all pensioners"},
+        {"id": "OtherAllAged65", "label": "Other household, all aged 65 or over"},
+        {"id": "OtherHousehold", "label": "Other household", "colour": "slate"}
+      ]
+    },
+    {
+      "id": "heating",
+      "name": "Central heating",
+      "title": "Most common central heating",
+      "categories": [
+        {"id": "Oil", "label": "Oil", "colour": "indigo"},
+        {"id": "MainsGas", "label": "Mains gas", "colour": "orange"},
+        {"id": "Gas", "label": "Gas", "colour": "orange"},
+        {"id": "NaturalGas", "label": "Natural gas", "colour": "orange"},
+        {"id": "BottledGas", "label": "Tank or bottled gas", "colour": "rose"},
+        {"id": "LiquidGas", "label": "Liquid petroleum gas", "colour": "rose"},
+        {"id": "Electric", "label": "Electric", "colour": "teal"},
+        {"id": "Electricity", "label": "Electricity", "colour": "teal"},
+        {"id": "SolidFuel", "label": "Solid fuel", "colour": "slate"},
+        {"id": "Coal", "label": "Coal", "colour": "slate"},
+        {"id": "Peat", "label": "Peat", "colour": "wine"},
+        {"id": "Wood", "label": "Wood", "colour": "olive"},
+        {"id": "WoodOrPellets", "label": "Wood", "colour": "olive"},
+        {"id": "Renewable", "label": "Renewable", "colour": "green"},
+        {"id": "OtherHeating", "label": "Other", "colour": "purple"},
+        {"id": "TwoOrMoreTypes", "label": "Two or more types", "colour": "yellow"},
+        {"id": "NoCentralHeating", "label": "No central heating", "colour": "brown"}
+      ]
+    },
+    {
+      "id": "cars",
+      "name": "Cars and vans",
+      "title": "Most common number of cars",
+      "categories": [
+        {"id": "NoCar", "label": "None", "short": "No car", "colour": "wine"},
+        {"id": "OneCar", "label": "One", "colour": "orange"},
+        {"id": "TwoCars", "label": "Two", "colour": "yellow"},
+        {"id": "ThreeCars", "label": "Three", "colour": "indigo"},
+        {"id": "FourCars", "label": "Four", "colour": "purple"},
+        {"id": "FourCarsPlus", "label": "Four or more", "colour": "purple"},
+        {"id": "FiveCarsPlus", "label": "Five or more", "colour": "slate"}
+      ]
+    },
+    {
+      "id": "marital-status",
+      "name": "Marital status",
+      "title": "Most common marital status",
+      "categories": [
+        {"id": "Single", "label": "Single, never married", "colour": "orange"},
+        {"id": "Married", "label": "Married", "colour": "indigo"},
+        {"id": "MarriedOrPartnership", "label": "Married or in a civil partnership", "colour": "indigo"},
+        {"id": "Remarried", "label": "Remarried", "colour": "yellow"},
+        {"id": "CivilPartnership", "label": "In a civil partnership", "colour": "teal"},
+        {"id": "Separated", "label": "Separated", "colour": "olive"},
+        {"id": "Divorced", "label": "Divorced", "colour": "purple"},
+        {"id": "Widowed", "label": "Widowed", "colour": "wine"}
+      ]
+    },
+    {
+      "id": "age-group",
+      "name": "Age",
+      "title": "Most common age group",
+      "ordered": true,
+      "categories": [
+        {"id": "Age0To4", "label": "0–4"},
+        {"id": "Age5To9", "label": "5–9"},
+        {"id": "Age10To14", "label": "10–14"},
+        {"id": "Age15To19", "label": "15–19"},
+        {"id": "Age20To24", "label": "20–24"},
+        {"id": "Age25To29", "label": "25–29"},
+        {"id": "Age30To34", "label": "30–34"},
+        {"id": "Age35To39", "label": "35–39"},
+        {"id": "Age40To44", "label": "40–44"},
+        {"id": "Age45To49", "label": "45–49"},
+        {"id": "Age50To54", "label": "50–54"},
+        {"id": "Age55To59", "label": "55–59"},
+        {"id": "Age60To64", "label": "60–64"},
+        {"id": "Age65To69", "label": "65–69"},
+        {"id": "Age70To74", "label": "70–74"},
+        {"id": "Age75To79", "label": "75–79"},
+        {"id": "Age80To84", "label": "80–84"},
+        {"id": "Age85To89", "label": "85–89"},
+        {"id": "Age85Plus", "label": "85 or over"},
+        {"id": "Age90Plus", "label": "90 or over"}
+      ]
+    },
+    {
+      "id": "deprivation-dimensions",
+      "name": "Household deprivation",
+      "title": "Most common number of deprivations",
+      "categories": [
+        {"id": "Deprived0", "label": "Not deprived", "colour": "indigo"},
+        {"id": "Deprived1", "label": "Deprived in 1 way", "short": "1 way", "colour": "yellow"},
+        {"id": "Deprived2", "label": "Deprived in 2 ways", "short": "2 ways", "colour": "orange"},
+        {"id": "Deprived3", "label": "Deprived in 3 ways", "short": "3 ways", "colour": "wine"},
+        {"id": "Deprived4", "label": "Deprived in 4 ways", "short": "4 ways", "colour": "purple"}
+      ]
+    },
+    {
+      "id": "persons-per-room",
+      "name": "Persons per room",
+      "title": "Most common persons per room",
+      "categories": [
+        {"id": "RoomHalf", "label": "Up to 0.5", "colour": "teal"},
+        {"id": "RoomOne", "label": "Over 0.5 and up to 1", "colour": "orange"},
+        {"id": "RoomOneAndHalf", "label": "Over 1 and up to 1.5", "colour": "wine"},
+        {"id": "RoomOver", "label": "Over 1.5", "colour": "purple"}
+      ]
+    },
+    {
+      "id": "occupancy-rating",
+      "name": "Occupancy rating",
+      "title": "Most common occupancy rating",
+      "categories": [
+        {"id": "TwoToSpare", "label": "+2 or more", "colour": "indigo"},
+        {"id": "OneToSpare", "label": "+1", "colour": "yellow"},
+        {"id": "JustEnough", "label": "0", "colour": "orange"},
+        {"id": "OneTooFew", "label": "−1", "colour": "wine"},
+        {"id": "TwoTooFew", "label": "−2 or less", "colour": "purple"}
+      ]
+    },
+    {
+      "id": "year-built",
+      "name": "Year built",
+      "title": "Most common year built",
+      "ordered": true,
+      "categories": [
+        {"id": "Before1919", "label": "Before 1919"},
+        {"id": "Built1919To1945", "label": "1919–1945"},
+        {"id": "Built1946To1960", "label": "1946–1960"},
+        {"id": "Built1961To1970", "label": "1961–1970"},
+        {"id": "Built1971To1980", "label": "1971–1980"},
+        {"id": "Built1981To1990", "label": "1981–1990"},
+        {"id": "Built1991To2000", "label": "1991–2000"},
+        {"id": "Built2001To2005", "label": "2001–2005"},
+        {"id": "Built2001To2010", "label": "2001–2010"},
+        {"id": "Built2006OrLater", "label": "2006 or later"},
+        {"id": "Built2011OrLater", "label": "2011 or later"},
+        {"id": "Built2011To2015", "label": "2011–2015"},
+        {"id": "Built2016OrLater", "label": "2016 or later"}
+      ]
+    },
+    {
+      "id": "occupancy-status",
+      "name": "Occupancy",
+      "title": "Most common occupancy",
+      "categories": [
+        {"id": "Occupied", "label": "Occupied", "colour": "indigo"},
+        {"id": "TemporarilyAbsent", "label": "Residents temporarily absent", "short": "Residents away", "colour": "yellow"},
+        {"id": "Unoccupied", "label": "Unoccupied", "colour": "orange"},
+        {"id": "HolidayHome", "label": "Holiday home", "colour": "orange"},
+        {"id": "Vacant", "label": "Vacant", "colour": "wine"}
+      ]
+    },
+    {
+      "id": "internet",
+      "name": "Internet access",
+      "title": "Most common internet access",
+      "categories": [
+        {"id": "Broadband", "label": "Broadband", "colour": "indigo"},
+        {"id": "OtherInternet", "label": "Other internet", "colour": "orange"},
+        {"id": "NoInternet", "label": "No internet", "colour": "wine"}
+      ]
+    },
+    {
+      "id": "irish-frequency",
+      "name": "Irish (speaking frequency)",
+      "title": "Most common frequency of speaking Irish",
+      "categories": [
+        {"id": "EducationOnly", "label": "In education only", "colour": "yellow"},
+        {"id": "EducationAndDaily", "label": "In education, and daily outside it", "colour": "teal"},
+        {"id": "EducationAndWeekly", "label": "In education, and weekly outside it", "colour": "lime"},
+        {"id": "EducationAndLess", "label": "In education, and less often outside it", "colour": "violet"},
+        {"id": "EducationNeverOutside", "label": "In education, never outside it", "colour": "steel"},
+        {"id": "DailyOutside", "label": "Daily, outside education", "short": "Daily", "colour": "green"},
+        {"id": "WeeklyOutside", "label": "Weekly, outside education", "short": "Weekly", "colour": "orange"},
+        {"id": "LessOften", "label": "Less often", "colour": "indigo"},
+        {"id": "NeverSpeaks", "label": "Never", "colour": "wine"}
+      ]
+    }
+  ]
+}

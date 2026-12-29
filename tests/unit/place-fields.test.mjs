@@ -57,7 +57,7 @@ test('every map Browse takes places from is listed, its index says its fields, a
   for (const id of ['counties', 'settlements', 'civil-parishes', 'townlands']) {
     for (const seriesId of catalogue.subjects.find((/** @type {any} */ s) => s.id === id)?.series || []) {
       const s = series.get(seriesId);
-      const map = [...(s?.members || []), ...(s?.local || [])].map((m) => m.id).find((m) => existsSync(`render/metadata/feature-indexes/${m}-vector.json`));
+      const map = [s?.placesFrom, ...[...(s?.members || []), ...(s?.local || [])].map((m) => m.id)].filter(Boolean).find((m) => existsSync(`render/metadata/feature-indexes/${m}-vector.json`));
       if (map) used.add(map);
     }
   }

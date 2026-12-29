@@ -73,6 +73,12 @@ You must track any and all tasks you have to do in `docs/tasks/todo.md`, includi
 - Whether it is completed yet
 - If completed, what you did in order to complete it
 
+## Central index of sources (crucial, apply always)
+- Keeping the central index accurate, fully detailed and up to date is crucial and essential. The full rule is in `CLAUDE.md`, under the same heading; read it before touching any source.
+- Write every source in it, item by item, in the same step it is found, obtained, read, used or ruled out.
+- Search it, and its item lists, before downloading or asking for anything.
+- No job is finished until its sources are in the index and checked. It is private: never commit, upload or publish it.
+
 ## Architecture rules (apply always)
 
 - Before writing or moving code, read `docs/ARCHITECTURE-RULES.md` (15 rules, each naming the check that holds it); `npm run check:architecture` runs the mechanical ones.

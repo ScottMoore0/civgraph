@@ -407,7 +407,7 @@ export class TimelineChangeMethods {
 
   /**
    * Whether the series on the slider is one whose boundaries are compared. A series drawn as lines
-   * (Coastline from OSNI Orthophotos, each year's photographs covering other stretches of coast) has
+   * (Orthophotography Coverage, each year's photographs covering other stretches of coast) has
    * no areas, so none of its steps is in the change index. An index that did not load says nothing.
    * @this {TimelineChangeApp}
    * @param {TimelineItem[]} items

@@ -1,15 +1,17 @@
 {
  "source": {
-  "title": "Belfast Telegraph, 11 April 1979, p. 6 (\"Unionist wins by-election\"); Belfast News-Letter, 11 April 1979, p. 1 (\"Official Unionists gain Fermanagh seat (Kerr)\"); Belfast News-Letter, 5 April 1979, p. 2 (\"New vice-chairman (by-election candidates listed)\"); Belfast News-Letter, 10 February 1979, p. 1 (\"Riddle over runaway council boss\")",
-  "publisher": "Belfast Telegraph / Belfast News-Letter (via the British Newspaper Archive)",
+  "title": "Belfast Telegraph, 11 April 1979, p. 6 (\"Unionist wins by-election\"); Belfast News-Letter, 11 April 1979, p. 1 (\"Official Unionists gain Fermanagh seat (Kerr)\"); Belfast News-Letter, 5 April 1979, p. 2 (\"New vice-chairman (by-election candidates listed)\"); Belfast News-Letter, 10 February 1979, p. 1 (\"Riddle over runaway council boss\"); Fermanagh Herald, 14 April 1979, p. 1; Fermanagh Herald, 21 April 1979, p. 9",
+  "publisher": "Belfast Telegraph / Belfast News-Letter (via the British Newspaper Archive); Fermanagh Herald (via the Irish Newspaper Archives)",
   "kind": "news",
-  "check": "3,219+1,906+612+76 = 5,813 (derived valid poll); quota floor(5,813/2)+1 = 2,907 (derived; Kerr elected on first count as printed). Turnout 79 pc printed. Armstrong withdrew but remained on the ballot paper.",
+  "check": "3,219+1,906+612+76 = 5,813 (derived valid poll); quota floor(5,813/2)+1 = 2,907 (derived; Kerr elected on first count as printed). 62 spoilt papers printed; 5,813+62 = 5,875 total (derived). Turnout 79 pc printed, of an electorate printed as 7,400. Armstrong withdrew but remained on the ballot paper.",
   "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0002318/19790411/066/0006",
   "urls": [
    "https://www.britishnewspaperarchive.co.uk/viewer/bl/0002318/19790411/066/0006",
    "https://www.britishnewspaperarchive.co.uk/viewer/bl/0005119/19790411/006/0001",
    "https://www.britishnewspaperarchive.co.uk/viewer/bl/0005119/19790405/038/0002",
-   "https://www.britishnewspaperarchive.co.uk/viewer/bl/0005119/19790210/007/0001"
+   "https://www.britishnewspaperarchive.co.uk/viewer/bl/0005119/19790210/007/0001",
+   "https://irishnewsarchive.com/?a=d&d=FMH19790414.1.1",
+   "https://irishnewsarchive.com/?a=d&d=FMH19790421.1.9"
   ]
  },
  "note": "By-election of 10 April 1979 for one seat in Fermanagh Area D (Fermanagh District Council), caused by the resignation of council chairman Tom (Thomas) Daly (SDLP), who disappeared in January 1979 and left public life.",
@@ -20,11 +22,12 @@
    "Number_Of_Seats": "1",
    "Quota": "2907",
    "Total_Electorate": "",
-   "Total_Poll": "",
+   "Total_Poll": "5875",
    "Valid_Poll": "5813",
-   "Spoiled": "",
+   "Spoiled": "62",
    "Council_Name": "Fermanagh",
-   "DEA_Vintage_Year": "1972"
+   "DEA_Vintage_Year": "1972",
+   "Turnout_Pct": "79"
   },
   "countGroup": [
    {
@@ -99,5 +102,8 @@
     "Party_Basis": "Printed 'United Unionist', the name the press used for Ernest Baird's United Ulster Unionist Party in 1977-84"
    }
   ]
+ },
+ "figureSources": {
+  "all": 1
  }
 }

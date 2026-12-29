@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { buildStvTransferContext, finiteNumber, isStvResult, normalizedCountSequence, numberOrZero, papersAreVotes, previousSourceCount, shouldDashAfterTerminalTransfer, sumNumbers, terminalTransferOutCount, terminalTransferOutDisplayRow } from './results-model.mjs';
+import { buildStvTransferContext, finiteNumber, firstPrefsUnknown, isStvResult, normalizedCountSequence, numberOrZero, papersAreVotes, previousSourceCount, shouldDashAfterTerminalTransfer, sumNumbers, terminalTransferOutCount, terminalTransferOutDisplayRow } from './results-model.mjs';
 import { escapeHtml, formatFixedPercent, formatNumber, NO_POLL_LABELS, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
 import { COUNT_WORDS_TEXT, countFiguresAsVotes, countWordOfElection, electedOrderText, nonTransferableNote, paperValueOfResult, statusText, transferOutLabel } from './count-words.mjs';
 import { candidateReturnWithoutPoll } from '../../../core/src/unopposed.mjs';
@@ -167,7 +167,9 @@ export class CountTableMethods {
     const widePercentLabel = options.widePercentLabel || this.getElectionWidePercentLabel();
     const resultsForTotals = Array.isArray(options.results) ? options.results : this.currentResults();
     const previousResultsForTotals = Array.isArray(options.previousResults) ? options.previousResults : (this.previousBundle?.results || []);
-    const totalValid = sumNumbers(resultsForTotals, 'validPoll') || candidates.reduce((sum, candidate) => sum + numberOrZero(candidate['firstPrefs'] ?? candidate.votes), 0);
+    // No total is worked out while some candidate's votes are not in the sources.
+    const totalValid = sumNumbers(resultsForTotals, 'validPoll')
+      || (candidates.some((candidate) => firstPrefsUnknown(candidate)) ? 0 : candidates.reduce((sum, candidate) => sum + numberOrZero(candidate['firstPrefs'] ?? candidate.votes), 0));
     const previousCandidateTotalValid = sumNumbers(previousResultsForTotals, 'validPoll')
       || (this.previousBundle?.mainLikeCandidateSummary || []).reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs ?? candidate.votes), 0);
     const ordered = [...candidates].sort((a, b) => {
@@ -208,10 +210,10 @@ export class CountTableMethods {
           <tbody>
             ${ordered.map((candidate, index) => {
               const firstPrefs = numberOrZero(candidate['firstPrefs'] ?? candidate.votes);
-              const niPct = totalValid > 0 ? firstPrefs / totalValid * 100 : 0;
+              const niPct = totalValid > 0 ? firstPrefs / totalValid * 100 : null;
               const previousFirstPrefs = candidate.previous ? numberOrZero(candidate.previous['firstPrefs'] ?? candidate.previous['votes']) : null;
               const previousNiPct = candidate.previous && previousCandidateTotalValid > 0 ? /** @type {number} */ (previousFirstPrefs) / previousCandidateTotalValid * 100 : null;
-              const niPctDelta = candidate.deltas && previousNiPct !== null ? niPct - previousNiPct : null;
+              const niPctDelta = candidate.deltas && previousNiPct !== null && niPct !== null ? niPct - previousNiPct : null;
               const status = candidate['elected'] ? 'Elected' : (candidate['excluded'] ? 'Excluded' : (candidate['status'] || 'Not Elected'));
               const countValue = candidate['countDisplay']
                 || (candidate['electedAt'] || candidate['excludedAt'] || candidate['finalCount']
@@ -219,6 +221,7 @@ export class CountTableMethods {
                   : '');
               const localBody = candidate['localBody'] || candidate['council'] || candidate['district'] || '';
               const noPoll = candidateReturnWithoutPoll(candidate);
+              const unknown = firstPrefsUnknown(candidate);
               return `
                 <tr class="${candidate['elected'] ? 'election-row--elected' : ''}">
                   <td class="election-rank-col">${escapeHtml(rankLabel(index))}</td>
@@ -229,9 +232,9 @@ export class CountTableMethods {
                   <td><button type="button" class="election-entity-link election-cell-wrap" data-election-result-key="${escapeHtml(contestKey({ constituency: candidate['constituency'] }))}">${escapeHtml(candidate['constituency'] || '')}</button></td>
                   ${isWestminster ? `<td class="election-col-elected">${this.electedMark(candidate['elected'])}</td>` : `<td><span class="election-cell-wrap">${status === 'Elected' ? '<strong>Elected</strong>' : escapeHtml(status)}</span></td>
                   <td class="election-num election-col-status-count"><span class="election-cell-wrap">${escapeHtml(countValue)}</span></td>`}
-                  <td class="election-num election-cell-strong election-col-votes">${noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : valueWithChange(formatNumber(firstPrefs), candidate.deltas?.['firstPrefs'] ?? null)}</td>
-                  <td class="election-num election-col-pct-main">${noPoll ? NO_VOTES_CELL : valueWithChange(formatFixedPercent(candidate['firstPrefPct']), candidate.deltas?.['firstPrefPct'] ?? null, 'percent')}</td>
-                  <td class="election-num election-col-pct-small">${noPoll ? NO_VOTES_CELL : valueWithChange(formatFixedPercent(niPct), niPctDelta, 'percent')}</td>
+                  <td class="election-num election-cell-strong election-col-votes">${noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : unknown ? NOT_RECORDED_CELL : valueWithChange(formatNumber(firstPrefs), candidate.deltas?.['firstPrefs'] ?? null)}</td>
+                  <td class="election-num election-col-pct-main">${noPoll ? NO_VOTES_CELL : unknown || candidate['firstPrefPct'] === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(candidate['firstPrefPct']), candidate.deltas?.['firstPrefPct'] ?? null, 'percent')}</td>
+                  <td class="election-num election-col-pct-small">${noPoll ? NO_VOTES_CELL : unknown || niPct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(niPct), niPctDelta, 'percent')}</td>
                 </tr>
               `;
             }).join('')}
@@ -414,7 +417,8 @@ export class CountTableMethods {
               const firstPrefs = result['syntheticCountGroup']
                 ? numberOrZero(syntheticFirstCount?.['firstPrefs'] ?? syntheticFirstCount?.['total'])
                 : numberOrZero(candidate['firstPrefs'] ?? candidate['votes']);
-              const firstPrefPct = validPoll > 0 ? firstPrefs / validPoll * 100 : null;
+              const unknown = !result['syntheticCountGroup'] && firstPrefsUnknown(candidate);
+              const firstPrefPct = validPoll > 0 && !unknown ? firstPrefs / validPoll * 100 : null;
               const terminalCount = candidate.electedAt || candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1];
               const stage = stagesOf.get(candidate);
               const place = orderOf.get(candidate);
@@ -435,7 +439,7 @@ export class CountTableMethods {
                   ${this.printedLabelCell(candidate)}
                   <td class="election-col-status"><span class="election-cell-wrap election-cell-wrap--count-status">${statusCount}</span></td>
                   <td class="election-num">${firstPrefPct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(firstPrefPct), this.countDetailedView ? (result['syntheticCountGroup'] ? null : candidateDelta.deltas?.firstPrefPct ?? null) : false, 'percent')}</td>
-                  <td class="election-num">${valueWithChange(formatNumber(firstPrefs), result['syntheticCountGroup'] ? null : candidateDelta.deltas?.firstPrefs ?? null)}</td>
+                  <td class="election-num">${unknown ? NOT_RECORDED_CELL : valueWithChange(formatNumber(firstPrefs), result['syntheticCountGroup'] ? null : candidateDelta.deltas?.firstPrefs ?? null)}</td>
                   ${visibleCounts.map((count) => {
                     const row = counts.get(Number(count));
                     const displayRow = stvResult
@@ -453,10 +457,11 @@ export class CountTableMethods {
                     }
                     const value = displayRow['total'] ?? displayRow['firstPrefs'];
                     const transfer = Number(displayRow['transfers']);
-                    const votePct = validPoll > 0 ? Number(value) / validPoll * 100 : null;
+                    const known = value !== null && value !== undefined && value !== '';
+                    const votePct = known && validPoll > 0 ? Number(value) / validPoll * 100 : null;
                     const transferDenominator = transferDenominators.get(Number(count));
-                    if (!this.countDetailedView) return `<td class="election-num election-count-col">${formatNumber(value)}</td>`;
-                    return `<td class="election-num election-count-col">${formatNumber(value)}</td><td class="election-num election-count-col">${votePct === null ? NOT_RECORDED_CELL : formatFixedPercent(votePct)}</td><td class="election-num election-count-col">${formatTransferShare(transfer, transferDenominator)}</td><td class="election-num election-count-col">${transfer ? formatMainDelta(transfer) : '-'}</td>`;
+                    if (!this.countDetailedView) return `<td class="election-num election-count-col">${known ? formatNumber(value) : NOT_RECORDED_CELL}</td>`;
+                    return `<td class="election-num election-count-col">${known ? formatNumber(value) : NOT_RECORDED_CELL}</td><td class="election-num election-count-col">${votePct === null ? NOT_RECORDED_CELL : formatFixedPercent(votePct)}</td><td class="election-num election-count-col">${formatTransferShare(transfer, transferDenominator)}</td><td class="election-num election-count-col">${transfer ? formatMainDelta(transfer) : '-'}</td>`;
                   }).join('')}
                 </tr>
               `;

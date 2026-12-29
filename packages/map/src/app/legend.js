@@ -50,9 +50,10 @@ export class LegendMethods {
     const statisticIds = new Set(statistics.map((s) => s.id));
     const layers = this.getLoadedLayerIds()
       .filter((id) => !backing.has(id) && !statisticIds.has(id) && this.isMapVisible(id))
-      .map((id) => ({ id, name: this.mapLabel(id), colour: this.layerColour(id), role: this.editionRoles?.get(id) || null }))
+      .map((id) => ({ id, name: this.mapLabel(id), colour: this.layerColour(id), role: this.editionRoles?.get(id) || null, bands: this.layerBands(id) }))
       .filter((layer) => layer.colour);
-    const showLayers = layers.length > 1 || Boolean((election || statistics.length) && layers.length > 0);
+    // A map shaded in bands says what each shade is, even alone on the map.
+    const showLayers = layers.length > 1 || layers.some((layer) => layer.bands.length) || Boolean((election || statistics.length) && layers.length > 0);
     // Reconstructed editions draw their approximate stretches dotted (boundary audit, 7 Nov 2026); the
     // legend says so even for a single map, with the edition's own note.
     const approximate = this.getLoadedLayerIds()
@@ -165,5 +166,12 @@ export class LegendMethods {
     const record = this.mapController?.renderer?.layers?.get(testId);
     if (!record || NO_SWATCH_SOURCE_TYPES.has(record.config?.sourceType || '')) return '';
     return record.color || record.fillColor || '';
+  }
+
+  /** The bands a map is shaded in, each with its label (its layer's `style.key`: the noise maps,
+   * scripts/build/noise-band-colours.mjs). @this {LegendApp} @param {string} mapId @returns {import('../views/map-key.mjs').KeyBand[]} */
+  layerBands(mapId) {
+    const record = this.mapController?.renderer?.layers?.get(this.mapController?.mainToTest?.get(mapId) || mapId);
+    return /** @type {{ key?: import('../views/map-key.mjs').KeyBand[] } | undefined} */ (record?.config?.style)?.key || [];
   }
 }

@@ -43,7 +43,7 @@ import { literatureByCandidacy, literatureItems } from '@civgraph/core/election-
  * @typedef {{ slug: string, title: string, previous: ConstituencyContestRef | null, next: ConstituencyContestRef | null }} ElectionPageConstituency
  *   the contest's constituency page, with the contests before and after this one there
  * @typedef {{ title?: string, description?: string, descriptionBy?: string, descriptionCredit?: string, context?: { text?: string[], by?: string, quotations?: import('@civgraph/ui/templates/components/index.js').Quotation[] }, interactiveUrl?: string, bodySlug?: string,
- *   partySummary?: Array<{ party?: string, seats?: number, stood?: number, votes?: number, share?: number, colour?: string, unopposedSeats?: number }>,
+ *   partySummary?: Array<{ party?: string, seats?: number, stood?: number, votes?: number, share?: number, colour?: string, unopposedSeats?: number, votesNotRecorded?: number }>,
  *   totals?: { seats?: number, validPoll?: number, constituencies?: number },
  *   references?: Array<{ label?: string, url?: string, source?: string, role?: string, note?: string }>,
  *   thumbnail?: { kind?: string, url?: string, alt?: string } }} ElectionPageCard  the election_cards card fields the page reads

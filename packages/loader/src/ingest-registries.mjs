@@ -126,7 +126,9 @@ export function ingestRegistries(db, { root = REPO_ROOT } = {}) {
 
     const merges = new TableWriter(db, 'person_merges');
     for (const { drop, keep, confirmed, rest } of readPersonMerges(root)) {
-      merges.add({ drop_id: drop, keep_id: keep, confirmed, meta: JSON.stringify(rest) });
+      // The rest of a merge's row is the working log of how it was decided: not public.
+      const { name, keep_years, drop_years } = rest;
+      merges.add({ drop_id: drop, keep_id: keep, confirmed, meta: JSON.stringify({ name, keep_years, drop_years }) });
     }
     out['person_merges'] = merges.finish();
 

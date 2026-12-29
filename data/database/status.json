@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T21:20:23.459Z",
+  "generatedAt": "2026-12-28T21:18:28.801Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -298,7 +298,7 @@
         "licence": "Crown copyright, Open Government Licence",
         "unit": "items",
         "known": {
-          "value": 197,
+          "value": 202,
           "approximate": false,
           "basis": "Acts, Orders and Statutory Rules for Northern Ireland on legislation.gov.uk whose titles name boundaries, electoral areas, constituencies, wards or elections (a title search, so it misses some), together with any further items the site cites."
         },
@@ -306,11 +306,11 @@
           {
             "key": "cited",
             "label": "Cited on the site",
-            "value": 120
+            "value": 125
           }
         ],
         "facts": [
-          "186 found by the title search, and 11 more that the site cites."
+          "186 found by the title search, and 16 more that the site cites."
         ],
         "note": "Many older boundary orders (extensions of towns, for example) are not on legislation.gov.uk at all; the site cites those from the Belfast Gazette instead.",
         "detail": null,
@@ -382,11 +382,11 @@
           }
         ],
         "facts": [
-          "75,908 interest entries read from them, 8,231 once repeated entries across editions are merged."
+          "80,538 interest entries read from them, 7,871 once repeated entries across editions are merged."
         ],
         "note": null,
         "detail": null,
-        "snapshotTakenAt": "2026-12-26"
+        "snapshotTakenAt": "2026-12-28"
       }
     ],
     "elections": [
@@ -580,26 +580,26 @@
         "unit": "contests",
         "about": null,
         "totals": {
-          "known": 1302,
-          "onSite": 1302,
-          "full": 1299,
-          "verified": 1290
+          "known": 1357,
+          "onSite": 1357,
+          "full": 1352,
+          "verified": 1345
         },
         "segments": [
           {
             "label": "1970s",
-            "known": 202,
-            "onSite": 202,
-            "full": 202,
-            "verified": 193,
+            "known": 235,
+            "onSite": 235,
+            "full": 233,
+            "verified": 226,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
             "label": "1980s",
-            "known": 317,
-            "onSite": 317,
-            "full": 316,
-            "verified": 315,
+            "known": 339,
+            "onSite": 339,
+            "full": 338,
+            "verified": 337,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -2267,7 +2267,7 @@
           "complete": 49,
           "partial": 56,
           "notDrawn": 23,
-          "versions": 7
+          "versions": 6
         },
         "series": [
           {
@@ -2321,7 +2321,7 @@
             "scope": "Ireland",
             "shelf": "government-and-administration",
             "years": [
-              1899,
+              1915,
               1921
             ],
             "known": 6,
@@ -2411,7 +2411,7 @@
             "scope": "Northern Ireland",
             "shelf": "government-and-administration",
             "years": [
-              1984,
+              1985,
               2015
             ],
             "known": 2,
@@ -2433,7 +2433,7 @@
             "complete": 2,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 3
+            "versions": 2
           },
           {
             "id": "local-government-poor-law-unions",
@@ -2568,7 +2568,7 @@
             "scope": "Northern Ireland",
             "shelf": "elections-and-representation",
             "years": [
-              1921,
+              1924,
               1924
             ],
             "known": 56,
@@ -2793,28 +2793,13 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 2024,
-          "complete": 2024,
+          "known": 2790,
+          "complete": 2790,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 4
+          "versions": 2
         },
         "series": [
-          {
-            "id": "statistics-census-birthplace-identity",
-            "name": "Birthplace & Identity",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1891,
-              2022
-            ],
-            "known": 511,
-            "complete": 511,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
           {
             "id": "statistics-census-housing",
             "name": "Housing",
@@ -2824,8 +2809,23 @@
               1841,
               2022
             ],
-            "known": 497,
-            "complete": 497,
+            "known": 744,
+            "complete": 744,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "statistics-census-birthplace-identity",
+            "name": "Birthplace & Identity",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1891,
+              2022
+            ],
+            "known": 670,
+            "complete": 670,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2839,8 +2839,8 @@
               1659,
               2022
             ],
-            "known": 354,
-            "complete": 354,
+            "known": 429,
+            "complete": 429,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2854,8 +2854,8 @@
               1901,
               2022
             ],
-            "known": 182,
-            "complete": 182,
+            "known": 311,
+            "complete": 311,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2869,8 +2869,8 @@
               1851,
               2022
             ],
-            "known": 121,
-            "complete": 121,
+            "known": 186,
+            "complete": 186,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2884,8 +2884,8 @@
               2001,
               2022
             ],
-            "known": 103,
-            "complete": 103,
+            "known": 165,
+            "complete": 165,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2899,8 +2899,8 @@
               1901,
               2022
             ],
-            "known": 68,
-            "complete": 68,
+            "known": 98,
+            "complete": 98,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2933,7 +2933,7 @@
             "complete": 17,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 3
+            "versions": 2
           },
           {
             "id": "statistics-other-births-deaths",
@@ -3102,7 +3102,10 @@
             "name": "Northern Ireland Census Areas",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
-            "years": null,
+            "years": [
+              2001,
+              2021
+            ],
             "known": 6,
             "complete": 6,
             "partial": 0,
@@ -3170,23 +3173,8 @@
             "versions": 0
           },
           {
-            "id": "settlements-settlements",
-            "name": "Settlements",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2015
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
-          },
-          {
             "id": "settlements-settlements--ni",
-            "name": "Settlements",
+            "name": "Settlement Development Limits",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3337,8 +3325,8 @@
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              2026,
-              2026
+              2014,
+              2014
             ],
             "known": 1,
             "complete": 1,
@@ -3352,6 +3340,21 @@
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "settlements-settlements",
+            "name": "Settlements",
+            "scope": "Republic of Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2011,
+              2011
+            ],
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -3478,7 +3481,7 @@
           },
           {
             "id": "property-land-and-buildings-ni-government-land-and-property-register",
-            "name": "Government Land and Property Assets",
+            "name": "Government Land & Property Register",
             "scope": "Northern Ireland",
             "shelf": "planning-and-property",
             "years": [
@@ -3725,8 +3728,8 @@
         "id": "transport",
         "name": "Transport",
         "totals": {
-          "known": 90,
-          "complete": 90,
+          "known": 87,
+          "complete": 87,
           "partial": 0,
           "notDrawn": 0,
           "versions": 4
@@ -3760,18 +3763,6 @@
             "versions": 1
           },
           {
-            "id": "roads-and-traffic-road-network",
-            "name": "Roads",
-            "scope": "Ireland",
-            "shelf": "transport",
-            "years": null,
-            "known": 9,
-            "complete": 9,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "parking-accessible-parking",
             "name": "Parking",
             "scope": "Republic of Ireland",
@@ -3802,8 +3793,8 @@
             "versions": 0
           },
           {
-            "id": "roads-and-traffic-traffic-management-and-signs",
-            "name": "Road Signs & Infrastructure",
+            "id": "roads-and-traffic-road-network",
+            "name": "Roads",
             "scope": "Ireland",
             "shelf": "transport",
             "years": null,
@@ -3811,7 +3802,7 @@
             "complete": 8,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 1
+            "versions": 0
           },
           {
             "id": "rail-and-public-transport-stations-and-stops",
@@ -3824,6 +3815,18 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
+          },
+          {
+            "id": "roads-and-traffic-traffic-management-and-signs",
+            "name": "Road Signs & Infrastructure",
+            "scope": "Ireland",
+            "shelf": "transport",
+            "years": null,
+            "known": 7,
+            "complete": 7,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 1
           },
           {
             "id": "air-and-sea-transport-harbours-and-ferries",
@@ -3905,9 +3908,12 @@
             "name": "Airports",
             "scope": "Republic of Ireland",
             "shelf": "transport",
-            "years": null,
-            "known": 2,
-            "complete": 2,
+            "years": [
+              2024,
+              2024
+            ],
+            "known": 1,
+            "complete": 1,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4026,7 +4032,7 @@
           },
           {
             "id": "historic-and-printed-maps-osni-1-1m-thematic",
-            "name": "OSNI 1:1M Thematic",
+            "name": "1:1,000,000 Northern Ireland",
             "scope": "Northern Ireland",
             "shelf": "heritage-and-culture",
             "years": null,
@@ -4225,25 +4231,13 @@
         "id": "local-services-and-amenities",
         "name": "Local Services & Amenities",
         "totals": {
-          "known": 47,
-          "complete": 47,
+          "known": 46,
+          "complete": 46,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
         },
         "series": [
-          {
-            "id": "parks-and-open-space-parks",
-            "name": "Parks & Open Spaces",
-            "scope": "Republic of Ireland",
-            "shelf": "local-services-and-amenities",
-            "years": null,
-            "known": 9,
-            "complete": 9,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
           {
             "id": "sport-and-recreation-sports-and-leisure-facilities",
             "name": "Sports & Leisure Facilities",
@@ -4255,6 +4249,18 @@
             ],
             "known": 9,
             "complete": 9,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "parks-and-open-space-parks",
+            "name": "Parks & Open Spaces",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 8,
+            "complete": 8,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4542,8 +4548,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 59,
-          "complete": 59,
+          "known": 58,
+          "complete": 58,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4555,8 +4561,8 @@
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 25,
-            "complete": 25,
+            "known": 24,
+            "complete": 24,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4687,8 +4693,8 @@
         "id": "earth-and-terrain",
         "name": "Earth & Terrain",
         "totals": {
-          "known": 58,
-          "complete": 58,
+          "known": 56,
+          "complete": 56,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
@@ -4696,7 +4702,7 @@
         "series": [
           {
             "id": "aerial-imagery-and-elevation-osni-orthophoto-coverage",
-            "name": "Coastline from OSNI Orthophotos",
+            "name": "Orthophotography Coverage",
             "scope": "Northern Ireland",
             "shelf": "earth-and-terrain",
             "years": [
@@ -4735,7 +4741,7 @@
           },
           {
             "id": "lidar-point-clouds",
-            "name": "3D Scans (LiDAR)",
+            "name": "3D Scans",
             "scope": "Northern Ireland",
             "shelf": "earth-and-terrain",
             "years": [
@@ -4786,21 +4792,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
-          },
-          {
-            "id": "hills-and-mountains-hills-and-highlands--boundaries",
-            "name": "Hills & Highlands",
-            "scope": "Ireland",
-            "shelf": "earth-and-terrain",
-            "years": [
-              2026,
-              2026
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
           },
           {
             "id": "aerial-imagery-and-elevation-elevation-models",

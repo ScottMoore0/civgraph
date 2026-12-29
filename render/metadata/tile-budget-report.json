@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T23:20:29.916Z",
+  "generatedAt": "2026-12-27T19:50:30.100Z",
   "budgets": {
     "warnTileBytes": 1572864,
     "failTileBytes": 4194304,
@@ -8,11 +8,11 @@
     "failLayerBytes": 524288000
   },
   "totals": {
-    "layers": 1362,
-    "loadableLayers": 1362,
-    "pmtilesLayers": 1170,
-    "suppressedDevFallbackWarnings": 54,
-    "warnings": 690,
+    "layers": 1371,
+    "loadableLayers": 1371,
+    "pmtilesLayers": 1179,
+    "suppressedDevFallbackWarnings": 55,
+    "warnings": 691,
     "errors": 0
   },
   "suppressedDevFallbackWarnings": [
@@ -69,7 +69,8 @@
     "translink-ulsterbus-goldliner-routes-vector: dev fallback max tile 2.2 MB",
     "transport-carriageway-defects-2021-vector: dev fallback max tile 9.6 MB, dev fallback directory 145.5 MB",
     "wq-agricultural-critical-risk-vector: dev fallback max tile 9.1 MB, dev fallback directory 162.5 MB",
-    "tailte-hvd-water-points-vector: dev fallback max tile 9.9 MB, dev fallback directory 344.4 MB"
+    "tailte-hvd-water-points-vector: dev fallback max tile 9.9 MB, dev fallback directory 344.4 MB",
+    "translink-bus-stops-2026-11-vector: dev fallback max tile 1.6 MB"
   ],
   "warnings": [
     "admin-areas-1922-10-31-alias: label layer has no feature-search index",
@@ -761,7 +762,8 @@
     "county-ed-1925-04-01-alias: label layer has no feature-search index",
     "admin-areas-1939-04-01-alias: label layer has no feature-search index",
     "pobal-hp-2022-ed-vector: label layer has no feature-search index",
-    "pobal-hp-2006-ed-vector: label layer has no feature-search index"
+    "pobal-hp-2006-ed-vector: label layer has no feature-search index",
+    "translink-bus-stops-2026-11-vector: label layer has no feature-search index"
   ],
   "errors": []
 }

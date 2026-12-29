@@ -38,6 +38,23 @@ export const RENAMED_ELECTION_DATES = [
   ['house-of-commons-of-the-united-kingdom', '2018-08-29', '2018-09-19'],
 ];
 
+// Elections filed under another body, which changed their keys: old links keep working.
+// [old body slug, new body slug, new body name, date].
+/** @type {Array<[string, string, string, string]>} */
+export const RENAMED_ELECTION_BODIES = [
+  // Bangor's and Lisburn's 1920 rounds moved from their urban district slugs to the one body each
+  // that holds their later rounds (2026-11).
+  // arch-ok R6: a redirect row: a retired body key, the body it became, and its name
+  ['bangor-urban-district-council', 'bangor-borough-council', 'Bangor Borough Council', '1920-01-15'],
+  // arch-ok R6: a redirect row: a retired body key, the body it became, and its name
+  ['lisburn-urban-district-council', 'lisburn-borough-council', 'Lisburn Borough Council', '1920-01-15'],
+  // Two district councils had by-elections on 28 November 1973, so the day is one election of the
+  // district councils; Cookstown's was filed alone until Carrickfergus's was found (27 Dec 2026).
+  // The key puts "local-government-" before either slug.
+  // arch-ok R6: a redirect row: a retired body key, the body it became, and its name
+  ['cookstown', 'local-government-districts', 'Local Government Districts', '1973-11-28'],
+];
+
 /**
  * The current key or slug for an election's old one ("ireland-local__1999-06-10", or
  * "ireland-local-1999-06-10"); any other value comes back as it was. The whole value must be the
@@ -50,6 +67,13 @@ export function currentElectionKey(value) {
   for (const [body, from, to] of RENAMED_ELECTION_DATES) {
     for (const joint of ['__', '-']) {
       if (lower === `${body}${joint}${from}`) return `${body}${joint}${to}`;
+    }
+  }
+  for (const [from, to, , date] of RENAMED_ELECTION_BODIES) {
+    for (const group of ['', 'local-government-']) {
+      for (const joint of ['__', '-']) {
+        if (lower === `${group}${from}${joint}${date}`) return `${group}${to}${joint}${date}`;
+      }
     }
   }
   return value;

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { mapSourcesHtml } from '@civgraph/map/catalogue/view-maps.js';
 import { creditProblems, isShown, missingCredit } from '../../scripts/check/rules/map-credits.mjs';
 
 /** The maps with no source on 25 Dec 2026. Lower it as maps leave the list; never raise it. */
@@ -64,5 +65,26 @@ test('the districts maps with two of XrysD\'s districts credit XrysD, and the 19
     assert.equal(Boolean(ref?.url && /CC BY-SA 4\.0/.test(ref.note)), has, m.id);
     // What was changed: XrysD drew the lines before 1 Apr 1949; ours of after it add that day's extension.
     if (has) assert.equal(/^Changed: only its Dungannon .*boundary change of 1 Apr 1949\./.test(ref.note), m.id >= 'admin-areas-1949-04-01', m.id);
+  }
+});
+
+// Question 105 (owner, 26 Dec 2026): one list of sources, and wording a licence requires is always kept.
+test('the one list of sources on each districts map names XrysD\'s map once, with its link and licence', () => {
+  const read = (/** @type {string} */ file) => JSON.parse(readFileSync(file, 'utf8'));
+  const about = read('data/catalogue/map-about.json').maps;
+  for (const m of read('data/database/maps.json').maps) {
+    if (!m.id.startsWith('admin-areas-') || m.id === 'admin-areas-1930-04-01') continue;
+    const list = mapSourcesHtml(about[m.id], m.references || []);
+    assert.equal(list.match(/<h3/g)?.length, 1, `${m.id}: one heading`);
+    assert.equal(list.match(/href="https:\/\/commons\.wikimedia\.org\/wiki\/File:NorthernIreland1967AdminMap\.png"/g)?.length, 1, m.id);
+    assert.match(list, /Creative Commons Attribution-Share Alike 4\.0/, m.id);
+  }
+});
+
+test('no source of ours in the one list repeats an address of Phelim Birch\'s', () => {
+  const about = JSON.parse(readFileSync('data/catalogue/map-about.json', 'utf8')).maps;
+  for (const [id, a] of Object.entries(about)) {
+    const theirs = new Set((/** @type {any} */ (a).sources || []).flatMap((/** @type {any} */ g) => g.items).flatMap((/** @type {any} */ i) => (typeof i.text === 'string' ? [] : i.text.map((/** @type {any} */ t) => t.url))));
+    for (const r of /** @type {any} */ (a).further || []) assert.ok(!r.url || !theirs.has(r.url), `${id}: ${r.url}`);
   }
 });

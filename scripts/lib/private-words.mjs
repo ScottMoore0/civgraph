@@ -1,9 +1,14 @@
 // @ts-check
 /**
- * Whether a text holds a word that may not appear in this public repository. The words themselves
- * are not written here: config/private-words.json holds the SHA-256 of each, so the checks run
- * everywhere, CI included, without saying what they look for. (A hash hides a word from a reader and
- * from a search; it does not hide a short word from someone who sets out to guess it.)
+ * Whether a text holds a word that may not appear in this public repository. The words are kept on
+ * the owner's computer, out of the repository (28 Dec 2026): private-words.json, beside the central
+ * index of sources (.claude/holdings in the main checkout; CIVGRAPH_PRIVATE_WORDS names another
+ * file, which is how check:clean's export reads it). It holds the SHA-256 of each word.
+ *
+ * Where there is no central index (GitHub, anyone else's clone) the words cannot be looked for: the
+ * checks that read them print "NOT RUN: ..." (notRun below; scripts/check/run.mjs repeats it in its
+ * verdict) and their tests are skipped with that text. Where the index is there and the words are
+ * not, every one of them fails.
  *
  * A text is read as its words: runs of a-z and 0-9, in lower case. An entry of several words matches
  * them in a row whatever stands between them ("two words", "two-words", "two_words"). An entry marked
@@ -12,19 +17,69 @@
  *   node scripts/lib/private-words.mjs "some words" [--whole]     print the entry for new words
  */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildVar } from '@civgraph/config/node';
+import { mainCheckout } from '../dev/worktree/lib.mjs';
 
 /** @typedef {{ sha256: string, words: number, length: number, whole?: boolean }} PrivateWord */
 
 const SELF = fileURLToPath(import.meta.url);
 
 /**
- * The lists of config/private-words.json, by the check that reads each.
- * @type {Record<'ledgerIds' | 'ledgerText' | 'pluginText' | 'mapNotes' | 'neverCopied', PrivateWord[]>}
+ * The lists, by the check that reads each: ledgerIds and ledgerText, the public ledger of sources
+ * (source-ledger.mjs); pluginText, the import plugins; mapNotes, the notes on approximate boundary
+ * segments; neverCopied, second-copies.mjs. A list only grows (private-words.test.mjs).
+ * @typedef {'ledgerIds' | 'ledgerText' | 'pluginText' | 'mapNotes' | 'neverCopied'} ListName
+ * @typedef {{ file: string | null, expected: boolean, lists: Record<ListName, PrivateWord[]> | null }} PrivateLists
  */
-export const PRIVATE_WORDS = JSON.parse(readFileSync(path.resolve(path.dirname(SELF), '../../config/private-words.json'), 'utf8')).lists;
+const FILE = 'private-words.json';
+
+/**
+ * The words' file as it is on this computer. `expected`: it should be here (a file is named, or the
+ * central index is here), so its absence is an error.
+ * @param {{ given?: string, holdings?: string | null }} [where]
+ * @returns {PrivateLists}
+ */
+export function readPrivateWords({ given = buildVar('CIVGRAPH_PRIVATE_WORDS'), holdings = holdingsDir() } = {}) {
+  const file = given ? path.resolve(given) : holdings && path.join(holdings, FILE);
+  const expected = Boolean(given) || Boolean(holdings && existsSync(path.join(holdings, 'sources.json')));
+  return { file: file || null, expected, lists: file && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).lists : null };
+}
+
+/** The main checkout's private folder; null outside a git checkout. */
+function holdingsDir() {
+  try { return path.join(mainCheckout(), '.claude', 'holdings'); } catch { return null; }
+}
+
+/** @type {PrivateLists | undefined} */
+let read;
+const here = () => (read ??= readPrivateWords());
+
+/**
+ * One of the lists: empty where the words are not on this computer (notRun says so); an error where
+ * they should be.
+ * @param {ListName} name
+ * @param {PrivateLists} [from]
+ * @returns {PrivateWord[]}
+ */
+export function privateList(name, from = here()) {
+  if (from.lists) return from.lists[name];
+  if (from.expected) throw new Error(`the private words are missing: ${from.file} (its SHA-256 lists are kept beside the central index; restore it from a second copy)`);
+  return [];
+}
+
+/**
+ * What to print, or a test's reason to be skipped, where the words cannot be looked for; else false.
+ * @param {PrivateLists} [from]
+ * @returns {string | false}
+ */
+export const notRun = (from = here()) => (from.lists || from.expected ? false
+  : 'NOT RUN: the search for private words. Their list is kept off this public repository and is not on this computer; the owner\'s computer runs it.');
+
+/** The words' file where it is on this computer, for check:clean's export. */
+export const privateWordsFile = () => (here().lists ? here().file : null);
 
 /** @param {string} text */
 const wordsOf = (text) => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];

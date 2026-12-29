@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../../lib/election-names.mjs';
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, niLocalGroupScopeNote } from '@civgraph/map/ni-local-groups.mjs';
-import { isUncontestedResult } from '@civgraph/core/unopposed.mjs';
+import { isUncontestedResult, partyVotesNotRecorded } from '@civgraph/core/unopposed.mjs';
 import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
 import { readJson } from './json-io.mjs';
@@ -326,11 +326,12 @@ export function readElectionDetails(elections) {
           votes: party.votes ?? party.firstPrefs,
           share: party.share,
           unopposedSeats: party.unopposedSeats || undefined,
+          votesNotRecorded: party.votesNotRecorded || undefined,
           colour: party.colour || party.color
         })),
         totals: compactObject({
           seats: detail.mainLikeTotals?.seats || sumNumbers(detail.partySummary, 'seats'),
-          validPoll: detail.mainLikeTotals?.validPoll || sumNumbers(detail.partySummary, 'votes'),
+          validPoll: detail.mainLikeTotals?.validPoll || (normalizeArray(detail.partySummary).some((party) => partyVotesNotRecorded(party)) ? undefined : sumNumbers(detail.partySummary, 'votes')),
           constituencies: detail.totalConstituencies || detail.constituencies?.length || election.totalConstituencies
         }),
         // The Republic's local elections: how many local electoral areas voted that year (the

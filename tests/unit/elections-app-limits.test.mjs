@@ -273,6 +273,9 @@ test('an election page states its partial coverage, counted from its rows, and s
   const seanad = electionCoverageLimits(stv, [winners, winners, polled()], fmt);
   assert.deepEqual(seanad[0], { id: 'coverage-votes', sentences: ['Votes are not recorded for 2 of the 3 contests: the sources Civgraph holds give only the members elected.', 'Shares are of the votes cast where there was a poll.'] });
   assert.deepEqual(electionCoverageLimits(stv, [winners, winners], fmt)[0].sentences, ['Votes are not recorded for 2 of the 2 contests: the sources Civgraph holds give only the members elected.']);
+  // Its losing candidates on file (North Down Area C, 5 December 1973): only the votes are missing.
+  assert.deepEqual(electionCoverageLimits(stv, [{ ...polled(), validPoll: 0, leadingVotes: 0, seatsTotal: 1, candidateCount: 4, votesNotRecorded: true }, polled()], fmt)[0].sentences,
+    ['Votes are not recorded for 1 of the 2 contests in the sources Civgraph holds.', 'Shares are of the votes cast where there was a poll.']);
   assert.deepEqual(electionCoverageLimits({ votingSystem: 'fptp' }, [{ validPoll: 0, leadingVotes: 0, candidateCount: 1, seatsTotal: 1 }], fmt), [{ id: 'coverage-votes', sentences: ['No votes were cast: every seat was filled without a poll.'] }]);
   // The Republic's local elections: N of M areas, N alone where M is not on file, nothing when all.
   const rows = [polled(), polled(), polled()];

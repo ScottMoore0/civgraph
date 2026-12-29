@@ -57,7 +57,8 @@ test.describe('census statistic overlays', () => {
       await page.setViewportSize(size);
       await page.emulateMedia({ colorScheme: theme });
       await openByLink(page, 'data-2021-no-car-settlement');
-      await expect(page.locator('#statisticStrip [data-statistic-choice]')).toHaveCount(3, { timeout: 30000 });
+      // Show, place, year and area.
+      await expect(page.locator('#statisticStrip [data-statistic-choice]')).toHaveCount(4, { timeout: 30000 });
       await page.locator('[data-statistic-key]').click();
       const { box, worst } = await page.evaluate(() => {
         const strip = document.getElementById('statisticStrip');

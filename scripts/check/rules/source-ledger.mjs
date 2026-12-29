@@ -22,7 +22,8 @@
  *   - a 'linked-only' entry has a `match`, or says it is mirrored or extracted from;
  *   - an entry's id matches a source that is tracked privately only;
  *   - any text in the ledger or docs/source-ledger.md holds a local/Windows path or a word from
- *     the private-material list (config/private-words.json, which holds them as hashes);
+ *     the private-material list (scripts/lib/private-words.mjs: kept off the repository, so this
+ *     part does not run where the list is not, and says so);
  *   - docs/source-ledger.md is not the table this script generates from the ledger.
  * Warns (never fails) when election-provenance cites a web host often (>= WARN_MIN citations)
  * that no ledger entry covers and that is not tracked privately. The provenance file is a
@@ -38,7 +39,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
 import { PROVENANCE_FILE, rel } from '@civgraph/loader/paths.mjs';
-import { PRIVATE_WORDS, entryName, privateWordsIn } from '../../lib/private-words.mjs';
+import { entryName, notRun, privateList, privateWordsIn } from '../../lib/private-words.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const LEDGER = path.join(ROOT, 'data', 'database', 'source-ledger.json');
@@ -91,7 +92,7 @@ export const EXTRACTED = ['not-started', 'partial', 'complete', 'reference-only'
 
 /**
  * Text that must never appear anywhere in the public ledger or its docs table, beside the private
- * words of config/private-words.json (ledgerText), which are kept there as hashes.
+ * words (scripts/lib/private-words.mjs, ledgerText).
  * @type {[RegExp, string][]}
  */
 export const FORBIDDEN_TEXT = [
@@ -130,10 +131,11 @@ const hostIn = (host, list) => list.some((h) => host === h || host.endsWith(`.${
 
 /**
  * @param {string} id
- * @returns {string|null} the part of the id that is a private source's (config/private-words.json, ledgerIds), or null
+ * @param {readonly import('../../lib/private-words.mjs').PrivateWord[]} [words]
+ * @returns {string|null} the part of the id that is a private source's (private-words.mjs, ledgerIds), or null
  */
-export function privateIdMatch(id) {
-  const [hit] = privateWordsIn(String(id), PRIVATE_WORDS.ledgerIds);
+export function privateIdMatch(id, words = privateList('ledgerIds')) {
+  const [hit] = privateWordsIn(String(id), words);
   return hit ? hit.found.replaceAll(' ', '-') : null;
 }
 
@@ -142,7 +144,7 @@ export function privateIdMatch(id) {
  * @param {readonly import('../../lib/private-words.mjs').PrivateWord[]} [words]
  * @returns {string[]} problems in text (forbidden paths/words)
  */
-export function forbiddenIn(text, words = PRIVATE_WORDS.ledgerText) {
+export function forbiddenIn(text, words = privateList('ledgerText')) {
   return [
     ...FORBIDDEN_TEXT.filter(([re]) => re.test(text)).map(([, what]) => what),
     ...privateWordsIn(text, words).map(({ entry }) => entryName(entry)),
@@ -354,11 +356,13 @@ function main() {
     const loud = [...uncovered].filter(([, n]) => n >= WARN_MIN).sort((a, b) => b[1] - a[1]);
     for (const [host, n] of loud) console.warn(`WARN: ${n} election-provenance citations to ${host} have no ledger entry (add one, or list the host as private in this script)`);
   } else console.log(`note: ${rel(PROVENANCE_FILE)} not built; provenance coverage warning skipped`);
+  const skipped = notRun();
+  if (skipped) console.warn(skipped);
   if (errors.length) {
     for (const e of errors) console.error(`FAIL: ${e}`);
     process.exit(1);
   }
-  console.log(`source-ledger OK: ${ledger.sources.length} public sources`);
+  console.log(`source-ledger OK: ${ledger.sources.length} public sources${skipped ? ' (not searched for private words)' : ''}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

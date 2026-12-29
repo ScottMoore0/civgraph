@@ -128,12 +128,14 @@ NAME_FIELD_HINTS = (
 # ----------------------------------------------------------------------------------------------
 
 def parse_map_date(value):
-    """The same reading as dataService.parseMapDate: a year is 1 January of it."""
+    """The same reading as dataService.parseMapDate: a year is 1 January of it, a month its first day."""
     if value is None or value == '':
         return None
     text = str(value).strip()
     if re.fullmatch(r'\d{4}', text):
         return f'{text}-01-01'
+    if re.fullmatch(r'\d{4}-\d{2}', text):
+        return f'{text}-01'
     if re.fullmatch(r'\d{4}-\d{2}-\d{2}', text):
         return text
     return None
@@ -261,8 +263,8 @@ class Catalogue:
         return any(self.resolve_layer(cid) for cid in child_ids(entry))
 
     def drawn_as_lines(self, map_id):
-        """A map of lines (Coastline from OSNI Orthophotos) has no areas to compare."""
-        return (self.resolve_layer(map_id) or {}).get('geometryType') in ('line', 'multiline', 'linestring')
+        """A map of lines (Orthophotography Coverage) or points (bus stops) has no areas to compare."""
+        return (self.resolve_layer(map_id) or {}).get('geometryType') in ('line', 'multiline', 'linestring', 'point', 'multipoint')
 
     def chain_class_ids(self, chain):
         ids = []

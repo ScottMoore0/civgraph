@@ -277,6 +277,8 @@ export function catalogueRows(paragraphs, { first, stop }) {
       else continue;
     }
     if (stop(p)) break;
+    // A section's own heading ("Transport", since 27 Dec 2026) ends the row before it.
+    if (p.style === 'Heading1' || p.style === 'Heading2') { current = null; continue; }
     if (p.style === 'Heading3') {
       if (!text) { current = null; continue; }
       /** @type {DocRow} */

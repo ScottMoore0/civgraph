@@ -1,6 +1,6 @@
 /**
- * Each map's one list of sources (owner, 23 Dec 2026): Phelim Birch's numbered sources first, word for
- * word, then any of ours that add something ("Further sources"). Pure: build-catalogue.mjs writes the
+ * Each map's one list of sources (owner, 23 and 26 Dec 2026): Phelim Birch's numbered sources first, in
+ * their order, word for word, then any of ours that add something (`further`), in the same list. Pure: build-catalogue.mjs writes the
  * result into data/catalogue/map-about.json, which the Details page and the Browse records read.
  *
  * Their sources are written per heading, and one heading may cover several versions of a map
@@ -121,11 +121,11 @@ const wordsOf = (text) => (typeof text === 'string' ? text : text.map((s) => s.t
 /**
  * The same one list for a record that keeps its references flat (Browse and the API's map records):
  * Phelim Birch's sources in their order, each in their words with its first link, then ours that add
- * something, marked `further`. A map with none of theirs keeps its own references as they are.
+ * something. A map with none of theirs keeps its own references as they are.
  * @param {{ sources?: SourceGroup[], further?: Reference[], ours?: Reference[] } | undefined} about the map's part of map-about.json
  * @param {Reference[]} references the map's own references
  * @param {(id: string) => string | null} mapUrl where a source that is another Civgraph map leads
- * @returns {(Reference & { further?: true })[]}
+ * @returns {Reference[]}
  */
 export function combinedReferences(about, references, mapUrl) {
   const theirs = (about?.sources || []).flatMap((g) => g.items.map((item) => ({ item, label: g.label && (about?.sources || []).length > 1 ? `${g.label}: ` : '' })));
@@ -141,6 +141,6 @@ export function combinedReferences(about, references, mapUrl) {
       if (link) seen.add(link);
       return { label: `${label}${wordsOf(item.text)}`, ...(link ? { url: link } : {}) };
     }),
-    ...(about?.further || []).map((r) => ({ ...r, further: /** @type {const} */ (true) })),
+    ...(about?.further || []),
   ];
 }

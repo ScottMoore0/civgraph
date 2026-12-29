@@ -36,6 +36,12 @@ test('only an old key or slug, whole, has a current one', () => {
   for (const key of [...OTHERS, 'ireland-local-1999-06-10-ardee', 'belfast-county-borough-council__1961-06-29', '']) assert.equal(currentElectionKey(key), key);
 });
 
+test('Cookstown\'s by-election of 28 November 1973 is part of the day\'s one election of the district councils', () => {
+  assert.equal(currentElectionKey('local-government-cookstown__1973-11-28'), 'local-government-local-government-districts__1973-11-28');
+  assert.equal(currentElectionKey('local-government-cookstown-1973-11-28'), 'local-government-local-government-districts-1973-11-28');
+  assert.equal(currentElectionKey('local-government-cookstown__1977-05-18'), 'local-government-cookstown__1977-05-18');
+});
+
 test('the 1999 local elections are filed under 11 June, every area of them; the other elections of those days stay', () => {
   assert.equal(existsSync(path.join(SOURCE, 'ireland-local', '1999-06-10')), false);
   assert.equal(readdirSync(path.join(SOURCE, 'ireland-local', '1999-06-11')).filter((f) => f !== '_index.json').length, 180);

@@ -190,6 +190,8 @@ class UIController {
         this.catalogueView = 'list'; // 'list' or 'detail'
         /** The map whose row the catalogue returns to when a Details page closes. @type {string | null} */
         this._returnMapId = null;
+        /** The map whose source list each open Details page was reached from (ui/map-details.js). and how far down it the reader was. @type {Map<string, { id: string, scrollTop: number }>} */
+        this._detailFrom = new Map();
         /** @type {MapListOptions} */
         this._lastMapListOptions = {};
         /** @type {Set<string>} */

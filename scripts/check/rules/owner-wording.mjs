@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { patternKey } from '@civgraph/core/owner-notes.mjs';
 import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
 import { rowFactsText } from '@civgraph/core/row-facts.mjs';
-import { ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { codeLabel, notePart, ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
@@ -50,6 +50,11 @@ const rowFacts = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/row-fac
 /** Every kind of source's label by id. */
 const sourceKinds = new Map(loadRegistry('source-kinds').kinds.map((kind) => [kind.id, kind.label]));
 
+/** @type {Map<string, string>} the note of every term from the council minute books, by the term's id */
+const tenureNotes = new Map(/** @type {{ tenures: { id: string, note?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/offices/tenures/council-minute-books.json'), 'utf8'))).tenures.map((t) => [t.id, t.note || '']));
+/** @type {Record<string, { label: string }>} the classes of source in the election downloads' terms */
+const electionTerms = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/open-data-terms.json'), 'utf8')).classes;
+
 /** @param {string} place */
 function textAt(place) {
   const [kind, ...rest] = place.split(':');
@@ -83,6 +88,7 @@ function textAt(place) {
   }
   if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
   if (kind === 'map-orders') return ordersText(maps.get(rest.join(':')));
+  if (kind === 'election-terms') return electionTerms[rest.join(':')]?.label ?? null;
   if (kind === 'source-kind') return sourceKinds.get(rest.join(':')) ?? null;
   // The listed sources' one sentence (check:medium-priority-publication holds each record to it).
   if (kind === 'listed-source-note') return NO_MAP_SENTENCE;
@@ -93,6 +99,13 @@ function textAt(place) {
     if (!/^[a-z0-9-]+\/[0-9-]+\/[a-z0-9-]+$/.test(contest) || !existsSync(at)) return null;
     const check = /** @type {{ source?: { check?: string } }} */ (JSON.parse(readFileSync(at, 'utf8'))).source?.check;
     return typeof check === 'string' ? check : null;
+  }
+  if (kind === 'tenure-note') return notePart(tenureNotes.get(rest.slice(0, -1).join(':')), String(rest.at(-1))); // a term's id has colons of its own
+  if (kind === 'code-label') {
+    // code-label:<a page's code, under site or packages>:<the words>.
+    const at = path.join(ROOT, String(rest[0]));
+    if (!/^(site|packages)\/[a-z0-9/.-]+\.m?js$/.test(String(rest[0])) || String(rest[0]).includes('..') || !existsSync(at)) return null;
+    return codeLabel(readFileSync(at, 'utf8'), rest.slice(1).join(':'));
   }
   if (kind === 'source-text') {
     // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.

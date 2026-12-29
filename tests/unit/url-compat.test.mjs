@@ -137,6 +137,10 @@ test('renamed election bodies: keys, layer ids and the electionBody parameter', 
   assert.equal(params.get('election'), 'bangor-borough-council__1920-01-15');
   assert.equal(params.get('layers'), 'election-lisburn-borough-council-1920-01-15,wards-2014');
   assert.equal(params.get('electionBody'), 'Bangor Borough Council');
+  const cookstown = renameElectionDatesInParams(new URLSearchParams({ election: 'local-government-cookstown__1973-11-28:cookstown-area-a', layers: 'election-cookstown-1973-11-28', electionBody: 'Cookstown', electionDate: '1973-11-28' }));
+  assert.equal(cookstown.get('election'), 'local-government-local-government-districts__1973-11-28:cookstown-area-a');
+  assert.equal(cookstown.get('layers'), 'election-local-government-districts-1973-11-28');
+  assert.equal(cookstown.get('electionBody'), 'Local Government Districts');
   // Another date of the same body is left alone.
   const later = renameElectionDatesInParams(new URLSearchParams({ electionBody: 'Bangor Urban District Council', electionDate: '1923-01-15' }));
   assert.equal(later.get('electionBody'), 'Bangor Urban District Council');

@@ -76,7 +76,9 @@ import { roundTo, statisticClasses } from './statistic-classes.mjs';
  *   table?: string,
  *   unit?: 'percent' | 'count' | 'density' | 'ratio' | 'index' | 'years' | 'pounds' | 'euro' | 'rate' | 'change',
  *   estimate?: boolean,
- *   provider?: string | string[]
+ *   provider?: string | string[],
+ *   mode?: 'most-common',
+ *   grouping?: string
  * }} CensusEntry
  */
 /** A boundary map a statistic is drawn on, and how its figures join to it. @typedef {{ geography: string, joinKey?: string, csv?: string, csvKeyColumn?: string, joinCrosswalk?: string }} OverlayPart */
@@ -442,7 +444,7 @@ export function statisticUnitShort(entry) {
   if (unit) return unit === 'percentage points' ? '% points' : /^[£€]$/.test(unit) ? '' : unit.replace(/^people per/, 'per');
   if (isPercentEntry(entry)) return '%';
   if (entry.unit === 'count') return /household/.test(entry.topic || '') ? 'households' : 'people';
-  if (entry.unit === 'ratio' || /household-size|class-size/.test(entry.topic || '')) return /class/.test(entry.topic || '') ? 'pupils' : 'people';
+  if (entry.unit === 'ratio' || /household-size|class-size/.test(entry.topic || '')) return ({ 'primary-class-size': 'pupils', 'cars-per-household': 'cars and vans', 'rooms-per-household': 'rooms' })[entry.topic || ''] || 'people';
   if (entry.unit === 'years') return 'years';
   return /\bper (?:[\d,]+|km²|hectare)/.exec(`${entry.valueLabel || ''} ${entry.topicLabel || ''}`)?.[0] || '';
 }

@@ -21,6 +21,9 @@ test('every provider the catalogue credits (rows and maps) has an entry, and eve
   const credited = new Set();
   for (const s of catalogue.series) for (const p of s.provider || []) credited.add(p);
   for (const m of Object.values(catalogue.maps)) for (const p of /** @type {{ provider?: string[] }} */ (m).provider || []) credited.add(p);
+  // A hidden map's old link still opens it, with its credit ("Copernicus DEM", on the hill domains).
+  const hidden = new Set(read('data/catalogue/catalogue.source.json').hidden.map((/** @type {{ id: string }} */ h) => h.id));
+  for (const m of read('data/database/maps.json').maps) if (hidden.has(m.id)) for (const p of [m.provider || []].flat()) if (idOf.has(p)) credited.add(p);
   assert.deepEqual([...credited].filter((p) => !idOf.has(p)), [], 'add these to data/registries/providers.json');
   assert.deepEqual([...idOf.keys()].filter((n) => !credited.has(n)), [], 'entries the catalogue no longer credits');
 });

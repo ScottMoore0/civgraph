@@ -69,3 +69,33 @@ test('the coastline from the OSNI orthophotos is a timeline of 13 years, on the 
   // Lines have no areas to compare, so none of its steps is in the change index.
   assert.deepEqual(Object.keys(read('data/timeline-changes/index.json').pairs).filter((id) => id.includes('ortho-coverage')), []);
 });
+
+test('the timelines are those of Phelim Birch\'s list, as he amended it on 28 Dec 2026', () => {
+  // Northern Ireland's constituencies are no longer joined to Westminster's. The Republic's settlements are the
+  // 2011 map alone, so have no timeline; Northern Ireland's are named as their row is.
+  assert.equal(chains.has('settlements'), false);
+  const named = new Map(maps.timeSeriesChains.map((/** @type {{ id: string, name: string }} */ c) => [c.id, c.name]));
+  assert.equal(named.get('ni-settlements'), 'Settlement Development Limits');
+  // One row, three timelines: a level each, of that level's six editions (five for level 1), without copies of a file.
+  const row = read('data/catalogue/catalogue.source.json').series.find((/** @type {{ id: string }} */ s) => s.id === 'census-nuts-2-regions');
+  for (const level of [1, 2, 3]) {
+    assert.equal(named.get(`nuts-${level}`), `NUTS Regions (NUTS ${level})`);
+    const editions = row.members.filter((/** @type {string} */ id) => row.units[id] === `NUTS ${level} Regions` && !row.variantOf[id]);
+    assert.deepEqual([...(chains.get(`nuts-${level}`) || [])].sort(), editions.sort());
+    assert.equal(editions.length, level === 1 ? 5 : 6);
+  }
+  // Each step has its changes, months being dates too (settlements of 2014-11).
+  const pairs = read('data/timeline-changes/index.json').pairs;
+  assert.ok(pairs['settlements-2005__settlements-2015']);
+  assert.equal(Object.keys(pairs).filter((id) => id.startsWith('nuts-')).length, 14);
+  assert.deepEqual(chains.get('ni-settlements'), ['settlements-2015', 'settlements-2005']);
+  const parliamentary = maps.timeSeriesChains.find((/** @type {{ id: string }} */ c) => c.id === 'parliamentary');
+  assert.deepEqual(parliamentary.segments.map((/** @type {{ column: string }} */ s) => s.column), ['UK Parliament', 'Dáil Éireann']);
+  assert.equal(chains.get('ni-constituencies')?.length, 10);
+  assert.ok(!chains.get('ni-constituencies')?.some((id) => id.startsWith('pc-')));
+  for (const id of ['local-authorities-1920-10-04', 'local-authorities-1915']) assert.ok(chains.get('pre-partition-counties')?.includes(id));
+  for (const id of ['roi-lea-2019', 'roi-lea-2014', 'roi-lea-2008']) assert.ok(chains.get('roi-local-electoral-areas')?.includes(id));
+  // Every bus stop map held is on it: the map of November 2026, once it lands, must be named in the class too.
+  const stops = maps.maps.filter((/** @type {{ id: string }} */ m) => /^translink-bus-stops-/.test(m.id)).map((/** @type {{ id: string }} */ m) => m.id);
+  assert.deepEqual([...(chains.get('ni-bus-stops') || [])].sort(), stops.sort());
+});

@@ -42,6 +42,7 @@ test('core: a summary row (no candidates) reads the same rule from its counts', 
   assert.equal(summaryPollStatus({ validPoll: 0, leadingVotes: 4000, candidateCount: 2, seatsTotal: 1 }), 'polled');
   assert.equal(summaryPollStatus({ validPoll: 0, leadingVotes: 0, candidateCount: 1, seatsTotal: 1 }), 'unopposed');
   assert.equal(summaryPollStatus({ validPoll: 0, leadingVotes: 0, candidateCount: 4, seatsTotal: 4 }), 'unopposed');
+  assert.equal(summaryPollStatus({ validPoll: 0, leadingVotes: 0, votesPartlyRecorded: true, candidateCount: 3, seatsTotal: 1 }), 'polled', 'one candidate\'s votes known, the others\' not');
   // Swinford 2024: 9 candidates for 4 seats and no votes on file: the votes are missing.
   assert.equal(summaryPollStatus({ validPoll: 0, leadingVotes: 0, candidateCount: 9, seatsTotal: 4 }), 'not-recorded');
   assert.equal(summaryPollStatus({ validPoll: 0, leadingVotes: 0, candidateCount: 0, seatsTotal: 1 }), 'not-recorded', 'no candidates on file');

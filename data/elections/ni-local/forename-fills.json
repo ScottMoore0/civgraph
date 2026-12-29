@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 3019,
+  "filled": 3017,
   "reviewed": 1294
  },
  "fills": {
@@ -5876,7 +5876,7 @@
    "J. Mullan": {
     "first": "James",
     "rule": "reviewed-same-ward-record",
-    "personId": 136764,
+    "personId": 180012,
     "evidence": [
      {
       "name": "James Mullan",
@@ -6070,7 +6070,7 @@
    "J Mullan": {
     "first": "James",
     "rule": "reviewed-same-ward-record",
-    "personId": 136764,
+    "personId": 180012,
     "evidence": [
      {
       "name": "James Mullan",
@@ -6306,7 +6306,7 @@
    "J. Allen": {
     "first": "John",
     "rule": "reviewed-same-ward-record",
-    "personId": 134229,
+    "personId": 180178,
     "evidence": [
      {
       "name": "John Allen",
@@ -6386,33 +6386,6 @@
       "name": "William Bell",
       "year": 1958,
       "ward": "north east ward"
-     }
-    ]
-   }
-  },
-  "data/elections-source/data/elections/armagh-urban-district-council/1949-05-18/north-west-ward.json": {
-   "J. Hamill": {
-    "first": "Joseph",
-    "rule": "same-person-forename",
-    "personId": 102437,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/armagh-urban-district-council/1946-09-18/north-west-ward.json",
-      "name": "Joseph Hamill",
-      "year": 1946,
-      "ward": "north west ward"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/armagh-urban-district-council/1952-05-21/north-west-ward.json",
-      "name": "Joseph Hamill",
-      "year": 1952,
-      "ward": "north west ward"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/armagh-urban-district-council/1958-05-21/north-west-ward.json",
-      "name": "Joseph Hamill",
-      "year": 1958,
-      "ward": "north west ward"
      }
     ]
    }
@@ -8758,7 +8731,7 @@
    "W. J. Workman": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 139681,
+    "personId": 180051,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1967-05-17/ballyclare.json",
@@ -16841,7 +16814,7 @@
    "J. Hanna": {
     "first": "James",
     "rule": "reviewed-newspaper",
-    "personId": 141193,
+    "personId": 180184,
     "evidence": []
    },
    "M. Hopkins": {
@@ -19432,19 +19405,6 @@
      }
     ]
    },
-   "P. Brennan": {
-    "first": "Patrick",
-    "rule": "same-person-forename",
-    "personId": 102737,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1961-05-17/falls.json",
-      "name": "Patrick Brennan",
-      "year": 1961,
-      "ward": "falls"
-     }
-    ]
-   },
    "P. J. Devlin": {
     "first": "Patrick",
     "rule": "reviewed-same-ward-record",
@@ -21273,7 +21233,7 @@
    "F. V. Simpson": {
     "first": "Frederick",
     "rule": "reviewed-newspaper",
-    "personId": 140754,
+    "personId": 79112,
     "evidence": []
    },
    "J. M'Callion": {
@@ -25438,7 +25398,7 @@
    "J. White": {
     "first": "John",
     "rule": "reviewed-newspaper",
-    "personId": 139425,
+    "personId": 180191,
     "evidence": []
    },
    "M. Adams": {
@@ -26530,7 +26490,7 @@
    "J. Patterson": {
     "first": "John",
     "rule": "reviewed-newspaper",
-    "personId": 141290,
+    "personId": 180188,
     "evidence": []
    }
   },
@@ -39368,7 +39328,7 @@
    "E. Dunlop": {
     "first": "Edward",
     "rule": "reviewed-newspaper",
-    "personId": 139310,
+    "personId": 180157,
     "evidence": []
    },
    "J. H. M'Clenaghan": {
@@ -41893,7 +41853,7 @@
    "W. J. J. Johnston": {
     "first": "Walter",
     "rule": "reviewed-newspaper",
-    "personId": 142677,
+    "personId": 180383,
     "evidence": []
    }
   },
@@ -53734,7 +53694,7 @@
    "W. Porter": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 138818,
+    "personId": 179992,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1920-01-15/north-ward.json",
@@ -53854,7 +53814,7 @@
    "W. Porter": {
     "first": "William",
     "rule": "reviewed-newspaper",
-    "personId": 138818,
+    "personId": 179992,
     "evidence": []
    }
   },
@@ -54065,13 +54025,13 @@
    "W. Martin": {
     "first": "William",
     "rule": "reviewed-newspaper",
-    "personId": 139687,
+    "personId": 180385,
     "evidence": []
    },
    "W. Porter": {
     "first": "William",
     "rule": "reviewed-newspaper",
-    "personId": 138818,
+    "personId": 179992,
     "evidence": []
    }
   },
@@ -58070,7 +58030,7 @@
    "M. Cunningham": {
     "first": "Malachy",
     "rule": "reviewed-newspaper",
-    "personId": 141776,
+    "personId": 180279,
     "evidence": []
    },
    "M. M'Ateer": {
@@ -64509,7 +64469,7 @@
    "H. J. Black": {
     "first": "Herbert",
     "rule": "same-person-forename",
-    "personId": 138981,
+    "personId": 179987,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/portrush-urban-district-council/1923-01-15/portrush.json",
@@ -64645,7 +64605,7 @@
    "J. H. Bamford": {
     "first": "John",
     "rule": "reviewed-newspaper",
-    "personId": 139401,
+    "personId": 180182,
     "evidence": []
    },
    "J. H. Seery": {
@@ -64736,7 +64696,7 @@
    "H. J. Black": {
     "first": "Herbert",
     "rule": "same-person-forename",
-    "personId": 138981,
+    "personId": 179987,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/portrush-urban-district-council/1923-01-15/portrush.json",
@@ -64900,7 +64860,7 @@
    "H. J. Black": {
     "first": "Herbert",
     "rule": "same-person-forename",
-    "personId": 138981,
+    "personId": 179987,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/portrush-urban-district-council/1923-01-15/portrush.json",
@@ -66145,7 +66105,7 @@
    "P. Doherty": {
     "first": "Peter",
     "rule": "same-person-forename",
-    "personId": 139541,
+    "personId": 180037,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/portstewart-urban-district-council/1946-10-16/portstewart.json",
@@ -66580,6 +66540,12 @@
       "sourceFile": "data/elections-source/data/elections/south-down-rural-district-council/1936-06-04/rostrevor.json",
       "name": "Peter M'Govern",
       "year": 1936,
+      "ward": "rostrevor"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/south-down-rural-district-council/1939-06-01/rostrevor.json",
+      "name": "Peter M'Govern",
+      "year": 1939,
       "ward": "rostrevor"
      }
     ]
@@ -67066,7 +67032,7 @@
    "S. S. Stevenson": {
     "first": "Stephen",
     "rule": "same-person-forename",
-    "personId": 146957,
+    "personId": 144744,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/strabane-rural-district-council/1946-10-03/leckpatrick.json",
@@ -67123,12 +67089,18 @@
    "S. S. Stevenson": {
     "first": "Stephen",
     "rule": "same-person-forename",
-    "personId": 146957,
+    "personId": 144744,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/strabane-rural-district-council/1949-06-02/leckpatrick.json",
       "name": "Stephen S. Stevenson",
       "year": 1949,
+      "ward": "leckpatrick"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/strabane-rural-district-council/1955-06-02/leckpatrick.json",
+      "name": "Stephen S. Stevenson",
+      "year": 1955,
       "ward": "leckpatrick"
      },
      {

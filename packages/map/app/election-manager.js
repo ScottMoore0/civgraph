@@ -101,7 +101,7 @@ import { countNoun } from '../../core/src/format.js';
  * A row with the previous election's row it was matched to and the changes since
  * (withPartyDeltas, withCandidateDeltas).
  * @typedef {ResultRow & {
- *   party?: unknown, stood?: unknown, seats?: unknown, votes?: unknown, share?: unknown, unopposedSeats?: unknown,
+ *   party?: unknown, stood?: unknown, seats?: unknown, votes?: unknown, share?: unknown, unopposedSeats?: unknown, votesNotRecorded?: unknown,
  *   countNumbers?: unknown[], counts?: unknown[] | undefined,
  *   previous?: ResultRow | null,
  *   deltas?: { [field: string]: number | null | undefined } | null

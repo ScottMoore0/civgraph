@@ -60,6 +60,9 @@ export const ELECTION_SLUG_ALIASES = [
   // as the general rounds of 1973 and 1993 already did.
   ['local-government-north-down-1993-10-20-lg93-nod-holywood', 'local-government-north-down-1993-10-20-holywood'],
   ['local-government-local-government-districts-1975-05-29-lg73-nod-area-b', 'local-government-local-government-districts-1975-05-29-north-down-area-b'],
+  // Cookstown Area A's by-election of 28 November 1973 was the day's only one on file until
+  // Carrickfergus Area B's was found (27 Dec 2026): the day is one election of both councils now.
+  ['local-government-cookstown-1973-11-28', 'local-government-local-government-districts-1973-11-28'],
   // Killultagh's 1999 by-election was filed under its count date (1 July) until 13 Nov 2026; it is
   // filed by its poll date, 30 June 1999, as the Electoral Office's result sheet gives it.
   ['local-government-lisburn-1999-07-01', 'local-government-lisburn-1999-06-30'],

@@ -30,6 +30,31 @@ export function candidateReturnWithoutPoll(candidate) {
 }
 
 /**
+ * The candidates of a polled contest whose first preferences (votes, under first past the post) no
+ * source gives: unknown, never 0. None in a contest with no vote recorded and no more candidates
+ * than seats, which had no poll. While any is missing the known votes do not add up to a valid
+ * poll, and nobody is known to have led.
+ * @template {{ [field: string]: unknown }} T
+ * @param {ReadonlyArray<T>} candidates
+ * @param {unknown} seats  the contest's seats
+ * @returns {T[]}
+ */
+export function missingFirstPrefs(candidates, seats) {
+  const given = (/** @type {T} */ c) => c['firstPrefs'] ?? c['votes'];
+  if (!candidates.some((c) => votesOf(given(c)) > 0) && !(votesOf(seats) > 0 && candidates.length > votesOf(seats))) return [];
+  return candidates.filter((c) => (given(c) === null || given(c) === undefined || given(c) === '') && !candidateReturnWithoutPoll(c));
+}
+
+/**
+ * Whether a party's votes in a seats-and-votes row are not all known: some candidate of it was
+ * polled and no source gives the votes (`votesNotRecorded`, buildPartySummary).
+ * @param {{ votesNotRecorded?: unknown } | null | undefined} row
+ */
+export function partyVotesNotRecorded(row) {
+  return votesOf(row?.votesNotRecorded) > 0;
+}
+
+/**
  * The value of a contest file's countInfo `Candidates_Recorded` (and of a built contest's or
  * summary row's `candidatesRecorded`) when its sources name only the members elected: the losing
  * candidates and the votes are not known, but a poll was held (the Seanad's 1938-97 panels and its
@@ -92,11 +117,12 @@ export function isUncontestedResult(result) {
  * True when no vote is recorded for any of a party's candidates in a seats-and-votes row: every
  * one returned unopposed (`unopposedSeats`, buildPartySummary), or a row with seats and no votes
  * at all (built before rows carried `unopposedSeats`). Its votes and share are not 0, there are
- * none, and a table shows a dash. `votes` may be given as `firstPrefs`.
- * @param {{ votes?: unknown, firstPrefs?: unknown, seats?: unknown, stood?: unknown, unopposedSeats?: unknown } | null | undefined} row
+ * none, and a table shows a dash. `votes` may be given as `firstPrefs`. A party whose votes are
+ * missing from the sources (partyVotesNotRecorded) went to a poll.
+ * @param {{ votes?: unknown, firstPrefs?: unknown, seats?: unknown, stood?: unknown, unopposedSeats?: unknown, votesNotRecorded?: unknown } | null | undefined} row
  */
 export function partyHadNoPoll(row) {
-  if (votesOf(row?.votes ?? row?.firstPrefs) > 0) return false;
+  if (votesOf(row?.votes ?? row?.firstPrefs) > 0 || partyVotesNotRecorded(row)) return false;
   const unopposed = votesOf(row?.unopposedSeats);
   return unopposed > 0 ? votesOf(row?.stood || unopposed) <= unopposed : votesOf(row?.seats) > 0;
 }
@@ -133,12 +159,13 @@ export function contestPollStatus(result) {
  * build this agrees with contestPollStatus() for every contest
  * (unit test elections-app-unopposed.test.mjs). A row whose sources name only the winners
  * (isWinnersOnlyRecord) was polled, but its votes are not known; a seat filed at the Union
- * (isUnionRollRecord) had no poll.
- * @param {{ validPoll?: unknown, leadingVotes?: unknown, candidateCount?: unknown, seatsTotal?: unknown, candidatesRecorded?: unknown } | null | undefined} row
+ * (isUnionRollRecord) had no poll. A row says `votesPartlyRecorded` where only some candidates'
+ * votes are in the sources: polled, with no valid poll and nobody known to have led.
+ * @param {{ validPoll?: unknown, leadingVotes?: unknown, votesPartlyRecorded?: unknown, candidateCount?: unknown, seatsTotal?: unknown, candidatesRecorded?: unknown } | null | undefined} row
  * @returns {PollStatus}
  */
 export function summaryPollStatus(row) {
-  if (votesOf(row?.validPoll) > 0 || votesOf(row?.leadingVotes) > 0) return 'polled';
+  if (votesOf(row?.validPoll) > 0 || votesOf(row?.leadingVotes) > 0 || row?.votesPartlyRecorded === true) return 'polled';
   if (isUnionRollRecord(row)) return 'unopposed';
   if (isWinnersOnlyRecord(row)) return 'not-recorded';
   const candidates = votesOf(row?.candidateCount);

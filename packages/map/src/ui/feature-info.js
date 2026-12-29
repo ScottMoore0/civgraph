@@ -12,6 +12,7 @@ import { labelFieldsForDetails } from '../renderer/labels.js';
 import { bindCensusReturns, censusReturnsSlot } from './census-returns.js';
 import { bindReturns1659, returns1659Slot } from './returns-1659.js';
 import { panelPropertyRows, ulsterScotsField } from './feature-property-rows.mjs';
+import { isLocalPath } from '../../../core/src/internal-notes.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('geojson').Geometry} Geometry */
@@ -293,7 +294,13 @@ export class FeatureInfoMethods {
                 rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">Share of</span><span class="feature-info__metric-value" data-census-denominator>${esc(statistic.denominatorText ? `${statistic.denominatorText} ${statistic.denominatorLabel || ''}` : statistic.denominatorLabel)}</span></div>`);
             }
         }
-        for (const item of statistic.other || []) {
+        // A "Most common" map: how near the second is, then every category, the largest first.
+        if (statistic.near) rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">${esc(statistic.near.label)}</span><span class="feature-info__metric-value">${esc(statistic.near.text)}</span></div>`);
+        for (const item of statistic.breakdown || []) {
+            const swatch = item.colour ? `<i class="feature-info__swatch" style="background:${esc(item.colour)}" aria-hidden="true"></i>` : '';
+            rows.push(`<div class="feature-info__metric" data-census-category><span class="feature-info__metric-label">${swatch}${esc(item.label)}</span><span class="feature-info__metric-value">${esc(item.count)}${item.share ? ` (${esc(item.share)})` : ''}</span></div>`);
+        }
+        for (const item of statistic.breakdown ? [] : statistic.other || []) {
             rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">${esc(item.label)}</span><span class="feature-info__metric-value">${esc(item.text)}</span></div>`);
         }
         const why = statistic.missing && statistic.noFigureNote ? `<p class="feature-info__statistic-source" data-census-no-figure>${esc(statistic.noFigureNote)}</p>` : '';
@@ -569,7 +576,7 @@ export class FeatureInfoMethods {
             || (key === 'id' && (typeof value === 'number' || /^\d+$/.test(String(value))));
         /** @param {string} key */
         const unitOf = (key) => (/^shape_{1,2}area$|^st_area/i.test(key) ? ' (m²)' : /^shape_{1,2}(length|leng)$|^st_length/i.test(key) ? ' (m)' : '');
-        const present = Object.entries(props).filter(([, value]) => value !== null && value !== undefined && value !== '');
+        const present = Object.entries(props).filter(([, value]) => value !== null && value !== undefined && value !== '' && !isLocalPath(value));
         /** @param {[string, unknown]} entry */
         const metaRow = ([key, value]) => `
             <div class="catalogue-detail__meta-row">

@@ -30,7 +30,11 @@ test.beforeEach(async ({ page }) => {
     return route.fulfill({ body: fs.readFileSync(path.join(FIXTURES, name), 'utf8'), contentType: name.endsWith('.json') ? 'application/json' : 'text/csv' });
   });
 });
-test.afterEach(({ page }) => { expect(errors.get(page), 'script errors').toEqual([]); });
+test.afterEach(async ({ page }) => {
+  // A tile still on its way when a test ends is no failure of the test.
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  expect(errors.get(page), 'script errors').toEqual([]);
+});
 
 /** Nothing is wider than the screen, once the page has laid its tables out. */
 const fits = (page) => expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { timeout: 5000, message: 'px past the screen' }).toBeLessThanOrEqual(0);
@@ -62,6 +66,16 @@ for (const [device, viewport] of [['computer', { width: 1280, height: 850 }], ['
       await expect(page.locator('#electionPaneTitle')).toContainText('Belfast North', { timeout: 60000 });
       const dup = page.locator('#electionPaneContent tr').filter({ has: page.locator('[data-election-entity-key="dup"]') }).first();
       await expect(dup).toContainText('2', { timeout: 30000 });
+      await fits(page);
+    });
+
+    test('maps: the menus and the key of a statistic', async ({ page }) => {
+      test.setTimeout(150000);
+      await page.goto('/maps/#layers=data-2021-religion-catholic-lgd');
+      const strip = page.locator('#statisticStrip');
+      await expect(strip.locator('[data-statistic-choice="show"]')).toBeVisible({ timeout: 60000 });
+      // Two lines at most: Safari counts a menu's hidden width, which put them on three (27 Dec 2026).
+      await expect.poll(async () => (await strip.boundingBox()).height, { timeout: 5000 }).toBeLessThanOrEqual(76);
       await fits(page);
     });
 

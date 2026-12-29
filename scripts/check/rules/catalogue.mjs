@@ -49,7 +49,7 @@ import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-grou
  *   toBeAdded?: string[], local?: string[], variantOf?: Record<string, string>, moreYears?: Record<string, unknown>,
  *   localOf?: Record<string, string>, countiesFrom?: Record<string, string>, labels?: Record<string, string>,
  *   versionLabels?: Record<string, string>, notes?: Record<string, string>,
- *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown, topics?: { id: string, name: string }[]
+ *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown, placesFrom?: string, topics?: { id: string, name: string }[]
  * }} SourceSeries
  */
 /** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], categories?: { id: string, series: string[] }[] }} SourceSubject */
@@ -170,6 +170,7 @@ for (const s of source.series) {
   for (const m of s.members || []) place(m, `series ${s.id}`);
   for (const m of s.toBeAdded || []) place(m, `series ${s.id} (to be added)`);
   for (const m of s.local || []) place(m, `series ${s.id} (local)`);
+  if (s.placesFrom && !(source.hidden || []).some((h) => h.id === s.placesFrom && h.to === s.id)) fail(`series ${s.id} takes its places from ${s.placesFrom}, which must be a hidden map whose link opens this row`);
   for (const [m, more] of Object.entries(s.moreYears || {})) {
     if (!s.members.includes(m)) fail(`series ${s.id} gives more years to ${m}, which is not one of its maps`);
     if (!Array.isArray(more) || !more.every(Number.isInteger)) fail(`series ${s.id}: moreYears for ${m} must be a list of years`);
@@ -323,14 +324,13 @@ if (existsSync(peoplePath)) {
   /** @type {{ maps?: Record<string, unknown>, rows?: Record<string, unknown> }} */
   const aboutDoc = existsSync(path.join(ROOT, aboutPath)) ? read(aboutPath) : {};
   if (!existsSync(path.join(ROOT, aboutPath)) && (Object.keys(desc.maps || {}).length || Object.values(desc.rows || {}).some((d) => /** @type {{ sources?: unknown }} */ (d).sources))) fail(`${aboutPath} is missing (run build-catalogue.mjs)`);
-  // A row's sources are its maps' (each version's own list its map's), and whole in the row's where the
-  // list covers several maps; a topic's are the topic's.
+  // A row's sources are its maps' (each version's own list its map's), each on its map's Details page
+  // and none in the opened row (owner, 26 Dec 2026); a topic's are the topic's.
   for (const [id, d] of Object.entries(desc.rows || {})) {
     const row = built.series.find((/** @type {{ id: string }} */ s) => s.id === id);
     const maps = row ? [...row.members, ...(row.local || [])].map((/** @type {{ id: string }} */ m) => m.id) : [];
     for (const g of /** @type {{ sources?: { map?: string, items: { n: string, text: unknown }[] }[] }} */ (d).sources || []) {
       if (!row) { if (seriesIds.has(id) && !aboutDoc.rows?.[id]) fail(`descriptions: topic ${id}'s sources are not built into ${aboutPath} (run build-catalogue.mjs)`); continue; }
-      if (maps.length > 1 && !aboutDoc.rows?.[id]) fail(`descriptions: row ${id}'s whole source list is not built into ${aboutPath} (run build-catalogue.mjs)`);
       for (const map of g.map ? [g.map] : maps) {
         const shown = JSON.stringify(/** @type {{ sources?: unknown }} */ (aboutDoc.maps?.[map] || {}).sources || []);
         for (const it of g.items) if (!shown.includes(JSON.stringify(it.text))) fail(`descriptions: source [${it.n}] of row ${id} is not built into ${aboutPath} for its map ${map} (run build-catalogue.mjs)`);

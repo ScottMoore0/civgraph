@@ -34,6 +34,7 @@ export * as CatalogueKindsRegistryTypes from './generated/registries/catalogue-k
 export * as CensusDatesRegistryTypes from './generated/registries/census-dates.js';
 export * as JurisdictionsRegistryTypes from './generated/registries/jurisdictions.js';
 export * as SourceKindsRegistryTypes from './generated/registries/source-kinds.js';
+export * as StatisticGroupingsRegistryTypes from './generated/registries/statistic-groupings.js';
 export * as ProvidersRegistryTypes from './generated/registries/providers.js';
 export * as LegislatureTermsRegistryTypes from './generated/registries/legislature-terms.js';
 export * as ElectionContextRegistryTypes from './generated/registries/election-context.js';
@@ -54,6 +55,7 @@ export type { CatalogueKindsRegistry } from './generated/registries/catalogue-ki
 export type { CensusDatesRegistry } from './generated/registries/census-dates.js';
 export type { JurisdictionsRegistry } from './generated/registries/jurisdictions.js';
 export type { SourceKindsRegistry } from './generated/registries/source-kinds.js';
+export type { StatisticGroupingsRegistry } from './generated/registries/statistic-groupings.js';
 export type { ProvidersRegistry } from './generated/registries/providers.js';
 export type { LegislatureTermsRegistry } from './generated/registries/legislature-terms.js';
 export type { ElectionContextRegistry } from './generated/registries/election-context.js';

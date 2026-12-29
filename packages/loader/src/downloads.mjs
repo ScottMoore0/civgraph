@@ -21,6 +21,7 @@ import { openSqliteHandle } from '@civgraph/storage/node';
 import { SITE } from '@civgraph/config/node';
 import { RECORDS_DB, recordPaths, REPO_ROOT } from './paths.mjs';
 import { EXPORT_FORMATS, ExportFailed } from './export-formats.mjs';
+import { internalNotesIn, notesReport } from './internal-notes-scan.mjs';
 import { downloadLicence } from './download-licence.mjs';
 
 const BUILD = path.join(REPO_ROOT, 'tmp', 'records');
@@ -41,8 +42,15 @@ if (!existsSync(DB)) {
   console.error('no build: run npm run records:build first');
   process.exit(1);
 }
+// Nothing is written from a database that holds Civgraph's working notes (internal-notes-scan.mjs).
+const database = openSqliteHandle(DB, { readOnly: true });
+const notes = internalNotesIn(database);
+if (notes.length) {
+  console.error(`working notes in ${path.relative(REPO_ROOT, DB)}; no download written:\n- ${notesReport(notes).join('\n- ')}`);
+  process.exit(1);
+}
 mkdirSync(OUT, { recursive: true });
-const version = openSqliteHandle(DB, { readOnly: true }).prepare("SELECT value FROM dataset WHERE key = 'version'").get()?.['value'] || 'unversioned';
+const version = database.prepare("SELECT value FROM dataset WHERE key = 'version'").get()?.['value'] || 'unversioned';
 // Each download the export-formats registry holds, in its order (export-formats.mjs).
 const files = [];
 for (const format of EXPORT_FORMATS) {

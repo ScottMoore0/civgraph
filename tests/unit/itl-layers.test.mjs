@@ -50,7 +50,8 @@ test('the ITL Regions row sits beside NUTS Regions, labelled by level, signed of
   assert.ok(series);
   assert.equal(series.scope, 'Northern Ireland');
   assert.deepEqual(series.members, Object.keys(EXPECTED));
-  assert.equal(series.labels['itl-3-2021-2025'], 'ITL 3 (2021–2025)');
+  // His words since 27 Dec 2026: the level alone, the years being the row's.
+  assert.equal(series.labels['itl-3-2021-2025'], 'ITL 3');
   const census = source.subjects.find((s) => s.id === 'census').series;
   assert.equal(census.indexOf('census-itl-regions'), census.indexOf('census-nuts-2-regions') + 1);
   const signed = new Set(source.signedOff.map((s) => s.id));

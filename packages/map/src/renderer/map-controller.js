@@ -81,6 +81,7 @@ import { pickClickHit, pickHoverHit } from './hover-hit.mjs';
  *     color?: string,
  *     fillColor?: string,
  *     fillColorExpression?: import('maplibre-gl').ExpressionSpecification,
+ *     outlineAsFill?: boolean,
  *     weight?: number | string,
  *     opacity?: number,
  *     fillOpacity?: number
@@ -1596,7 +1597,8 @@ export class TestMapLibreController {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2.5, 12, 6],
         'circle-opacity': 0.88
       } : {
-        'line-color': layer.style?.color || MAP_COLOURS.layerLine,
+        // Bands of one measure (the noise maps): an outline in the map's own colour would cover the shades of narrow areas.
+        'line-color': (layer.style?.outlineAsFill && layer.style.fillColorExpression) || layer.style?.color || MAP_COLOURS.layerLine,
         'line-width': ['interpolate', ['linear'], ['zoom'], 5, Math.max(0.4, Number(layer.style?.weight || 1) * 0.55), 12, Math.max(0.8, Number(layer.style?.weight || 1) * 1.4)],
         // Tens of thousands of townlands: at the scale of a county their outlines would cover their colours.
         'line-opacity': outlineFrom(layer) ? ['interpolate', ['linear'], ['zoom'], outlineFrom(layer), 0, outlineFrom(layer) + 2, 0.88] : 0.88

@@ -83,6 +83,12 @@ test("a map's title: the row's full name, the map's own row name, or its own nam
   assert.equal(mapTitle(row({ ownNames: true, members: [{ id: 'x', label: 'Garda Regions' }, { id: 'y', label: 'Garda Divisions' }] }), 'x'), 'Garda Regions');
 });
 
+test('a map goes by the name Phelim Birch\'s document gives it, where its row and label do not make it (27 Dec 2026)', () => {
+  const row = /** @type {any} */ ({ id: 'r', name: 'Dáil Éireann Constituencies', kind: 'Boundary', members: [{ id: 'x', label: '2023 (current)', title: 'Dáil Constituencies, 2023 (current)' }, { id: 'y', label: '1959' }] });
+  assert.equal(mapTitle(row, 'x'), 'Dáil Constituencies, 2023 (current)');
+  assert.equal(mapTitle(row, 'y'), 'Dáil Éireann Constituencies, 1959');
+});
+
 test("the Republic's Administrative Counties go by the names Phelim Birch's lists give each period (owner, 23 Dec 2026, item 1h)", async () => {
   const { readFileSync } = await import('node:fs');
   const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));

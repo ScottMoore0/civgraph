@@ -71,6 +71,7 @@ const COUNTED = Object.freeze({
   unopposed: ['{n} of the {total} candidacies in this table was returned unopposed: it counts in seats and candidates, but has no votes.', '{n} of the {total} candidacies in this table were returned unopposed: they count in seats and candidates, but have no votes.'],
   // Coverage (w46-elections-ready).
   contestsNoVotes: ['Votes are not recorded for {n} of the {total} contests: the sources Civgraph holds give only the members elected.', 'Votes are not recorded for {n} of the {total} contests: the sources Civgraph holds give only the members elected.'],
+  contestsVotesUnknown: ['Votes are not recorded for {n} of the {total} contests in the sources Civgraph holds.', 'Votes are not recorded for {n} of the {total} contests in the sources Civgraph holds.'],
   contestsUnopposed: ['{n} of the {total} contests was returned unopposed, with no poll.', '{n} of the {total} contests were returned unopposed, with no poll.'],
   areasOf: ['Results for {n} of the {total} local electoral areas that voted in this election.', 'Results for {n} of the {total} local electoral areas that voted in this election.'],
   areasTotalUnknown: ['Results for {n} local electoral area. How many areas voted in this election is not on file.', 'Results for {n} local electoral areas. How many areas voted in this election is not on file.'],
@@ -242,11 +243,11 @@ export const underReviewLimit = (election) => (electionUnderReview(election.body
  *                   N of the M local electoral areas that voted, or for N where M is not on file;
  *                   nothing where every area has results;
  *   coverage-votes  contests with no votes recorded (only the members elected are known, as for
- *                   many Seanad panels), contests returned unopposed, and what the shares are of;
+ *                   many Seanad panels, or the losing candidates too), contests returned unopposed, and what the shares are of;
  *   stages          for a system that transfers votes, the contests with a poll whose count is not
  *                   on record stage by stage (the summary rows' stagesRecorded 'missing').
  * @param {{ votingSystem?: unknown, completenessNote?: unknown, localElectoralAreas?: { total?: unknown } | null }} detail
- * @param {Array<{ stagesRecorded?: unknown, validPoll?: unknown, leadingVotes?: unknown, candidatesRecorded?: unknown }>} results  the summary's rows
+ * @param {Array<{ stagesRecorded?: unknown, validPoll?: unknown, leadingVotes?: unknown, candidatesRecorded?: unknown, candidateCount?: unknown, seatsTotal?: unknown }>} results  the summary's rows
  * @param {(v: number) => string} fmt
  * @returns {Limit[]}
  */
@@ -263,12 +264,15 @@ export function electionCoverageLimits(detail, results, fmt) {
   const status = results.map((r) => summaryPollStatus(/** @type {Parameters<typeof summaryPollStatus>[0]} */ (r)));
   const polled = status.filter((s) => s === 'polled').length;
   const unopposed = status.filter((s) => s === 'unopposed').length;
-  const noVotes = status.filter((s) => s === 'not-recorded').length;
+  const unvoted = results.filter((_, i) => status[i] === 'not-recorded');
+  const noVotes = unvoted.length;
+  // Where the losing candidates are on file, the sources give more than the members elected.
+  const losersKnown = unvoted.some((r) => r.candidatesRecorded !== 'winners' && Number(r.seatsTotal) > 0 && Number(r.candidateCount) > Number(r.seatsTotal));
   if (total && polled < total) {
     if (!polled && !noVotes) out.push({ id: 'coverage-votes', sentences: [NOTE.noPoll] });
     else {
       out.push({ id: 'coverage-votes', sentences: [
-        ...(noVotes ? [counted('contestsNoVotes', noVotes, fmt, total)] : []),
+        ...(noVotes ? [counted(losersKnown ? 'contestsVotesUnknown' : 'contestsNoVotes', noVotes, fmt, total)] : []),
         ...(unopposed ? [counted('contestsUnopposed', unopposed, fmt, total)] : []),
         ...(polled ? [NOTE.sharesPolled] : []),
       ] });

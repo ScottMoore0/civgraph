@@ -119,6 +119,16 @@
       "qualifier": {
         "field": "COUNTY"
       }
+    },
+    {
+      "mapId": "roi-settlements-2011",
+      "source": "data/maps/physical/ROI_Settlements_2011.fgb",
+      "idField": "SETTLEMENT",
+      "nameField": "SETTL_NAME",
+      "qualifier": {
+        "areas": "data/maps/baronies-parishes/Counties_Ireland.fgb",
+        "nameField": "COUNTY"
+      }
     }
   ]
 }

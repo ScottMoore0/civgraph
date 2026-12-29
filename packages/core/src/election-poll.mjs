@@ -8,12 +8,12 @@
 import { votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { isRegionalListPool } from './election-domain.mjs';
 import { electionPoll, paperIsOneVote } from './turnout.mjs';
-import { contestPollStatus } from './unopposed.mjs';
+import { contestPollStatus, missingFirstPrefs } from './unopposed.mjs';
 
 /** @typedef {{ [field: string]: unknown }} ContestRecord */
 
 /**
- * A contest's valid poll, or its first preferences added up.
+ * A contest's valid poll, or its first preferences added up (0, not known, while some are missing).
  * @param {ContestRecord | null | undefined} result
  * @returns {number}
  */
@@ -21,6 +21,7 @@ export function validVotes(result) {
   const valid = Number(result?.['validPoll']);
   if (valid > 0) return valid;
   const candidates = /** @type {Array<{ firstPrefs?: unknown }>} */ (Array.isArray(result?.['candidates']) ? result['candidates'] : []);
+  if (missingFirstPrefs(candidates, result?.['seatsTotal']).length) return 0;
   return candidates.reduce((sum, c) => sum + (Number(c?.firstPrefs) > 0 ? Number(c.firstPrefs) : 0), 0);
 }
 

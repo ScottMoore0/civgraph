@@ -72,7 +72,7 @@
  *   loadable?: boolean, placeholder?: boolean, resultUrl?: string, anchorUrl?: string, references?: RawReferenceItem[], previousKey?: string
  * }} ManifestEntry
  * @typedef {{ party?: string, name?: string, seats?: number, elected?: number, stood?: number, votes?: number, firstPrefs?: number,
- *   share?: number, unopposedSeats?: number, colour?: string, color?: string, partyId?: string, labels?: string[] }} PartyRow
+ *   share?: number, unopposedSeats?: number, votesNotRecorded?: number, colour?: string, color?: string, partyId?: string, labels?: string[] }} PartyRow
  * @typedef {{
  *   name?: string, candidate?: string, Candidate?: string, personId?: string | number, person_id?: string | number, personID?: string | number,
  *   sourcePersonId?: string, officialPersonIds?: (string | number)[], name_id?: string,
@@ -192,7 +192,7 @@
  * @typedef {{ category?: string, interestText?: string, isNone?: boolean }} RegisterInterestEntry
  * @typedef {{ sourceUrl?: string, sourceTitle?: string, sourceKind?: string }} RegisterSourceRef
  * @typedef {{
- *   id?: string, slug?: string, title?: string, recordKind?: string, memberName?: string, memberType?: string, electedBody?: string,
+ *   id?: string, slug?: string, previousSlugs?: string[], title?: string, recordKind?: string, memberName?: string, memberType?: string, electedBody?: string,
  *   chamber?: string, jurisdiction?: string, constituency?: string, constituencies?: string[], parties?: string[],
  *   date?: string, latestDeclaration?: string, earliestDeclaration?: string, editionDate?: string, startDate?: string,
  *   dateStart?: string, dateEnd?: string, category?: string, categories?: string[], categoryCount?: number,

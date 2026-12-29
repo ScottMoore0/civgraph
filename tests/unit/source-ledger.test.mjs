@@ -4,7 +4,7 @@ import test from 'node:test';
 import {
   LEDGER, LEDGER_MD, PRIVATE_CITATION_HOSTS, coveringEntry, forbiddenIn, privateIdMatch, renderMarkdown, tallyProvenance, validateLedger,
 } from '../../scripts/check/rules/source-ledger.mjs';
-import { privateWord } from '../../scripts/lib/private-words.mjs';
+import { notRun, privateWord } from '../../scripts/lib/private-words.mjs';
 
 const entry = (over = {}) => ({
   id: 'example-open-source', name: 'Example', category: 'elections', publisher: 'Example body',
@@ -35,7 +35,14 @@ test('bad enums and non-open rights fail', () => {
   }
 });
 
-test('privately tracked source ids fail', () => {
+test('an id that holds a private source\'s name is found by the words given', () => {
+  const words = [privateWord('planted-source'), privateWord('zorblat')];
+  assert.equal(privateIdMatch('the-planted-source-1989', words), 'planted-source');
+  assert.equal(privateIdMatch('zorblats', words), 'zorblat');
+  assert.equal(privateIdMatch('planted-open-source', words), null);
+});
+
+test('privately tracked source ids fail', { skip: notRun() }, () => {
   assert.equal(privateIdMatch('irish-newspaper-archives'), 'irish-newspaper');
   assert.equal(privateIdMatch('irelandelection-results'), 'irelandelection');
   // used with credit since the owner's decision of 29 Nov 2026, so no longer private

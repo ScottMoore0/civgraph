@@ -10,8 +10,8 @@
   "renderedAssetPublicBase": "assets/thumbnails/features",
   "renderedAssetRegistry": "data/database/feature-thumbnails/rendered-assets.json",
   "note": "Search uses rendered feature thumbnail URLs only when listed in this manifest. Otherwise it falls back to deterministic bbox locator SVGs, avoiding missing-thumbnail request churn and map-layer loads during typing.",
-  "totalFeatureRecords": 63739,
-  "totalMaps": 120,
+  "totalFeatureRecords": 64563,
+  "totalMaps": 121,
   "totalRenderedAssetCount": 47217,
   "maps": {
     "admin-areas-1966-07-04": {
@@ -38472,6 +38472,16 @@
       "renderedAssetIds": [
         "feature-roi-1938-d8d48a4c"
       ],
+      "fallback": "bbox-locator"
+    },
+    "roi-settlements-2011": {
+      "name": "Settlements 2011",
+      "colour": "#221F58",
+      "featureCount": 824,
+      "renderedAssetBasePath": "assets/thumbnails/features/roi-settlements-2011/",
+      "renderedAssetCount": 0,
+      "renderedAssetExtension": "webp",
+      "renderedAssetIds": [],
       "fallback": "bbox-locator"
     },
     "roi-settlements-ungeneralised": {

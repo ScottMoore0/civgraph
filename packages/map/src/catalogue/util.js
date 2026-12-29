@@ -4,6 +4,7 @@ import providerRegistry from '../../../registries/src/browser/providers.mjs';
 import { jurisdictions } from '../../../registries/src/browser/jurisdiction-names.mjs';
 import { providerIndex, rowSpan } from './row-model.mjs';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
+import { creditMakers } from '../../../core/src/credits.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 
@@ -117,6 +118,9 @@ export const PEOPLE = (() => {
   const ids = new Set(/** @type {{ people?: string[] }} */ (providerRegistry).people || []);
   return /** @type {import('./row-model.mjs').ProviderEntry[]} */ (providerRegistry.providers).filter((e) => ids.has(e[0])).flatMap((e) => e[3]);
 })();
+
+/** The providers as a map's credit finds them in its derived-from lines (credits.mjs mapCreditNames). */
+export const CREDIT_MAKERS = creditMakers(/** @type {import('./row-model.mjs').ProviderEntry[]} */ (providerRegistry.providers).map((e) => e[3]));
 
 /** Short names for the jurisdictions, as the filters and rows show them (data/registries/jurisdictions.json). @type {Record<string, string>} */
 export const SCOPE_SHORT = Object.fromEntries(jurisdictions.map((j) => [j.name, j.filter]));

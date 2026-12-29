@@ -1,26 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T02:57:33.836Z",
+  "generatedAt": "2026-12-28T16:16:12.622Z",
   "totals": {
     "warnings": 0,
-    "errors": 9,
+    "errors": 0,
     "notes": 3
   },
   "notes": [
     "227 duplicate local PMTiles archive path(s) are superseded by explicit clone aliases and are intentionally excluded from the CDN manifest.",
-    "842 PMTiles layer(s) retain local directory fallbacks for development only; production fallback is disabled by runtime guard.",
+    "851 PMTiles layer(s) retain local directory fallbacks for development only; production fallback is disabled by runtime guard.",
     "roi-counties-2011 quarantine has been superseded by the resolved PMTiles/CDN layer built from the valid FlatGeobuf source."
   ],
   "warnings": [],
-  "errors": [
-    "catholic-parishes-vector: missing tilePackage.byteRangeVerifiedAt",
-    "catholic-parishes-vector: missing successful CDN range verification report row",
-    "deas-1972-vector: tileUrl does not match manifest CDN URL",
-    "deas-1972-vector: missing tilePackage.byteRangeVerifiedAt",
-    "lgd-1972-vector: tileUrl does not match manifest CDN URL",
-    "lgd-1972-vector: missing tilePackage.byteRangeVerifiedAt",
-    "wards-1972-vector: tileUrl does not match manifest CDN URL",
-    "wards-1972-vector: missing tilePackage.byteRangeVerifiedAt",
-    "CDN range report verified 942/943 active PMTiles layers"
-  ]
+  "errors": []
 }

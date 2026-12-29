@@ -93,3 +93,40 @@ test('every Browse page of the old barony map leads to a barony of the new one',
     assert.equal(resolveEntitySlugAlias('places', slug), slug, 'one step, no chain');
   }
 });
+
+test('Rathcooney is two areas in 1955 and 1957, and the 1957 map keeps its row numbers (Phelim Birch, 28 Dec 2026)', () => {
+  /** @type {Array<{ id: number, name: string, areaM2: number }>} */
+  const items = readJson('render/metadata/feature-indexes/eds-munster-1957-vector.json').items;
+  // The larger part keeps the one area's row; the smaller is the last row, so no other area's number moves.
+  assert.deepEqual(items.filter((i) => i.name === 'RATHCOONEY').map((i) => [i.id, Math.round(i.areaM2 / 1e4)]), [[90, 3135], [1081, 180]]);
+  assert.deepEqual(items.map((i) => i.id), items.map((_, i) => i));
+  const { archives } = readJson('data/database/tile-extents.json');
+  const count = (/** @type {string} */ id) => archives[String(layers.find((l) => l.id === id)?.tileUrl.split('/').pop())]?.count;
+  assert.equal(count('eds-munster-1957-vector'), 1082);
+  assert.equal(count('eds-munster-1955-vector'), 1082);
+});
+
+test('Pembróc: thirteen Leinster files of 1910 to 1963, and no map is left on the ones before (Phelim Birch, 28 Dec 2026)', () => {
+  // 1985 is not one of them: its file has Peambróg, as those of 1971 to 1997 have.
+  const years = [1910, 1919, 1931, 1936, 1941, 1942, 1943, 1946, 1949, 1953, 1954, 1957, 1963];
+  const drawn = layers.filter((l) => years.some((y) => l.tileUrl?.includes(`/eds-leinster-${y}-vector`)));
+  assert.equal(drawn.length, 13 + 25);
+  for (const layer of drawn) {
+    assert.match(layer.tileUrl, /\/eds-leinster-19\d\d-vector-2026-12-28\.pmtiles$/, layer.id);
+    assert.match(String(layer.labelPointsUrl), /\/eds-leinster-19\d\d-vector-2026-12-28\.labels\.geojson$/, layer.id);
+  }
+  const records = readFileSync(repoPath('data/database/maps.json'), 'utf8');
+  assert.doesNotMatch(records, /Wards_DEDs_Leinster_\d{4}(?:_April_29)?_2026-11-23|Wards_DEDs_Munster_1957\.fgb/);
+  for (const y of years) assert.match(records, new RegExp(`Wards_DEDs_Leinster_${y}(?:_April_29)?_2026-12-28\\.fgb`), String(y));
+});
+
+test('Buncrana, Bundoran and Howth were divided in anticipation of their urban districts, in his new words, also in the older descriptions (28 Dec 2026)', () => {
+  const about = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8')).maps;
+  const records = new Map(JSON.parse(readFileSync('data/database/maps.json', 'utf8')).maps.map((/** @type {{ id: string }} */ m) => [m.id, m]));
+  for (const [id, before, name] of [['eds-1914', 'eds-1912', 'Buncrana'], ['eds-1915', 'eds-1914', 'Bundoran'], ['eds-1919-04-01', 'eds-1919-01-01', 'Howth']]) {
+    const [text] = about[id].text;
+    assert.ok(text.endsWith(`was split into ${name} Rural and ${name} Urban in anticipation of the formation of ${name} Urban District.`), id);
+    // Browse, the search boxes and the download have each map's own text in the document, and nothing before it.
+    for (const map of [id, before]) assert.equal(/** @type {{ description: string }} */ (records.get(map)).description, about[map].text.join(' '), map);
+  }
+});

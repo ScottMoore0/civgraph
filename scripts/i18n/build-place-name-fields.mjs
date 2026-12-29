@@ -55,9 +55,10 @@ const PAIRS = {
 /**
  * Layers whose Irish column is there but empty in every record of the source file, so it names
  * nothing (Phelim Birch, 28 Nov 2026: the local electoral areas of 2019). The 2014 areas' own
- * column, LE_GAEILGE, is empty too, so it is in no pair above.
+ * column, LE_GAEILGE, is empty too, so it is in no pair above. The European Parliament maps (his
+ * comment of 29 Nov 2026) and the municipal districts (his list of 27 Dec 2026), read 28 Dec 2026.
  */
-const BLANK_IRISH = new Set(['roi-lea-2019', 'dlr-local-electoral-areas']);
+const BLANK_IRISH = new Set(['roi-lea-2019', 'dlr-local-electoral-areas', 'mep-1979', 'mep-2004', 'mep-2009', 'mep-2014', 'mep-2019', 'mep-2024', 'roi-municipal-districts-2019']);
 
 /**
  * Where the Irish names in each kind of property come from, for the attribution column.
