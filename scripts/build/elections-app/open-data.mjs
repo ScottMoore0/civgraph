@@ -68,8 +68,9 @@ const many = (/** @type {string} */ name) => args.flatMap((a, i) => (a === name 
  */
 
 /**
- * The keys an election's files were published under before its polling date was corrected: those
- * download addresses keep answering, with the current files (R13). Only dates corrected since the
+ * The keys an election's files were published under before its polling date was corrected, or before
+ * it was joined with another council's of the same day (Cookstown's of 1973): those
+ * download addresses keep answering, with the current files (R13). Only keys changed since the
  * release began (29 Nov 2026).
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -77,6 +78,8 @@ export const OLD_FILE_KEYS = Object.freeze({
   'ireland-local__1999-06-11': ['ireland-local__1999-06-10'],
   'coleraine-borough-council__1946-10-16': ['coleraine-borough-council__1946-09-18'],
   'limavady-urban-district-council__1946-10-16': ['limavady-urban-district-council__1946-09-18'],
+  'seanad-eireann__2001-12-18': ['seanad-eireann__2001-12-20'],
+  'local-government-local-government-districts__1973-11-28': ['local-government-cookstown__1973-11-28'],
 });
 
 export const TERMS_FILE = 'data/elections/open-data-terms.json';
