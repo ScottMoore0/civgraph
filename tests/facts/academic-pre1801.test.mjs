@@ -69,6 +69,14 @@ test('the Ardee poll of 6 July 1768: two seats, the poll book and two articles c
   assert.deepEqual(poll.Constituency.countGroup.map((c) => [c.candidateName, c.Total_Votes, c.Status, c.Candidate_Id]), [
     ['John Ruxton', '94', 'Elected', ''], ['George Lowther', '94', 'Elected', ''], ['Thomas Tisdall', '33', 'Not elected', ''], ['Sibthorpe', '27', 'Not elected', '']]);
   assert.equal(poll.Constituency.countInfo.Number_Of_Seats, '2');
+  // the two elected are the members for Ardee the offices already had: one person each
+  const seats = json('data/offices/tenures/irish-parliament.json').tenures.filter((t) => t.officeId === 'irish-commons-ardee');
+  const candidates = json('data/elections/persons/person_registry.json').entities.filter((e) => e.bodies.includes('irish-house-of-commons'));
+  for (const [id, name, terms, old] of [['180789', 'John Ruxton', 3, '900790'], ['180790', 'George Lowther', 1, '900515']]) {
+    assert.deepEqual(candidates.filter((e) => e.displayName === name).map((e) => String(e.personId)), [id]);
+    assert.equal(seats.filter((t) => t.personId === id).length, terms, name);
+    assert.equal(seats.some((t) => t.personId === old), false, name);
+  }
   assert.equal(poll.sources.length, 3);
 });
 

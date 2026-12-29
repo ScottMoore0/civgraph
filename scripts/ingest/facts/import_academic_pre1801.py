@@ -133,7 +133,7 @@ CITE = {
     'r29-0038': ['irish-commons-county-louth:125406:1768'],
     'r30-0003': ['irish-commons-ardee:900789:1661'],
     'r30-0005': ['irish-commons-ardee:901484:1749-10-10'],
-    'r30-0007': ['irish-commons-ardee:900790:1751-11-25'],
+    'r30-0007': ['irish-commons-ardee:180789:1751-11-25'],
     'r31-0002': ['irish-commons-killyleagh:900686:1692'],
     'r31-0003': ['irish-commons-tuam:901176:1692'],
     'r31-0012': ['irish-commons-newtownards:900350:1695'],
@@ -158,7 +158,7 @@ DATES = {
     'r29-0042': ('125835', None, '1845-01-22', '17', 'the County Louth candidate of 1826 (held), as the article names him'),
     'r30-0001': ('900789', '1616', None, '387', 'the member for Ardee from 1661 (held)'),
     'r30-0006': ('901484', '1697', '1751-02-15', '389', 'the member for Ardee from 1749 (held), whose seat ends in 1751'),
-    'r30-0008': ('900790', '1721', '1785', '392', 'the member for Ardee from 1751 (held)'),
+    'r30-0008': ('180789', '1721', '1785', '392', 'the member for Ardee from 1751 (held)'),
 }
 CHECKED = {('126088', 'born'): [{'title': 'The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: FORTESCUE, William Charles (1764-1829)',
                                   'url': 'https://www.historyofparliamentonline.org/volume/1790-1820/member/fortescue-william-charles-1764-1829'}]}
