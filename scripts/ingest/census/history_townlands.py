@@ -751,7 +751,7 @@ def own_lines(books, gaz, sizes):
         for r in rows:
             if not r.id or r.town or id(r) in split:
                 continue
-            if r.id in in_parts and only_a_part(r, in_parts[r.id]) or is_part(r) and not (r.id in sizes and printed_acres(r) and close(printed_acres(r), sizes[r.id])):
+            if r.id in in_parts and only_a_part(r, in_parts[r.id]) or is_part(r) and not r.whole and not (r.id in sizes and printed_acres(r) and close(printed_acres(r), sizes[r.id])):
                 r.id = ''
                 n['one part of a townland, the other not found'] += 1
             elif far_off(r, sizes.get(r.id)):
@@ -939,6 +939,8 @@ def another_places_lines(books, gaz, sizes):
     for i, by_book in own.items():
         whole = {b: shared_people(rows) for b, rows in by_book.items()}
         for b, mine in whole.items():
+            if any(r.two_lines for r in by_book[b]):
+                continue        # both read on their pages; the other books may have only one of the two as yet
             compared = [(c, o) for c in mine for o in whole if o != b and c in whole[o]]
             if len({c for c, _ in compared}) < 2 or any(mine[c] == whole[o][c] for c, o in compared):
                 continue

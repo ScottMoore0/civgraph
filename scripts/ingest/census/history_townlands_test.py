@@ -48,6 +48,24 @@ class OwnLines(unittest.TestCase):
             place({'1851': [a, b], '1881': [c]}, {'1': ('Ballybricken East', 'Inch')}, {'1': 185.6})
             self.assertEqual((a.id, b.id), kept)
 
+    def test_two_lines_read_on_their_pages_are_not_another_places(self):
+        # Ballinra: of the 1901 book only one of the two had been found, so no year agreed with it
+        for read, kept in ((True, ('1', '1')), (False, ('', ''))):
+            a = line('1911', '1', 'Ballinra', 'Ballyvalloo', None, {'p1891': 22, 'p1901': 19, 'p1911': 11}, 27)
+            b = line('1911', '1', 'Ballinra', 'Castle-Ellis', None, {'p1891': 29, 'p1901': 28, 'p1911': 24}, 27)
+            c = line('1901', '1', 'Ballinra', 'Castle-Ellis', None, {'p1881': 28, 'p1891': 30, 'p1901': 27}, 28)
+            d = line('1891', '1', 'Ballinra', 'Castle-Ellis', None, {'p1881': 28, 'p1891': 30}, 18)
+            a.two_lines = b.two_lines = read
+            T.another_places_lines({'1911': [a, b], '1901': [c], '1891': [d]}, {'1': {'name': 'Ballinra', 'parish': 'Castle-Ellis', 'county_parishes': []}}, {})
+            self.assertEqual((a.id, b.id), kept)
+
+    def test_a_part_said_to_be_all_of_the_townland_is_kept(self):
+        for whole, kept in ((True, '1'), (False, '')):
+            a = line('1851', '1', 'Moneymore, part of', 'St. Peter', (518, 3, 13), {'p1841': 240, 'p1851': 224}, 7)
+            a.whole, a.paired, a.named = whole, True, True
+            place({'1851': [a]}, {'1': ('Moneymore', 'St. Peter')}, {'1': 710.3})
+            self.assertEqual(a.id, kept)
+
     def test_the_rest_of_a_townland_is_looked_for(self):
         a = line('1851', '1', 'Drumart', 'Loughgall', (92, 3, 11), {'p1841': 147, 'p1851': 69}, 14)
         b = line('1851', '', 'Drumart', 'Grange', (88, 2, 13), {'p1841': 13, 'p1851': 37}, 12)
