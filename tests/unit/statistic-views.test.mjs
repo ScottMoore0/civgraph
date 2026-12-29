@@ -62,7 +62,7 @@ test('a map that leaves areas blank says how many, and why, as the owner approve
   const key = (part, id) => statisticKeyHtml({ ...stat, noteFacts: entry(part, id) });
   for (const [part, id, field, value] of [
     ['history-1821-1831', 'ireland-1821-population-density-parish', 'Blank', '176 of 2,422 parishes'],
-    ['history-1821-1831', 'ireland-1831-population-density-parish', 'Blank', '90 of 2,422 parishes'],
+    ['history-1821-1831', 'ireland-1831-population-density-parish', 'Blank', '75 of 2,422 parishes'],
     ['history-1659', 'ireland-1659-people-returned-parish', 'No return', 'Cavan, Galway, Mayo, Tyrone, Wicklow; parts of Cork and Meath'],
     ['history-1926', 'roi-1926-aged-65-returns-ded', 'Age not known', '120,531 people'],
     ['history-1926', 'roi-1926-under-15-returns-ded', 'Against the printed county figures', '0.27 points lower on average'],
