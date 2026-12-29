@@ -15,18 +15,13 @@ export default definePlugin({
     { id: 'uk-pp-ireland-eppi-2', title: 'Parliamentary Papers on Ireland (EPPI series): rest of the worklist', publisher: 'House of Commons', rights: 'facts-with-citation', note: TERMS },
     { id: 'lgb-ireland-reports-1883-1897', title: 'Annual reports of the Local Government Board for Ireland, 1883 to 1897', publisher: 'Local Government Board for Ireland', rights: 'facts-with-citation', note: TERMS },
   ],
-  data: ['electors-returns.csv', 'electors-tables.txt', 'union-tables.txt', 'tenements-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt', 'lgb-small-tables.txt', 'electors-baronies.csv', 'voters-returns.csv', 'ulster-seats-1881.csv', 'illiterate-voters-1885.csv'],
+  data: ['electors-returns.csv', 'electors-tables.txt', 'union-tables.txt', 'tenements-tables.txt', 'lgb-tables.txt', 'lgb-money-tables.txt', 'lgb-assets-tables.txt', 'lgb-small-tables.txt', 'electors-baronies.csv', 'ulster-seats-1881.csv', 'illiterate-voters-1885.csv'],
   inputs: { recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the electorate each contest shows' } },
   steps: {
     'electors-1833-84': {
       title: 'Cite the returns on the contests whose electorate they agree with (data/elections/web-checked-sources.json) and give their figure to the contests that hold none (data/elections/corrections/source-checked-fixes.json)',
       argv: ['node', 'scripts/ingest/parliamentary-papers/import-electors.mjs', '--records', '{input:recordsDb}', '--write'],
       note: 'Without --write it only checks. It stops where a contest shows another figure than the file says. Then the records build.',
-    },
-    'voters-1831-59': {
-      title: 'Give 98 contests that show no total poll the number of people who voted (data/elections/corrections/source-checked-fixes.json)',
-      argv: ['node', 'scripts/ingest/parliamentary-papers/import-voters.mjs', '--write'],
-      note: 'Without --write it only checks. It stops where the figure does not fit the votes a contest holds. Then the records build.',
     },
     'seats-1885': {
       title: 'Write religion in the Ulster constituencies of 1885 and the illiterate voters of 1885 as tables and maps (data/database/data-entries/seats-1885.json)',
