@@ -275,7 +275,7 @@ export default definePlugin({
     },
     // The other public offices the Gazette prints (w80-gazette). After belfast-gazette, whose people it joins.
     'belfast-gazette-bodies': {
-      title: "Load the resident magistrates and District Judges (Magistrates' Courts) of Northern Ireland from the Belfast Gazette 1922-2025 (data/offices/tenures/belfast-gazette-bodies.json, persons from 958001)",
+      title: "Load the resident magistrates and District Judges (Magistrates' Courts) of Northern Ireland 1922-2025 and the members of thirteen public boards 1931-2001 from the Belfast Gazette (data/offices/tenures/belfast-gazette-bodies.json, persons from 958001)",
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette-bodies', '--rows', 'data/facts/belfast-gazette-bodies.json', '--write'],
     },
     // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
