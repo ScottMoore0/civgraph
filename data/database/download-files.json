@@ -39,45 +39,45 @@
   ]
  },
  "elections": {
-  "modified": "2026-12-29",
+  "modified": "2026-12-28",
   "totals": {
    "elections": 2765,
-   "contests": 18509,
-   "contestsShareAlike": 2752,
+   "contests": 18481,
+   "contestsShareAlike": 2778,
    "contestsWithheld": 0,
-   "candidacies": 59405,
-   "candidaciesShareAlike": 27203,
-   "countRows": 136549,
+   "candidacies": 59338,
+   "candidaciesShareAlike": 27230,
+   "countRows": 136283,
    "countRowsShareAlike": 157909
   },
   "files": [
    {
     "path": "bulk/civgraph-elections-elections.csv",
-    "bytes": 1398481,
-    "sha256": "e0bf8f1999d2c2db2ec20a2f9e79a58fb62725febc8044d0ec071e063e9914f3",
+    "bytes": 1401114,
+    "sha256": "aeea64a6ab6eb1540e96d0c34d745e27e5a1dac6e8cfc3c06e2bd1a7a32945fe",
     "licence": "CC-BY-4.0",
     "rows": 2765
    },
    {
     "path": "bulk/civgraph-elections-candidacies.csv.gz",
-    "bytes": 2152307,
-    "sha256": "fa00271fe8037f75b5b9e5a4192d68931cad066967781c235c868221df9dd8b8",
+    "bytes": 2148529,
+    "sha256": "192657208f3e7f5268f15746ae0283dac882d8d8318c0de25ebad003fba0f8a5",
     "licence": "CC-BY-4.0",
-    "rows": 59405
+    "rows": 59338
    },
    {
     "path": "bulk/civgraph-elections-contests.csv.gz",
-    "bytes": 550030,
-    "sha256": "10ea39724a20a1123c609b1f337412080c661841218ad49e6b0efff5db8028d7",
+    "bytes": 547953,
+    "sha256": "17a52698568f52c482beff90402cbd8f0620e754fe7aaa6c0f7b96f60a580112",
     "licence": "CC-BY-4.0",
-    "rows": 18509
+    "rows": 18481
    },
    {
     "path": "bulk/civgraph-elections-counts.csv.gz",
-    "bytes": 1302132,
-    "sha256": "09bdbd079015fac5c5edce086f4714481d0125994a8f93dbbf72c8b696b97651",
+    "bytes": 1299679,
+    "sha256": "5475a41300c639ec8c600b496251ad23415a235633a023e83bd81483ab87c12a",
     "licence": "CC-BY-4.0",
-    "rows": 136549
+    "rows": 136283
    },
    {
     "path": "bulk/civgraph-elections-withheld.csv",
@@ -89,7 +89,7 @@
    {
     "path": "README.txt",
     "bytes": 9021,
-    "sha256": "1f4a258f2a2023a3bc56d07fcd76df3a492ef022589604eda1a4ea0d0f7b78ba",
+    "sha256": "e5343a31fc94c209a71aace6658edf4f3c9f9c27410e83ff48a56b6bb6b506bb",
     "licence": "CC-BY-4.0"
    },
    {
@@ -100,17 +100,17 @@
    },
    {
     "path": "bulk/civgraph-elections-share-alike-candidacies.csv.gz",
-    "bytes": 1136023,
-    "sha256": "7cf91470f084ae1e7382365d2377e66cbb95e114a18a02eba3fdd3c03d60d506",
+    "bytes": 1137288,
+    "sha256": "f8c3103a9cf26f1f8c92866245fb8d2fce00bcf699744393ecfde71ec4ee6f18",
     "licence": "CC-BY-SA-4.0",
-    "rows": 27203
+    "rows": 27230
    },
    {
     "path": "bulk/civgraph-elections-share-alike-contests.csv.gz",
-    "bytes": 134975,
-    "sha256": "fed5dce01e20140c210960b5abfd68db2cadebe8fafe1fa294bdb0f9c804b8bc",
+    "bytes": 135637,
+    "sha256": "e21c9f8f6664ff1a56be86a76d9308e117594e953f1acb9fb0c9a09219a1179c",
     "licence": "CC-BY-SA-4.0",
-    "rows": 2752
+    "rows": 2778
    },
    {
     "path": "bulk/civgraph-elections-share-alike-counts.csv.gz",
