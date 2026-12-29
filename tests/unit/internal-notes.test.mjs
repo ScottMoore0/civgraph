@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -50,6 +51,19 @@ const folders = (value) => (typeof value === 'string' ? [value].filter((v) => FO
 test("a path on a computer goes, whatever the drive and whoever's it is; a web address stays", () => {
   assert.deepEqual(publicValue({ a: ['Z:/WIP_Staff/x.shp', 'b'], b: 'I:\\lca\\1.doc', c: '/home/me/x', d: '/Users/me/x', e: 'https://civgraph.net/home/x', f: 'data/maps/x.fgb', g: '/browse/maps/x' }),
     { a: ['b'], e: 'https://civgraph.net/home/x', f: 'data/maps/x.fgb', g: '/browse/maps/x' });
+});
+
+test('a citation gives the volume, its reference and the page or date, not the number of our photograph', () => {
+  for (const [cited, shown] of [
+    ['Register of Members, 1912-1973, "Bye-Elections" (PRONI LA/7/1/CA/1/3; Keep note "LA/7/1/CA/1/3 Part 2", photo 7); Irish News, 18 May 1928, p. 6', 'Register of Members, 1912-1973, "Bye-Elections" (PRONI LA/7/1/CA/1/3); Irish News, 18 May 1928, p. 6'],
+    ["dated 26 May 1911 (PRONI LA/24/3/AD/1; the owner's photographs of 10 November 2026, frames 387 and 389)", 'dated 26 May 1911 (PRONI LA/24/3/AD/1)'],
+  ]) assert.equal(publicNote(cited), shown);
+  // An archive's own image numbers are how its scans are cited.
+  const archive = 'Minutes of Limerick Corporation, 1 July 1961 (Limerick Archives, L/MIN/26, p. 75, image 461)';
+  assert.equal(publicNote(archive), archive);
+  // None in the data, whatever takes them out later (398 citations had one until 29 Dec 2026; check:internal-notes reads the built records).
+  const { status, stdout } = spawnSync('git', ['grep', '-lIE', String.raw`Keep notes? |[Pp]hotos? #?[0-9]|[Pp]hoto numbers|photographs of [0-9]+ [A-Z][a-z]+ [0-9]+, frames? [0-9]`, '--', 'data/elections', 'data/elections-source', 'data/facts', 'data/offices'], { encoding: 'utf8' });
+  assert.deepEqual([status, stdout], [1, '']);
 });
 
 test("three wordings of the last week of 2026 go too: an approval after a colon, a clause that only records one, and a job's name as a value", () => {
