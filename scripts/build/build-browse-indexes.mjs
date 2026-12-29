@@ -128,9 +128,10 @@ function main() {
   applyGazetteElectionExtras(parentElections, electionResultEntries);
   applyRoundCompleteness(parentElections, electionResultEntries);
   const featureGroups = buildFeatureGroups(spatialIndex, maps, parentElections);
-  const { parties, partyDetails, partyNames, folds: partyFolds } = buildParties(partyIds, electionDetails);
+  const withoutMap = new Set(parentElections.filter((election) => election.placeholder).map((election) => String(election.key)));
+  const { parties, partyDetails, partyNames, folds: partyFolds } = buildParties(partyIds, electionDetails, withoutMap);
   reportPartyLabelFolds(partyFolds);
-  const { persons } = buildPersons(electionDetails, parties, partyNames);
+  const { persons } = buildPersons(electionDetails, parties, partyNames, withoutMap);
   // Payers' and donors' postal addresses never reach Browse (owner, 29 Nov 2026).
   const registerInterests = buildRegisterInterests(niRegisterInterestsData).map(registerEntryWithoutAddresses);
   const sources = buildSources(booksData, dataEntriesData, maps, parentElections, thumbnailIds, browseSourceInputs, sourceEnrichmentInputs);

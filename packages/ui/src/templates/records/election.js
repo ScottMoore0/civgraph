@@ -275,9 +275,12 @@ export function electionBody(page, { canonical, links } = {}) {
   const base = recordPagePath('elections', election.slug || '');
   const refs = createRefs();
   const card = page.card || null;
-  const mapUrl = card?.interactiveUrl || ('electionCard' in page ? page.electionCard?.interactiveUrl : '') || `/maps/#layers=election-${election.slug}`;
-  // Repeated ballots are the votes of a House's own members: there is no map to open.
-  const noMap = election.votingSystem === REPEATED_BALLOT || (page.kind === 'contest' && contestBallots(page.contest));
+  const cards = [card, 'electionCard' in page ? page.electionCard : null].filter((c) => c !== null && c !== undefined);
+  // The link the record gives. A record that gives none has no map to open: its areas are not on the
+  // map yet, or only a round's figures are held. Without its record, the link its key makes.
+  const mapUrl = cards.length ? cards.find((c) => c.interactiveUrl)?.interactiveUrl : `/maps/#layers=election-${election.slug}`;
+  // Repeated ballots are the votes of a House's own members: no map to open.
+  const noMap = !mapUrl || election.votingSystem === REPEATED_BALLOT || (page.kind === 'contest' && contestBallots(page.contest));
   const actions = noMap ? [] : [{ href: mapUrl, label: 'Open on the map', primary: true }];
   // The references of the card (the overview articles and Wikidata, the result pages and printed
   // works), numbered after the results' sources: a source both give is numbered once.

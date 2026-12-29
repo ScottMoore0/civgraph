@@ -12,9 +12,11 @@ import { partyAbbrHtml, partyAbbreviation, partyFullName, partyLabelHtml } from 
 import { decodeMembers, memberEncoder } from '@civgraph/core/party-members.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { TableCellsMethods } from '@civgraph/map/election/table-cells-methods.js';
 import { leadingPartyOf } from '@civgraph/map/entity-detail-data.mjs';
 import { addListFacets, buildParties } from '../../scripts/build/browse-indexes/parties.mjs';
+import { buildElections } from '../../scripts/build/browse-indexes/elections.mjs';
 import { buildPersons } from '../../scripts/build/browse-indexes/persons.mjs';
 import { stampCandidateParties } from '../../scripts/build/election-manifest/corrections.mjs';
 import { idsByName, partyHref } from '../../site/apps/elections/lib/party-links.js';
@@ -63,6 +65,29 @@ test('a person\'s contest names its party page only where the wording would open
   assert.equal(slugOf('900003'), 'sinn-fein');
   assert.equal(slugOf('900004'), undefined);
   assert.equal(slugOf('900005'), undefined);
+});
+
+test('"Open on the map" opens the latest contest the map can show, and is absent where it can show none', () => {
+  const two = new Map([
+    election('seanad-eireann', '1929-06-20', 'Farmers', 'Person Six', '900006'),
+    election('seanad-eireann', '1931-12-06', 'Farmers', 'Person Seven', '900007'),
+    election('dail-eireann', '1927-06-09', 'Farmers', 'Person Seven', '900007'),
+  ]);
+  const withoutMap = new Set(['seanad-eireann__1929-06-20', 'seanad-eireann__1931-12-06']);
+  const built = buildParties(/** @type {any} */ ({ party_ids: [] }), two, withoutMap);
+  const { persons } = buildPersons(/** @type {any} */ (two), built.parties, built.partyNames, withoutMap);
+  const person = (/** @type {string} */ id) => /** @type {any} */ (persons.find((p) => p.id === id));
+  assert.ok(!person('900006').interactiveUrl);
+  assert.ok(!person('900006').elections[0].interactiveUrl);
+  assert.equal(person('900007').interactiveUrl, '/maps/#layers=election-dail-eireann-1927-06-09');
+  assert.equal(Object.values(built.partyDetails)[0]?.interactiveUrl, '/maps/#layers=election-dail-eireann-1927-06-09');
+  const page = (/** @type {any} */ record) => String(personBody(record).body);
+  assert.doesNotMatch(page(person('900006')), /Open on the map/);
+  assert.match(page(person('900007')), /Open on the map/);
+  // the election's own record, from the manifest's word
+  const entry = (/** @type {boolean} */ placeholder) => ({ key: 'seanad-eireann__1929-06-20', body: 'Seanad Éireann', bodySlug: 'seanad-eireann', date: '1929-06-20', placeholder });
+  assert.equal(buildElections({ elections: [entry(true)] }, new Set())[0]?.interactiveUrl, undefined);
+  assert.equal(buildElections({ elections: [entry(false)] }, new Set())[0]?.interactiveUrl, '/maps/#layers=election-seanad-eireann-1929-06-20');
 });
 
 test('Browse links a candidate by the record', async () => {
