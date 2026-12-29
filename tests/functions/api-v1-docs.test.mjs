@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import * as apiRoute from '@civgraph/api/v1/route.js';
-import { PREFIX, ROUTES } from '@civgraph/api/v1/v1.js';
+import { indexDocument, openApi, PREFIX, publishedRoutes, ROUTES } from '@civgraph/api/v1/v1.js';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { footer } from '@civgraph/ui/templates/shell.js';
 
@@ -37,15 +37,40 @@ function llmsSection() {
   return text.slice(start, end < 0 ? undefined : end);
 }
 
-test('llms.txt lists exactly the v1 routes', () => {
+test('llms.txt lists exactly the v1 routes the site serves', () => {
   const routesLine = llmsSection().split('\n').find((l) => l.startsWith('- Routes:'));
   assert.ok(routesLine, 'a "- Routes:" line');
   const top = [...routesLine.matchAll(/`\/(?:api\/v1\/)?([a-z-]+)`/g)].map((m) => /** @type {string} */ (m[1]));
   const proni = (/under `\/api\/v1\/proni\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `proni/${s.slice(1, -1)}`) ?? [];
   const qub = (/under `\/api\/v1\/qub\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `qub/${s.slice(1, -1)}`) ?? [];
-  const libraries = (/under `\/api\/v1\/libraries\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `libraries/${s.slice(1, -1)}`) ?? [];
   const speeches = (/under `\/api\/v1\/speeches\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `speeches/${s.slice(1, -1)}`) ?? [];
-  assert.deepEqual([...top, ...proni, ...qub, ...libraries, ...speeches].sort(), Object.keys(ROUTES).sort());
+  assert.deepEqual([...top, ...proni, ...qub, ...speeches].sort(), Object.keys(publishedRoutes({})).sort());
+});
+
+const LIBRARIES = ['libraries/export', 'libraries/record', 'libraries/search'];
+
+test('the libraries search is in no published list while its database is not bound, and in each once it is', async () => {
+  assert.deepEqual(Object.keys(ROUTES).filter((key) => !(key in publishedRoutes({}))).sort(), LIBRARIES, 'only these wait for a database');
+  assert.deepEqual(Object.keys(publishedRoutes({ LIBRARY_DB: {} })), Object.keys(ROUTES));
+  assert.doesNotMatch(JSON.stringify(await (await get(`${PREFIX}/`)).json()), /libraries/i);
+  assert.doesNotMatch(JSON.stringify(await (await get(`${PREFIX}/openapi.json`)).json()), /\/libraries\//i);
+  for (const key of LIBRARIES) {
+    assert.ok(indexDocument({ LIBRARY_DB: {} }).endpoints.some((e) => e.path === `${PREFIX}/${key}`), key);
+    assert.ok(`${PREFIX}/${key}` in /** @type {Record<string, unknown>} */ (openApi({ LIBRARY_DB: {} }).paths), key);
+  }
+  // Nothing a reader or a crawler follows names it: the pages, the machine-readable guides, the sitemaps.
+  for (const file of ['site/llms.txt', 'site/agent/guide.md', 'site/robots.txt', 'site/sitemap.xml', 'site/sitemaps/pages.xml', 'site/index.html', 'site/apps/index.html', 'site/pages/about.html', 'site/pages/api.html', 'site/pages/downloads.html']) {
+    assert.doesNotMatch(read(file), /\/libraries\b|library-search/, file);
+  }
+});
+
+test('the libraries addresses answer 404 while the database is not bound, never 503', async () => {
+  for (const key of LIBRARIES) {
+    const res = await get(`${PREFIX}/${key}?q=x`);
+    assert.equal(res.status, 404, key);
+    assert.equal(res.headers.get('Cache-Control'), 'no-store', key);
+    assert.doesNotMatch(await res.text(), /LIBRARY_DB|binding/, `${key}: no word of the database`);
+  }
 });
 
 test('/api/v1/ and /api/v1/openapi.json answer JSON, as the page and llms.txt say', async () => {

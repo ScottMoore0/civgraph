@@ -10,8 +10,9 @@
  *   live: true   the noindex line and the banner are gone, the footer links it, and the
  *                sitemap lists it.
  *
- * Licence and How to cite went live on 24 Nov 2026 (owner); Downloads and Privacy are drafts. Licence
- * became a section of About on 18 Dec 2026 and How to cite on 23 Dec 2026 (owner approvals), so neither
+ * Licence and How to cite went live on 24 Nov 2026 (owner); Downloads is live since the owner's
+ * "Build the page now" (27 Dec 2026; its new sentences wait in data/owner-wording.json, which holds the
+ * publish), and Privacy is a draft. Licence became a section of About on 18 Dec 2026 and How to cite on 23 Dec 2026 (owner approvals), so neither
  * is one of these pages now; /pages/licence and /pages/cite redirect to their sections.
  *
  * To put another page live: set its flag, then run
@@ -33,7 +34,7 @@ import { dateText } from '@civgraph/core/format.js';
 
 /** The pages, in footer order, each with the owner's decision whether it is public. */
 export const INFO_PAGES = /** @type {readonly Readonly<InfoPage>[]} */ (Object.freeze([
-  Object.freeze({ file: 'site/pages/downloads.html', path: '/pages/downloads', label: 'Downloads', live: false }),
+  Object.freeze({ file: 'site/pages/downloads.html', path: '/pages/downloads', label: 'Downloads', live: true }),
   Object.freeze({ file: 'site/pages/privacy.html', path: '/pages/privacy', label: 'Privacy', live: false }),
 ]));
 

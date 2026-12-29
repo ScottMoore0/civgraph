@@ -125,6 +125,8 @@ export const TOP_LEVEL_PAGES = [
   // Not /pages/status: off the menus and out of search engines since 18 Dec 2026 (owner approval);
   // its address still works, with a noindex line.
   '/pages/api',
+  // Every download in one place (owner, 27 Dec 2026).
+  '/pages/downloads',
   // Contact (Phelim Birch's text, owner approval 18 Dec 2026).
   '/pages/contact',
   // Phelim Birch's two forms (owner approval 18 Dec 2026).

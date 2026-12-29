@@ -23,7 +23,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import * as apiRoute from '@civgraph/api/v1/route.js';
-import { PREFIX, ROUTES, indexDocument, openApi } from '@civgraph/api/v1/v1.js';
+import { PREFIX, ROUTES, indexDocument, openApi, publishedRoutes } from '@civgraph/api/v1/v1.js';
 import { CONTRACTS, variantFor } from '@civgraph/api/v1/contracts/v1.js';
 import { incompatibilities, validate } from '@civgraph/api/v1/json-schema.js';
 import { ELECTION_DATA, REPO_ROOT, loadConfig } from '@civgraph/config/node';
@@ -340,8 +340,10 @@ test('/api/v1/openapi.json describes every route with its variants and errors', 
   assert.deepEqual(doc, JSON.parse(JSON.stringify(openApi())));
   assert.equal(doc.openapi, '3.1.0');
   assert.equal(doc.info.version, 'v1');
-  assert.equal(Object.keys(doc.paths).length, Object.keys(ROUTES).length);
-  for (const [key, route] of Object.entries(ROUTES)) {
+  // The routes the site serves; one whose database is not bound is not described (publishedRoutes).
+  const served = publishedRoutes({});
+  assert.equal(Object.keys(doc.paths).length, Object.keys(served).length);
+  for (const [key, route] of Object.entries(served)) {
     const op = doc.paths[`${PREFIX}/${key}${route.catchAll ? '/{path}' : ''}`]?.get;
     assert.ok(op, key);
     const ok = op.responses['200'].content;
@@ -383,9 +385,11 @@ test('the committed openapi.json is the document /api/v1/openapi.json serves, an
   const committed = JSON.parse(readFileSync(path.join(SCHEMA_DIR, 'openapi.json'), 'utf8'));
   const served = await (await call(`${PREFIX}/openapi.json`)).json();
   assert.deepEqual(committed, served);
+  // With every database bound, each route is described from the same contract as its schema file.
+  const all = /** @type {typeof committed} */ (JSON.parse(JSON.stringify(openApi({ LIBRARY_DB: {} }))));
   for (const [key, route] of Object.entries(ROUTES)) {
     const doc = committedSchema(key);
-    const op = committed.paths[`${PREFIX}/${key}${route.catchAll ? '/{path}' : ''}`].get;
+    const op = all.paths[`${PREFIX}/${key}${route.catchAll ? '/{path}' : ''}`].get;
     const variants = op.responses['200'].content['application/json']?.schema.anyOf || [];
     const fromFile = (doc.anyOf || []).map((r) => doc.$defs[r.$ref.split('/').pop()]);
     assert.equal(variants.length, fromFile.length, key);
