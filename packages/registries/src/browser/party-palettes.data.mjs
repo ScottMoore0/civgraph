@@ -2150,11 +2150,7 @@ export default {
   "Nationalist Party",
   "Protestant Unionist",
   "Republican",
-  "United Unionist Coalition",
   "United Unionist",
-  "United Unionist Assembly Party",
-  "United Unioinst",
-  "United Unionist Coalition, Farmer",
   "green party",
   "yes",
   "no",
@@ -3242,6 +3238,10 @@ export default {
    "#a068d4"
   ],
   [
+   "united-unionist-1973",
+   "#7078ec"
+  ],
+  [
    "united-unionist-coalition",
    "#888888"
   ],
@@ -3320,8 +3320,7 @@ export default {
  ],
  "electionsByIdVaries": [
   "green",
-  "loyalist",
-  "united-unionist-coalition"
+  "loyalist"
  ],
  "mapLocal": [
   [

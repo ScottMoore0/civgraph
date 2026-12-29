@@ -5520,7 +5520,30 @@
           ],
           "from": "1973-01-01",
           "until": "1974-01-01"
-        },
+        }
+      ],
+      "status": "unknown",
+      "source": "Wikipedia (see notes); added 2026-10-28 with the Northern Ireland council candidates restored from ARK result spreadsheets",
+      "confidence": "unreviewed",
+      "provisional": true,
+      "notes": "A banner, not a party. Wikipedia's 1973 Northern Ireland local elections article groups these labels as 'Loyalist coalitions': local tickets against the White Paper, backed variously by Vanguard, the DUP, anti-White Paper Ulster Unionists and others. Not an alias of Vanguard or the DUP: Vanguard's own 'Vanguard Loyalist' candidates are counted separately. 'United Unionist' has a record of its own (united-unionist-1973).",
+      "observed": {
+        "candidacies": 18,
+        "years": [
+          1973,
+          1973
+        ],
+        "bodies": {
+          "local-government": 18
+        }
+      }
+    },
+    {
+      "id": "united-unionist-1973",
+      "type": "banner",
+      "name": "United Unionist",
+      "shortName": "United Unionist",
+      "aliases": [
         {
           "string": "United Unionist",
           "bodies": [
@@ -5530,21 +5553,13 @@
           "until": "1974-01-01"
         }
       ],
-      "status": "unknown",
-      "source": "Wikipedia (see notes); added 2026-10-28 with the Northern Ireland council candidates restored from ARK result spreadsheets",
-      "confidence": "unreviewed",
-      "provisional": true,
-      "notes": "A banner, not a party. Wikipedia's 1973 Northern Ireland local elections article groups these labels as 'Loyalist coalitions': local tickets against the White Paper, backed variously by Vanguard, the DUP, anti-White Paper Ulster Unionists and others. Not an alias of Vanguard or the DUP: Vanguard's own 'Vanguard Loyalist' candidates are counted separately.",
-      "observed": {
-        "candidacies": 27,
-        "years": [
-          1973,
-          1973
-        ],
-        "bodies": {
-          "local-government": 27
-        }
-      }
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "Electoral Office for Northern Ireland, Local Government Election Results 1973: Limavady Areas A, B and C and Lisburn Area A, printed \"United Un.\"",
+      "confidence": "high",
+      "provisional": false,
+      "notes": "A joint label, not a party: nine candidates at the council elections of 30 May 1973. Wikipedia's article on those elections groups it with the Loyalist coalitions. Not the United Unionist Coalition (united-unionist-coalition), founded in 1998."
     },
     {
       "id": "united-loyalist-1977",
