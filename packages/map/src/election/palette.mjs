@@ -133,6 +133,36 @@ export function knownPartyColour(party, roi = false) {
   return routePalette.get(normalizedParty) || electionPartyColour(party, '') || PARTY_COLOURS.get(normalizedParty) || '';
 }
 
+/** @type {WeakMap<object, Map<string, string>>} an election's results -> its parties' colours, by label and by name */
+const STAMPED = new WeakMap();
+
+/**
+ * The colour the build gave a party's candidates in this election (by party id, body and date); ''
+ * for a label none of them has.
+ * @param {ElectionRecord | null | undefined} bundle
+ * @param {unknown} party
+ * @returns {string}
+ */
+export function stampedPartyColour(bundle, party) {
+  const key = normalizeName(party);
+  const results = /** @type {Array<{ candidates?: Array<{ party?: string, partyName?: string, colour?: string }> }> | undefined} */ (bundle?.['results']);
+  if (!results || !key) return '';
+  let colours = STAMPED.get(results);
+  if (!colours) {
+    colours = new Map();
+    for (const result of results) {
+      for (const { party: label, partyName, colour } of result.candidates || []) {
+        for (const name of [label, partyName]) {
+          const known = normalizeName(name || '');
+          if (known && colour && !colours.has(known)) colours.set(known, colour);
+        }
+      }
+    }
+    STAMPED.set(results, colours);
+  }
+  return colours.get(key) || '';
+}
+
 /**
  * The colour the election pane shows for a party: the registry's by its name, else the colour the
  * candidacy carries unless it is a placeholder grey hiding a known colour, then the route palette,

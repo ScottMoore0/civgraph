@@ -462,7 +462,34 @@ export function stampCandidateParties(results, entry) {
       }
     }
     stampResultColours(result);
+    stampRowColours(result, (label) => PARTY_COLOUR_OF(PARTY_RESOLVER.resolve(label, context).id, context));
   }
+}
+
+/**
+ * The colour of a contest's other rows that name a party -- the count by count, the count's animation
+ * and the members returned -- from its stamped candidates of that label, else the registry's for the
+ * label at that election. They kept the result file's colour: the Nationalist Party of 1973 was green
+ * in Browse and lilac in the map's results (29 Dec 2026).
+ * @param {Record<string, any>} result
+ * @param {(label: string) => string} colourOf
+ */
+function stampRowColours(result, colourOf) {
+  /** @type {Map<string, string>} */
+  const byLabel = new Map();
+  for (const candidate of result['candidates'] || []) if (candidate.party && candidate.colour && !byLabel.has(candidate.party)) byLabel.set(candidate.party, candidate.colour);
+  /** @param {unknown} rows @param {string} field */
+  const stamp = (rows, field) => {
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const label = row?.Party_Name || row?.party;
+      if (!label || typeof label !== 'string' || !row[field]) continue;
+      if (!byLabel.has(label)) byLabel.set(label, colourOf(label));
+      row[field] = byLabel.get(label) || row[field];
+    }
+  };
+  stamp(result['countGroup'], 'Party_Colour');
+  stamp(result['animationPayload']?.Constituency?.countGroup, 'Party_Colour');
+  stamp(result['elected'], 'colour');
 }
 
 /**

@@ -6,14 +6,6 @@ export default {
    "#f90606"
   ],
   [
-   "100R",
-   "#f90606"
-  ],
-  [
-   "Ailtirí na hAiséirghe",
-   "#004400"
-  ],
-  [
    "All-for-Ireland",
    "#66ff99"
   ],
@@ -22,16 +14,8 @@ export default {
    "#f6cb2f"
   ],
   [
-   "Alliance",
-   "#f6cb2f"
-  ],
-  [
    "An Rabharta Glas – Green Left",
    "#488a89"
-  ],
-  [
-   "Ancient Order of Hibernians",
-   "#3a9d5d"
   ],
   [
    "Animal Welfare Party",
@@ -58,10 +42,6 @@ export default {
    "#6b7280"
   ],
   [
-   "Antrim Labour Leag.",
-   "#6b7280"
-  ],
-  [
    "Aontacht Éireann",
    "#22ff00"
   ],
@@ -82,32 +62,12 @@ export default {
    "#4b6584"
   ],
   [
-   "Business",
-   "#b8860b"
-  ],
-  [
-   "Campaign for Social Justice",
-   "#2e8b57"
-  ],
-  [
-   "Catholic Representative",
-   "#2f9e75"
-  ],
-  [
    "Centre Party of Ireland",
    "#00005c"
   ],
   [
-   "Chamber of Commerce",
-   "#8e7cc3"
-  ],
-  [
    "CISTA",
    "#d2b48c"
-  ],
-  [
-   "Clann Éireann",
-   "#228b22"
   ],
   [
    "Clann na Poblachta",
@@ -122,18 +82,6 @@ export default {
    "#ffff99"
   ],
   [
-   "Christian Solidarity Party",
-   "#ffff99"
-  ],
-  [
-   "Christian Centrist Party",
-   "#ffff99"
-  ],
-  [
-   "Christian Centrist",
-   "#ffff99"
-  ],
-  [
    "Commonwealth Labour Party",
    "#b22222"
   ],
@@ -142,16 +90,8 @@ export default {
    "#e3170d"
   ],
   [
-   "Community Democrats of Ireland",
-   "#9fe2bf"
-  ],
-  [
    "Community/Labour",
    "#6b7280"
-  ],
-  [
-   "Comrades of the Great War",
-   "#4f6d7a"
   ],
   [
    "Conservative",
@@ -178,10 +118,6 @@ export default {
    "#c700c7"
   ],
   [
-   "Democratic Nationalist",
-   "#5cb85c"
-  ],
-  [
    "Democratic Partnership",
    "#f0e68c"
   ],
@@ -194,10 +130,6 @@ export default {
    "#000000"
   ],
   [
-   "Derry Labour Party",
-   "#ff6f61"
-  ],
-  [
    "Direct Democracy Ireland",
    "#87cefa"
   ],
@@ -206,36 +138,16 @@ export default {
    "#d46a4c"
   ],
   [
-   "DUP",
-   "#d46a4c"
-  ],
-  [
    "East Belfast Labour",
    "#6b7280"
-  ],
-  [
-   "Efficiency Party",
-   "#4682b4"
   ],
   [
    "Éirígí",
    "#00a550"
   ],
   [
-   "Ex-servicemen",
-   "#5d7b93"
-  ],
-  [
-   "Expelled Workers",
-   "#8b4513"
-  ],
-  [
    "Farmers",
    "#b8860b"
-  ],
-  [
-   "Farmers' Union",
-   "#6b8e23"
   ],
   [
    "Federation of Labour",
@@ -243,10 +155,6 @@ export default {
   ],
   [
    "Fermanagh Labour League",
-   "#6b7280"
-  ],
-  [
-   "Fer. Lab. League",
    "#6b7280"
   ],
   [
@@ -318,10 +226,6 @@ export default {
    "#ccccff"
   ],
   [
-   "Independent Citizens' Association",
-   "#7f8c8d"
-  ],
-  [
    "Independent Farmer",
    "#66ff99"
   ],
@@ -358,10 +262,6 @@ export default {
    "#1e90ff"
   ],
   [
-   "Ind. Loyalist",
-   "#1e90ff"
-  ],
-  [
    "Independent Nationalist",
    "#cdffab"
   ],
@@ -390,16 +290,8 @@ export default {
    "#ffc0cb"
   ],
   [
-   "Individual Traders' Association",
-   "#c9a227"
-  ],
-  [
    "Ireland First",
    "#00a185"
-  ],
-  [
-   "Irish Citizen Association",
-   "#2e7d6b"
   ],
   [
    "Irish Democratic Party",
@@ -411,10 +303,6 @@ export default {
   ],
   [
    "Irish Labour",
-   "#cc0000"
-  ],
-  [
-   "Irish Labour Party",
    "#cc0000"
   ],
   [
@@ -442,10 +330,6 @@ export default {
    "#ffc0cb"
   ],
   [
-   "Irish Transport and General Workers' Union",
-   "#cc5a1e"
-  ],
-  [
    "Irish Unionist Alliance",
    "#9999ff"
   ],
@@ -460,10 +344,6 @@ export default {
   [
    "IRSP",
    "#004400"
-  ],
-  [
-   "Jubilee Protestant Defence Association",
-   "#ff8c00"
   ],
   [
    "Kerry Independent Alliance",
@@ -490,10 +370,6 @@ export default {
    "#b22222"
   ],
   [
-   "Labour Representation Group",
-   "#d9534f"
-  ],
-  [
    "Labour Unionist",
    "#ddeeff"
   ],
@@ -514,10 +390,6 @@ export default {
    "#87cefa"
   ],
   [
-   "Local Labour",
-   "#f08080"
-  ],
-  [
    "Local Option",
    "#c0c0c0"
   ],
@@ -526,20 +398,8 @@ export default {
    "#503094"
   ],
   [
-   "Mid-Antrim Labour Party",
-   "#e05a47"
-  ],
-  [
    "Militant Labour",
    "#ed1941"
-  ],
-  [
-   "Monetary Reform Party",
-   "#777777"
-  ],
-  [
-   "National Amalgamated Union of Labour",
-   "#b31b1b"
   ],
   [
    "National Centre Party",
@@ -566,14 +426,6 @@ export default {
    "#264a3c"
   ],
   [
-   "National Progressive Democrat",
-   "#fa8072"
-  ],
-  [
-   "Nationalist Labour",
-   "#6fbf3f"
-  ],
-  [
    "Nationalist Party",
    "#32cd32"
   ],
@@ -582,23 +434,11 @@ export default {
    "#ffe4e1"
   ],
   [
-   "Newry Labour",
-   "#e8604c"
-  ],
-  [
    "Newtownabbey Labour",
    "#ff0000"
   ],
   [
-   "Newtownabbey Ratepayers",
-   "#a0785a"
-  ],
-  [
    "NI Labour",
-   "#dc241f"
-  ],
-  [
-   "Northern Ireland Labour Party",
    "#dc241f"
   ],
   [
@@ -634,10 +474,6 @@ export default {
    "#e91d50"
   ],
   [
-   "PBP",
-   "#e91d50"
-  ],
-  [
    "People's Democracy",
    "#ff0000"
   ],
@@ -658,28 +494,12 @@ export default {
    "#d46a4c"
   ],
   [
-   "Protestant Unionist",
-   "#d46a4c"
-  ],
-  [
    "Progressive Unionist Party",
-   "#2b45a2"
-  ],
-  [
-   "PUP",
    "#2b45a2"
   ],
   [
    "Rabharta",
    "#488a89"
-  ],
-  [
-   "Radical",
-   "#ff3333"
-  ],
-  [
-   "Ratepayers' Association",
-   "#dddddd"
   ],
   [
    "Renua",
@@ -694,10 +514,6 @@ export default {
    "#85de59"
   ],
   [
-   "republican labour party",
-   "#85de59"
-  ],
-  [
    "Republican Network for Unity",
    "#004400"
   ],
@@ -706,15 +522,7 @@ export default {
    "#008800"
   ],
   [
-   "RSF",
-   "#008800"
-  ],
-  [
    "Right to Change",
-   "#ee4035"
-  ],
-  [
-   "R2C",
    "#ee4035"
   ],
   [
@@ -726,16 +534,8 @@ export default {
    "#2aa82c"
   ],
   [
-   "SDLP",
-   "#2aa82c"
-  ],
-  [
    "SDP",
    "#2c478a"
-  ],
-  [
-   "Shankill Redevelopment",
-   "#7d5ba6"
   ],
   [
    "Sinn Féin",
@@ -758,10 +558,6 @@ export default {
    "#ad3030"
   ],
   [
-   "Socialist Labour",
-   "#ad3030"
-  ],
-  [
    "Socialist Party",
    "#ff3300"
   ],
@@ -778,16 +574,8 @@ export default {
    "#8e2420"
   ],
   [
-   "Solidarity-PBP",
-   "#8e2420"
-  ],
-  [
    "South Kerry Independent Alliance",
    "#97285b"
-  ],
-  [
-   "Tenants' Association",
-   "#a569bd"
   ],
   [
    "The Irish People",
@@ -798,27 +586,11 @@ export default {
    "#9b59b6"
   ],
   [
-   "Trade Unionist Labour",
-   "#e8743b"
-  ],
-  [
-   "Trades Council",
-   "#d35400"
-  ],
-  [
    "Traditional Unionist Voice",
    "#201863"
   ],
   [
-   "TUV",
-   "#201863"
-  ],
-  [
    "Ulster Conservatives and Unionists – New Force",
-   "#9999ff"
-  ],
-  [
-   "UCUNF",
    "#9999ff"
   ],
   [
@@ -827,14 +599,6 @@ export default {
   ],
   [
    "United Kingdom Unionist Party",
-   "#660066"
-  ],
-  [
-   "UKUP",
-   "#660066"
-  ],
-  [
-   "UK Unionist Party",
    "#660066"
   ],
   [
@@ -854,10 +618,6 @@ export default {
    "#daa520"
   ],
   [
-   "Ulster Loyalist",
-   "#f2c94c"
-  ],
-  [
    "Ulster Popular Unionist Party",
    "#ffdead"
   ],
@@ -874,10 +634,6 @@ export default {
    "#bb00bb"
   ],
   [
-   "Unemployed Workers",
-   "#b22222"
-  ],
-  [
    "Unionist",
    "#9999ff"
   ],
@@ -887,10 +643,6 @@ export default {
   ],
   [
    "United Irish League",
-   "#90ee90"
-  ],
-  [
-   "UIL",
    "#90ee90"
   ],
   [
@@ -906,10 +658,6 @@ export default {
    "#ff3300"
   ],
   [
-   "Independent Unemployed Worker",
-   "#6b7280"
-  ],
-  [
    "Coleraine Unionist",
    "#6b7280"
   ],
@@ -922,23 +670,11 @@ export default {
    "#6b7280"
   ],
   [
-   "East Antrim Loyalist Front",
-   "#6b7280"
-  ],
-  [
    "Independent SDLP",
    "#6b7280"
   ],
   [
-   "Independent Workers' Party",
-   "#6b7280"
-  ],
-  [
    "Progressive Socialist",
-   "#6b7280"
-  ],
-  [
-   "Socialist Alliance",
    "#6b7280"
   ],
   [
@@ -958,40 +694,16 @@ export default {
    "#6858bc"
   ],
   [
-   "United Loyalist Unionist",
-   "#e08a1e"
-  ],
-  [
    "United People",
    "#0066ff"
-  ],
-  [
-   "United Ulster Unionist Council",
-   "#a068d4"
   ],
   [
    "United Unionist Coalition",
    "#888888"
   ],
   [
-   "United Unionist",
-   "#888888"
-  ],
-  [
-   "United Unionist Assembly Party",
-   "#888888"
-  ],
-  [
    "Unity",
    "#808000"
-  ],
-  [
-   "Unofficial Labour",
-   "#f4a6a6"
-  ],
-  [
-   "Unofficial Nationalist",
-   "#a8e07a"
   ],
   [
    "Upper Bann Labour",
@@ -1002,19 +714,7 @@ export default {
    "#6ca8c9"
   ],
   [
-   "UUP",
-   "#6ca8c9"
-  ],
-  [
    "United Ulster Unionist Party",
-   "#ff8c00"
-  ],
-  [
-   "UUUP",
-   "#ff8c00"
-  ],
-  [
-   "United Ulster Unionist Movement",
    "#ff8c00"
   ],
   [
@@ -1030,12 +730,76 @@ export default {
    "#fa8072"
   ],
   [
-   "Workers' candidate",
-   "#b03a2e"
-  ],
-  [
    "Workers' Party",
    "#930c1a"
+  ],
+  [
+   "World Socialist Party",
+   "#ff0000"
+  ],
+  [
+   "UUP",
+   "#6ca8c9"
+  ],
+  [
+   "Shopkeeper, Ulster Unionist",
+   "#6ca8c9"
+  ],
+  [
+   "Businssman Ulster Unionist",
+   "#6ca8c9"
+  ],
+  [
+   "Alliance",
+   "#f6cb2f"
+  ],
+  [
+   "SDLP",
+   "#2aa82c"
+  ],
+  [
+   "DUP",
+   "#d46a4c"
+  ],
+  [
+   "UKUP",
+   "#660066"
+  ],
+  [
+   "UK Unionist Party",
+   "#660066"
+  ],
+  [
+   "Northern Ireland Unionist Party",
+   "#ff8c00"
+  ],
+  [
+   "PBP",
+   "#e91d50"
+  ],
+  [
+   "TUV",
+   "#201863"
+  ],
+  [
+   "Ecology",
+   "#22ac6f"
+  ],
+  [
+   "Green / Ecology",
+   "#22ac6f"
+  ],
+  [
+   "PUP",
+   "#2b45a2"
+  ],
+  [
+   "Protestant Unionist",
+   "#d46a4c"
+  ],
+  [
+   "RSF",
+   "#008800"
   ],
   [
    "Sinn Féin Workers'",
@@ -1054,6 +818,10 @@ export default {
    "#930c1a"
   ],
   [
+   "Republican Clubs",
+   "#930c1a"
+  ],
+  [
    "Workers Party Republican Clubs",
    "#930c1a"
   ],
@@ -1062,16 +830,428 @@ export default {
    "#930c1a"
   ],
   [
-   "World Socialist Party",
-   "#ff0000"
+   "Workers'",
+   "#930c1a"
   ],
   [
-   "Traditional Unionist Voice - TUV",
-   "#201863"
+   "ind unionist",
+   "#aadfff"
+  ],
+  [
+   "ind nationalist",
+   "#cdffab"
+  ],
+  [
+   "Ind. Labour",
+   "#ffbbbb"
+  ],
+  [
+   "UCUNF",
+   "#9999ff"
+  ],
+  [
+   "Solidarity-PBP",
+   "#8e2420"
+  ],
+  [
+   "Irish Labour Party",
+   "#cc0000"
+  ],
+  [
+   "Northern Ireland Labour Party",
+   "#dc241f"
+  ],
+  [
+   "Irish Independence Party",
+   "#32cd32"
+  ],
+  [
+   "Pro-Assembly Unionist",
+   "#ffa07a"
+  ],
+  [
+   "Christian Solidarity Party",
+   "#ffff99"
+  ],
+  [
+   "Christian Centrist Party",
+   "#ffff99"
+  ],
+  [
+   "Christian Centrist",
+   "#ffff99"
+  ],
+  [
+   "non party",
+   "#dcdcdc"
+  ],
+  [
+   "Northern Ireland Women's Coalition",
+   "#00ffff"
+  ],
+  [
+   "National League Party",
+   "#9932cc"
+  ],
+  [
+   "UUUP",
+   "#ff8c00"
+  ],
+  [
+   "United Ulster Unionist Movement",
+   "#ff8c00"
+  ],
+  [
+   "republican labour party",
+   "#85de59"
+  ],
+  [
+   "lab",
+   "#cc0000"
+  ],
+  [
+   "G.P.",
+   "#22ac6f"
   ],
   [
    "Non party/Fis Nua",
    "#ff7f50"
+  ],
+  [
+   "Ailtirí na hAiséirghe",
+   "#004400"
+  ],
+  [
+   "Ir Lab",
+   "#cc0000"
+  ],
+  [
+   "Ulster Liberal Party",
+   "#daa520"
+  ],
+  [
+   "Clann Éireann",
+   "#228b22"
+  ],
+  [
+   "d u u u u c",
+   "#d46a4c"
+  ],
+  [
+   "Natural Law Party",
+   "#ffe4e1"
+  ],
+  [
+   "Ind Nat",
+   "#cdffab"
+  ],
+  [
+   "Ind Lab",
+   "#ffbbbb"
+  ],
+  [
+   "irish unionist",
+   "#9999ff"
+  ],
+  [
+   "Irish Workers' League",
+   "#ff0000"
+  ],
+  [
+   "P.D.",
+   "#1251a2"
+  ],
+  [
+   "W.P.",
+   "#930c1a"
+  ],
+  [
+   "S.P.",
+   "#ff3300"
+  ],
+  [
+   "a a a",
+   "#ffff00"
+  ],
+  [
+   "P.B.P.A.",
+   "#e91d50"
+  ],
+  [
+   "Rep Lab",
+   "#85de59"
+  ],
+  [
+   "non p",
+   "#dcdcdc"
+  ],
+  [
+   "C.S.P.",
+   "#ffff99"
+  ],
+  [
+   "D.D.I.",
+   "#87cefa"
+  ],
+  [
+   "F.N.",
+   "#ff7f50"
+  ],
+  [
+   "R.I.",
+   "#ffa500"
+  ],
+  [
+   "S.P.B.P.",
+   "#8e2420"
+  ],
+  [
+   "A.",
+   "#f6cb2f"
+  ],
+  [
+   "100R",
+   "#f90606"
+  ],
+  [
+   "R2C",
+   "#ee4035"
+  ],
+  [
+   "Ind Rep",
+   "#d1ffb2"
+  ],
+  [
+   "United Unionist",
+   "#888888"
+  ],
+  [
+   "United Unionist Assembly Party",
+   "#888888"
+  ],
+  [
+   "Newtownabbey Ratepayers",
+   "#a0785a"
+  ],
+  [
+   "Loyalist Coalition",
+   "#382854"
+  ],
+  [
+   "United Loyalist Coalition",
+   "#60507c"
+  ],
+  [
+   "Unionist Loyalist",
+   "#88709c"
+  ],
+  [
+   "Ind. Loyalist",
+   "#1e90ff"
+  ],
+  [
+   "Independent Workers' Party",
+   "#6b7280"
+  ],
+  [
+   "Socialist Alliance",
+   "#6b7280"
+  ],
+  [
+   "Ratepayers' Association",
+   "#dddddd"
+  ],
+  [
+   "Ratepayers",
+   "#dddddd"
+  ],
+  [
+   "Expelled Workers",
+   "#8b4513"
+  ],
+  [
+   "Individual Traders' Association",
+   "#c9a227"
+  ],
+  [
+   "Derry Labour Party",
+   "#ff6f61"
+  ],
+  [
+   "Campaign for Social Justice",
+   "#2e8b57"
+  ],
+  [
+   "Newry Labour",
+   "#e8604c"
+  ],
+  [
+   "Nationalist Labour",
+   "#6fbf3f"
+  ],
+  [
+   "Trade Unionist Labour",
+   "#e8743b"
+  ],
+  [
+   "Trades Council",
+   "#d35400"
+  ],
+  [
+   "progressive",
+   "#20b2aa"
+  ],
+  [
+   "Efficiency Party",
+   "#4682b4"
+  ],
+  [
+   "Unemployed Workers",
+   "#b22222"
+  ],
+  [
+   "Jubilee Protestant Defence Association",
+   "#ff8c00"
+  ],
+  [
+   "Local Labour",
+   "#f08080"
+  ],
+  [
+   "National Amalgamated Union of Labour",
+   "#b31b1b"
+  ],
+  [
+   "Ex-servicemen",
+   "#5d7b93"
+  ],
+  [
+   "Irish Citizen Association",
+   "#2e7d6b"
+  ],
+  [
+   "Independent Citizens' Association",
+   "#7f8c8d"
+  ],
+  [
+   "Labour Representation Group",
+   "#d9534f"
+  ],
+  [
+   "United Ulster Unionist Council",
+   "#a068d4"
+  ],
+  [
+   "UIL",
+   "#90ee90"
+  ],
+  [
+   "Ancient Order of Hibernians",
+   "#3a9d5d"
+  ],
+  [
+   "Radical",
+   "#ff3333"
+  ],
+  [
+   "Chamber of Commerce",
+   "#8e7cc3"
+  ],
+  [
+   "Farmers' Union",
+   "#6b8e23"
+  ],
+  [
+   "Ulster Loyalist",
+   "#f2c94c"
+  ],
+  [
+   "Unofficial Nationalist",
+   "#a8e07a"
+  ],
+  [
+   "Unofficial Labour",
+   "#f4a6a6"
+  ],
+  [
+   "Mid-Antrim Labour Party",
+   "#e05a47"
+  ],
+  [
+   "Shankill Redevelopment",
+   "#7d5ba6"
+  ],
+  [
+   "Comrades of the Great War",
+   "#4f6d7a"
+  ],
+  [
+   "Tenants' Association",
+   "#a569bd"
+  ],
+  [
+   "Business",
+   "#b8860b"
+  ],
+  [
+   "Catholic Representative",
+   "#2f9e75"
+  ],
+  [
+   "Democratic Nationalist",
+   "#5cb85c"
+  ],
+  [
+   "Workers' candidate",
+   "#b03a2e"
+  ],
+  [
+   "Irish Transport and General Workers' Union",
+   "#cc5a1e"
+  ],
+  [
+   "People's Party",
+   "#c2557a"
+  ],
+  [
+   "United Loyalist Unionist",
+   "#e08a1e"
+  ],
+  [
+   "Socialist Labour",
+   "#ad3030"
+  ],
+  [
+   "Monetary Reform Party",
+   "#777777"
+  ],
+  [
+   "National Progressive Democrat",
+   "#fa8072"
+  ],
+  [
+   "Community Democrats of Ireland",
+   "#9fe2bf"
+  ],
+  [
+   "Antrim Labour Leag.",
+   "#6b7280"
+  ],
+  [
+   "Fer. Lab. League",
+   "#6b7280"
+  ],
+  [
+   "Independent Unemployed Worker",
+   "#6b7280"
+  ],
+  [
+   "East Antrim Loyalist Front",
+   "#6b7280"
+  ],
+  [
+   "Traditional Unionist Voice - TUV",
+   "#201863"
   ],
   [
    "UUP U.U.P.",
@@ -1090,16 +1270,8 @@ export default {
    "#930c1a"
   ],
   [
-   "Ir Lab",
-   "#cc0000"
-  ],
-  [
    "UUP - UUP",
    "#6ca8c9"
-  ],
-  [
-   "W.P.",
-   "#930c1a"
   ],
   [
    "DUP - Ian Paisley",
@@ -1120,10 +1292,6 @@ export default {
   [
    "Demcratic Unionist",
    "#d46a4c"
-  ],
-  [
-   "Ind Nat",
-   "#cdffab"
   ],
   [
    "N'Abbey Labour Party",
@@ -1174,16 +1342,8 @@ export default {
    "#2aa82c"
   ],
   [
-   "Ind Lab",
-   "#ffbbbb"
-  ],
-  [
    "Labour Party '87",
    "#dc241f"
-  ],
-  [
-   "Natural Law Party",
-   "#ffe4e1"
   ],
   [
    "SDLP Farmer",
@@ -1234,10 +1394,6 @@ export default {
    "#6ca8c9"
   ],
   [
-   "Ind Rep",
-   "#d1ffb2"
-  ],
-  [
    "Independent Businessman",
    "#dcdcdc"
   ],
@@ -1264,10 +1420,6 @@ export default {
   [
    "Offical Unionist Party",
    "#6ca8c9"
-  ],
-  [
-   "Rep Lab",
-   "#85de59"
   ],
   [
    "Social Democratic Labour Party",
@@ -1368,10 +1520,6 @@ export default {
   [
    "Businessman Independent",
    "#dcdcdc"
-  ],
-  [
-   "Businssman Ulster Unionist",
-   "#6ca8c9"
   ],
   [
    "College Lecturer Ulster Unionist",
@@ -1590,10 +1738,6 @@ export default {
    "#6ca8c9"
   ],
   [
-   "P.D.",
-   "#1251a2"
-  ],
-  [
    "Pensioner",
    "#dcdcdc"
   ],
@@ -1670,10 +1814,6 @@ export default {
    "#f6cb2f"
   ],
   [
-   "S.P.",
-   "#ff3300"
-  ],
-  [
    "School Teacher Ulster Unionist",
    "#6ca8c9"
   ],
@@ -1732,10 +1872,6 @@ export default {
   [
    "Shift Manager SDLP",
    "#2aa82c"
-  ],
-  [
-   "Shopkeeper, Ulster Unionist",
-   "#6ca8c9"
   ],
   [
    "Small Farmer Ulster Unionist",
@@ -1926,6 +2062,42 @@ export default {
    "#930c1a"
   ],
   [
+   "Green Alliance/Comhaontas Glas",
+   "#22ac6f"
+  ],
+  [
+   "Ecology Party Ireland",
+   "#22ac6f"
+  ],
+  [
+   "S.F.W.P.",
+   "#930c1a"
+  ],
+  [
+   "Farmers' Party",
+   "#b8860b"
+  ],
+  [
+   "Workers and Unemployed Action",
+   "#fa8072"
+  ],
+  [
+   "Commonwealth Labour Part",
+   "#b22222"
+  ],
+  [
+   "Immigration Control Plat",
+   "#a52a2a"
+  ],
+  [
+   "Labour and Trade Union G",
+   "#d44442"
+  ],
+  [
+   "Communist Party of Irela",
+   "#e3170d"
+  ],
+  [
    "Ceann Comhairle (Speaker)",
    "#000000"
   ],
@@ -1938,16 +2110,20 @@ export default {
    "#cc0000"
   ],
   [
-   "LPNI (1985)",
-   "#dc241f"
-  ],
-  [
    "National Democrats (UK)",
    "#2f4f4f"
   ],
   [
-   "Republican Clubs (The Workers' Party)",
-   "#930c1a"
+   "DUP Civil Servant (Retired)",
+   "#d46a4c"
+  ],
+  [
+   "LPNI (1985)",
+   "#dc241f"
+  ],
+  [
+   "Third Way (UK organisation)",
+   "#800080"
   ],
   [
    "Ulster Unionist (Officially Selected Candidate)",
@@ -1967,10 +2143,6 @@ export default {
   ],
   [
    "Building Cont. (DUP)",
-   "#d46a4c"
-  ],
-  [
-   "DUP Civil Servant (Retired)",
    "#d46a4c"
   ],
   [
@@ -2000,6 +2172,10 @@ export default {
   [
    "UUP School Teacher (Retired)",
    "#6ca8c9"
+  ],
+  [
+   "Independent politician (Ireland)",
+   "#dcdcdc"
   ],
   [
    "green party",
@@ -2050,20 +2226,12 @@ export default {
    "#99ff66"
   ],
   [
-   "ind nationalist",
-   "#cdffab"
-  ],
-  [
    "all for ireland league",
    "#66ff99"
   ],
   [
    "independent all for ireland league",
    "#66ff99"
-  ],
-  [
-   "irish unionist",
-   "#9999ff"
   ],
   [
    "irish unionist party",
@@ -2078,18 +2246,6 @@ export default {
    "#ddeeff"
   ],
   [
-   "ind unionist",
-   "#aadfff"
-  ],
-  [
-   "a a a",
-   "#ffff00"
-  ],
-  [
-   "lab",
-   "#cc0000"
-  ],
-  [
    "green comhaontas glas",
    "#22ac6f"
   ],
@@ -2098,24 +2254,8 @@ export default {
    "#dcdcdc"
   ],
   [
-   "non party",
-   "#dcdcdc"
-  ],
-  [
-   "non p",
-   "#dcdcdc"
-  ],
-  [
-   "d u u u u c",
-   "#d46a4c"
-  ],
-  [
    "united loy dup",
    "#d46a4c"
-  ],
-  [
-   "progressive",
-   "#20b2aa"
   ],
   [
    "peoples party",
@@ -2148,13 +2288,21 @@ export default {
   "Loyalist",
   "National Party",
   "Nationalist Party",
-  "Protestant Unionist",
   "Republican",
   "United Unionist Coalition",
+  "Ecology",
+  "Green / Ecology",
+  "Protestant Unionist",
+  "Republican Clubs",
+  "Workers'",
+  "G.P.",
+  "Irish Workers' League",
   "United Unionist",
   "United Unionist Assembly Party",
   "United Unioinst",
   "United Unionist Coalition, Farmer",
+  "Green Alliance/Comhaontas Glas",
+  "Ecology Party Ireland",
   "green party",
   "yes",
   "no",
@@ -2172,14 +2320,6 @@ export default {
    "#6b7280"
   ],
   [
-   "Labour Party (UK)",
-   "#e41c3e"
-  ],
-  [
-   "National Democratic Party (1923)",
-   "#ffff00"
-  ],
-  [
    "National Party (1995)",
    "#8a8ae0"
   ],
@@ -2190,6 +2330,14 @@ export default {
   [
    "Sinn Féin (Official)",
    "#930c1a"
+  ],
+  [
+   "National Democratic Party (1923)",
+   "#ffff00"
+  ],
+  [
+   "Labour Party (UK)",
+   "#e41c3e"
   ],
   [
    "Farmer (DUP)",
@@ -2206,6 +2354,10 @@ export default {
   [
    "UUP - (U.D.P.)",
    "#000000"
+  ],
+  [
+   "Communist (Marxist-Leninist)",
+   "#660000"
   ]
  ],
  "electionsById": [
@@ -3561,15 +3713,35 @@ export default {
    "#48a5ee"
   ],
   [
-   "UUP",
-   "#48a5ee"
-  ],
-  [
    "Independent",
    "#a1a09b"
   ],
   [
    "Independent Other",
+   "#a1a09b"
+  ],
+  [
+   "UUP",
+   "#48a5ee"
+  ],
+  [
+   "Shopkeeper, Ulster Unionist",
+   "#48a5ee"
+  ],
+  [
+   "Businssman Ulster Unionist",
+   "#48a5ee"
+  ],
+  [
+   "Non-party",
+   "#a1a09b"
+  ],
+  [
+   "NON-P",
+   "#a1a09b"
+  ],
+  [
+   "NON-P.",
    "#a1a09b"
   ],
   [
@@ -3659,10 +3831,6 @@ export default {
   [
    "Businessman Independent",
    "#a1a09b"
-  ],
-  [
-   "Businssman Ulster Unionist",
-   "#48a5ee"
   ],
   [
    "College Lecturer Ulster Unionist",
@@ -3838,10 +4006,6 @@ export default {
   ],
   [
    "School Teacher Ulster Unionist",
-   "#48a5ee"
-  ],
-  [
-   "Shopkeeper, Ulster Unionist",
    "#48a5ee"
   ],
   [
