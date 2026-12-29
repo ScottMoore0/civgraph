@@ -54,6 +54,14 @@ const ADDED = [
   ['NI_DEDs_1969-04-02_v3_partial', 'ded-1969-04-02'],
 ];
 
+// The other editions of the same divisions, by ni_deds_added_elsewhere.py.
+const ELSEWHERE = [
+  '1924-04-01', '1937-04-01', '1938-04-01', '1938-05-15', '1938-05-23', '1939-04-01', '1939-05-23', '1945-04-01',
+  '1946-04-01', '1946-06-11', '1947-04-01', '1947-10-02', '1948-04-01', '1949-04-01', '1949-05-30', '1949-07-01',
+  '1949-07-07', '1954-08-01', '1955-04-01', '1956-04-01', '1957-04-01', '1962-01-01', '1962-04-01', '1963-09-13',
+  '1964-04-01', '1964-06-02', '1965-04-01', '1966-07-04', '1967-04-01', '1968-04-01', '1969-04-01',
+];
+
 export default definePlugin({
   id: 'tailte-osi',
   title: 'NI DED and county electoral division derivations, and the outline of the Republic',
@@ -104,6 +112,12 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/tailte-osi/ni_deds_added.py'],
       outputs: ADDED.flatMap(([file, mapId]) => [`${ED}/${file}.fgb`, `${CACHE}/${mapId}-2026-12-29.fgb`]),
       needs: [`${ED}/NI_DEDs_1924-06-20_v2_partial.fgb`, 'data/maps/townlands/AntrimTownlands.fgb'],
+    },
+    'deds-added-elsewhere': {
+      title: 'Put the divisions of deds-added on the other DED maps where they stood at that date; run deds-added first; needs geopandas',
+      argv: ['python', 'scripts/ingest/tailte-osi/ni_deds_added_elsewhere.py'],
+      outputs: ELSEWHERE.flatMap((date) => [`${ED}/NI_DEDs_${date}_v3_partial.fgb`, `${CACHE}/ded-${date}-2026-12-29.fgb`]),
+      needs: [`${ED}/NI_DEDs_1950-04-01_v3_partial.fgb`, `${ED}/NI_DEDs_1937-04-01_v2_partial.fgb`],
     },
     'roi-outline': {
       title: 'Join Tailte Éireann\'s 26 counties into the outline of the Republic (roi-1938); needs geopandas',

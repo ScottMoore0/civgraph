@@ -12,6 +12,8 @@
 // Since 29 Dec 2026 (the owner's yes) six editions draw divisions they lacked, from other files that hold
 // their line: 20 Jun 1924 and 1 Apr 1925 are whole with Whitehead's three, and the four editions the
 // censuses are drawn on have thirty divisions more between them (scripts/ingest/tailte-osi/ni_deds_added.py).
+// The other editions have the same divisions where each stood at that date (ni_deds_added_elsewhere.py);
+// config/timeline-added-units.json lists every added division, map by map.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,6 +35,7 @@ const ADDED = {
   'ded-1958-04-01': { from: 609, names: ['LISBURN SOUTH', 'GLYNN', 'BALLYGOMARTIN', 'CROSSMORE', 'BANGOR CLIFTON', 'BANGOR DUFFERIN', ...KILKEEL, 'OMAGH NORTH', 'BUSH', 'GRANVILLE', 'WATERSIDE', 'DUNCAIRN'] },
   'ded-1969-04-02': { from: 585, names: ['BALLYCLARE URBAN', 'LISBURN SOUTH', 'BALLYCLARE RURAL', 'GLYNN', 'DERRYAGHY', 'CROSSMORE', ...KILKEEL, 'STRABANE EAST', 'STRABANE NORTH', 'STRABANE SOUTH', 'STRABANE WEST', 'BUSH', 'GRANVILLE', 'EDENDERRY', 'MOUNTJOY FOREST WEST', 'OMAGH RURAL', 'EDYMORE', 'WATERSIDE', 'PORTSTEWART', 'SOMERSET', 'DUNCAIRN', 'FALLS', "ST. ANNE'S"] },
 };
+const EVERY = JSON.parse(readFileSync('config/timeline-added-units.json', 'utf8')).maps;
 const fileOf = (m) => String(m.files?.fgb || '').split('?')[0].split('/').pop();
 
 test('every drawn edition has a file, a label property and a /test layer', () => {
@@ -87,7 +90,7 @@ test('Newry North and South Urban are left out of every DED edition from 22 Aug 
   assert.ok(from1930.length >= 41, `DED editions from 22 Aug 1929: ${from1930.length}`);
   for (const m of from1930) {
     assert.ok(m.changeNote.includes(`Not in this edition's file: ${NEWRY}`), m.id);
-    assert.match(fileOf(m), ADDED[m.cloneOf || m.id] ? /_v3_partial\.fgb$/ : /_v2_partial\.fgb$/, m.id);
+    assert.match(fileOf(m), EVERY[m.id] ? /_v3_partial\.fgb$/ : /_v2_partial\.fgb$/, m.id);
   }
   const d1930 = byId.get('ded-1930-04-01');
   assert.equal(d1930.incomplete, true);
@@ -162,4 +165,28 @@ test('the divisions added on 29 Dec 2026 follow each edition\'s own rows, and it
     assert.equal(byId.get(id).incomplete, undefined, `${id} incomplete`);
     assert.doesNotMatch(byId.get(id).changeNote, /Not in this edition's file/, id);
   }
+});
+
+test('the other editions have the same divisions as their last rows, each only while it stood so', () => {
+  const others = Object.entries(EVERY).filter(([id]) => !ADDED[id] && !byId.get(id).cloneOf);
+  assert.equal(others.length, 31);
+  assert.deepEqual(Object.keys(ADDED).filter((id) => EVERY[id]?.join() !== ADDED[id].names.join()), []);
+  for (const [id, names] of others) {
+    const { items } = JSON.parse(readFileSync(`render/metadata/feature-indexes/${id}-vector.json`, 'utf8'));
+    const rows = items.map((f) => [Number(f.id), f.name]).sort((a, b) => a[0] - b[0]);
+    assert.deepEqual(rows.slice(-names.length).map((x) => x[1]), names, id);
+    assert.deepEqual(rows.map((x) => x[0]), rows.map((_, i) => i), `${id} rows`);
+    const date = id.slice(4);
+    // Orders in the Belfast Gazette: Kilkeel 1 Apr 1937, Waterside 15 May 1938, Bush and Granville 1 Apr 1949, Omagh 1 Apr 1964.
+    if (date > '1925') {
+      assert.ok(names.includes('KILKEEL URBAN') && names.includes('BALLYKEEL'), id);
+      assert.equal(names.includes('WATERSIDE'), date >= '1938-05-15', id);
+      assert.equal(names.includes('BUSH') && names.includes('GRANVILLE'), date >= '1949-04-01', id);
+      assert.equal(names.includes('OMAGH NORTH URBAN'), date < '1964-04-01', id);
+      assert.equal(names.includes('OMAGH RURAL'), date >= '1964-04-01', id);
+      // their shape is a little too big after the towns beside them grew, and the line is not held
+      for (const n of ['CROSSMORE', 'SOMERSET', ...(date >= '1956-04-01' ? ['GLYNN'] : [])]) assert.ok(!names.includes(n), `${id} ${n}`);
+    }
+  }
+  for (const m of maps.filter((x) => EVERY[x.id] && x.cloneOf)) assert.deepEqual(EVERY[m.id], EVERY[m.cloneOf], m.id);
 });

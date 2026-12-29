@@ -268792,13 +268792,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1939 (admin-areas-1939-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1939-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1939-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -268834,8 +268848,8 @@
         "lineHeight": 1.25
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1939-04-01-vector.json",
-      "sourceFile": "render/source-cache/vector-intake/ded-1939-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1939-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1939-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1939-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -269017,34 +269031,33 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1939-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1939-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1939-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1939-04-01-2026-12-29.fgb",
         "bytes": 9143960,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173900
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1939-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1939-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1939-04-01-vector.pmtiles",
-        "bytes": 5217373,
+        "localPath": "render/pmtiles/generated/ded-1939-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1939-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5231107,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:30:24.402Z",
         "fallback": "/render/tiles/generated/ded-1939-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "1648281c1cbabde5ed7762eab8b520e4ee3625ed167403d48fba96bd78012297",
+        "sourceSha256": "7efdb5424184365b76b86fd3a57c1162b1bfa8ea400812406ce915e9124350bf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1939-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1939-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1939-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1939-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1939-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1939-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "admin-areas-1939-04-01-alias",
@@ -270196,13 +270209,32 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1969 (admin-areas-1969-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1969-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1969-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -270237,8 +270269,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1969-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1969-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1969-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1969-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -270419,35 +270451,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1969-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1969-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1969-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1969-04-01-2026-12-29.fgb",
         "bytes": 9171562,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174986
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1969-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1969-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1969-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1969-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1969-04-01-vector.pmtiles",
-        "bytes": 4770675,
+        "localPath": "render/pmtiles/generated/ded-1969-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1969-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 4882456,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:38:14.980Z",
         "fallback": "/render/tiles/generated/ded-1969-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "7c7f8999d6f8829420eb5839370b4a6051a11d04a1d21afa1cb5aa175aaf5789",
+        "sourceSha256": "765bfeee1d46994f7606d36382fbaf6bc5f5c6048726e295a5f931c9e90c8703",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1969-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1969-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1969-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1969-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1969-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1969-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1969-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1969-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1969-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1967-04-01-vector",
@@ -270510,17 +270541,36 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)",
           "note": "Certified copy (Town Clerk, 5 Jan 1967; Valuation Office stamp 6 Jan 1967) on OSNI six-inch Co. Down sheets 1 and 2, revision of 1939."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1967 (admin-areas-1967-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1967-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1967-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -270555,8 +270605,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1967-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1967-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1967-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1967-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -270737,35 +270787,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1967-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1967-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1967-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1967-04-01-2026-12-29.fgb",
         "bytes": 9170048,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174917
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1967-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1967-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1967-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1967-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1967-04-01-vector.pmtiles",
-        "bytes": 4792760,
+        "localPath": "render/pmtiles/generated/ded-1967-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1967-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 4885693,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:37:35.988Z",
         "fallback": "/render/tiles/generated/ded-1967-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "f55ff3496ef760d3c98501896c322c04778dbbe0066bcc429b71032f6df8bb96",
+        "sourceSha256": "1439f809980420204533e3c0b88b5e3201e10a29f0020dbc76c55106bd1e097c",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1967-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1967-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1967-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1967-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1967-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1967-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1967-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1967-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1967-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1966-07-04-vector",
@@ -270808,18 +270857,37 @@
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "Belfast Gazette, issue 2305, 21 May 1965, pp. 175-177",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2305/page/176",
           "note": "Antrim County Council order of 23 Feb 1965 confirmed 13 May 1965: register of electors from 15 Feb 1966, all other purposes from 1 Apr 1965; Ballyclare Rural DED re-constituted (p. 175)."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas Administrative Areas 4 Jul 1966 (admin-areas-1966-07-04)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1966-07-04.fgb"
+          "file": "render/source-cache/vector-intake/ded-1966-07-04-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -270854,8 +270922,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1966-07-04.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1966-07-04_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1966-07-04-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1966-07-04_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -271036,35 +271104,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1966-07-04.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1966-07-04-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1966-07-04.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1966-07-04-2026-12-29.fgb",
         "bytes": 9163332,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174833
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1966-07-04-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1966-07-04-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1966-07-04/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1966-07-04-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1966-07-04-vector.pmtiles",
-        "bytes": 4819723,
+        "localPath": "render/pmtiles/generated/ded-1966-07-04-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1966-07-04-vector-2026-12-29.pmtiles",
+        "bytes": 4912758,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:37:18.789Z",
         "fallback": "/render/tiles/generated/ded-1966-07-04/{z}/{x}/{y}.pbf",
-        "sourceSha256": "8c82336362b320b909831d10ea0cd6c82e7f340aeba2060f89232cec10a68bd0",
+        "sourceSha256": "7614aa8e78581aa870465cd709e76094cff59a73cff69d771f59e4491c2f695d",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1966-07-04-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1966-07-04-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1966-07-04-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1966-07-04-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1966-07-04-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1966-07-04-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1966-07-04-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1966-07-04-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1966-07-04-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1964-06-02-vector",
@@ -271107,13 +271174,32 @@
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 2 Jun 1964 (admin-areas-1964-06-02)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1964-06-02.fgb"
+          "file": "render/source-cache/vector-intake/ded-1964-06-02-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -271148,8 +271234,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1964-06-02.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1964-06-02_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1964-06-02-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1964-06-02_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -271330,35 +271416,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1964-06-02.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1964-06-02-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1964-06-02.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1964-06-02-2026-12-29.fgb",
         "bytes": 9162054,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174689
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-06-02-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-06-02-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1964-06-02/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1964-06-02-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1964-06-02-vector.pmtiles",
-        "bytes": 4830687,
+        "localPath": "render/pmtiles/generated/ded-1964-06-02-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1964-06-02-vector-2026-12-29.pmtiles",
+        "bytes": 4911773,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:36:43.374Z",
         "fallback": "/render/tiles/generated/ded-1964-06-02/{z}/{x}/{y}.pbf",
-        "sourceSha256": "77d4f7446312df4e90d43aaba995bd5b56649dd8befc612de81dd6cad04e4c4d",
+        "sourceSha256": "e86f5550ab955d09699da1a262b0ce90821247e992f72f73600ac01cd9c6ab38",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-06-02-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1964-06-02-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1964-06-02-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-06-02-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1964-06-02-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1964-06-02-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1964-06-02-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1964-06-02-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1964-06-02-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1964-04-01-vector",
@@ -271421,13 +271506,32 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1964 (admin-areas-1964-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1964-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1964-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -271462,8 +271566,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1964-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1964-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1964-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1964-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -271644,35 +271748,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1964-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1964-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1964-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1964-04-01-2026-12-29.fgb",
         "bytes": 9161999,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174686
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1964-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1964-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1964-04-01-vector.pmtiles",
-        "bytes": 4827831,
+        "localPath": "render/pmtiles/generated/ded-1964-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1964-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 4908807,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:28:22.949Z",
         "fallback": "/render/tiles/generated/ded-1964-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "a4139eedb77540ab6bbe246a4a7da3823864e44463066e467118092a71edc726",
+        "sourceSha256": "eb8161d4c9aad71391be33f31209407b423884fdec74846d521af6908ec557ee",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1964-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1964-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1964-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1964-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1964-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1964-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1964-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1964-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1963-09-13-vector",
@@ -271730,18 +271833,37 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "Belfast Gazette, issue 2198, 12 July 1963, pp. 246-247",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2198/page/246",
           "note": "Bangor Borough (Ward Boundaries) Order (NI) 1963, sealed 28 Jun 1963: the five wards described by streets, the railway, Bryans Burn and Belfast Road."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 13 Sep 1963 (admin-areas-1963-09-13)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1963-09-13.fgb"
+          "file": "render/source-cache/vector-intake/ded-1963-09-13-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -271776,8 +271898,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1963-09-13.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1963-09-13_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1963-09-13-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1963-09-13_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -271958,35 +272080,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1963-09-13.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1963-09-13-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1963-09-13.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1963-09-13-2026-12-29.fgb",
         "bytes": 9163240,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174718
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1963-09-13-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1963-09-13-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1963-09-13/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1963-09-13-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1963-09-13-vector.pmtiles",
-        "bytes": 4859100,
+        "localPath": "render/pmtiles/generated/ded-1963-09-13-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1963-09-13-vector-2026-12-29.pmtiles",
+        "bytes": 4914169,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:36:25.741Z",
         "fallback": "/render/tiles/generated/ded-1963-09-13/{z}/{x}/{y}.pbf",
-        "sourceSha256": "52ac4a8f742110be3a0f4d3df956d1940e84f42a4295c008f2c6eb1975d5da76",
+        "sourceSha256": "bc95136c7b9b903d5a204f92680a8d33d783f3c7a6a55d4c7dd2c1541f885bc3",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1963-09-13-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1963-09-13-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1963-09-13-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1963-09-13-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1963-09-13-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1963-09-13-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1963-09-13-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1963-09-13-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1963-09-13-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1962-04-01-vector",
@@ -272044,13 +272165,37 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1962 (admin-areas-1962-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
+        },
+        {
+          "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311",
+          "note": "23 Nov 1956, pages 311-312. Notice of the bill forming Newtownabbey Urban District and abolishing Belfast Rural District, listing the whole and divided townlands (Ballybought and Ballyhenry divided with Antrim Rural District; Ballyhowne, Jordanstown and Monkstown with Larne Rural District)."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1962-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1962-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -272085,8 +272230,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1962-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1962-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1962-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1962-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -272267,35 +272412,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1962-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1962-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1962-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1962-04-01-2026-12-29.fgb",
         "bytes": 9161685,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174912
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1962-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "bytes": 4871978,
+        "localPath": "render/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 4935697,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:36:08.043Z",
         "fallback": "/render/tiles/generated/ded-1962-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "51661973297c7b6d4d8ea4782932d01748cc95aa45d370720f83053dd8b69f58",
+        "sourceSha256": "66ce4f48ab626eef1c03988055233274c25e3c2cefab62f9d6733c6bc4d4f6cf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1962-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1962-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1962-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1963-04-01-alias",
@@ -272355,12 +272499,36 @@
           "label": "Belfast Gazette issue 2147 (Donaghadee Urban District (provisional order))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306",
           "note": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1963 (admin-areas-1963-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
+        },
+        {
+          "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311",
+          "note": "23 Nov 1956, pages 311-312. Notice of the bill forming Newtownabbey Urban District and abolishing Belfast Rural District, listing the whole and divided townlands (Ballybought and Ballyhenry divided with Antrim Rural District; Ballyhowne, Jordanstown and Monkstown with Larne Rural District)."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1962-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1962-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -272395,8 +272563,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1962-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1962-04-01_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1962-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1962-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -272585,22 +272753,21 @@
         "aliasOf": "ded-1962-04-01",
         "targetLayerId": "ded-1962-04-01-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1962-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "bytes": 4871978,
+        "localPath": "render/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 4935697,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:36:08.043Z",
         "fallback": "/render/tiles/generated/ded-1962-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "51661973297c7b6d4d8ea4782932d01748cc95aa45d370720f83053dd8b69f58",
+        "sourceSha256": "66ce4f48ab626eef1c03988055233274c25e3c2cefab62f9d6733c6bc4d4f6cf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1962-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1962-04-01-vector-2026-12-29.pmtiles"
       },
       "conversionStatus": "convertedAlias",
       "aliasOf": "ded-1962-04-01",
@@ -272609,7 +272776,7 @@
       "categoryId": "wards",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1962-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1962-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1962-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1962-01-01-vector",
@@ -272656,13 +272823,37 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Jan 1962 (admin-areas-1962-01-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
+        },
+        {
+          "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311",
+          "note": "23 Nov 1956, pages 311-312. Notice of the bill forming Newtownabbey Urban District and abolishing Belfast Rural District, listing the whole and divided townlands (Ballybought and Ballyhenry divided with Antrim Rural District; Ballyhowne, Jordanstown and Monkstown with Larne Rural District)."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1962-01-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1962-01-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -272697,8 +272888,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1962-01-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1962-01-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1962-01-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1962-01-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -272879,35 +273070,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1962-01-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1962-01-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1962-01-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1962-01-01-2026-12-29.fgb",
         "bytes": 9153453,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174363
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-01-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-01-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1962-01-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1962-01-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1962-01-01-vector.pmtiles",
-        "bytes": 4911901,
+        "localPath": "render/pmtiles/generated/ded-1962-01-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1962-01-01-vector-2026-12-29.pmtiles",
+        "bytes": 4965303,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T03:02:17.500Z",
         "fallback": "/render/tiles/generated/ded-1962-01-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "161c1e7de0c440c66af8d6ee3607ebe3e26f893dd65750d513e6d53bd70f8883",
+        "sourceSha256": "96a130e17fe9b73d37a2deab24292426d8a497ffbdde61b1e66a2b6c3076eb83",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-01-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1962-01-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1962-01-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1962-01-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1962-01-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1962-01-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1962-01-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1962-01-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1962-01-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1958-04-01-vector",
@@ -273301,17 +273491,36 @@
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "Census of Population of Northern Ireland 1961: County of Armagh",
           "note": "Changes in administrative areas: portion of Lurgan RD transferred to Lurgan MB, 1 Apr 1957."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1957 (admin-areas-1957-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1957-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1957-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -273346,8 +273555,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1957-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1957-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1957-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1957-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -273529,35 +273738,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1957-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1957-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1957-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1957-04-01-2026-12-29.fgb",
         "bytes": 9163010,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174651
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1957-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1957-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1957-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1957-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1957-04-01-vector.pmtiles",
-        "bytes": 4969408,
+        "localPath": "render/pmtiles/generated/ded-1957-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1957-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5005897,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T03:01:56.175Z",
         "fallback": "/render/tiles/generated/ded-1957-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "1d2d1b36329a957a49815ff00e326101bcb317453c70070049d4b8f6a2f504f1",
+        "sourceSha256": "67ba45e0fa7f3e1d1b2f28be236706e2ab963645233cbc81d08edfaa2fbefc08",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1957-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1957-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1957-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1957-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1957-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1957-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1957-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1957-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1957-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1956-04-01-vector",
@@ -273610,13 +273818,32 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1956 (admin-areas-1956-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1956-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1956-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -273651,8 +273878,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1956-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1956-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1956-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1956-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -273834,35 +274061,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1956-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1956-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1956-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1956-04-01-2026-12-29.fgb",
         "bytes": 9165951,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174593
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1956-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1956-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1956-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1956-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1956-04-01-vector.pmtiles",
-        "bytes": 4969374,
+        "localPath": "render/pmtiles/generated/ded-1956-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1956-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5005860,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T03:01:36.519Z",
         "fallback": "/render/tiles/generated/ded-1956-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "884cb46ead81da487310deebb1136322d3b6ff6f6a4794e3a2eb496769e7a910",
+        "sourceSha256": "e4c48fbe932156ab0c55f467004117c69e61f12eec93eb00138dfb2a9f73839a",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1956-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1956-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1956-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1956-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1956-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1956-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1956-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1956-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1956-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1954-08-01-vector",
@@ -273910,13 +274136,32 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Aug 1954 (admin-areas-1954-08-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1954-08-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1954-08-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -273951,8 +274196,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1954-08-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1954-08-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1954-08-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1954-08-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -274134,35 +274379,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1954-08-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1954-08-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1954-08-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1954-08-01-2026-12-29.fgb",
         "bytes": 9160131,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174270
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1954-08-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1954-08-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1954-08-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1954-08-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1954-08-01-vector.pmtiles",
-        "bytes": 4994977,
+        "localPath": "render/pmtiles/generated/ded-1954-08-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1954-08-01-vector-2026-12-29.pmtiles",
+        "bytes": 5040094,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T03:00:52.223Z",
         "fallback": "/render/tiles/generated/ded-1954-08-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "46962aa1da433b5679621534dd098b7be347aa9adcd6d6a6fd82cade273296f2",
+        "sourceSha256": "1413d77afd3b954c5aef8ae02f95b864fdafe0de951db4a587bda6c09a1e69cf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1954-08-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1954-08-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1954-08-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1954-08-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1954-08-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1954-08-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1954-08-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1954-08-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1954-08-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1950-04-01-vector",
@@ -274532,13 +274776,32 @@
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 7 Jul 1949 (admin-areas-1949-07-07)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1949-07-07.fgb"
+          "file": "render/source-cache/vector-intake/ded-1949-07-07-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -274573,8 +274836,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1949-07-07.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1949-07-07_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1949-07-07-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1949-07-07_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -274756,35 +275019,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1949-07-07.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1949-07-07-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1949-07-07.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1949-07-07-2026-12-29.fgb",
         "bytes": 9147786,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173928
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-07-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-07-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1949-07-07/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1949-07-07-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1949-07-07-vector.pmtiles",
-        "bytes": 5045135,
+        "localPath": "render/pmtiles/generated/ded-1949-07-07-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1949-07-07-vector-2026-12-29.pmtiles",
+        "bytes": 5083796,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:33:51.669Z",
         "fallback": "/render/tiles/generated/ded-1949-07-07/{z}/{x}/{y}.pbf",
-        "sourceSha256": "3426171f346d77ab7207e4fe2fb37378fbcc32e852cf100a41f7b46d9b726bf8",
+        "sourceSha256": "f8a4a7a18d6e64f43b915a05cd19ed8a1909c0386a01eb497e6ef47e2cf3b7d1",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-07-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-07-07-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1949-07-07-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-07-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-07-07-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1949-07-07-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1949-07-07-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-07-07-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-07-07-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1949-07-01-vector",
@@ -274827,13 +275089,32 @@
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Jul 1949 (admin-areas-1949-07-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1949-07-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1949-07-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -274868,8 +275149,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1949-07-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1949-07-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1949-07-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1949-07-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -275051,35 +275332,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1949-07-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1949-07-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1949-07-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1949-07-01-2026-12-29.fgb",
         "bytes": 9147726,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173925
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1949-07-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1949-07-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1949-07-01-vector.pmtiles",
-        "bytes": 5048063,
+        "localPath": "render/pmtiles/generated/ded-1949-07-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1949-07-01-vector-2026-12-29.pmtiles",
+        "bytes": 5086744,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:33:31.308Z",
         "fallback": "/render/tiles/generated/ded-1949-07-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "95dae40154e0e1dd38dc8627ba907ed94d714df4ef903757904914715e80f420",
+        "sourceSha256": "f8816833fbeaae4ca6b681ee3ecc44ee18c6df05cd411605241ea4c76b3bedf2",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-07-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1949-07-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-07-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-07-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1949-07-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1949-07-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-07-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-07-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1949-05-30-vector",
@@ -275122,13 +275402,32 @@
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 30 May 1949 (admin-areas-1949-05-30)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1949-05-30.fgb"
+          "file": "render/source-cache/vector-intake/ded-1949-05-30-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -275163,8 +275462,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1949-05-30.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1949-05-30_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1949-05-30-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1949-05-30_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -275346,35 +275645,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1949-05-30.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1949-05-30-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1949-05-30.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1949-05-30-2026-12-29.fgb",
         "bytes": 9147682,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173922
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-05-30-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-05-30-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1949-05-30/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1949-05-30-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1949-05-30-vector.pmtiles",
-        "bytes": 5047973,
+        "localPath": "render/pmtiles/generated/ded-1949-05-30-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1949-05-30-vector-2026-12-29.pmtiles",
+        "bytes": 5086659,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:33:11.475Z",
         "fallback": "/render/tiles/generated/ded-1949-05-30/{z}/{x}/{y}.pbf",
-        "sourceSha256": "310a9143f948470604b3abe5015b82136e6a3b49567fba90f1e080b86aaf4452",
+        "sourceSha256": "c90319e8983bd9c27491915224122db1ff0e65c62baf15582ea27ae8a945c498",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-05-30-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-05-30-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1949-05-30-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-05-30-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-05-30-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1949-05-30-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1949-05-30-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-05-30-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-05-30-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1949-04-01-vector",
@@ -275437,13 +275735,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1949 (admin-areas-1949-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1949-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1949-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -275478,8 +275790,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1949-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1949-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1949-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1949-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -275661,35 +275973,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1949-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1949-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1949-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1949-04-01-2026-12-29.fgb",
         "bytes": 9147645,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173919
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1949-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1949-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1949-04-01-vector.pmtiles",
-        "bytes": 5047894,
+        "localPath": "render/pmtiles/generated/ded-1949-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1949-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5086591,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:32:53.587Z",
         "fallback": "/render/tiles/generated/ded-1949-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "a0f87db273726c04ccd9a01c36f9fa3ac8975846f569f131587ee33ee82c9071",
+        "sourceSha256": "64e9e37ba628d71337c24b4544b50234776e11cabbc4bcc101d7e0599cb1d063",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1949-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1949-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1949-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1949-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1949-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1949-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1947-10-02-vector",
@@ -275732,13 +276043,27 @@
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 2 Oct 1947 (admin-areas-1947-10-02)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1947-10-02.fgb"
+          "file": "render/source-cache/vector-intake/ded-1947-10-02-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -275773,8 +276098,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1947-10-02.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1947-10-02_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1947-10-02-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1947-10-02_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -275956,35 +276281,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1947-10-02.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1947-10-02-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1947-10-02.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1947-10-02-2026-12-29.fgb",
         "bytes": 9146827,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173927
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-10-02-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-10-02-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1947-10-02/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1947-10-02-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1947-10-02-vector.pmtiles",
-        "bytes": 5103262,
+        "localPath": "render/pmtiles/generated/ded-1947-10-02-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1947-10-02-vector-2026-12-29.pmtiles",
+        "bytes": 5117043,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:32:18.084Z",
         "fallback": "/render/tiles/generated/ded-1947-10-02/{z}/{x}/{y}.pbf",
-        "sourceSha256": "12c1094219c3cc2537f5be73f04f9d87d3a427127ab70fc22ce2ddbc31d17ae1",
+        "sourceSha256": "5e2ea36c78839fee4b897af7b263ce310454310defe98177f31e29cef399ac13",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-10-02-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1947-10-02-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1947-10-02-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-10-02-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1947-10-02-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1947-10-02-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1947-10-02-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1947-10-02-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1947-10-02-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1946-06-11-vector",
@@ -276047,13 +276371,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 11 Jun 1946 (admin-areas-1946-06-11)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1946-06-11.fgb"
+          "file": "render/source-cache/vector-intake/ded-1946-06-11-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -276088,8 +276426,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1946-06-11.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1946-06-11_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1946-06-11-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1946-06-11_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -276271,35 +276609,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1946-06-11.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1946-06-11-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1946-06-11.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1946-06-11-2026-12-29.fgb",
         "bytes": 9154520,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174485
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-06-11-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-06-11-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1946-06-11/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1946-06-11-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1946-06-11-vector.pmtiles",
-        "bytes": 5141128,
+        "localPath": "render/pmtiles/generated/ded-1946-06-11-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1946-06-11-vector-2026-12-29.pmtiles",
+        "bytes": 5154889,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:31:38.037Z",
         "fallback": "/render/tiles/generated/ded-1946-06-11/{z}/{x}/{y}.pbf",
-        "sourceSha256": "c33c2f99b0c16a5791e40738b166a612875245d508ab49173b72e7e4528bf075",
+        "sourceSha256": "6c6f0d81736d1e96a6afd721d2d2553e4d272f5591281e82a7ce48d1a9c35601",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-06-11-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1946-06-11-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1946-06-11-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-06-11-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1946-06-11-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1946-06-11-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1946-06-11-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1946-06-11-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1946-06-11-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1945-04-01-vector",
@@ -276372,13 +276709,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1945 (admin-areas-1945-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1945-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1945-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -276413,8 +276764,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1945-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1945-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1945-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1945-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -276596,35 +276947,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1945-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1945-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1945-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1945-04-01-2026-12-29.fgb",
         "bytes": 9147891,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174154
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1945-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1945-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1945-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1945-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1945-04-01-vector.pmtiles",
-        "bytes": 5186678,
+        "localPath": "render/pmtiles/generated/ded-1945-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1945-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5200417,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:31:01.865Z",
         "fallback": "/render/tiles/generated/ded-1945-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "847684911be575f7333761af1274bb48f0f6f62337cda001ff995061e92cf60d",
+        "sourceSha256": "92e4ed88c85012c4fbc954aeb2a62fad9c8bb30da7b7499addd71c531417f4fa",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1945-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1945-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1945-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1945-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1945-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1945-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1945-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1945-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1945-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1939-05-23-vector",
@@ -276672,13 +277022,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 23 May 1939 (admin-areas-1939-05-23)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1939-05-23.fgb"
+          "file": "render/source-cache/vector-intake/ded-1939-05-23-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -276713,8 +277077,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1939-05-23.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1939-05-23_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1939-05-23-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1939-05-23_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -276896,35 +277260,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1939-05-23.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1939-05-23-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1939-05-23.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1939-05-23-2026-12-29.fgb",
         "bytes": 9144006,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173903
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-05-23-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-05-23-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1939-05-23/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1939-05-23-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1939-05-23-vector.pmtiles",
-        "bytes": 5217504,
+        "localPath": "render/pmtiles/generated/ded-1939-05-23-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1939-05-23-vector-2026-12-29.pmtiles",
+        "bytes": 5231230,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:30:43.220Z",
         "fallback": "/render/tiles/generated/ded-1939-05-23/{z}/{x}/{y}.pbf",
-        "sourceSha256": "ef790dc0c2c3a90e81208f87d837064019a43892332e78051d27e8ef9c1a8af3",
+        "sourceSha256": "cb380416ca898d3e13fdca7a9a31d7e060de4e3cc0b1b2ee189c7b9d945ded91",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-05-23-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1939-05-23-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1939-05-23-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1939-05-23-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1939-05-23-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1939-05-23-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1939-05-23-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1939-05-23-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1939-05-23-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1938-05-23-vector",
@@ -276971,13 +277334,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 23 May 1938 (admin-areas-1938-05-23)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1938-05-23.fgb"
+          "file": "render/source-cache/vector-intake/ded-1938-05-23-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -277012,8 +277389,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1938-05-23.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1938-05-23_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1938-05-23-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1938-05-23_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -277195,35 +277572,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1938-05-23.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1938-05-23-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1938-05-23.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1938-05-23-2026-12-29.fgb",
         "bytes": 9148018,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174069
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-23-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-23-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1938-05-23/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1938-05-23-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1938-05-23-vector.pmtiles",
-        "bytes": 5222076,
+        "localPath": "render/pmtiles/generated/ded-1938-05-23-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1938-05-23-vector-2026-12-29.pmtiles",
+        "bytes": 5235833,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:30:05.935Z",
         "fallback": "/render/tiles/generated/ded-1938-05-23/{z}/{x}/{y}.pbf",
-        "sourceSha256": "1929ec08933618fb581d23a926b2beb13a2a19af69d6ec1224bd94a081c8377b",
+        "sourceSha256": "559a5f2a4c9b17359148ea2aeb9d621eef57a556b4ba64babe06fd978ea3796b",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-23-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1938-05-23-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1938-05-23-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-23-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1938-05-23-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1938-05-23-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1938-05-23-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1938-05-23-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1938-05-23-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1938-05-15-vector",
@@ -277274,18 +277650,32 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "Belfast Gazette issue 808 (Alteration of boundaries of wards: County Borough of Londonderry)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/808/page/473",
           "note": "18 Dec 1936, pages 473-474. Ministry of Home Affairs order of 11 Dec 1936: the five wards of 1896 replaced by three (North, South and Waterside), described in the First Schedule, from the election of 15 May 1938."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 15 May 1938 (admin-areas-1938-05-15)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1938-05-15.fgb"
+          "file": "render/source-cache/vector-intake/ded-1938-05-15-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -277320,8 +277710,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1938-05-15.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1938-05-15_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1938-05-15-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1938-05-15_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -277503,35 +277893,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1938-05-15.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1938-05-15-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1938-05-15.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1938-05-15-2026-12-29.fgb",
         "bytes": 9147965,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174066
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-15-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-15-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1938-05-15/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1938-05-15-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1938-05-15-vector.pmtiles",
-        "bytes": 5222054,
+        "localPath": "render/pmtiles/generated/ded-1938-05-15-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1938-05-15-vector-2026-12-29.pmtiles",
+        "bytes": 5235803,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:29:47.696Z",
         "fallback": "/render/tiles/generated/ded-1938-05-15/{z}/{x}/{y}.pbf",
-        "sourceSha256": "aa5c59ab13a65ed0199f4b79bebb55b5fb73169d289d18970834affeb94a652e",
+        "sourceSha256": "789ce6d0af81ed378d00bf3a29fa803792c49eaf5d6ee6c0ce6b049926b134ea",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-15-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1938-05-15-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1938-05-15-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-05-15-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1938-05-15-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1938-05-15-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1938-05-15-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1938-05-15-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1938-05-15-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1938-04-01-vector",
@@ -277579,13 +277968,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1938 (admin-areas-1938-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1938-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1938-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -277620,8 +278023,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1938-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1938-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1938-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1938-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -277803,35 +278206,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1938-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1938-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1938-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1938-04-01-2026-12-29.fgb",
         "bytes": 9154428,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 174066
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1938-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1938-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1938-04-01-vector.pmtiles",
-        "bytes": 5229612,
+        "localPath": "render/pmtiles/generated/ded-1938-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1938-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5241036,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:29:29.176Z",
         "fallback": "/render/tiles/generated/ded-1938-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "4cad06346be81115d61d58089ada6805c3c6b6ccdaffbdf83f7db4415adce7b0",
+        "sourceSha256": "c6d971d4938f3da6532824a8ff7509db005bba93ae22cbf2ec452b6a6eca7176",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1938-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1938-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1938-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1938-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1938-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1938-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1938-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1938-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1937-04-01-vector",
@@ -277883,7 +278285,7 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "Belfast Gazette issue 787 (Kilkeel Urban District Order, 1936)",
@@ -277894,12 +278296,26 @@
           "label": "Belfast Gazette issue 803 (Kilkeel Urban District Order, 1936: taking effect)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/803/page/415",
           "note": "13 Nov 1936, pages 415-416. Ministry certificate that no petition was presented and the Kilkeel Urban District Order, 1936 has taken effect."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1937 (admin-areas-1937-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1937-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1937-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -277934,8 +278350,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1937-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1937-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1937-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1937-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -278117,35 +278533,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1937-04-01.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1937-04-01-2026-12-29.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1937-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1937-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1937-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1937-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1937-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1937-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1937-04-01-vector.pmtiles",
-        "bytes": 5249989,
+        "localPath": "render/pmtiles/generated/ded-1937-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1937-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5261466,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:29:10.746Z",
         "fallback": "/render/tiles/generated/ded-1937-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "66eb0ed55cd4aca5468b1cf0757998ed6379df4ea82b86bc72169d8d27160204",
+        "sourceSha256": "cce406418976c0dba24d4476aa4bc62fc859dfb7bffdffac3a921b93646185f4",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1937-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1937-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1937-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1937-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1937-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1937-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1937-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1937-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1937-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1925-04-01-vector",
@@ -279048,17 +279463,22 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1924-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1924-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -279093,8 +279513,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1924-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1924-04-01_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1924-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1924-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -279276,35 +279696,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1924-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1924-04-01-2026-12-29.fgb.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1924-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1924-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "bytes": 5247138,
+        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5266048,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-12-08T00:01:01.903Z",
+        "generatedAt": "2026-12-29T02:28:50.899Z",
         "fallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "18b106276b4aa39615967c55ffbf5598bb206c5ff7db28ed03fad3dfa9c37abd",
+        "sourceSha256": "ed5e1a610be80f4b9699b58b01e9bfe2f223c2eec1f8ac048b0c1d564ef71c68",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "byteRangeVerifiedAt": "2026-12-08T00:41:23.738Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1924-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector-2026-12-07.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1924-06-01-alias",
@@ -279356,17 +279775,27 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
         },
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Belfast Gazette issue 105 (Rural District of Larne (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/288",
+          "note": "29 Jun 1923, page 288. Made 18 May 1923. Whitehead, Templecorran, Island Magee South."
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1924-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1924-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -279401,8 +279830,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1924-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1924-04-01_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1924-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1924-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -279592,22 +280021,21 @@
         "aliasOf": "ded-1924-04-01",
         "targetLayerId": "ded-1924-04-01-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "bytes": 5247138,
+        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5266048,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-12-08T00:01:01.903Z",
+        "generatedAt": "2026-12-29T02:28:50.899Z",
         "fallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "18b106276b4aa39615967c55ffbf5598bb206c5ff7db28ed03fad3dfa9c37abd",
+        "sourceSha256": "ed5e1a610be80f4b9699b58b01e9bfe2f223c2eec1f8ac048b0c1d564ef71c68",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-        "byteRangeVerifiedAt": "2026-12-08T00:41:23.738Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-29.pmtiles"
       },
       "conversionStatus": "convertedAlias",
       "aliasOf": "ded-1924-04-01",
@@ -279616,7 +280044,7 @@
       "categoryId": "wards",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1924-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector-2026-12-07.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1930-11-25-vector",
@@ -280275,12 +280703,26 @@
           "label": "Belfast Gazette issue 1270 (Carrickfergus Urban District (Extension) Order, 1945 (confirmation))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1270/page/248",
           "note": "26 Oct 1945, page 248. Made 20 Oct 1945. In force: 1 Apr 1946. Confirms Antrim County Council's order extending Carrickfergus UD. Checked against the printed page."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1946 (admin-areas-1946-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1946-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1946-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -280315,8 +280757,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1946-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1946-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1946-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1946-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -280498,35 +280940,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1946-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1946-04-01-2026-12-29.fgb.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1946-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1946-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1946-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1946-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1946-04-01-vector.pmtiles",
-        "bytes": 5148926,
+        "localPath": "render/pmtiles/generated/ded-1946-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1946-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5162688,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:31:19.891Z",
         "fallback": "/render/tiles/generated/ded-1946-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "1e43e607748a9ffff8dcd0e875fb8e8bfbb65cc0cf1a662fe781c12d5a83f2fb",
+        "sourceSha256": "51f0304cde1d36fcece17037899f8c7831ddfc87662809f4a292f0e80d0d3bdd",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1946-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1946-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1946-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1946-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1946-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1946-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1946-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1946-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1947-04-01-vector",
@@ -280626,12 +281067,26 @@
           "label": "Belfast Gazette issue 1335 (Enniskillen Urban District (Alteration) Order, 1946)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1335/page/18",
           "note": "21 Jan 1947, page 18. Made 19 Jul 1946. In force: 1 Apr 1947. District boundary altered: Enniskillen Urban District (Alteration) Order, 1946; places named: Enniskillen Urban District, County Fermanagh; by Ministry of Health and Local Government; made 19 July 1946; in force 1 April 1947; under Local Government Act (Northern Ireland), 1934."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1947 (admin-areas-1947-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1947-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1947-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -280666,8 +281121,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1947-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1947-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1947-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1947-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -280849,35 +281304,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1947-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1947-04-01-2026-12-29.fgb.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1947-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1947-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1947-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1947-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1947-04-01-vector.pmtiles",
-        "bytes": 5103320,
+        "localPath": "render/pmtiles/generated/ded-1947-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1947-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5117104,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:31:59.685Z",
         "fallback": "/render/tiles/generated/ded-1947-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "d6496d34f7586b288db321eab50d175b436b595ba90d4576c9298f968fb917c8",
+        "sourceSha256": "371f8479f5c4b61d20a37accdcd2c809a4c7bcf3744fcdbb2d032f0386144f6b",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1947-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1947-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1947-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1947-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1947-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1947-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1947-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1947-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1948-04-01-vector",
@@ -280941,12 +281395,26 @@
           "label": "Belfast Gazette, issue 1379, 28 November 1947, p. 295",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1379/page/295",
           "note": "Royal Assent 25 Nov 1947, Larne Borough Extension confirmation; and issue 1381, 12 December 1947, p. 320."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1948 (admin-areas-1948-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1948-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1948-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -280981,8 +281449,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1948-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1948-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1948-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1948-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -281164,35 +281632,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1948-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1948-04-01-2026-12-29.fgb.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1948-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1948-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1948-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1948-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1948-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1948-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1948-04-01-vector.pmtiles",
-        "bytes": 5083592,
+        "localPath": "render/pmtiles/generated/ded-1948-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1948-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5106017,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:32:35.879Z",
         "fallback": "/render/tiles/generated/ded-1948-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "f5d91d99e83cec3e1b9619874b27310a1b7bb3918c405a1d5d2c794772dcba2f",
+        "sourceSha256": "84456e40dc9f8ebc1cc6c038916694910cd6e67c4ae36ccc155f5d8443ba2962",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1948-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1948-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1948-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1948-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1948-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1948-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1948-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1948-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1948-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1955-04-01-vector",
@@ -281257,12 +281724,31 @@
           "label": "Belfast Gazette issue 1763 (Lisburn Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1763/page/114",
           "note": "8 Apr 1955, page 114. In force: 1 Apr 1955. District boundary altered: REGISTRATION OF BIRTHS, DEATHS AND MARRIAGES REGISTRARS' DISTRICTS OF DUNMURRY, KNOCKNADONA AND LlSBURN; places named: Lisburn Urban District, Belfast, Clogher; in force 1 April 1955."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1955 (admin-areas-1955-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1955-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1955-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -281297,8 +281783,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1955-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1955-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1955-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1955-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -281480,35 +281966,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1955-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1955-04-01-2026-12-29.fgb.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1955-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1955-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1955-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1955-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1955-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1955-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1955-04-01-vector.pmtiles",
-        "bytes": 4969317,
+        "localPath": "render/pmtiles/generated/ded-1955-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1955-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 5016060,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T03:01:13.001Z",
         "fallback": "/render/tiles/generated/ded-1955-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "439d33187e7f629565340f24d5229edd2913c87b41f1ecda1d9cdcee2f87d795",
+        "sourceSha256": "245830e203727e19eab09552074011dbdada2cc2a25ee73d99efa91f65dc2461",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1955-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1955-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1955-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1955-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1955-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1955-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1955-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1955-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1955-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1965-04-01-vector",
@@ -281561,13 +282046,32 @@
         },
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+          "note": "Paddy Matthews"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1965 (admin-areas-1965-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1965-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1965-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -281602,8 +282106,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1965-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1965-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1965-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1965-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -281784,35 +282288,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1965-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1965-04-01-2026-12-29.fgb.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1965-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1965-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1965-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1965-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1965-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1965-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1965-04-01-vector.pmtiles",
-        "bytes": 4819367,
+        "localPath": "render/pmtiles/generated/ded-1965-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1965-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 4912341,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:37:00.832Z",
         "fallback": "/render/tiles/generated/ded-1965-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "3fc1329a4742d352d489ed208ece219f47636bf562f2e32d6d1ac20ccd718eaa",
+        "sourceSha256": "faf40dcae163159f7d57d8d19f297d4ac8ea3aca6540feb4929b7dfb355a26c8",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1965-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1965-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1965-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1965-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1965-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1965-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1965-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1965-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1965-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1968-04-01-vector",
@@ -281882,12 +282385,31 @@
           "label": "Belfast Gazette issue 2469 (Newtownabbey Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2469/page/71",
           "note": "26 Feb 1968, page 71. Made 12 Dec 1967. In force: 1 Apr 1968. District boundary altered: -1962, and the Urban Districts Boundaries (procedure) Order, 1936; places named: Newtownabbey Urban District, Antrim Rural District, Belfast, County Antrim; by Ministry of Development / Antrim County Council; made 12 December 1967; in force 1 April 1968; inquiry 25 April 1967."
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486",
+          "note": "25 Dec 1936, pages 485-486. Made 21 Dec 1936. In force: 1 Apr 1937."
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1968 (admin-areas-1968-04-01)",
+          "note": "Scott Moore"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands",
+          "note": "Northern Ireland townlands. Open Government Licence v3."
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245",
+          "note": "8 Oct 1948, page 245. Made 4 Oct 1948. Bernagh, Bush, Granville and Newmills DEDs re-constituted after the Dungannon UD extension. Follows the Dungannon UD alteration in force 1 Apr 1949. Edition link inferred, not verified."
         }
       ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/ded-1968-04-01.fgb"
+          "file": "render/source-cache/vector-intake/ded-1968-04-01-2026-12-29.fgb"
         }
       ],
       "sourceCredits": [
@@ -281922,8 +282444,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/ded-1968-04-01.fgb",
-      "sourceDatasetLayer": "NI_DEDs_1968-04-01_v2_partial",
+      "sourceFile": "render/source-cache/vector-intake/ded-1968-04-01-2026-12-29.fgb",
+      "sourceDatasetLayer": "NI_DEDs_1968-04-01_v3_partial",
       "idProperty": "civ_fid",
       "popupProperties": [
         "ED_NAME",
@@ -282104,35 +282626,34 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/ded-1968-04-01.fgb.",
+      "notes": "Generated from render/source-cache/vector-intake/ded-1968-04-01-2026-12-29.fgb.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/ded-1968-04-01.fgb",
+        "sourceFile": "render/source-cache/vector-intake/ded-1968-04-01-2026-12-29.fgb",
         "bytes": 9132365,
         "files": 759,
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1968-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1968-04-01-vector-2026-12-29.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1968-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1968-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1968-04-01-vector.pmtiles",
-        "bytes": 4789342,
+        "localPath": "render/pmtiles/generated/ded-1968-04-01-vector-2026-12-29.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1968-04-01-vector-2026-12-29.pmtiles",
+        "bytes": 4882278,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-29T02:37:53.290Z",
         "fallback": "/render/tiles/generated/ded-1968-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "ce6ca9670f6a937c85347254462a28b36da9f70c3e09bba45def3621dab04da4",
+        "sourceSha256": "61e92da11f7baeedc9fc4809cc6c8018d32a683ebdbd428bc76af7479398346e",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1968-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1968-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1968-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1968-04-01-vector-2026-12-29.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1968-04-01-vector-2026-12-29.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1968-04-01-vector-2026-12-29.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1968-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1968-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1968-04-01-vector-2026-12-29.labels.geojson"
     },
     {
       "id": "ded-1933-04-24-vector",
