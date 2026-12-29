@@ -7,10 +7,10 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 34556,
-  "tokens": 8499,
-  "attestations": 41854,
-  "namesSharedBySeveralPersons": 4579,
+  "names": 34549,
+  "tokens": 8495,
+  "attestations": 41850,
+  "namesSharedBySeveralPersons": 4581,
   "namesWithNoKnownPerson": 28
  },
  "names": [
@@ -57315,27 +57315,6 @@
    ]
   },
   {
-   "id": "n-brain-wilson",
-   "string": "Brain Wilson",
-   "normalised": "brain wilson",
-   "tokens": [
-    "Brain",
-    "Wilson"
-   ],
-   "candidacies": 1,
-   "persons": [
-    16672
-   ],
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "Independent Other"
-   ]
-  },
-  {
    "id": "n-brandon-begley",
    "string": "Brandon Begley",
    "normalised": "brandon begley",
@@ -65213,8 +65192,9 @@
     "Brian",
     "Wilson"
    ],
-   "candidacies": 13,
+   "candidacies": 14,
    "persons": [
+    16672,
     41413
    ],
    "firstYear": 1973,
@@ -65229,7 +65209,8 @@
     "Green / Ecology",
     "Independent",
     "Independent Other"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-brian-woods",
@@ -225820,27 +225801,6 @@
    ]
   },
   {
-   "id": "n-grant-dillion",
-   "string": "Grant Dillion",
-   "normalised": "grant dillion",
-   "tokens": [
-    "Grant",
-    "Dillion"
-   ],
-   "candidacies": 1,
-   "persons": [
-    11667
-   ],
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "UKUP"
-   ]
-  },
-  {
    "id": "n-grant-dillon",
    "string": "Grant Dillon",
    "normalised": "grant dillon",
@@ -225848,20 +225808,24 @@
     "Grant",
     "Dillon"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
+    11667,
     100866
    ],
    "firstYear": 1989,
    "lastYear": 2001,
    "bodies": [
-    "local-government"
+    "local-government",
+    "northern-ireland-assembly"
    ],
    "parties": [
     "Independent Unionist",
     "UK Unionist Party",
+    "UKUP",
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-granville-proby",
@@ -327634,27 +327598,6 @@
    ]
   },
   {
-   "id": "n-joesph-bell",
-   "string": "Joesph Bell",
-   "normalised": "joesph bell",
-   "tokens": [
-    "Joesph",
-    "Bell"
-   ],
-   "candidacies": 1,
-   "persons": [
-    18007
-   ],
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "Workers' Party"
-   ]
-  },
-  {
    "id": "n-joey-kennedy",
    "string": "Joey Kennedy",
    "normalised": "joey kennedy",
@@ -332945,14 +332888,14 @@
     "John",
     "Carson"
    ],
-   "candidacies": 19,
+   "candidacies": 20,
    "persons": [
     69704,
     101400,
     134277
    ],
    "firstYear": 1959,
-   "lastYear": 2014,
+   "lastYear": 2019,
    "bodies": [
     "belfast-county-borough-council",
     "house-of-commons-of-the-united-kingdom",
@@ -332966,27 +332909,6 @@
     "UUP"
    ],
    "sharedByPersons": 3
-  },
-  {
-   "id": "n-john-carson-2",
-   "string": "John Carson –",
-   "normalised": "john carson",
-   "tokens": [
-    "John",
-    "Carson"
-   ],
-   "candidacies": 1,
-   "persons": [
-    69704
-   ],
-   "firstYear": 2019,
-   "lastYear": 2019,
-   "bodies": [
-    "local-government"
-   ],
-   "parties": [
-    "DUP"
-   ]
   },
   {
    "id": "n-john-carter",
@@ -371626,8 +371548,9 @@
     "Joseph",
     "Bell"
    ],
-   "candidacies": 11,
+   "candidacies": 12,
    "persons": [
+    18007,
     84863,
     146403
    ],
@@ -371643,7 +371566,7 @@
     "Workers Party",
     "Workers' Party"
    ],
-   "sharedByPersons": 2
+   "sharedByPersons": 3
   },
   {
    "id": "n-joseph-bennett",
@@ -398152,27 +398075,6 @@
    "parties": []
   },
   {
-   "id": "n-lawernce-john",
-   "string": "Lawernce John",
-   "normalised": "lawernce john",
-   "tokens": [
-    "Lawernce",
-    "John"
-   ],
-   "candidacies": 1,
-   "persons": [
-    87639
-   ],
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "Independent Other"
-   ]
-  },
-  {
    "id": "n-lawrence-blake",
    "string": "Lawrence Blake",
    "normalised": "lawrence blake",
@@ -398309,18 +398211,22 @@
     "Lawrence",
     "John"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
+    87639,
     106484
    ],
-   "firstYear": 2001,
+   "firstYear": 1998,
    "lastYear": 2001,
    "bodies": [
-    "local-government"
+    "local-government",
+    "northern-ireland-assembly"
    ],
    "parties": [
-    "Independent"
-   ]
+    "Independent",
+    "Independent Other"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-lawrence-orr",
@@ -463142,8 +463048,7 @@
    ],
    "candidacies": 4,
    "persons": [
-    124011,
-    126188
+    124011
    ],
    "firstYear": 1831,
    "lastYear": 1835,
@@ -463153,8 +463058,7 @@
    "parties": [
     "No party recorded",
     "Whig"
-   ],
-   "sharedByPersons": 2
+   ]
   },
   {
    "id": "n-michael-o-mahony",
@@ -548666,8 +548570,7 @@
    ],
    "candidacies": 3,
    "persons": [
-    124179,
-    125844
+    124179
    ],
    "firstYear": 1831,
    "lastYear": 1834,
@@ -548677,8 +548580,7 @@
    "parties": [
     "No party recorded",
     "Whig"
-   ],
-   "sharedByPersons": 2
+   ]
   },
   {
    "id": "n-philip-clarke",
@@ -581599,18 +581501,21 @@
     "Robert",
     "McPherson"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
+    58405,
     100185
    ],
    "firstYear": 1985,
    "lastYear": 2014,
    "bodies": [
-    "local-government"
+    "local-government",
+    "northern-ireland-assembly"
    ],
    "parties": [
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-robert-mcwilliams",
@@ -587776,27 +587681,6 @@
    ],
    "parties": [
     "Independent"
-   ]
-  },
-  {
-   "id": "n-roger-mcpherson",
-   "string": "Roger McPherson",
-   "normalised": "roger mcpherson",
-   "tokens": [
-    "Roger",
-    "McPherson"
-   ],
-   "candidacies": 1,
-   "persons": [
-    58405
-   ],
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "UUP"
    ]
   },
   {
@@ -680155,7 +680039,7 @@
     "Tom",
     "French"
    ],
-   "candidacies": 19,
+   "candidacies": 20,
    "persons": [
     99076
    ],
@@ -683019,27 +682903,6 @@
    ],
    "parties": [
     "TUV"
-   ]
-  },
-  {
-   "id": "n-tom-trench",
-   "string": "Tom Trench",
-   "normalised": "tom trench",
-   "tokens": [
-    "Tom",
-    "Trench"
-   ],
-   "candidacies": 1,
-   "persons": [
-    44321
-   ],
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "Workers' Party"
    ]
   },
   {
@@ -745645,7 +745508,7 @@
   {
    "id": "t-john",
    "token": "John",
-   "names": 2030,
+   "names": 2028,
    "candidacies": 6807,
    "persons": 3080,
    "kind": "word",
@@ -745674,7 +745537,7 @@
    "token": "Michael",
    "names": 790,
    "candidacies": 3037,
-   "persons": 1230,
+   "persons": 1229,
    "kind": "word",
    "identifying": false
   },
@@ -745700,8 +745563,8 @@
    "id": "t-robert",
    "token": "Robert",
    "names": 781,
-   "candidacies": 2056,
-   "persons": 956,
+   "candidacies": 2057,
+   "persons": 957,
    "kind": "word",
    "identifying": false
   },
@@ -745727,8 +745590,8 @@
    "id": "t-joseph",
    "token": "Joseph",
    "names": 542,
-   "candidacies": 1294,
-   "persons": 673,
+   "candidacies": 1295,
+   "persons": 674,
    "kind": "word",
    "identifying": false
   },
@@ -745798,9 +745661,9 @@
   {
    "id": "t-tom",
    "token": "Tom",
-   "names": 229,
+   "names": 228,
    "candidacies": 837,
-   "persons": 293,
+   "persons": 292,
    "kind": "word",
    "identifying": false
   },
@@ -745934,8 +745797,8 @@
    "id": "t-brian",
    "token": "Brian",
    "names": 197,
-   "candidacies": 548,
-   "persons": 222,
+   "candidacies": 549,
+   "persons": 223,
    "kind": "word",
    "identifying": false
   },
@@ -746014,7 +745877,7 @@
   {
    "id": "t-wilson",
    "token": "Wilson",
-   "names": 147,
+   "names": 146,
    "candidacies": 473,
    "persons": 199,
    "kind": "word",
@@ -746493,7 +746356,7 @@
    "token": "Philip",
    "names": 102,
    "candidacies": 229,
-   "persons": 113,
+   "persons": 112,
    "kind": "word",
    "identifying": false
   },
@@ -746590,7 +746453,7 @@
   {
    "id": "t-bell",
    "token": "Bell",
-   "names": 85,
+   "names": 84,
    "candidacies": 219,
    "persons": 95,
    "kind": "word",
@@ -746943,7 +746806,7 @@
    "token": "Cecil",
    "names": 62,
    "candidacies": 168,
-   "persons": 70,
+   "persons": 69,
    "kind": "word",
    "identifying": false
   },
@@ -747184,7 +747047,7 @@
   {
    "id": "t-carson",
    "token": "Carson",
-   "names": 48,
+   "names": 47,
    "candidacies": 149,
    "persons": 51,
    "kind": "word",
@@ -747713,6 +747576,15 @@
    "identifying": false
   },
   {
+   "id": "t-dillon",
+   "token": "Dillon",
+   "names": 39,
+   "candidacies": 119,
+   "persons": 52,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-morgan",
    "token": "Morgan",
    "names": 53,
@@ -747727,15 +747599,6 @@
    "names": 31,
    "candidacies": 118,
    "persons": 33,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-dillon",
-   "token": "Dillon",
-   "names": 39,
-   "candidacies": 118,
-   "persons": 51,
    "kind": "word",
    "identifying": false
   },
@@ -748892,6 +748755,15 @@
    "identifying": false
   },
   {
+   "id": "t-french",
+   "token": "French",
+   "names": 16,
+   "candidacies": 83,
+   "persons": 21,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-greer",
    "token": "Greer",
    "names": 40,
@@ -748960,15 +748832,6 @@
    "names": 39,
    "candidacies": 82,
    "persons": 39,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-french",
-   "token": "French",
-   "names": 16,
-   "candidacies": 82,
-   "persons": 21,
    "kind": "word",
    "identifying": false
   },
@@ -749209,7 +749072,7 @@
   {
    "id": "t-grant",
    "token": "Grant",
-   "names": 29,
+   "names": 28,
    "candidacies": 75,
    "persons": 37,
    "kind": "word",
@@ -750611,15 +750474,6 @@
    "identifying": false
   },
   {
-   "id": "t-roger",
-   "token": "Roger",
-   "names": 24,
-   "candidacies": 54,
-   "persons": 26,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-stuart",
    "token": "Stuart",
    "names": 32,
@@ -750715,6 +750569,15 @@
    "names": 10,
    "candidacies": 53,
    "persons": 12,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-roger",
+   "token": "Roger",
+   "names": 23,
+   "candidacies": 53,
+   "persons": 25,
    "kind": "word",
    "identifying": false
   },
@@ -753005,6 +752868,15 @@
    "identifying": false
   },
   {
+   "id": "t-lawrence",
+   "token": "Lawrence",
+   "names": 16,
+   "candidacies": 37,
+   "persons": 17,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-maloney",
    "token": "Maloney",
    "names": 15,
@@ -753127,15 +752999,6 @@
    "names": 12,
    "candidacies": 36,
    "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-lawrence",
-   "token": "Lawrence",
-   "names": 16,
-   "candidacies": 36,
-   "persons": 16,
    "kind": "word",
    "identifying": false
   },
@@ -761602,7 +761465,7 @@
   {
    "id": "t-mcpherson",
    "token": "McPherson",
-   "names": 7,
+   "names": 6,
    "candidacies": 15,
    "persons": 8,
    "kind": "word",
@@ -762540,7 +762403,7 @@
    "token": "O'Loghlen",
    "names": 5,
    "candidacies": 14,
-   "persons": 6,
+   "persons": 5,
    "kind": "word",
    "identifying": false
   },
@@ -766973,15 +766836,6 @@
    "identifying": false
   },
   {
-   "id": "t-trench",
-   "token": "Trench",
-   "names": 9,
-   "candidacies": 10,
-   "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-ui",
    "token": "Uí",
    "names": 9,
@@ -768571,6 +768425,15 @@
    "names": 5,
    "candidacies": 9,
    "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-trench",
+   "token": "Trench",
+   "names": 8,
+   "candidacies": 9,
+   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -784950,7 +784813,7 @@
    "token": "Crampton",
    "names": 1,
    "candidacies": 3,
-   "persons": 2,
+   "persons": 1,
    "kind": "word",
    "identifying": false
   },
@@ -800984,15 +800847,6 @@
    "identifying": false
   },
   {
-   "id": "t-brain",
-   "token": "Brain",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-braithwaite",
    "token": "Braithwaite",
    "names": 1,
@@ -804199,15 +804053,6 @@
   {
    "id": "t-diggin",
    "token": "Diggin",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-dillion",
-   "token": "Dillion",
    "names": 1,
    "candidacies": 1,
    "persons": 1,
@@ -808877,15 +808722,6 @@
    "identifying": false
   },
   {
-   "id": "t-joesph",
-   "token": "Joesph",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-jog",
    "token": "Jog",
    "names": 1,
@@ -810103,15 +809939,6 @@
   {
    "id": "t-lawder",
    "token": "Lawder",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-lawernce",
-   "token": "Lawernce",
    "names": 1,
    "candidacies": 1,
    "persons": 1,
@@ -852302,16 +852129,6 @@
    ]
   },
   {
-   "nameId": "n-brain-wilson",
-   "personId": 16672,
-   "candidacies": 1,
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ]
-  },
-  {
    "nameId": "n-brandon-begley",
    "personId": 108767,
    "candidacies": 1,
@@ -856505,6 +856322,16 @@
    "lastYear": 2014,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-brian-wilson",
+   "personId": 16672,
+   "candidacies": 1,
+   "firstYear": 1998,
+   "lastYear": 1998,
+   "bodies": [
+    "northern-ireland-assembly"
    ]
   },
   {
@@ -941584,7 +941411,7 @@
    ]
   },
   {
-   "nameId": "n-grant-dillion",
+   "nameId": "n-grant-dillon",
    "personId": 11667,
    "candidacies": 1,
    "firstYear": 1998,
@@ -1002428,16 +1002255,6 @@
    ]
   },
   {
-   "nameId": "n-joesph-bell",
-   "personId": 18007,
-   "candidacies": 1,
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ]
-  },
-  {
    "nameId": "n-joey-kennedy",
    "personId": 119539,
    "candidacies": 1,
@@ -1006361,9 +1006178,9 @@
   {
    "nameId": "n-john-carson",
    "personId": 69704,
-   "candidacies": 6,
+   "candidacies": 7,
    "firstYear": 1989,
-   "lastYear": 2014,
+   "lastYear": 2019,
    "bodies": [
     "local-government"
    ]
@@ -1006389,16 +1006206,6 @@
    "lastYear": 1961,
    "bodies": [
     "belfast-county-borough-council"
-   ]
-  },
-  {
-   "nameId": "n-john-carson-2",
-   "personId": 69704,
-   "candidacies": 1,
-   "firstYear": 2019,
-   "lastYear": 2019,
-   "bodies": [
-    "local-government"
    ]
   },
   {
@@ -1033803,6 +1033610,16 @@
   },
   {
    "nameId": "n-joseph-bell",
+   "personId": 18007,
+   "candidacies": 1,
+   "firstYear": 1998,
+   "lastYear": 1998,
+   "bodies": [
+    "northern-ireland-assembly"
+   ]
+  },
+  {
+   "nameId": "n-joseph-bell",
    "personId": 84863,
    "candidacies": 10,
    "firstYear": 1992,
@@ -1048235,16 +1048052,6 @@
    ]
   },
   {
-   "nameId": "n-lawernce-john",
-   "personId": 87639,
-   "candidacies": 1,
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ]
-  },
-  {
    "nameId": "n-lawrence-blake",
    "personId": 138483,
    "candidacies": 1,
@@ -1048302,6 +1048109,16 @@
    "lastYear": 2019,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-lawrence-john",
+   "personId": 87639,
+   "candidacies": 1,
+   "firstYear": 1998,
+   "lastYear": 1998,
+   "bodies": [
+    "northern-ireland-assembly"
    ]
   },
   {
@@ -1085126,19 +1084943,9 @@
   {
    "nameId": "n-michael-o-loghlen",
    "personId": 124011,
-   "candidacies": 3,
-   "firstYear": 1835,
-   "lastYear": 1835,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ]
-  },
-  {
-   "nameId": "n-michael-o-loghlen",
-   "personId": 126188,
-   "candidacies": 1,
+   "candidacies": 4,
    "firstYear": 1831,
-   "lastYear": 1831,
+   "lastYear": 1835,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ]
@@ -1134839,19 +1134646,9 @@
   {
    "nameId": "n-philip-cecil-crampton",
    "personId": 124179,
-   "candidacies": 2,
-   "firstYear": 1832,
-   "lastYear": 1834,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ]
-  },
-  {
-   "nameId": "n-philip-cecil-crampton",
-   "personId": 125844,
-   "candidacies": 1,
+   "candidacies": 3,
    "firstYear": 1831,
-   "lastYear": 1831,
+   "lastYear": 1834,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ]
@@ -1153141,6 +1152938,16 @@
   },
   {
    "nameId": "n-robert-mcpherson",
+   "personId": 58405,
+   "candidacies": 1,
+   "firstYear": 1998,
+   "lastYear": 1998,
+   "bodies": [
+    "northern-ireland-assembly"
+   ]
+  },
+  {
+   "nameId": "n-robert-mcpherson",
    "personId": 100185,
    "candidacies": 8,
    "firstYear": 1985,
@@ -1156900,16 +1156707,6 @@
    "lastYear": 1954,
    "bodies": [
     "seanad-eireann"
-   ]
-  },
-  {
-   "nameId": "n-roger-mcpherson",
-   "personId": 58405,
-   "candidacies": 1,
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
    ]
   },
   {
@@ -1208631,7 +1208428,7 @@
   {
    "nameId": "n-tom-french",
    "personId": 99076,
-   "candidacies": 19,
+   "candidacies": 20,
    "firstYear": 1978,
    "lastYear": 2005,
    "bodies": [
@@ -1210320,16 +1210117,6 @@
    "lastYear": 2023,
    "bodies": [
     "local-government"
-   ]
-  },
-  {
-   "nameId": "n-tom-trench",
-   "personId": 44321,
-   "candidacies": 1,
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
    ]
   },
   {

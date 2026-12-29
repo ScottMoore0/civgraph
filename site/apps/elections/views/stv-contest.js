@@ -12,6 +12,7 @@ import {
   NT_NOTE_TEXT, contestMatrix, countEvents, countLabel, countSentences, fill, inQuotas, lastSeatMargin, marginSentence, orderLabels, wordText,
   quotaExplained, standingAt, stepFromQuery, stepSearch, stepTo, STV_TEXT,
 } from '../lib/stv.js';
+import { lastCountNumber } from '../../../pkg/core/src/stv-stages.mjs';
 import { countSankey } from '../lib/sankey.js';
 import { chartData } from '../lib/chart-data.js';
 import { esc, fmtInt, fmtPct } from '../lib/format.js';
@@ -133,7 +134,7 @@ export function quotaSectionHtml(sheet) {
  * @param {Sheet} sheet @param {CountEvent[]} events @param {number} stage
  */
 function stepperHtml(sheet, events, stage) {
-  const total = sheet.stages.length;
+  const total = lastCountNumber(sheet.stages);
   return `<section aria-labelledby="el-stepper-h" class="el-stepper" data-stv-stepper>
     <h2 id="el-stepper-h">${esc(STV_VIEW_TEXT.stepper)}</h2>
     <p class="el-muted" id="el-stepper-help">${esc(STV_VIEW_TEXT.stepperHelp)}</p>
@@ -178,7 +179,7 @@ export function drawStep(el, sheet, events, stage, pathname, search) {
   const scale = stepScale(sheet);
   const now = /** @type {HTMLElement} */ (el.querySelector('[data-step-now]'));
   now.innerHTML = `<h3>${esc(countLabel(ev, sheet))}</h3><p>${countSentences(ev, sheet.quota, sheet).map((s) => `<span>${esc(s)}</span>`).join(' ')}</p>`;
-  /** @type {HTMLElement} */ (el.querySelector('[data-step-pos]')).textContent = fill(wordText(sheet).position, { count: stage, total: sheet.stages.length });
+  /** @type {HTMLElement} */ (el.querySelector('[data-step-pos]')).textContent = fill(wordText(sheet).position, { count: stage, total: lastCountNumber(sheet.stages) });
   /** @type {HTMLSelectElement} */ (el.querySelector('[data-step-pick]')).value = String(stage);
   const nt = sheet.nonTransferable.get(stage);
   const ntRow = /** @type {HTMLElement} */ (el.querySelector('[data-step-nt]'));

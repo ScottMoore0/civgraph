@@ -328,6 +328,8 @@ export function applyWalkerCorrections(resultPath, rawResult) {
 //   addCandidate     { row } -- a row in the file's own format; skipped if the name is present
 //   addCandidateRows { rows } -- every count row of one missing candidate, in the file's own
 //                    format (one row per count stage); skipped if the name is present
+//   candidateStages  { name, stages: [{ count, transfer, total }] } -- later count stages of a candidate the file
+//                    has only to an earlier one; the rows follow the candidate's last
 //   replaceCandidates{ candidates } -- the whole list (scraper format), for contests imported empty
 //   replaceCountRows { rows } -- every count row of the contest, in the file's own format, for a
 //                    contest whose counts were rebuilt from a complete source
@@ -345,6 +347,31 @@ const sourceCheckedFixIndex = new Map(
 /** @param {SourceRow | null | undefined} row */
 function fixCandidateName(row) {
   return normalizeName(row?.['candidateName'] || row?.['name'] || `${row?.['Firstname'] || ''} ${row?.['Surname'] || ''}`);
+}
+
+/**
+ * Later count stages of a candidate the file has only to an earlier one, copied from the candidate's
+ * last row and put after it. The stages must follow on, one by one, and add up.
+ * @param {string} sourceFile
+ * @param {SourceRow[] | undefined} list
+ * @param {string} name
+ * @param {Array<{ count: string, transfer: string, total: string }>} stages
+ */
+export function addCandidateStages(sourceFile, list, name, stages) {
+  const want = normalizeName(name);
+  const at = (list || []).findLastIndex((row) => fixCandidateName(row) === want);
+  if (!list || at < 0) throw new Error(`source-checked-fixes: ${sourceFile} has no count rows for "${name}"`);
+  const last = /** @type {SourceRow} */ (list[at]);
+  if (!stages.length) throw new Error(`source-checked-fixes: ${sourceFile} candidateStages has no stages for "${name}"`);
+  let id = Math.max(...list.map((row) => Number(row['id']) || 0));
+  let held = last;
+  const added = stages.map(({ count, transfer, total }) => {
+    if (Number(count) !== Number(held['Count_Number']) + 1) throw new Error(`source-checked-fixes: ${sourceFile}: stage ${count} of "${name}" does not follow stage ${held['Count_Number']}`);
+    if (Math.abs(Number(held['Total_Votes']) + Number(transfer) - Number(total)) > 0.005) throw new Error(`source-checked-fixes: ${sourceFile}: stage ${count} of "${name}" does not add up`);
+    held = { ...last, Count_Number: count, Transfers: transfer, Total_Votes: total, id: id += 1 };
+    return held;
+  });
+  list.splice(at + 1, 0, ...added);
 }
 
 // `lenient` is for the copy the national totals are built from when a Wikipedia count sidecar
@@ -575,6 +602,8 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
       if (!op.rows?.length) throw new Error(`source-checked-fixes: ${record.sourceFile} addCandidateRows has no rows`);
       // op.rows was found non-empty on the line above.
       if (!list.some((row) => fixCandidateName(row) === fixCandidateName(/** @type {SourceRow[]} */ (op.rows)[0]))) list.push(...op.rows.map((row) => ({ ...row })));
+    } else if (op.op === 'candidateStages') {
+      addCandidateStages(record.sourceFile, rawResult.Constituency?.countGroup, String(op.name), op.stages || []);
     } else if (op.op === 'replaceCandidates') {
       // A replaceCandidates operation carries its list.
       rawResult.candidates = /** @type {ScraperCandidate[]} */ (op.candidates).map((candidate) => ({ ...candidate }));
@@ -727,6 +756,34 @@ export function applyBallotNames(resultPath, rawResult) {
       row['Name_As_Printed'] = printed;
     }
   }
+  return rawResult;
+}
+
+// The order in which members were declared elected, where the official sheet prints it
+// (data/elections/order-of-election.json, 29 Dec 2026): Order_Of_Election on each count row, which the
+// summary shows in place of the order worked out from the count (core electionOrder). A name with no
+// row in its contest stops the build: it would be lost unseen.
+const ORDER_OF_ELECTION = path.join(ROOT, 'data', 'elections', 'order-of-election.json');
+/** @type {Map<string, string[]>} */
+const orderOfElectionIndex = new Map(
+  Object.entries(existsSync(ORDER_OF_ELECTION) ? readJson(ORDER_OF_ELECTION).contests || {} : {})
+    .map(([sourceFile, contest]) => [sourceFile, contest.order || []])
+);
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyOrderOfElection(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const file = slash(path.relative(ROOT, resultPath));
+  (orderOfElectionIndex.get(file) || []).forEach((name, i) => {
+    const rows = (rawResult.Constituency?.countGroup || []).filter((row) => fixCandidateName(row) === normalizeName(name));
+    if (!rows.length) throw new Error(`order-of-election: ${file} has no candidate "${name}"`);
+    for (const row of rows) row['Order_Of_Election'] = i + 1;
+  });
   return rawResult;
 }
 

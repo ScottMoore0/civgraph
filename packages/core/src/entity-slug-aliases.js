@@ -1,6 +1,6 @@
 /**
- * Retired slugs of Browse's entity pages (constituencies, bodies, publishers, places) and of its map
- * and source pages, and the slugs that replaced them.
+ * Retired slugs of Browse's entity pages (constituencies, bodies, publishers, places) and of its office,
+ * map and source pages, and the slugs that replaced them.
  *
  * An entity page whose slug changed after it was published keeps its old address: the Browse page
  * Function (packages/api/src/pages/browse-page.js) answers it with a 301 to the new one. _redirects cannot do
@@ -45,6 +45,11 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // both redirects on 22 Dec 2026 ("Re the two publisher pages, I approve").
   ['publishers', 'iho', 'vliz'],
   ['publishers', 'ibc-ni-1967', 'paddy-matthews'],
+  // One body under two names: the town commissioners of Bagnalstown are those of Muine Bheag, and Maryborough's
+  // are Portlaoise's (the censuses of 1926, 1936 and 1946; RENAMED in import_ulster_directories.py). A renamed
+  // office keeps its first id (docs/facts-model.md).
+  ['offices', 'chair-muine-bheag-town-commissioners', 'chair-bagnalstown-town-commissioners'],
+  ['offices', 'chair-portlaoise-town-commissioners', 'chair-maryborough-town-commissioners'],
 ]);
 
 /**

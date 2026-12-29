@@ -8,9 +8,11 @@
  *   - elected at the stage the quota was reached (Bunting, Belfast East 2022: stage 1, the feed says 3),
  *     or the recorded stage for a candidate deemed elected without the quota;
  *   - a candidate still continuing when the seats were filled is not excluded (EONI labels them so);
- *   - padded counts (first preferences repeated at every count) change nothing.
+ *   - padded counts (first preferences repeated at every count) change nothing;
+ *   - a winner the NI feed does not mark takes its stage by the same rule, not the contest's last stage.
  */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   continuingAtEnd, electedStage, exclusionStage, quotaReachedAt, stagesMove, votesOutAt,
@@ -98,6 +100,25 @@ test('the records: the NI feed read by the conventions (elected at the quota, a 
   const padded = FEED.filter((r) => r.Count_Number !== '4' && r.Candidate_Id !== 'D' && r.Candidate_Id !== 'E').map((r) => ({ ...r, Total_Votes: r.Candidate_Id === 'A' ? '1100' : r.Candidate_Id === 'B' ? '800' : '700', Transfers: '0' }));
   const p = Object.fromEntries(summarizeCandidateRows(padded, { quota: 700 }).map((c) => [c.id, c]));
   assert.equal(p.A.electedAt, 3, 'padded totals say nothing about when the quota was reached');
+});
+
+test('a winner the feed does not mark: elected at the stage the quota was reached, else the last (the official sheets)', () => {
+  /** The winners' stages, and their places, as the build reads them. @param {string} file */
+  const winners = (file) => Object.fromEntries(summarizeResult(JSON.parse(readFileSync(new URL(`../../data/elections-source/data/elections/${file}.json`, import.meta.url), 'utf8')), 'Test')
+    .candidates.filter((c) => c.elected).map((c) => [c.name, [c.electedAt, c.electedOrder]]));
+  // The Electoral Office's sheet for 1979 credits John Hume with nothing after stage 3 (146,072.56; quota 143,060). It was 6, and third.
+  assert.deepEqual(winners('european-parliament/1979-06-07/northern-ireland'), { 'Ian Paisley': [1, 1], 'John Hume': [3, 2], 'John Taylor': [6, 3] });
+  // South Antrim 2003, the sheet that prints the stages: E(S1), E(S5), E(S6), E(S9), E(S11), E(S11).
+  const southAntrim = winners('northern-ireland-assembly/2003-11-26/south-antrim');
+  assert.deepEqual(Object.fromEntries(Object.entries(southAntrim).map(([name, [at]]) => [name.split(' ').at(-1), at])),
+    { Burnside: 1, Clyde: 5, Girvan: 6, Wilson: 9, Burns: 11, Ford: 11 });
+  // The winner is marked at each stage from then on, and the election itself is the same.
+  const feed = FEED.map((r) => ({ ...r, Status: r.Candidate_Id === 'A' ? '' : r.Status, Occurred_On_Count: r.Candidate_Id === 'A' ? '' : r.Occurred_On_Count }));
+  const a = summarizeResult({ Constituency: { countInfo: { Quota: '1001', Number_Of_Seats: '2', Valid_Poll: '2800' }, countGroup: feed } }, 'Test').candidates.find((c) => c.id === 'A');
+  assert.deepEqual([a?.elected, a?.electedAt, a?.counts?.map((c) => c.status)], [true, 1, ['Elected', 'Elected', 'Elected', 'Elected']]);
+  // With no quota given nothing says when it was reached: the last stage, as before.
+  const none = summarizeResult({ Constituency: { countInfo: { Number_Of_Seats: '2', Valid_Poll: '2800' }, countGroup: feed } }, 'Test').candidates.find((c) => c.id === 'A');
+  assert.equal(none?.electedAt, 4);
 });
 
 test('the main-like candidate summary (the map pane): excluded at the stage before their votes went out', () => {

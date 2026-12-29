@@ -16,9 +16,9 @@ const earlier = JSON.parse(read(FIXES)).records.filter((/** @type {{ alsoBatches
 const own = given.filter((r) => !earlier.some((/** @type {{ sourceFile: string }} */ e) => e.sourceFile === fileOf(r)));
 const inBatch = (/** @type {{ records: Array<{ batch: string }> }} */ doc) => doc.records.filter((r) => r.batch === BATCH);
 
-test('PRET-01 400 electorates cite the return they agree with, in the form the site uses for a House of Commons paper', () => {
+test('PRET-01 415 electorates cite the return they agree with, in the form the site uses for a House of Commons paper', () => {
   const agrees = rows.filter((r) => r.use === 'agrees');
-  assert.equal(agrees.length, 400);
+  assert.equal(agrees.length, 415);
   assert.deepEqual(inBatch(JSON.parse(read('data/elections/web-checked-sources.json'))), agrees.map(agreement));
   for (const r of agrees.map(agreement)) {
     assert.match(r.title, /\(H\.C\. 18\d\d(-\d)? \(\d+(-I)?\), [ivxl]+, \d+\), p\. \d+$/, r.file);

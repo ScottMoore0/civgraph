@@ -34,7 +34,7 @@ export const DATA_PAGE = Object.freeze({
   files: 'Files',
   counts: 'counts',
   shareAlikeHead: 'Share-alike files',
-  shareAlikeLead: 'Contests whose only sources are share-alike, whose figures are taken from the Irish Department of Housing\'s open data, or whose counts are taken from Wikipedia are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike.',
+  shareAlikeLead: 'Contests whose results come from a share-alike source, or may do, are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike.',
   shareAlikeSources: 'Share-alike sources',
   shareAlikeTotal: '{n} contests',
   shareAlikeShort: 'CC BY-SA',

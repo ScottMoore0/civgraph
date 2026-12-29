@@ -1,0 +1,1085 @@
+{
+ "schemaVersion": 1,
+ "description": "The order in which the members of a contest were declared elected, where the official sheet prints it: the numbered Order column of the Electoral Office for Northern Ireland's Declarations of Result, and the number beside 'Elected' on its result sheets of 2011. Keyed by contest file; `order` lists the names as the file has them, first elected first. A source with a `kind` is listed among its contests' sources on the site; the result sheets of 2011 have none, as those contests cite them already. Not here, because the sheet prints no order: Mid Ulster 2011 and Upper Bann 2011 ('Elected' without a number) and Lagan Valley 2017 (numbered, but in alphabetical order: the member who reached the quota at the first stage is third).",
+ "sources": {
+  "2011-belfast-east": {
+   "title": "NI Assembly Election 2011 result sheet: Belfast East",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20210820141738id_/https://www.eoni.org.uk/getmedia/1a44c401-6422-4e18-a0c8-e2aea541078c/ni_assembly_election_2011_-_BE"
+  },
+  "2011-belfast-north": {
+   "title": "NI Assembly Election 2011 result sheet: Belfast North",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20220319183955id_/http://www.eoni.org.uk/EONI/files/4a/4afc459f-0583-440d-bf6e-178ef708e41a.pdf"
+  },
+  "2011-belfast-south": {
+   "title": "NI Assembly Election 2011 result sheet: Belfast South",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20221207163519id_/https://www.eoni.org.uk/EONI/files/18/187eefad-34e3-468c-a31e-50a521a9cf0a.pdf"
+  },
+  "2011-belfast-west": {
+   "title": "NI Assembly Election 2011 result sheet: Belfast West",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20220506222124id_/https://www.eoni.org.uk/EONI/files/d8/d839ef73-dca6-44a2-9bef-785d8e64bdef.pdf"
+  },
+  "2011-east-antrim": {
+   "title": "NI Assembly Election 2011 result sheet: East Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401094617id_/http://www.eoni.org.uk/getmedia/bc19076a-97eb-4fb6-b570-9d676607d7df/NI-Assembly-Election-2011-East-Antrim-Result-Sheet"
+  },
+  "2011-east-londonderry": {
+   "title": "NI Assembly Election 2011 result sheet: East Londonderry",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20230326155210id_/https://www.eoni.org.uk/EONI/files/9a/9ad19bf1-fc76-4de8-b324-9e6ec670d59f.pdf"
+  },
+  "2011-fermanagh-and-south-tyrone": {
+   "title": "NI Assembly Election 2011 result sheet: Fermanagh and South Tyrone",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401094717id_/http://www.eoni.org.uk/getmedia/122ad06a-96ea-4b65-89e8-294d45a46422/NI-Assembly-Election-2011-Fermanagh-South-Tyrone-Result-Sheet"
+  },
+  "2011-foyle": {
+   "title": "NI Assembly Election 2011 result sheet: Foyle",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20230119105419id_/https://www.eoni.org.uk/EONI/files/5c/5c550ed6-0456-4f78-a5f6-e31f9532d6bd.pdf"
+  },
+  "2011-lagan-valley": {
+   "title": "NI Assembly Election 2011 result sheet: Lagan Valley",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20221206025438id_/https://www.eoni.org.uk/EONI/files/35/355f1f22-52cb-423b-9c38-add07ec9e908.pdf"
+  },
+  "2011-newry-and-armagh": {
+   "title": "NI Assembly Election 2011 result sheet: Newry and Armagh",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20230420184309id_/https://www.eoni.org.uk/EONI/files/a8/a8ebf9b1-4686-4605-990c-a185e6de4ab0.pdf"
+  },
+  "2011-north-antrim": {
+   "title": "NI Assembly Election 2011 result sheet: North Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20230405204309id_/https://www.eoni.org.uk/EONI/files/bf/bfbe5669-92eb-4845-af6e-e0610ec34ad9.pdf"
+  },
+  "2011-north-down": {
+   "title": "NI Assembly Election 2011 result sheet: North Down",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20221204092829id_/https://www.eoni.org.uk/EONI/files/4d/4d9d7db9-b895-4483-b9bd-04756fc03694.pdf"
+  },
+  "2011-south-antrim": {
+   "title": "NI Assembly Election 2011 result sheet: South Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401095140id_/http://www.eoni.org.uk/getmedia/67cfa8cb-bf96-402b-89bf-390c5860d966/NI-Assembly-Election-2011-South-Antrim-Result-Sheet"
+  },
+  "2011-south-down": {
+   "title": "NI Assembly Election 2011 result sheet: South Down",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20221204065955id_/https://www.eoni.org.uk/EONI/files/4a/4aea7071-a8e7-4ae6-9391-21cccf18cd65.pdf"
+  },
+  "2011-strangford": {
+   "title": "NI Assembly Election 2011 result sheet: Strangford",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20230329112850id_/https://www.eoni.org.uk/EONI/files/d3/d36f6414-dec0-467f-865b-7a6148764c73.pdf"
+  },
+  "2011-west-tyrone": {
+   "title": "NI Assembly Election 2011 result sheet: West Tyrone",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20230328184635id_/https://www.eoni.org.uk/EONI/files/f7/f79e9a11-fb0c-40c7-bf68-b69dd5d52a59.pdf"
+  },
+  "2016-belfast-east": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Belfast East",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083424id_/http://www.eoni.org.uk/getmedia/22de2968-e519-4e0f-b5ab-39a3214a8e2f/NI-Assembly-Election-2016-Declaration-of-Result-BE",
+   "kind": "official"
+  },
+  "2016-belfast-north": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Belfast North",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083444id_/http://www.eoni.org.uk/getmedia/177a0db9-8ff8-4834-9716-71b5d3190055/NI-Assembly-Election-2016-Declaration-of-Result-BN",
+   "kind": "official"
+  },
+  "2016-belfast-south": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Belfast South",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083504id_/http://www.eoni.org.uk/getmedia/fe7d2446-b137-4f81-bbac-21caee31a220/NI-Assembly-Election-2016-Declaration-of-Result-BS",
+   "kind": "official"
+  },
+  "2016-belfast-west": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Belfast West",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083524id_/http://www.eoni.org.uk/getmedia/f925e3b1-dff2-4a72-a195-523980a2e198/NI-Assembly-Election-2016-Declaration-of-Result-BW",
+   "kind": "official"
+  },
+  "2016-east-antrim": {
+   "title": "NI Assembly Election 2016: Declaration of Result, East Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083545id_/http://www.eoni.org.uk/getmedia/9652daab-2842-4a15-b230-d848748d719c/NI-Assembly-Election-2016-Declaration-of-Result-EA",
+   "kind": "official"
+  },
+  "2016-east-londonderry": {
+   "title": "NI Assembly Election 2016: Declaration of Result, East Londonderry",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083605id_/http://www.eoni.org.uk/getmedia/ed0244f2-1797-4b14-b9a6-dc86bf036f52/NI-Assembly-Election-2016-Declaration-of-Result-EL",
+   "kind": "official"
+  },
+  "2016-fermanagh-and-south-tyrone": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Fermanagh and South Tyrone",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083625id_/http://www.eoni.org.uk/getmedia/081ea5cb-9537-4311-8bd1-d86e37821015/NI-Assembly-Election-2016-Declaration-of-Result-FST",
+   "kind": "official"
+  },
+  "2016-foyle": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Foyle",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083645id_/http://www.eoni.org.uk/getmedia/5a7a477a-e579-4723-a534-0171743ffbaa/NI-Assembly-Election-2016-Declaration-of-Result-FY",
+   "kind": "official"
+  },
+  "2016-lagan-valley": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Lagan Valley",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083705id_/http://www.eoni.org.uk/getmedia/aebbd2f3-4f27-438e-964e-4121e2e4098d/NI-Assembly-Election-2016-Declaration-of-Result-LV_1",
+   "kind": "official"
+  },
+  "2016-mid-ulster": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Mid Ulster",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083725id_/http://www.eoni.org.uk/getmedia/40795c0d-dcf4-4d3d-8bb8-7a03c49e53fe/NI-Assembly-Election-2016-Declaration-of-Result-MU_1",
+   "kind": "official"
+  },
+  "2016-newry-and-armagh": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Newry and Armagh",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083745id_/http://www.eoni.org.uk/getmedia/a88632f0-9f34-45d2-a76e-926e08058359/NI-Assembly-Election-2016-Declaration-of-Result-NYA",
+   "kind": "official"
+  },
+  "2016-north-antrim": {
+   "title": "NI Assembly Election 2016: Declaration of Result, North Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083805id_/http://www.eoni.org.uk/getmedia/3f769a18-0748-4112-8ffc-8d030e515c69/NI-Assembly-Election-2016-Declaration-of-Result-NA",
+   "kind": "official"
+  },
+  "2016-north-down": {
+   "title": "NI Assembly Election 2016: Declaration of Result, North Down",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083825id_/http://www.eoni.org.uk/getmedia/83c255da-5540-4407-bd24-1f6173ac8d03/NI-Assembly-Election-2016-Declaration-of-Result-ND_1",
+   "kind": "official"
+  },
+  "2016-south-antrim": {
+   "title": "NI Assembly Election 2016: Declaration of Result, South Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083846id_/http://www.eoni.org.uk/getmedia/632b4f74-29ea-4a1c-9c98-5ef485568638/NI-Assembly-Election-2016-Declaration-of-Result-SA",
+   "kind": "official"
+  },
+  "2016-south-down": {
+   "title": "NI Assembly Election 2016: Declaration of Result, South Down",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083906id_/http://www.eoni.org.uk/getmedia/6f42c45a-28d9-4bc6-95a6-a1f049c0d07f/NI-Assembly-Election-2016-Declaration-of-Result-SD_1",
+   "kind": "official"
+  },
+  "2016-strangford": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Strangford",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083926id_/http://www.eoni.org.uk/getmedia/fcdf318c-6d5e-4606-9445-d4a3a56986e5/NI-Assembly-Election-2016-Declaration-of-Result-ST",
+   "kind": "official"
+  },
+  "2016-upper-bann": {
+   "title": "NI Assembly Election 2016: Declaration of Result, Upper Bann",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401083946id_/http://www.eoni.org.uk/getmedia/72e34617-1717-4241-9f58-7464bee209b1/NI-Assembly-Election-2016-Declaration-of-Result-UB",
+   "kind": "official"
+  },
+  "2016-west-tyrone": {
+   "title": "NI Assembly Election 2016: Declaration of Result, West Tyrone",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401084006id_/http://www.eoni.org.uk/getmedia/d2097bbe-c32f-41d5-bc17-0924b77bf3d6/NI-Assembly-Election-2016-Declaration-of-Result-WT",
+   "kind": "official"
+  },
+  "2017-belfast-east": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Belfast East",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081239id_/http://www.eoni.org.uk/getmedia/8d1c6770-1ceb-442b-ba1c-6a6939700594/NI-Assembly-Election-2017-Declaration-of-Result-BE-2",
+   "kind": "official"
+  },
+  "2017-belfast-north": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Belfast North",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081259id_/http://www.eoni.org.uk/getmedia/460d7a80-3714-4aed-8bd1-e8a602bbb951/NI-Assembly-Election-2017-Declaration-of-Result-BN-2",
+   "kind": "official"
+  },
+  "2017-belfast-south": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Belfast South",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081319id_/http://www.eoni.org.uk/getmedia/519e5e23-0966-400d-a182-41c0bd9b708f/NI-Assembly-Election-2017-Declaration-of-Result-BS-2",
+   "kind": "official"
+  },
+  "2017-belfast-west": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Belfast West",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081339id_/http://www.eoni.org.uk/getmedia/88f2c071-ffcb-4972-b1c6-24aee5bc601b/NI-Assembly-Election-2017-Declaration-of-Result-BW-2",
+   "kind": "official"
+  },
+  "2017-east-antrim": {
+   "title": "NI Assembly Election 2017: Declaration of Result, East Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081400id_/http://www.eoni.org.uk/getmedia/aa7aba51-3910-4b88-805f-26bfac8d7b1b/NI-Assembly-Election-2017-Declaration-of-Result-EA-2",
+   "kind": "official"
+  },
+  "2017-east-londonderry": {
+   "title": "NI Assembly Election 2017: Declaration of Result, East Londonderry",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081420id_/http://www.eoni.org.uk/getmedia/4d1e8897-39d2-42c5-ac3a-0bfd18da0647/NI-Assembly-Election-2017-Declaration-of-Result-EL-2",
+   "kind": "official"
+  },
+  "2017-fermanagh-and-south-tyrone": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Fermanagh and South Tyrone",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081440id_/http://www.eoni.org.uk/getmedia/e478e033-7f46-45bc-94d1-0e905f14aef1/NI-Assembly-Election-2017-Declaration-of-Result-FST-2",
+   "kind": "official"
+  },
+  "2017-foyle": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Foyle",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081500id_/http://www.eoni.org.uk/getmedia/227e2f62-5dce-42f5-b3f4-3ac6ef78c163/NI-Assembly-Election-2017-Declaration-of-Result-FY-2",
+   "kind": "official"
+  },
+  "2017-mid-ulster": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Mid Ulster",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081540id_/http://www.eoni.org.uk/getmedia/4cd5d78a-e1cb-40f0-a28b-e3c7358b2a57/NI-Assembly-Election-2017-Declaration-of-Result-MU-2",
+   "kind": "official"
+  },
+  "2017-newry-and-armagh": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Newry and Armagh",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081600id_/http://www.eoni.org.uk/getmedia/9abc7d7f-0280-4d4e-b4b4-f3afb468eec5/NI-Assembly-Election-2017-Declaration-of-Result-NYA-2",
+   "kind": "official"
+  },
+  "2017-north-antrim": {
+   "title": "NI Assembly Election 2017: Declaration of Result, North Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081620id_/http://www.eoni.org.uk/getmedia/8f73f91e-d9ad-41d7-a444-8382c16c5bc3/NI-Assembly-Election-2017-Declaration-of-Result-NA-2",
+   "kind": "official"
+  },
+  "2017-north-down": {
+   "title": "NI Assembly Election 2017: Declaration of Result, North Down",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081640id_/http://www.eoni.org.uk/getmedia/0d0cc203-6627-45b5-99ed-5272c786395c/NI-Assembly-Election-2017-Declaration-of-Result-ND-2",
+   "kind": "official"
+  },
+  "2017-south-antrim": {
+   "title": "NI Assembly Election 2017: Declaration of Result, South Antrim",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081700id_/http://www.eoni.org.uk/getmedia/015a32ab-07a6-4f51-ad26-efbf883c5d9c/NI-Assembly-Election-2017-Declaration-of-Result-SA-2",
+   "kind": "official"
+  },
+  "2017-south-down": {
+   "title": "NI Assembly Election 2017: Declaration of Result, South Down",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081720id_/http://www.eoni.org.uk/getmedia/c233d16a-e0e3-4848-84de-87fefff326e8/NI-Assembly-Election-2017-Declaration-of-Result-SD-2",
+   "kind": "official"
+  },
+  "2017-strangford": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Strangford",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081741id_/http://www.eoni.org.uk/getmedia/8c575fcf-3d2a-4507-942f-6a44810c3e75/NI-Assembly-Election-2017-Declaration-of-Result-ST-2",
+   "kind": "official"
+  },
+  "2017-upper-bann": {
+   "title": "NI Assembly Election 2017: Declaration of Result, Upper Bann",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081801id_/http://www.eoni.org.uk/getmedia/34521ba4-83d8-48a6-8dab-89d9eb627a65/NI-Assembly-Election-2017-Declaration-of-Result-UB-2",
+   "kind": "official"
+  },
+  "2017-west-tyrone": {
+   "title": "NI Assembly Election 2017: Declaration of Result, West Tyrone",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20170401081821id_/http://www.eoni.org.uk/getmedia/baf51547-d048-4fdf-a1c2-eb1d1f6250f9/NI-Assembly-Election-2017-Declaration-of-Result-WT-2",
+   "kind": "official"
+  },
+  "2022-declarations": {
+   "title": "NI Assembly Election 2022: Declarations of Result, all constituencies",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20220509161037id_/http://www.eoni.org.uk/getmedia/5e7bcd68-6ebb-4ec8-9f02-d29618dbb92c/NI-Assembly-Election-2022-Declaration-of-Result-ALL",
+   "kind": "official"
+  },
+  "2022-strangford": {
+   "title": "NI Assembly Election 2022: Declaration of Result, Strangford",
+   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+   "url": "https://web.archive.org/web/20220507122625id_/http://www.eoni.org.uk/getmedia/53238816-0344-4309-b7ad-2f8fb0ef3a26/NI-Assembly-Election-2022-Declaration-of-Result-Strangford",
+   "kind": "official"
+  }
+ },
+ "contests": {
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/belfast-east.json": {
+   "source": "2011-belfast-east",
+   "order": [
+    "Peter Robinson",
+    "Robin Newton",
+    "Judith Cochrane",
+    "Chris Lyttle",
+    "Sammy Douglas",
+    "Michael Copeland"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/belfast-north.json": {
+   "source": "2011-belfast-north",
+   "order": [
+    "Gerry Kelly",
+    "Nelson McCausland",
+    "Carál Ní Chuilín",
+    "Alban Maginness",
+    "William Humphrey",
+    "Paula Bradley"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/belfast-south.json": {
+   "source": "2011-belfast-south",
+   "order": [
+    "Anna Lo",
+    "Alasdair McDonnell",
+    "Michael McGimpsey",
+    "Alex Maskey",
+    "Conall McDevitt",
+    "Jimmy Spratt"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/belfast-west.json": {
+   "source": "2011-belfast-west",
+   "order": [
+    "Paul Maskey",
+    "Jennifer McCann",
+    "Fra McCann",
+    "Alex Attwood",
+    "Sue Ramsey",
+    "Pat Sheehan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/east-antrim.json": {
+   "source": "2011-east-antrim",
+   "order": [
+    "Sammy Wilson",
+    "David Hilditch",
+    "Alastair Ross",
+    "Stewart Dickson",
+    "Roy Beggs Jr",
+    "Oliver McMullan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/east-londonderry.json": {
+   "source": "2011-east-londonderry",
+   "order": [
+    "Gregory Campbell",
+    "John Dallat",
+    "Cathal Ó hOisín",
+    "George Robinson",
+    "David McClarty",
+    "Adrian McQuillan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/fermanagh-and-south-tyrone.json": {
+   "source": "2011-fermanagh-and-south-tyrone",
+   "order": [
+    "Michelle Gildernew",
+    "Tom Elliott",
+    "Arlene Foster",
+    "Maurice Morrow",
+    "Seán Lynch",
+    "Phil Flanagan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/foyle.json": {
+   "source": "2011-foyle",
+   "order": [
+    "William Hay",
+    "Martina Anderson",
+    "Mark Durkan",
+    "Raymond McCartney",
+    "Colum Eastwood",
+    "Pat Ramsey"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/lagan-valley.json": {
+   "source": "2011-lagan-valley",
+   "order": [
+    "Edwin Poots",
+    "Basil McCrea",
+    "Jonathan Craig",
+    "Trevor Lunn",
+    "Paul Givan",
+    "Brenda Hale"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/newry-and-armagh.json": {
+   "source": "2011-newry-and-armagh",
+   "order": [
+    "Conor Murphy",
+    "Danny Kennedy",
+    "Dominic Bradley",
+    "Cathal Boylan",
+    "William Irwin",
+    "Mickey Brady"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/north-antrim.json": {
+   "source": "2011-north-antrim",
+   "order": [
+    "Paul Frew",
+    "Daithí McKay",
+    "Mervyn Storey",
+    "David McIlveen",
+    "Robin Swann",
+    "Jim Allister"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/north-down.json": {
+   "source": "2011-north-down",
+   "order": [
+    "Alex Easton",
+    "Gordon Dunne",
+    "Peter Weir",
+    "Stephen Farry",
+    "Leslie Cree",
+    "Steven Agnew"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/south-antrim.json": {
+   "source": "2011-south-antrim",
+   "order": [
+    "Paul Girvan",
+    "Mitchel McLaughlin",
+    "Trevor Clarke",
+    "David Ford",
+    "Danny Kinahan",
+    "Pam Lewis"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/south-down.json": {
+   "source": "2011-south-down",
+   "order": [
+    "Margaret Ritchie",
+    "Caitríona Ruane",
+    "Jim Wells",
+    "John McCallister",
+    "Willie Clarke",
+    "Karen McKevitt"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/strangford.json": {
+   "source": "2011-strangford",
+   "order": [
+    "Michelle McIlveen",
+    "Kieran McCarthy",
+    "Jonathan Bell",
+    "Simon Hamilton",
+    "Mike Nesbitt",
+    "David McNarry"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2011-05-05/west-tyrone.json": {
+   "source": "2011-west-tyrone",
+   "order": [
+    "Barry McElduff",
+    "Pat Doherty",
+    "Michaela Boyle",
+    "Joe Byrne",
+    "Tom Buchanan",
+    "Ross Hussey"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/belfast-east.json": {
+   "source": "2016-belfast-east",
+   "order": [
+    "Joanne Bunting",
+    "Naomi Long",
+    "Sammy Douglas",
+    "Andy Allen",
+    "Chris Lyttle",
+    "Robin Newton"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/belfast-north.json": {
+   "source": "2016-belfast-north",
+   "order": [
+    "Gerry Kelly",
+    "Paula Bradley",
+    "William Humphrey",
+    "Nelson McCausland",
+    "Carál Ní Chuilín",
+    "Nichola Mallon"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/belfast-south.json": {
+   "source": "2016-belfast-south",
+   "order": [
+    "Máirtín Ó Muilleoir",
+    "Paula Bradshaw",
+    "Claire Hanna",
+    "Clare Bailey",
+    "Emma Little-Pengelly",
+    "Christopher Stalford"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/belfast-west.json": {
+   "source": "2016-belfast-west",
+   "order": [
+    "Gerry Carroll",
+    "Alex Maskey",
+    "Pat Sheehan",
+    "Fra McCann",
+    "Jennifer McCann",
+    "Alex Attwood"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/east-antrim.json": {
+   "source": "2016-east-antrim",
+   "order": [
+    "David Hilditch",
+    "Gordon Lyons",
+    "Roy Beggs",
+    "Stewart Dickson",
+    "Alastair Ross",
+    "Oliver McMullan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/east-londonderry.json": {
+   "source": "2016-east-londonderry",
+   "order": [
+    "Maurice Bradley",
+    "George Robinson",
+    "Adrian McQuillan",
+    "Claire Sugden",
+    "Gerry Mullan",
+    "Caoimhe Archibald"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/fermanagh-and-south-tyrone.json": {
+   "source": "2016-fermanagh-and-south-tyrone",
+   "order": [
+    "Arlene Foster",
+    "Maurice Morrow",
+    "Michelle Gildernew",
+    "Rosemary Barton",
+    "Seán Lynch",
+    "Richie McPhillips"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/foyle.json": {
+   "source": "2016-foyle",
+   "order": [
+    "Gary Middleton",
+    "Raymond McCartney",
+    "Mark Durkan",
+    "Colum Eastwood",
+    "Martin McGuinness",
+    "Eamonn McCann"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/lagan-valley.json": {
+   "source": "2016-lagan-valley",
+   "order": [
+    "Paul Givan",
+    "Trevor Lunn",
+    "Robbie Butler",
+    "Jenny Palmer",
+    "Edwin Poots",
+    "Brenda Hale"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/mid-ulster.json": {
+   "source": "2016-mid-ulster",
+   "order": [
+    "Ian Milne",
+    "Patsy McGlone",
+    "Michelle O'Neill",
+    "Linda Dillon",
+    "Sandra Overend",
+    "Keith Buchanan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/newry-and-armagh.json": {
+   "source": "2016-newry-and-armagh",
+   "order": [
+    "William Irwin",
+    "Megan Fearon",
+    "Cathal Boylan",
+    "Danny Kennedy",
+    "Conor Murphy",
+    "Justin McNulty"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/north-antrim.json": {
+   "source": "2016-north-antrim",
+   "order": [
+    "Jim Allister",
+    "Paul Frew",
+    "Mervyn Storey",
+    "Phillip Logan",
+    "Robin Swann",
+    "Daithí McKay"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/north-down.json": {
+   "source": "2016-north-down",
+   "order": [
+    "Alex Easton",
+    "Gordon Dunne",
+    "Steven Agnew",
+    "Alan Chambers",
+    "Peter Weir",
+    "Stephen Farry"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/south-antrim.json": {
+   "source": "2016-south-antrim",
+   "order": [
+    "Paul Girvan",
+    "Pam Cameron",
+    "Declan Kearney",
+    "David Ford",
+    "Steve Aiken",
+    "Trevor Clarke"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/south-down.json": {
+   "source": "2016-south-down",
+   "order": [
+    "Jim Wells",
+    "Harold McKee",
+    "Chris Hazzard",
+    "Sinéad Bradley",
+    "Caitríona Ruane",
+    "Colin McGrath"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/strangford.json": {
+   "source": "2016-strangford",
+   "order": [
+    "Mike Nesbitt",
+    "Michelle McIlveen",
+    "Jonathan Bell",
+    "Simon Hamilton",
+    "Kellie Armstrong",
+    "Philip Smith"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/upper-bann.json": {
+   "source": "2016-upper-bann",
+   "order": [
+    "Carla Lockhart",
+    "Sydney Anderson",
+    "Jo-Anne Dobson",
+    "Doug Beattie",
+    "Catherine Seeley",
+    "John O'Dowd"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2016-05-05/west-tyrone.json": {
+   "source": "2016-west-tyrone",
+   "order": [
+    "Daniel McCrossan",
+    "Tom Buchanan",
+    "Ross Hussey",
+    "Barry McElduff",
+    "Michaela Boyle",
+    "Declan McAleer"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/belfast-east.json": {
+   "source": "2017-belfast-east",
+   "order": [
+    "Naomi Long",
+    "Chris Lyttle",
+    "Andy Allen",
+    "Joanne Bunting",
+    "Robin Newton"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/belfast-north.json": {
+   "source": "2017-belfast-north",
+   "order": [
+    "Paula Bradley",
+    "William Humphrey",
+    "Nichola Mallon",
+    "Gerry Kelly",
+    "Carál Ní Chuilín"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/belfast-south.json": {
+   "source": "2017-belfast-south",
+   "order": [
+    "Máirtín Ó Muilleoir",
+    "Claire Hanna",
+    "Paula Bradshaw",
+    "Christopher Stalford",
+    "Clare Bailey"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/belfast-west.json": {
+   "source": "2017-belfast-west",
+   "order": [
+    "Órlaithí Flynn",
+    "Gerry Carroll",
+    "Alex Maskey",
+    "Fra McCann",
+    "Pat Sheehan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/east-antrim.json": {
+   "source": "2017-east-antrim",
+   "order": [
+    "David Hilditch",
+    "Stewart Dickson",
+    "Roy Beggs Jr",
+    "Gordon Lyons",
+    "John Stewart"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/east-londonderry.json": {
+   "source": "2017-east-londonderry",
+   "order": [
+    "Claire Sugden",
+    "Maurice Bradley",
+    "George Robinson",
+    "Caoimhe Archibald",
+    "John Dallat"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/fermanagh-and-south-tyrone.json": {
+   "source": "2017-fermanagh-and-south-tyrone",
+   "order": [
+    "Arlene Foster",
+    "Michelle Gildernew",
+    "Jemma Dolan",
+    "Rosemary Barton",
+    "Seán Lynch"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/foyle.json": {
+   "source": "2017-foyle",
+   "order": [
+    "Elisha McCallion",
+    "Raymond McCartney",
+    "Colum Eastwood",
+    "Mark Durkan",
+    "Gary Middleton"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/mid-ulster.json": {
+   "source": "2017-mid-ulster",
+   "order": [
+    "Michelle O'Neill",
+    "Keith Buchanan",
+    "Linda Dillon",
+    "Ian Milne",
+    "Patsy McGlone"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/newry-and-armagh.json": {
+   "source": "2017-newry-and-armagh",
+   "order": [
+    "William Irwin",
+    "Cathal Boylan",
+    "Justin McNulty",
+    "Megan Fearon",
+    "Conor Murphy"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/north-antrim.json": {
+   "source": "2017-north-antrim",
+   "order": [
+    "Philip McGuigan",
+    "Robin Swann",
+    "Jim Allister",
+    "Paul Frew",
+    "Mervyn Storey"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/north-down.json": {
+   "source": "2017-north-down",
+   "order": [
+    "Alex Easton",
+    "Alan Chambers",
+    "Stephen Farry",
+    "Gordon Dunne",
+    "Steven Agnew"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/south-antrim.json": {
+   "source": "2017-south-antrim",
+   "order": [
+    "Declan Kearney",
+    "Steve Aiken",
+    "David Ford",
+    "Paul Girvan",
+    "Pam Cameron"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/south-down.json": {
+   "source": "2017-south-down",
+   "order": [
+    "Sinéad Ennis",
+    "Chris Hazzard",
+    "Sinéad Bradley",
+    "Jim Wells",
+    "Colin McGrath"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/strangford.json": {
+   "source": "2017-strangford",
+   "order": [
+    "Kellie Armstrong",
+    "Simon Hamilton",
+    "Michelle McIlveen",
+    "Mike Nesbitt",
+    "Peter Weir"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/upper-bann.json": {
+   "source": "2017-upper-bann",
+   "order": [
+    "Carla Lockhart",
+    "Jonathan Buckley",
+    "Doug Beattie",
+    "John O'Dowd",
+    "Dolores Kelly"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2017-03-02/west-tyrone.json": {
+   "source": "2017-west-tyrone",
+   "order": [
+    "Tom Buchanan",
+    "Michaela Boyle",
+    "Barry McElduff",
+    "Daniel McCrossan",
+    "Declan McAleer"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/belfast-east.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "1"
+   },
+   "order": [
+    "Naomi Long",
+    "Joanne Bunting",
+    "Peter McReynolds",
+    "David Brooks",
+    "Andy Allen"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/belfast-north.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "2"
+   },
+   "order": [
+    "Gerry Kelly",
+    "Carál Ní Chuilín",
+    "Phillip Brett",
+    "Brian Kingston",
+    "Nuala McAllister"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/belfast-south.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "3"
+   },
+   "order": [
+    "Deirdre Hargey",
+    "Edwin Poots",
+    "Matthew O'Toole",
+    "Paula Bradshaw",
+    "Kate Nicholl"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/belfast-west.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "4"
+   },
+   "order": [
+    "Danny Baker",
+    "Órlaithí Flynn",
+    "Aisling Reilly",
+    "Pat Sheehan",
+    "Gerry Carroll"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/east-antrim.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "5"
+   },
+   "order": [
+    "John Stewart",
+    "Gordon Lyons",
+    "Stewart Dickson",
+    "Danny Donnelly",
+    "David Hilditch"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/east-londonderry.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "6"
+   },
+   "order": [
+    "Maurice Bradley",
+    "Alan Robinson",
+    "Caoimhe Archibald",
+    "Claire Sugden",
+    "Cara Hunter"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/fermanagh-and-south-tyrone.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "7"
+   },
+   "order": [
+    "Jemma Dolan",
+    "Tom Elliott",
+    "Colm Gildernew",
+    "Áine Murphy",
+    "Deborah Erskine"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/foyle.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "8"
+   },
+   "order": [
+    "Padraig Delargy",
+    "Mark Durkan",
+    "Ciara Ferguson",
+    "Sinéad McLaughlin",
+    "Gary Middleton"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/lagan-valley.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "9"
+   },
+   "order": [
+    "Jeffrey Donaldson",
+    "Robbie Butler",
+    "Sorcha Eastwood",
+    "Paul Givan",
+    "David Honeyford"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/mid-ulster.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "10"
+   },
+   "order": [
+    "Michelle O'Neill",
+    "Linda Dillon",
+    "Emma Sheerin",
+    "Keith Buchanan",
+    "Patsy McGlone"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/newry-and-armagh.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "11"
+   },
+   "order": [
+    "Conor Murphy",
+    "Cathal Boylan",
+    "Liz Kimmins",
+    "Justin McNulty",
+    "William Irwin"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/north-antrim.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "12"
+   },
+   "order": [
+    "Robin Swann",
+    "Philip McGuigan",
+    "Jim Allister",
+    "Paul Frew",
+    "Patricia O'Lynn"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/north-down.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "13"
+   },
+   "order": [
+    "Alex Easton",
+    "Andrew Muir",
+    "Stephen Dunne",
+    "Alan Chambers",
+    "Connie Egan"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/south-antrim.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "14"
+   },
+   "order": [
+    "Declan Kearney",
+    "John Blair",
+    "Steve Aiken",
+    "Pam Cameron",
+    "Trevor Clarke"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/south-down.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "15"
+   },
+   "order": [
+    "Sinéad Ennis",
+    "Cathy Mason",
+    "Patrick Brown",
+    "Diane Forsythe",
+    "Colin McGrath"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/strangford.json": {
+   "source": "2022-strangford",
+   "order": [
+    "Kellie Armstrong",
+    "Michelle McIlveen",
+    "Harry Harvey",
+    "Mike Nesbitt",
+    "Nick Mathison"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/upper-bann.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "17"
+   },
+   "order": [
+    "John O'Dowd",
+    "Jonathan Buckley",
+    "Diane Dodds",
+    "Doug Beattie",
+    "Eóin Tennyson"
+   ]
+  },
+  "data/elections-source/data/elections/northern-ireland-assembly/2022-05-05/west-tyrone.json": {
+   "source": {
+    "id": "2022-declarations",
+    "page": "18"
+   },
+   "order": [
+    "Nicola Brogan",
+    "Daniel McCrossan",
+    "Tom Buchanan",
+    "Maolíosa McHugh",
+    "Declan McAleer"
+   ]
+  }
+ }
+}
