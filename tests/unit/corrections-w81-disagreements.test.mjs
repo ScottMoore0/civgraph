@@ -115,3 +115,27 @@ test('an accent does not break an author\'s name into capitals: Donnacha Ó Beac
     assert.doesNotMatch(text, /\p{Ll}[ÁÉÍÓÚ]\p{Lu}/u, file);
   }
 });
+
+test('dates of death where the site had none: two independent sources each, both named, as exact as both give', () => {
+  const TAG = 'deaths-two-sources@w81-disagreements';
+  const mine = Object.entries(/** @type {Record<string, any>} */ (dates.people))
+    .filter(([, e]) => [e, ...Object.values(e.also || {})].some((a) => a.facts?.includes(TAG)));
+  assert.equal(mine.length, 113);
+  const exact = { 4: 0, 7: 0, 10: 0 };
+  for (const [id, e] of mine) {
+    const d = referenceDate(dates, id, 'died');
+    assert.match(String(d?.value), /^\d{4}(-\d\d(-\d\d)?)?$/, id);
+    assert.match(String(d?.source), /^Wikipedia \(English\), .+?; (Belfast Gazette|TheyWorkForYou|Tim Cadogan|John S\. Crone|Henry Boylan|Dictionary of Irish|B\. M\. Walker|Joseph Haydn|Thom's|Houses of|Seanad|Dáil|Northern Ireland Assembly)/, id);
+    exact[/** @type {4 | 7 | 10} */ (e.died.length)] += 1;
+    if (e.born) assert.ok(Number(e.died.slice(0, 4)) - Number(e.born.slice(0, 4)) > 20, id);
+  }
+  assert.deepEqual(exact, { 4: 23, 7: 17, 10: 73 });
+  assert.equal(shown('124412', 'died')?.[0], '1894-11-29', 'Monck: the Dictionary has his contest in Wicklow, 1848');
+  assert.equal(shown('124734', 'died')?.[0], '1878-12', 'Dunbar: 4 December in Wikipedia, 3 December in Cadogan and Falvey');
+  assert.equal(shown('123846', 'died')?.[0], '1913-01-03', 'the 2nd Duke of Abercorn: January in Thom\'s, not June');
+});
+
+test('the councillor for Larne Town of 1985 is not the Liam Kelly of Mid Tyrone and the Seanad', () => {
+  assert.equal(json('data/elections/persons/wikidata-persons.json').persons['102771'], undefined);
+  assert.equal(dates.people['102771'], undefined);
+});
