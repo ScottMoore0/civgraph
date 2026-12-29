@@ -51,6 +51,10 @@ export function countSheet(candidates, contest = {}) {
   const scale = paper > 1 && !contest.showValues ? paper : 1;
   /** @param {number | null} v */
   const scaled = (v) => (v === null || scale === 1 ? v : v / scale);
+  // The stage rules read the figures as printed: their margin for rounding (STAGE_EPS) is a part of
+  // a vote, and on a Seanad panel's figures divided by 1,000 it would take 118,000 for a quota of 118,001.
+  /** @param {Cell[]} cells */
+  const printed = (cells) => (scale === 1 ? cells : cells.map((k) => ({ ...k, total: k.total === null ? null : k.total * scale, transfers: k.transfers === null ? null : k.transfers * scale })));
   const stageSet = new Set();
   /** @type {SheetRow[]} */
   const rows = (candidates || []).map((c) => {
@@ -116,7 +120,7 @@ export function countSheet(candidates, contest = {}) {
   else if (ordered) kind = 'order';
   if (kind === 'stages') {
     const polled = rows.filter((r) => !r.unopposed && !r.autoReturned);
-    const read = contestStages(polled.map((r) => ({ ...r, excluded: r.excludedAt !== null || /^excluded$/i.test(r.status), counts: r.cells })), { quota: scaled(num(contest.quota)), lastStage: stages[stages.length - 1] ?? null });
+    const read = contestStages(polled.map((r) => ({ ...r, excluded: r.excludedAt !== null || /^excluded$/i.test(r.status), counts: printed(r.cells) })), { quota: num(contest.quota), lastStage: stages[stages.length - 1] ?? null });
     polled.forEach((r, i) => {
       const s = /** @type {(typeof read)[number]} */ (read[i]);
       if (r.elected) r.electedAt = s.electedAt;
@@ -126,7 +130,7 @@ export function countSheet(candidates, contest = {}) {
     });
     // The order of election where the records carry none: derived only where unambiguous.
     if (!rows.some((r) => r.electedOrder !== null)) {
-      const orders = electionOrder(rows.map((r) => ({ elected: r.elected && !r.unopposed && !r.autoReturned, electedAt: r.electedAt, counts: r.cells })), { quota: scaled(num(contest.quota)) });
+      const orders = electionOrder(rows.map((r) => ({ elected: r.elected && !r.unopposed && !r.autoReturned, electedAt: r.electedAt, counts: printed(r.cells) })), { quota: num(contest.quota) });
       rows.forEach((r, i) => {
         const o = orders[i];
         if (o && o.order !== null) { r.electedOrder = o.order; r.electedOrderBasis = o.basis; }
