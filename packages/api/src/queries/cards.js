@@ -58,7 +58,7 @@ export const PERSONS = Object.freeze({
        c.name_as_printed AS nameAsPrinted, c.party_label AS party, c.party_as_printed AS partyAsPrinted,
        c.ballot_description AS ballotDescription, c.first_prefs AS firstPrefs, c.elected, c.elected_at AS electedAt,
        c.excluded, c.excluded_at AS excludedAt, c.status, c.unopposed,
-       (SELECT group_concat(DISTINCT r.count_number) FROM ${T.counts} r WHERE r.election_key = c.election_key AND r.contest_seq = c.contest_seq) AS countNumbers,
+       (SELECT json_group_array(DISTINCT r.count_number) FROM ${T.counts} r WHERE r.election_key = c.election_key AND r.contest_seq = c.contest_seq) AS countNumbers,
        (SELECT MAX(MAX(COALESCE(x.elected_at, 0), COALESCE(x.excluded_at, 0))) FROM candidacies x WHERE x.election_key = c.election_key AND x.contest_seq = c.contest_seq) AS lastRecorded
      FROM candidacies c
      JOIN ${T.elections} e ON e.key = c.election_key

@@ -174,14 +174,14 @@ test('the pure parts: the address, the stage words, the party as printed', () =>
   assert.equal(personResultsPath('a-1'), '/browse/persons/a-1/results');
   assert.equal(personResultsPath('a-1', 3), '/browse/persons/a-1/results?page=3');
   // One stage: no stage shown. Irish bodies count, NI ones stage.
-  assert.equal(resultStage({ electionKey: 'x', countNumbers: '1', elected: 1, electedAt: 1 }), '');
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Cork Borough', countNumbers: '1,2,3,4,5,6,7,8,9', elected: 1, electedAt: 4 }), 'Elected Count 4');
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'northern-ireland-assembly', contest: 'Strangford', countNumbers: '1,2,3,4,5,6,7,8,9', elected: 0, excluded: 1, excludedAt: 2 }), 'Excluded Stage 3 of 9');
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', countNumbers: '1,2,3,4,5,6,7,8,9', elected: 0, excluded: 0 }), '');
+  assert.equal(resultStage({ electionKey: 'x', countNumbers: '[1]', elected: 1, electedAt: 1 }), '');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Cork Borough', countNumbers: '[1,2,3,4,5,6,7,8,9]', elected: 1, electedAt: 4 }), 'Elected Count 4');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'northern-ireland-assembly', contest: 'Strangford', countNumbers: '[1,2,3,4,5,6,7,8,9]', elected: 0, excluded: 1, excludedAt: 2 }), 'Excluded Stage 3 of 9');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', countNumbers: '[1,2,3,4,5,6,7,8,9]', elected: 0, excluded: 0 }), '');
   // The counts' own numbers, in any order: Galway 1923 holds counts 1, 2, 3, 4, 15 and 19 (Martin Egan).
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Galway', countNumbers: '19,1,2,3,15,4', elected: 0, excluded: 1, excludedAt: 4 }), 'Excluded Count 15 of 19');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Galway', countNumbers: '[19,1,2,3,15,4]', elected: 0, excluded: 1, excludedAt: 4 }), 'Excluded Count 15 of 19');
   // No count held, only the order of election and exclusion (the Seanad of 1925): the source's own number.
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'seanad-eireann', countNumbers: '1', lastRecorded: 65, elected: 0, excluded: 1, excludedAt: 61 }), 'Excluded Count 61 of 65');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'seanad-eireann', countNumbers: '[1]', lastRecorded: 65, elected: 0, excluded: 1, excludedAt: 61 }), 'Excluded Count 61 of 65');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', ballotDescription: 'Sinn Féin', partyAsPrinted: 'SF', party: 'Sinn Féin' }), 'Sinn Féin');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', partyAsPrinted: 'Ind. U.', party: 'Independent Unionist' }), 'Ind. U.');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', party: 'Labour' }), 'Labour');

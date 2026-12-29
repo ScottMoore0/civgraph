@@ -41,7 +41,7 @@ import { candidacyLinks, candidacyOutcome, candidacyPrintedName, personResultsPa
  * @property {number | null} [excludedAt]
  * @property {string | null} [status]
  * @property {number | boolean | null} [unopposed]
- * @property {string | null} [countNumbers]  the numbers of the contest's counts, comma-separated, in any order
+ * @property {string | null} [countNumbers]  the numbers of the contest's counts, a JSON list in any order
  * @property {number | null} [lastRecorded]  the last count anyone in the contest was elected or excluded at
  *
  * @typedef {{ key?: string, constituency?: string, share?: number | null }} ResultsShare  one of the person record's elections
@@ -65,7 +65,7 @@ const stageNumber = (v) => (Number(v) > 0 ? Number(v) : null);
  * @param {PersonResultRow} row
  */
 export function resultStage(row) {
-  const countNumbers = String(row.countNumbers || '').split(',').filter(Boolean).map(Number);
+  const countNumbers = /** @type {number[]} */ (JSON.parse(row.countNumbers || '[]'));
   // The stages in the row are the records' own (contestStages has read them): only their numbering is left.
   // arch-ok R6: the field names of the stage rules' input (core stv-stages contestStages), not status values
   const candidate = { elected: isTrue(row.elected), excluded: isTrue(row.excluded), electedAt: row.electedAt, excludedAt: row.excludedAt };
