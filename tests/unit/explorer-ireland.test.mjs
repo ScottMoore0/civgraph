@@ -154,6 +154,8 @@ test('1821 and 1831: a printed row is with the parish whose ground it is, not th
     ['1821', 'Ballynakill', 1239], ['1831', 'Ballynakill', 1630], ['1831', 'Mowney', 390], ['1831', 'Tully', 1385], ['1821', 'Dunsany', 233], ['1831', 'Dunsany', 291],
     // Two parishes of Kilcoleman in Mayo: one in Clanmorris (the census's note: 8,391), one in Costello and in Coolavin, Sligo (5,427).
     ['1831', 'Kilcolman', 8391], ['1831', 'Kilcolman', 5427], ['1821', 'Kilcolman', 5128 + 1297], ['1821', 'Kilcolman', 2207 + 827 + 1106],
+    // The "Clone" of Galmoy is Rathbeagh (Lewis: 736); Sheffin was returned with Balleen (Lewis, the Parliamentary Gazetteer).
+    ['1831', 'Rathbeagh', 736], ['1821', 'Rathbeagh', 929], ['1831', 'Balleen;Coolcashin;Sheffin', 1629], ['1821', 'Balleen;Coolcashin;Sheffin', 1473],
     // Part of the borough of Athlone is bracketed with Kiltoom, not St. Peter's (the census's notes: 4,948 and 7,317).
     ['1831', 'Kiltoom', 4948], ['1831', 'St. Peter\'s', 7317],
     // The St. John's of Bantry barony is St. John's, Enniscorthy; the Wexford one is 260 and 2,758 in the town (the census's note: 3,018 in all).
