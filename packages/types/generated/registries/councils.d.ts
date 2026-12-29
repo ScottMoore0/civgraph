@@ -57,7 +57,8 @@ export interface Council {
   /** The body's name in data/elections-source/data/elections_index.json. */
   indexName?: string;
   type: Slug;
-  generation: "pre-1973" | "1973" | "2014";
+  /** pre-2014: a council of the Republic that ended, or changed its kind, before the councils of 2014; its id is the one the Elections app gives a council it knows only from the election files (irishCouncilUnits). */
+  generation: "pre-1973" | "1973" | "pre-2014" | "2014";
   jurisdiction: "northern-ireland" | "ireland";
   aldermenOf?: Slug;
   counties?: Array<"Antrim" | "Armagh" | "Down" | "Fermanagh" | "Londonderry" | "Tyrone" | "Antrim/Down">;

@@ -31,7 +31,7 @@ const read = (rel) => readFileSync(path.join(REPO_ROOT, rel), 'utf8');
 
 test('councils: the registry passes its schema and checks', () => {
   assert.deepEqual(registryErrors('councils', registry), []);
-  assert.equal(registry.councils.length, 155);
+  assert.equal(registry.councils.length, 168);
 });
 
 test('councils: the manifest builder and election-names read the registry', () => {

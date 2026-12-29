@@ -480,13 +480,14 @@ export function irishCouncilChanges(changes, units) {
  * election date). A name the registry holds (data/registries/councils.json, the councils since
  * 2014) is that council, for every year, unless the 2014 council merged a city council into it
  * (Limerick, Waterford): then the councils before 2014 are their own units, and predecessors of
- * the merged council. A name the registry does not hold is its own unit.
+ * the merged council. A name the 2014 councils do not hold is its own unit; an older council the
+ * registry holds (generation pre-2014) has that unit's id as its own.
  * @param {RegistryCouncil[]} registry
  * @param {Array<{ name: string, date: string }>} printed every council name with an election date it was printed for
  * @returns {{ unitOf: (name: string, date: string) => string, units: Map<string, { name: string, predecessorOf: string | null }> }}
  */
 export function irishCouncilUnits(registry, printed) {
-  const ie = registry.filter((r) => r.jurisdiction === 'ireland');
+  const ie = registry.filter((r) => r.jurisdiction === 'ireland' && r.generation === '2014');
   const byName = new Map(ie.map((r) => [r.name, r]));
   const reg = (/** @type {string} */ base) => byName.get(base) || byName.get(`${base} County`) || null;
   const before = new Set(printed.filter((p) => p.date < '2014-01-01').map((p) => irishBaseName(p.name)));
