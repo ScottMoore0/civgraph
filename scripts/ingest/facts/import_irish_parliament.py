@@ -785,20 +785,6 @@ DECIDED_ENDS = {
 }
 
 
-# The Parliament Stubbs 1919 heads "14 July, 10 Car. I, 1635": the July of the tenth year of Charles I is that of 1634, the year D'Alton
-# gives the two members for Drogheda (w77-minutes, 28 Dec 2026; owner's rule 3, conflicting figures). tenure id -> further citations.
-STUBBS_1634 = 'prints "14 July, 10 Car. I, 1635"'
-DALTON_1634 = {
-    'kind': 'book', 'title': 'John D’Alton, The History of Drogheda, vol. 1 (Dublin, 1844), p. 244', 'publisher': 'The author', 'url': None, 'page': '244',
-    'citation': 'D’Alton, History of Drogheda, vol. 1 (1844), p. 244', 'fact': 'members-1634@w77-minutes'}
-DECIDED_STARTS = {
-    'irish-commons-drogheda:900994:1635': ('1634', [DALTON_1634]),
-    'irish-commons-drogheda:901362:1635': ('1634', [DALTON_1634]),
-    'irish-commons-dundalk:900930:1635': ('1634', []),
-    'irish-commons-dundalk:900953:1635': ('1634', []),
-}
-
-
 # One record that held the seats of several men (w68-offices, 26 Dec 2026; owner, 23 Dec 2026: a weak join is split): a term dated
 # after the death, or in the childhood, of the man it was filed under. tenure id -> (the person, what the citation adds to the
 # term, the citation that names him); None where the term's own citations name him. The people are registered from 927001.
@@ -816,8 +802,8 @@ DECIDED_HOLDERS = {
 
 
 def file_decided_seats(tenures):
-    """Give the tenures of DECIDED_SEATS their seat, its note and the id that follows from it, those of DECIDED_ENDS their end,
-    those of DECIDED_STARTS their start, and those of DECIDED_HOLDERS their person; the id follows from the start and the person."""
+    """Give the tenures of DECIDED_SEATS their seat, its note and the id that follows from it, those of DECIDED_ENDS their end, and
+    those of DECIDED_HOLDERS their person and the id that follows from him."""
     for t in tenures:
         if t['id'] in DECIDED_HOLDERS:
             t['personId'], more, cite = DECIDED_HOLDERS[t['id']]
@@ -828,12 +814,6 @@ def file_decided_seats(tenures):
                 t['citations'].append(dict(cite))
             t['matchedBy'] = 'a separate person: the term falls outside the life of the man it was filed under (DECIDED_HOLDERS)'
             t['id'] = f"{t['officeId']}:{t['personId']}:{t['start'] or 'by-' + t['startBy']}"
-        if t['id'] in DECIDED_STARTS:
-            t['start'], more = DECIDED_STARTS[t['id']]
-            for c in t['citations']:
-                c['note'] = STUBBS_1634
-            t['citations'] += [dict(c) for c in more]
-            t['id'] = f"{t['officeId']}:{t['personId']}:{t['start']}"
         if t['id'] in DECIDED_ENDS:
             t['end'], t['ended'], cite = DECIDED_ENDS[t['id']]
             t['endPrecision'] = 'day' if len(t['end']) == 10 else 'year'
