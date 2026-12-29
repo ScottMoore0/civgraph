@@ -134,7 +134,8 @@
     "council-stage-totals-sheets-2026-12-29": "The same comparison for council contests of 1973 to 2005 where ARK and Civgraph shared the figure or ARK gives none: a transfer or total is changed only where the Electoral Office's count sheet, read twice, adds up with it.",
     "council-later-stages-2026-12-29": "Stages the Electoral Office's count sheets of 1973 to 2005 print for a candidate and the import left out, with the stage of election that follows from them (the first stage at or over the quota, or the last stage for a seat filled without it).",
     "council-stage-totals-misprints-2026-12-29": "Stage figures the Electoral Office's count sheet itself misprints. Each is corrected only where the sum of the sheet's column and the candidate's next stage both give the same single figure; the printed figure is kept in the note.",
-    "w69-eoni-sheets-2026-12-26": "The Electoral Office for Northern Ireland's scanned result sheets, read twice against the site: Northern Ireland Assembly 1998, one missing count row and six misspelt candidate names; Northern Ireland Forum 1996, the ten regional-list seats shown under the names at the top of each list; council elections of 1973, the votes polled, valid or invalid votes or electorate of three areas; council elections of 1981, the valid votes of three areas and the votes polled and invalid votes of a fourth; council elections of 1985, the valid votes of one area; council elections of 1989, the invalid votes of one area; council elections of 1993, the invalid votes of one area; council elections of 1997, the valid and invalid votes of two areas. Each agrees with ARK's own pages, except the invalid votes of Belfast Castle in 1997, which ARK does not print."
+    "w69-eoni-sheets-2026-12-26": "The Electoral Office for Northern Ireland's scanned result sheets, read twice against the site: Northern Ireland Assembly 1998, one missing count row and six misspelt candidate names; Northern Ireland Forum 1996, the ten regional-list seats shown under the names at the top of each list; council elections of 1973, the votes polled, valid or invalid votes or electorate of three areas; council elections of 1981, the valid votes of three areas and the votes polled and invalid votes of a fourth; council elections of 1985, the valid votes of one area; council elections of 1989, the invalid votes of one area; council elections of 1993, the invalid votes of one area; council elections of 1997, the valid and invalid votes of two areas. Each agrees with ARK's own pages, except the invalid votes of Belfast Castle in 1997, which ARK does not print.",
+    "council-electorate-and-name-2026-12-29": "Two council contests: the electorate of Belfast Area A in 1977, which the Electoral Office's result sheet and ARK's result spreadsheet both print, and the name of one candidate in Ballymena in 2019, from the result sheet and ARK's page."
   },
   "records": [
     {
@@ -202668,6 +202669,15 @@
           }
         },
         {
+          "op": "candidateById",
+          "candidateId": "fix-john-carson-ballymena",
+          "set": {
+            "candidateName": "John Carson",
+            "Firstname": "John",
+            "Surname": "Carson"
+          }
+        },
+        {
           "op": "restoreStageFractions"
         }
       ],
@@ -202705,11 +202715,12 @@
           "accessed": "2026-11-12"
         }
       ],
-      "reason": "Audrey Wales polled 491 first preferences, not 471: with 491 the first preferences add up to the valid poll of 6,956, which gives the quota of 870 for 7 seats, and her second-stage total of 496 is unchanged. John Carson, DUP councillor in Ballymena (1989-2019 here), is not the Belfast Ulster Unionist John Carson (born 1933, MP for Belfast North 1974, Belfast councillor 1973-97): in 1989, 1993 and 1997 both were elected on the same day, in Ballymena and in Belfast's Castle area. Given the id fix-john-carson-ballymena so the registry stops joining them. Nothing in the results changes. The stage totals had been cut to whole votes while the transfers kept their fractions; they are rebuilt from the transfers (32 totals), and each rebuilt total was read on the Electoral Office's scanned result sheet (by OCR, and by eye for the 11 OCR missed).",
+      "reason": "Audrey Wales polled 491 first preferences, not 471: with 491 the first preferences add up to the valid poll of 6,956, which gives the quota of 870 for 7 seats, and her second-stage total of 496 is unchanged. John Carson, DUP councillor in Ballymena (1989-2019 here), is not the Belfast Ulster Unionist John Carson (born 1933, MP for Belfast North 1974, Belfast councillor 1973-97): in 1989, 1993 and 1997 both were elected on the same day, in Ballymena and in Belfast's Castle area. Given the id fix-john-carson-ballymena so the registry stops joining them. Nothing in the results changes. The stage totals had been cut to whole votes while the transfers kept their fractions; they are rebuilt from the transfers (32 totals), and each rebuilt total was read on the Electoral Office's scanned result sheet (by OCR, and by eye for the 11 OCR missed). The candidate shown as \"John Carson –\" is John Carson, as the result sheet prints the name.",
       "alsoBatches": [
         "elliott-flackes-1999-2026-11-06",
         "w8-review-2026-11-12",
-        "ni-council-figure-sources-2026-12-29"
+        "ni-council-figure-sources-2026-12-29",
+        "council-electorate-and-name-2026-12-29"
       ],
       "figureSources": {
         "candidates": 5,
@@ -301575,7 +301586,7 @@
           "accessed": "2026-12-29"
         }
       ],
-      "reason": "Benjamin Horan and Philip Moles were United Ulster Unionist Party candidates, not UUP: ARK labels them UUUP. Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats (none in Belfast, where ARK shows its six candidates all defeated), which Civgraph had counted as UUP; with these labels every council's UUP and UUUP seats agree with the book. Belfast Area A corrected (18 May 1977): Raymond McCrea at stage 3: a transfer of 4.35 (not 4.29) and a total of 1,918.66 (not 1,918.60); Raymond McCrea at stage 4: a transfer of 0 (not 0.06); Raymond McCrea at stage 6: a transfer of 45.15 (not 0) and a total of 1,963.81 (not 1,918.66); Raymond McCrea at stage 7: a transfer of 113 (not 45.15) and a total of 2,076.81 (not 1,963.81); Raymond McCrea at stage 8: a transfer of 0 (not 112.40) and a total of 2,076.81 (not 2,076.21; the sheet misprints 2,013); Raymond McCrea: elected at stage 7 (not 8), as the Electoral Office's count sheet gives them (PDF pp. 142-144).",
+      "reason": "Benjamin Horan and Philip Moles were United Ulster Unionist Party candidates, not UUP: ARK labels them UUUP. Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats (none in Belfast, where ARK shows its six candidates all defeated), which Civgraph had counted as UUP; with these labels every council's UUP and UUUP seats agree with the book. Belfast Area A corrected (18 May 1977): Raymond McCrea at stage 3: a transfer of 4.35 (not 4.29) and a total of 1,918.66 (not 1,918.60); Raymond McCrea at stage 4: a transfer of 0 (not 0.06); Raymond McCrea at stage 6: a transfer of 45.15 (not 0) and a total of 1,963.81 (not 1,918.66); Raymond McCrea at stage 7: a transfer of 113 (not 45.15) and a total of 2,076.81 (not 1,963.81); Raymond McCrea at stage 8: a transfer of 0 (not 112.40) and a total of 2,076.81 (not 2,076.21; the sheet misprints 2,013); Raymond McCrea: elected at stage 7 (not 8), as the Electoral Office's count sheet gives them (PDF pp. 142-144). The electorate was 34,230, not 24,230.",
       "category": "party-labels",
       "operations": [
         {
@@ -301645,10 +301656,16 @@
           "set": {
             "Occurred_On_Count": "7"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "34230"
         }
       ],
       "alsoBatches": [
-        "council-stage-totals-ark-2026-12-29"
+        "council-stage-totals-ark-2026-12-29",
+        "council-electorate-and-name-2026-12-29"
       ]
     },
     {

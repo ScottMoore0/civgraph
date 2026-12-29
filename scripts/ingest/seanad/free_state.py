@@ -53,9 +53,11 @@ def ballot_contest(data: dict, links: list[dict], vacancy: dict, two_that_day: b
                 'source_person_id': vacancy.get('sourcePersonIds', {}).get(name, ''),
             })
     cited, announced = debate(day, vacancy['debateSection']), debate(vacancy['announced'])
+    # The Oireachtas member list gives the party of each winner's membership from that day (all 13 checked, 29 Dec 2026).
+    party_from = 3 + next(n for n, s in enumerate(data['sources']) if s['publisher'] == 'Houses of the Oireachtas')
     out = {**data, 'constituency': place, 'partyLabels': 'none-recorded', 'source_url': cited['url'], 'source': cited,
            'sources': [announced, *data['sources'], {k: v for k, v in data['source'].items() if k != 'check'}],
-           'figureSources': {'all': 1, **({f"party@{vacancy['elected']}": len(data['sources']) + 3} if party.get(vacancy['elected']) else {})},
+           'figureSources': {'all': 1, **({f"party@{vacancy['elected']}": party_from} if party.get(vacancy['elected']) else {})},
            'cause': f"To fill the seat of {vacancy['seatOf']} ({announced['title']})"}
     out['sourceNote'] = out.pop('sourceNote')
     del out['Constituency']

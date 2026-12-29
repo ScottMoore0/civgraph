@@ -34,7 +34,7 @@ const PREFIX = 'data/elections-source/data/elections/';
 const WEB_CHECKED = path.join(REPO_ROOT, 'data', 'elections', 'web-checked-sources.json');
 const FIXES = path.join(REPO_ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
 const ROWS = path.join(REPO_ROOT, 'scripts', 'ingest', 'parliamentary-papers', 'electors-returns.csv');
-const AGREES_NOTE = "House of Commons returns of the electors of Ireland's counties and boroughs, 1833 to 1884: each contest whose electorate a return prints the same, for the register in force or the last one returned before the election. Read from the printed pages, each figure twice; a figure that differs is listed for the owner and changes nothing. Facts and citations only.";
+const AGREES_NOTE = "House of Commons returns of the electors of Ireland's counties and boroughs, 1830 to 1884: each contest whose electorate a return prints the same, for the register in force or the last one returned before the election. Read from the printed pages, each figure twice; a figure that differs is listed for the owner and changes nothing. Facts and citations only.";
 const FILLS_NOTE = 'The number of electors at 25 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 24 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.';
 
 /**
@@ -252,8 +252,15 @@ function main() {
   const fills = given.filter((r) => !JOINS[r.contest]).map(fill);
   console.log(`${agrees.length} electorates agree with a return; ${given.length} contests without one, or with a wrong one, are given it.`);
   if (!process.argv.includes('--write')) return;
-  web.batches = [...web.batches.filter((/** @type {{ id: string }} */ b) => b.id !== BATCH), { id: BATCH, note: AGREES_NOTE }];
-  web.records = [...web.records.filter((/** @type {{ batch: string }} */ r) => r.batch !== BATCH), ...agrees];
+  const batch = { id: BATCH, note: AGREES_NOTE };
+  const listed = web.batches.findIndex((/** @type {{ id: string }} */ b) => b.id === BATCH);
+  web.batches.splice(listed < 0 ? web.batches.length : listed, listed < 0 ? 0 : 1, batch);
+  // The batch keeps its place, so a later batch stays after it.
+  const isOurs = (/** @type {{ batch: string }} */ r) => r.batch === BATCH;
+  const place = web.records.findIndex(isOurs);
+  const kept = web.records.filter((/** @type {{ batch: string }} */ r) => !isOurs(r));
+  kept.splice(place < 0 ? kept.length : place, 0, ...agrees);
+  web.records = kept;
   writeFileSync(WEB_CHECKED, `${JSON.stringify(web, null, 1)}\n`);
   let after = withFills(fixesText, fills);
   const meant = others.map((record) => {
@@ -264,7 +271,8 @@ function main() {
     after = after.replace(written(record), () => written(next));
     return next;
   });
-  if (JSON.stringify(JSON.parse(after).records) !== JSON.stringify([...meant, ...fills])) throw new Error('source-checked-fixes.json: the records put in are not the ones meant');
+  const put = /** @type {Array<{ batch: string }>} */ (JSON.parse(after).records);
+  if (JSON.stringify([...put.filter((r) => !isOurs(r)), ...put.filter(isOurs)]) !== JSON.stringify([...meant, ...fills])) throw new Error('source-checked-fixes.json: the records put in are not the ones meant');
   writeFileSync(FIXES, after);
 }
 
