@@ -608,5 +608,18 @@ class HousesThatAddUp(unittest.TestCase):
         self.assertEqual(r.houses_by_eye, set())
 
 
+class GroundMoved(unittest.TestCase):
+    """People of 1861 to 1881 have a rate only where the books of 1851 and 1891 print much the same ground."""
+
+    def test_the_acres_of_both_books_are_compared(self):
+        self.assertTrue(T.ground_moved({'1851': (224.5, True), '1891': (84.0, True)}))
+        self.assertFalse(T.ground_moved({'1851': (109.0, True), '1891': (100.0, True)}))
+
+    def test_acres_not_sure_or_not_read_say_nothing(self):
+        self.assertFalse(T.ground_moved({'1851': (224.5, False), '1891': (84.0, True)}))
+        self.assertFalse(T.ground_moved({'1851': (None, False), '1891': (84.0, True)}))
+        self.assertFalse(T.ground_moved({'1891': (84.0, True)}))
+
+
 if __name__ == '__main__':
     unittest.main()

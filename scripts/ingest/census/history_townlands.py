@@ -1641,6 +1641,13 @@ def houses_a_line_out(books, volumes):
     return gone
 
 
+def ground_moved(areas):
+    """Whether the acres the books of 1851 and 1891 print for a townland, both sure, differ by more than a tenth: which ground
+    the people of 1861 to 1881 were counted on is then not known, and they have no rate, as the maps of change have none."""
+    then, now = (areas[b][0] if b in areas and areas[b][1] else None for b in ('1851', '1891'))
+    return then is not None and now is not None and abs(then - now) > .1 * now
+
+
 def county(slug, series, land_dir, sizes, by_book=None):
     with open(series.parent / 'gazetteer' / f'{slug.replace("_", chr(39))}.csv', encoding='utf-8') as f:
         gaz = {re.sub(r'\.0$', '', r['id']): r for r in csv.DictReader(f) if r['id'] not in ('', 'nan')}     # a few of the map's rows have no id to join by
@@ -1794,9 +1801,11 @@ def county(slug, series, land_dir, sizes, by_book=None):
         p['Unclear'] = ' '.join(un)
         sure = {y: p[f'Population_{y}'] for y in YEARS if p[f'Population_{y}'] != '' and str(y) not in un}
         extent = lambda y: next((areas[b][0] for b in BOOKS_OF[y] if b in areas and areas[b][0] is not None and areas[b][1]), size)
+        moved = ground_moved(areas)
         for y in YEARS:
-            a = extent(y)
+            a = None if moved and 1851 < y < 1891 else extent(y)
             p[f'People_per_km2_{y}'] = round(sure[y] / (a * SQ_KM_PER_ACRE), 1) if y in sure and a and a >= 1 else ''
+        tally['no rate 1861 to 1881, the ground moved'] += moved and any(y in sure for y in (1861, 1871, 1881))
         for a, b in ((1841, 1851), (1841, 1911)):
             # the same ground at both dates, and enough people for a percentage to mean something
             alike = a == 1841 and b == 1851 or (extent(a) and extent(b) and abs(extent(a) - extent(b)) <= .1 * extent(b))
