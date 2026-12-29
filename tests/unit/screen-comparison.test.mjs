@@ -3,7 +3,11 @@
  * difference is seen where there is one, and none where the screen says the same in other words.
  */
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
+import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { compareCandidates, compareElection, compareFacts, compareParties, comparePartyChanges, sameAreaName, sameFigure } from '../../scripts/check/screen/compare.mjs';
 import { knownDifferences } from '../../scripts/check/screen/known.mjs';
 import { figure, tablesOf, textOf } from '../../scripts/check/screen/read-html.mjs';
@@ -72,4 +76,16 @@ test('known differences only fall: a new one and one that has gone both fail', (
   const { more, gone } = knownDifferences([finding('a'), finding('a'), finding('c')], known, all);
   assert.deepEqual([more.map((m) => m.election), gone.map((g) => g.election)], [['a', 'c'], ['b']]);
   assert.deepEqual(knownDifferences([], known, () => false).gone, [], 'an election this run left out says nothing');
+});
+
+test('the map\'s panel loads without reading a folder above the project or starting a program', () => {
+  // On 29 Dec 2026 the clean copy's run failed because another program had the folder above it locked.
+  // Node's permissions stand in for the lock: reading outside the project is refused, and so is a child process.
+  const root = realpathSync(REPO_ROOT);
+  const code = `const { managerModules } = await import('./scripts/check/screen/screens.mjs');
+    const m = await managerModules();
+    console.log(['Test2ElectionManager', 'selectedResultKey', 'fetchElectionManifest'].filter((k) => typeof m[k] === 'function').length);`;
+  const run = spawnSync(process.execPath, ['--permission', `--allow-fs-read=${path.join(root, '*')}`, '--input-type=module', '-e', code], { cwd: root, encoding: 'utf8', env: { ...process.env, NODE_OPTIONS: '' } });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stdout.trim(), '3');
 });
