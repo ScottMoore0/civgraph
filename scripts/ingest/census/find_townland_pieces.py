@@ -46,11 +46,13 @@ def plain(name):
     return re.sub(r'\W', '', re.sub(r'\[.*?\]|\bpart of\b|\(detached.*?\)', '', name.lower()))
 
 
-def printed(row):
-    """The acres the books print: a book's that stand, or two books' that agree."""
+def printed(row, drawn):
+    """The acres the books print, a book's that stand or two books' that agree: of several, those nearest the acres drawn, as
+    the map has the bounds of one time (Kilkeeran in Mayo is drawn as the books of 1901 and 1911 have it)."""
     unclear = row['Unclear'].split(', ')
     a = {b: float(row[f'Acres_{b}']) for b in BOOKS if row[f'Acres_{b}']}
-    return next((v for b, v in a.items() if f'area {b}' not in unclear or any(k != b and abs(o - v) <= .02 * v for k, o in a.items())), None)
+    stand = [v for b, v in a.items() if f'area {b}' not in unclear or any(k != b and abs(o - v) <= .02 * v for k, o in a.items())]
+    return min(stand, key=lambda v: abs(v - drawn), default=None)
 
 
 def pieces_of(rows, land, sizes, by_hand):
@@ -72,9 +74,11 @@ def pieces_of(rows, land, sizes, by_hand):
             else:
                 yield i, None, None, None, 'no townland of the name has figures' if not wholes else 'more than one of the name'
     for i, whole in by_hand.items():
-        of[whole].append(i)
+        if i not in of[whole]:
+            of[whole].append(i)
     for whole, pieces in of.items():
-        a, drawn = printed(land[whole]), round(sum(sizes.get(i) or 0 for i in (whole, *pieces)), 2)
+        drawn = round(sum(sizes.get(i) or 0 for i in (whole, *pieces)), 2)
+        a = printed(land[whole], drawn)
         found = 'no acres printed' if a is None else 'fits' if close(a, drawn) else 'acres do not fit'
         for i in pieces:
             yield i, whole, a, drawn, found

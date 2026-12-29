@@ -540,6 +540,9 @@ class Pieces(unittest.TestCase):
         self.assertEqual(self.found('158', land={'Unclear': 'area 1891'})[0][2], 'no acres printed')
         self.assertEqual(self.found('158', land={'Unclear': 'area 1891', 'Acres_1901': '158'})[0][2], 'fits')
 
+    def test_the_acres_of_the_book_nearest_the_map_are_asked(self):
+        self.assertEqual(self.found('190', land={'Acres_1911': '159'})[0][2], 'fits')
+
     def test_a_shape_of_another_name_is_taken_only_if_listed_and_if_it_fits(self):
         import find_townland_pieces as F
         row = lambda name, people: {'Geography': name, 'Parish': 'Rath', 'Same_ground_as': '', 'Population_1891': people, 'Unclear': ''}
