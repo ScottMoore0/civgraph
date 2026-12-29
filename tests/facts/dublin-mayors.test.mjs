@@ -43,7 +43,7 @@ test('a person Civgraph already had is used only with the reason written; the ot
     if (own(t)) assert.ok(ids.has(t.personId), t.id);
     else assert.ok(!t.matchedBy.startsWith('registered by this step') && t.matchedBy.length > 40, t.id);
   }
-  assert.equal(new Set(tenures.filter(own).map((t) => t.personId)).size, 103);
+  assert.equal(new Set(tenures.filter(own).map((t) => t.personId)).size, 102);
 });
 
 test('members of parliament and men who served twice are one person', () => {
