@@ -950,6 +950,10 @@ export default {
    "#6b7280"
   ],
   [
+   "New Ulster Political Research Group",
+   "#6b7280"
+  ],
+  [
    "Unionist Unity",
    "#6b7280"
   ],
@@ -1482,6 +1486,10 @@ export default {
    "#dcdcdc"
   ],
   [
+   "Ind. New Ulster Pol. Research P",
+   "#6b7280"
+  ],
+  [
    "Indendent Candidate",
    "#dcdcdc"
   ],
@@ -1508,6 +1516,10 @@ export default {
   [
    "Independent Member Fermanagh District Council",
    "#dcdcdc"
+  ],
+  [
+   "Independent New Ulster Political research group",
+   "#6b7280"
   ],
   [
    "Independent Unionist Housewife",
@@ -2196,6 +2208,10 @@ export default {
    "#6ca8c9"
   ],
   [
+   "Independent(Research Group)",
+   "#6b7280"
+  ],
+  [
    "Progressive Unionist (P.U.P.)",
    "#2b45a2"
   ],
@@ -2880,6 +2896,10 @@ export default {
   [
    "natural-law",
    "#ffe4e1"
+  ],
+  [
+   "new-ulster-political-research-group",
+   "#6b7280"
   ],
   [
    "new-vision",
