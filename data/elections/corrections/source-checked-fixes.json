@@ -133,7 +133,8 @@
     "council-stage-totals-ark-2026-12-29": "Council contests of 1973 to 2011 whose stage totals differed from ARK's result spreadsheets. Each figure was read again, twice, on the Electoral Office's own count sheet; ours was changed where the sheet's column of that stage adds up to the valid poll and ours does not. Where ARK had the slip, or no column settles it, ours is kept.",
     "council-stage-totals-sheets-2026-12-29": "The same comparison for council contests of 1973 to 2005 where ARK and Civgraph shared the figure or ARK gives none: a transfer or total is changed only where the Electoral Office's count sheet, read twice, adds up with it.",
     "council-later-stages-2026-12-29": "Stages the Electoral Office's count sheets of 1973 to 2005 print for a candidate and the import left out, with the stage of election that follows from them (the first stage at or over the quota, or the last stage for a seat filled without it).",
-    "council-stage-totals-misprints-2026-12-29": "Stage figures the Electoral Office's count sheet itself misprints. Each is corrected only where the sum of the sheet's column and the candidate's next stage both give the same single figure; the printed figure is kept in the note."
+    "council-stage-totals-misprints-2026-12-29": "Stage figures the Electoral Office's count sheet itself misprints. Each is corrected only where the sum of the sheet's column and the candidate's next stage both give the same single figure; the printed figure is kept in the note.",
+    "w69-eoni-sheets-2026-12-26": "The Electoral Office for Northern Ireland's scanned result sheets, read twice against the site: Northern Ireland Assembly 1998, one missing count row and six misspelt candidate names; Northern Ireland Forum 1996, the ten regional-list seats shown under the names at the top of each list; council elections of 1973, the votes polled, valid or invalid votes or electorate of three areas; council elections of 1981, the valid votes of three areas and the votes polled and invalid votes of a fourth; council elections of 1985, the valid votes of one area; council elections of 1989, the invalid votes of one area; council elections of 1993, the invalid votes of one area; council elections of 1997, the valid and invalid votes of two areas. Each agrees with ARK's own pages, except the invalid votes of Belfast Castle in 1997, which ARK does not print."
   },
   "records": [
     {
@@ -123127,7 +123128,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1981 (official result sheets), page 62-63",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981.pdf",
+          "url": "https://web.archive.org/web/20170401112530/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
           "accessed": "2026-10-29"
         }
       ],
@@ -131684,7 +131685,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1973 (official result sheets), page 97",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973.pdf",
+          "url": "https://web.archive.org/web/20170401112823/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
           "accessed": "2026-10-29"
         }
       ],
@@ -175552,7 +175553,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1997 (official result sheets), page 37",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997.pdf",
+          "url": "https://web.archive.org/web/20170401112018/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
           "accessed": "2026-10-29"
         },
         {
@@ -188861,7 +188862,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1973 (official result sheets, Omagh Area C)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1973.pdf",
+        "url": "https://web.archive.org/web/20170401112823/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
         "accessed": "2026-10-28"
       },
       "reason": "2 candidates the import had left out restored (Edward Sayers, Loyalist Coalition, 315; Ernest Marshall, Loyalist Coalition, 192, excluded at the eleventh stage), with every stage of their count from the official result sheet. The first preferences now add up to the valid poll of 6,208. Omagh Area C (30 May 1973): 6,281 votes were polled, 73 of them invalid (6,208 valid), as the Electoral Office's declaration sheet gives them; the poll had been recorded as 3,405 and the invalid votes as 71. Omagh Area C corrected (30 May 1973): Peter Bradley at stage 14: a transfer of 7 (not 5) and a total of 385.76 (not 383.76); Peter Bradley at stage 15: a transfer of -385.76 (not -383.76); Norman Wilson at stage 9: a transfer of 0.13 (not 0.07) and a total of 653.27 (not 653.21); Norman Wilson at stage 10: a transfer of 2.13 (not 2.19), as the Electoral Office's count sheet gives them (PDF pp. 145-147).",
@@ -190102,6 +190103,11 @@
             "Party_Name": "UUUP",
             "Party_As_Printed": "United Un."
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "8620"
         }
       ],
       "internalNote": "John Alexander: candidate id T2628905376 was shared with candidates of the same name in other councils (kept by Larne); given T2628905376-armagh. Thomas Johnston: candidate id T29893361 was shared with candidates of the same name in other councils (kept by Fermanagh); given T29893361-armagh.",
@@ -190114,7 +190120,8 @@
       },
       "category": "party-labels",
       "alsoBatches": [
-        "w60-data-2026-12-20"
+        "w60-data-2026-12-20",
+        "w69-eoni-sheets-2026-12-26"
       ],
       "additionalSources": [
         {
@@ -190146,7 +190153,7 @@
           "accessed": "2026-12-20"
         }
       ],
-      "reason": "Francis Little (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP. Frederick Hamilton (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP."
+      "reason": "Francis Little (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP. Frederick Hamilton (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP. The valid votes were 8,620, which is also the total of the first preferences; the record had 5,620."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -190199,7 +190206,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1981 (official result sheets), page 38",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981.pdf",
+          "url": "https://web.archive.org/web/20170401112530/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
           "accessed": "2026-10-29"
         }
       ]
@@ -191692,7 +191699,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1981 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1981.pdf",
+        "url": "https://web.archive.org/web/20170401112530/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-10-28"
       },
       "reason": "1 candidate the import had left out restored (Richard Hopkins, Newtownabbey Labour, 85); every count rebuilt from ARK's result spreadsheet, checked against the official result sheet (9 stages, quota 657); ARK's sheet puts the seventh stage's non-transferable total (37.62) in Robert Wilson's row, after his exclusion. Every stage now adds up to the valid poll of 3,941. Carrickfergus Area B (20 May 1981): William Knox received 5.18 from Alice Bateman's exclusion at stage 8 (495.76 to 500.94), not 5.15, as the Electoral Office's declaration sheet gives it.",
@@ -191992,7 +191999,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1981 (official result sheets), page 60",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981.pdf",
+          "url": "https://web.archive.org/web/20170401112530/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
           "accessed": "2026-10-29"
         }
       ]
@@ -193009,7 +193016,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1985 (official result sheets), page 66",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985.pdf",
+          "url": "https://web.archive.org/web/20170401112356/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
           "accessed": "2026-10-29"
         },
         {
@@ -193772,7 +193779,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1989 (official result sheets), page 27",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989.pdf",
+          "url": "https://web.archive.org/web/20170401112245/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
           "accessed": "2026-10-29"
         }
       ]
@@ -194897,7 +194904,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1993 (official result sheets), page 129",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993.pdf",
+          "url": "https://web.archive.org/web/20170401112156/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
           "accessed": "2026-10-29"
         }
       ]
@@ -195602,7 +195609,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1993 (official result sheets), page 145",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993.pdf",
+        "url": "https://web.archive.org/web/20170401112156/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
         "accessed": "2026-10-29"
       }
     },
@@ -195719,7 +195726,7 @@
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1997 (official result sheets), page 36",
           "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997.pdf",
+          "url": "https://web.archive.org/web/20170401112018/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
           "accessed": "2026-10-29"
         },
         {
@@ -195776,6 +195783,11 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "12240"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "288"
         }
       ],
       "internalNote": "Robert Ferris: candidate id T458632179 was shared with candidates of the same name in other councils (kept by Derry); given T458632179-belfast.",
@@ -195785,12 +195797,27 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/xls/lgov/1997/lg97-BT-Castle.xls",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1997, Belfast: Castle (PDF p. 141)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "accessed": "2026-12-26",
+          "kind": "official"
+        },
+        {
+          "title": "Local government elections: Belfast",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
         }
       ],
       "alsoBatches": [
-        "ark-fills-2026-11-29"
+        "ark-fills-2026-11-29",
+        "w69-eoni-sheets-2026-12-26"
       ],
-      "reason": "The electorate (21,949) and total poll (12,240) were missing; taken from ARK. (ARK Northern Ireland Elections, Nicholas Whyte)"
+      "reason": "The electorate (21,949) and total poll (12,240) were missing; taken from ARK. (ARK Northern Ireland Elections, Nicholas Whyte) The invalid votes were 288, which with the 11,952 valid votes (the same on ARK's page) makes the 12,240 votes polled; the record had none."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -197555,9 +197582,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "1",
@@ -197573,9 +197600,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "2",
@@ -197591,9 +197618,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "3",
@@ -197609,9 +197636,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "4",
@@ -197627,9 +197654,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "5",
@@ -197645,9 +197672,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "6",
@@ -197663,9 +197690,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "7",
@@ -197681,9 +197708,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "8",
@@ -197699,9 +197726,9 @@
               "Candidate_Id": "T375121948",
               "Firstname": "Roisin",
               "Surname": "McGurk",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Roisin McGurk",
               "Count_Number": "9",
@@ -197915,9 +197942,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "1",
@@ -197933,9 +197960,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "2",
@@ -197951,9 +197978,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "3",
@@ -197969,9 +197996,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "4",
@@ -197987,9 +198014,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "5",
@@ -198005,9 +198032,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "6",
@@ -198023,9 +198050,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "7",
@@ -198041,9 +198068,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "8",
@@ -198059,9 +198086,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "9",
@@ -198077,9 +198104,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "10",
@@ -198095,9 +198122,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "11",
@@ -198615,7 +198642,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 2001 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_2001.pdf",
+        "url": "https://web.archive.org/web/20170401111844/http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
         "accessed": "2026-10-28"
       },
       "reason": "1 candidate the import had left out restored (John Blair, Newtownabbey Ratepayers, 389); every count rebuilt from ARK's result spreadsheet, checked against the official result sheet (11 stages, quota 1,309). Every stage now adds up to the valid poll of 10,467, and the winners are those the published result names."
@@ -216770,6 +216797,20 @@
           "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
           "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
           "accessed": "2026-12-29"
+        },
+        {
+          "title": "Local Government Election Results 1973, Belfast: Area B (PDF p. 31)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-26",
+          "kind": "official"
+        },
+        {
+          "title": "Local government elections 1973-1981: Belfast",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbelfast.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
         }
       ],
       "operations": [
@@ -218641,11 +218682,22 @@
             "Transfers": "14.87",
             "Total_Votes": "2056.47"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "26788"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "385"
         }
       ],
-      "reason": "1 candidate the import had left out restored (Henry Dickey, United Loyalist, 3,371, elected); David Wonnacott was not elected; names corrected from the official Notice of Poll (H. Conway is Hugh Conway; H. Cranston is Hubert Cranston; P. Miller is Paul Miller; W. Kirkpatrick is William Kirkpatrick); every count rebuilt from ARK's result spreadsheet (12 stages, quota 3,301); the valid poll was 26,403, not 24,814; the quota was 3,301, not 3,102. Every stage now adds up to the valid poll of 26,403, and the winners are those the published result names. Belfast Area B (30 May 1973): Michael Brown at stage 7: a total of 2,899.56 (not 2,899.55); Hubert Cranston at stage 7: a total of 2,056.47 (not 2,056.48), as the Electoral Office's count sheet gives them (PDF pp. 31-32).",
+      "reason": "1 candidate the import had left out restored (Henry Dickey, United Loyalist, 3,371, elected); David Wonnacott was not elected; names corrected from the official Notice of Poll (H. Conway is Hugh Conway; H. Cranston is Hubert Cranston; P. Miller is Paul Miller; W. Kirkpatrick is William Kirkpatrick); every count rebuilt from ARK's result spreadsheet (12 stages, quota 3,301); the valid poll was 26,403, not 24,814; the quota was 3,301, not 3,102. Every stage now adds up to the valid poll of 26,403, and the winners are those the published result names. Belfast Area B (30 May 1973): Michael Brown at stage 7: a total of 2,899.56 (not 2,899.55); Hubert Cranston at stage 7: a total of 2,056.47 (not 2,056.48), as the Electoral Office's count sheet gives them (PDF pp. 31-32). The votes polled were 26,788 and the invalid votes 385; the record had the figures of Belfast Area A, 25,174 and 360.",
       "alsoBatches": [
-        "council-stage-totals-sheets-2026-12-29"
+        "council-stage-totals-sheets-2026-12-29",
+        "w69-eoni-sheets-2026-12-26"
       ]
     },
     {
@@ -220521,7 +220573,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1973 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1973.pdf",
+        "url": "https://web.archive.org/web/20170401112823/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -222748,7 +222800,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1973 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1973.pdf",
+        "url": "https://web.archive.org/web/20170401112823/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -227112,7 +227164,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1973 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1973.pdf",
+        "url": "https://web.archive.org/web/20170401112823/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -229147,7 +229199,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1977 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1977.pdf",
+        "url": "https://web.archive.org/web/20170401112642/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -231461,7 +231513,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1981 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1981.pdf",
+        "url": "https://web.archive.org/web/20170401112530/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -232263,7 +232315,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1981 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1981.pdf",
+        "url": "https://web.archive.org/web/20170401112530/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -232846,7 +232898,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1981 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_1981.pdf",
+        "url": "https://web.archive.org/web/20170401112530/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -234566,7 +234618,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 2001 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_2001.pdf",
+        "url": "https://web.archive.org/web/20170401111844/http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -235624,7 +235676,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 2005 (official result sheets)",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/local_government_election_results_2005.pdf",
+        "url": "https://web.archive.org/web/20190806054738/http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
         "accessed": "2026-10-28"
       },
       "additionalSources": [
@@ -236334,9 +236386,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "1",
@@ -236352,9 +236404,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "2",
@@ -236370,9 +236422,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "3",
@@ -236388,9 +236440,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "4",
@@ -236406,9 +236458,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "5",
@@ -236424,9 +236476,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "6",
@@ -236442,9 +236494,9 @@
               "Candidate_Id": "T472692297",
               "Firstname": "Briege",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Briege Meehan",
               "Count_Number": "7",
@@ -236460,9 +236512,9 @@
               "Candidate_Id": "T3318757238",
               "Firstname": "Martin",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Martin Meehan",
               "Count_Number": "1",
@@ -236478,9 +236530,9 @@
               "Candidate_Id": "T3318757238",
               "Firstname": "Martin",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Martin Meehan",
               "Count_Number": "2",
@@ -236496,9 +236548,9 @@
               "Candidate_Id": "T3318757238",
               "Firstname": "Martin",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Martin Meehan",
               "Count_Number": "3",
@@ -236514,9 +236566,9 @@
               "Candidate_Id": "T3318757238",
               "Firstname": "Martin",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Martin Meehan",
               "Count_Number": "4",
@@ -236532,9 +236584,9 @@
               "Candidate_Id": "T3318757238",
               "Firstname": "Martin",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Martin Meehan",
               "Count_Number": "5",
@@ -236550,9 +236602,9 @@
               "Candidate_Id": "T3318757238",
               "Firstname": "Martin",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Martin Meehan",
               "Count_Number": "6",
@@ -236568,9 +236620,9 @@
               "Candidate_Id": "T3318757238",
               "Firstname": "Martin",
               "Surname": "Meehan",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Martin Meehan",
               "Count_Number": "7",
@@ -236683,6 +236735,20 @@
           "url": "https://en.wikipedia.org/wiki/1973_Craigavon_Borough_Council_election",
           "kind": "web",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1973, Craigavon: Area C (PDF p. 67)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-26",
+          "kind": "official"
+        },
+        {
+          "title": "Local government elections 1973-1981: Craigavon",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcraigavon.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
         }
       ],
       "operations": [
@@ -236716,12 +236782,18 @@
             "Party_As_Printed": "Indp. Repub.",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "11773"
         }
       ],
-      "reason": "The valid poll was 7,347, not 7,374: the first preferences add up to 7,347, which gives the stated quota of 1,050 for 6 seats. Craigavon Area C (30 May 1973): Brian English received 3 votes from P. J. McNally's exclusion at stage 5 (628.64), not 23, and 1.96 from W. H. Percy's at stage 6 (630.60), as the Electoral Office's declaration sheet gives them; with these the 169 votes of stage 5 are all accounted for. P. J. McNally stood on 30 May 1973 as an independent republican, as the Electoral Office's declaration sheet prints it.",
+      "reason": "The valid poll was 7,347, not 7,374: the first preferences add up to 7,347, which gives the stated quota of 1,050 for 6 seats. Craigavon Area C (30 May 1973): Brian English received 3 votes from P. J. McNally's exclusion at stage 5 (628.64), not 23, and 1.96 from W. H. Percy's at stage 6 (630.60), as the Electoral Office's declaration sheet gives them; with these the 169 votes of stage 5 are all accounted for. P. J. McNally stood on 30 May 1973 as an independent republican, as the Electoral Office's declaration sheet prints it. The electorate was 11,773, not 13,624.",
       "alsoBatches": [
         "w8-arith2-2026-11-12",
-        "w61-councils-1973-2026-12-22"
+        "w61-councils-1973-2026-12-22",
+        "w69-eoni-sheets-2026-12-26"
       ]
     },
     {
@@ -241239,7 +241311,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Parliamentary Election 9 April 1992 results, page 8",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/1ec60f8d-0853-4efb-9f01-909d21086179/parliamentary_election_results_1992.pdf",
+        "url": "https://web.archive.org/web/20170401112224/http://www.eoni.org.uk/getmedia/1ec60f8d-0853-4efb-9f01-909d21086179/parliamentary_election_results_1992",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241272,7 +241344,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Parliamentary Election 9 April 1992 results, page 18",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/1ec60f8d-0853-4efb-9f01-909d21086179/parliamentary_election_results_1992.pdf",
+        "url": "https://web.archive.org/web/20170401112224/http://www.eoni.org.uk/getmedia/1ec60f8d-0853-4efb-9f01-909d21086179/parliamentary_election_results_1992",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241305,7 +241377,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Parliamentary Election 1 May 1997 results, page 19",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/5bda9c23-3731-421c-9849-a05ec5656db7/parliamentary_election_results_1997.pdf",
+        "url": "https://web.archive.org/web/20170401112047/http://www.eoni.org.uk/getmedia/5bda9c23-3731-421c-9849-a05ec5656db7/parliamentary_election_results_1997",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241335,7 +241407,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Parliamentary Election 7 June 2001 results, page 22",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/b735c0db-b510-4304-87e5-bf12a0d91164/parliamentary_election_results_2001.pdf",
+        "url": "https://web.archive.org/web/20170401111823/http://www.eoni.org.uk/getmedia/b735c0db-b510-4304-87e5-bf12a0d91164/parliamentary_election_results_2001",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241360,7 +241432,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Parliamentary Election 11 June 1987 results, page 13",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987.pdf",
+        "url": "https://web.archive.org/web/20170401112334/http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241400,7 +241472,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1973 (official result sheets), page 11",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973.pdf",
+        "url": "https://web.archive.org/web/20170401112823/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241420,7 +241492,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1989 (official result sheets), page 30",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989.pdf",
+        "url": "https://web.archive.org/web/20170401112245/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241473,7 +241545,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1989 (official result sheets), page 20",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989.pdf",
+        "url": "https://web.archive.org/web/20170401112245/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241498,7 +241570,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1989 (official result sheets), page 132",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989.pdf",
+        "url": "https://web.archive.org/web/20170401112245/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241518,7 +241590,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1993 (official result sheets), page 138",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993.pdf",
+        "url": "https://web.archive.org/web/20170401112156/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241568,7 +241640,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1993 (official result sheets), page 143",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993.pdf",
+        "url": "https://web.archive.org/web/20170401112156/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241615,7 +241687,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1997 (official result sheets), page 39",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997.pdf",
+        "url": "https://web.archive.org/web/20170401112018/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241645,7 +241717,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1997 (official result sheets), page 40",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997.pdf",
+        "url": "https://web.archive.org/web/20170401112018/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241675,7 +241747,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1997 (official result sheets), page 152",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997.pdf",
+        "url": "https://web.archive.org/web/20170401112018/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -241695,7 +241767,7 @@
       "source": {
         "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1997 (official result sheets), page 45",
         "publisher": "The Electoral Office for Northern Ireland",
-        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997.pdf",
+        "url": "https://web.archive.org/web/20170401112018/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
         "accessed": "2026-10-29"
       },
       "operations": [
@@ -295719,7 +295791,7 @@
         "url": "https://www.ark.ac.uk/elections/flg81.htm",
         "accessed": "2026-11-02"
       },
-      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen.",
+      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. The valid votes were 8,118, which is also the total of the first preferences; the record had 5,115.",
       "category": "party-labels",
       "operations": [
         {
@@ -295729,7 +295801,31 @@
             "Party_As_Printed": "WPRC",
             "Party_Name": "Workers Party Republican Clubs"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "8118"
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Craigavon: Area B (PDF p. 71)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "accessed": "2026-12-26",
+          "kind": "official"
+        },
+        {
+          "title": "Local government elections: Craigavon",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcraigavon.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "alsoBatches": [
+        "w69-eoni-sheets-2026-12-26"
       ]
     },
     {
@@ -300608,11 +300704,25 @@
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, p. 7",
           "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
-          "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
+          "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
           "accessed": "2026-11-11"
+        },
+        {
+          "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, pp. 7-8",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
+          "accessed": "2026-12-26",
+          "kind": "official"
+        },
+        {
+          "title": "North Belfast 1998: the count, stage 4",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98nb.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
         }
       ],
-      "reason": "Fraser Agnew was not the UUP candidate: he was elected as an independent anti-Agreement unionist and later formed the United Unionist Assembly Party with Boyd Douglas and Denis Watson, who are already Independent Unionists here (book pp. 152, 501 and the chronology, p. 131; Wikipedia's Belfast North and Fraser Agnew articles give 'Ind. Unionist'). Read from the booklet's page image: nothing was transferred to or from Alban Maginness at the fourth stage (he held the quota of 5,876 from the third); the record gave him another candidate's -261.64.",
+      "reason": "Fraser Agnew was not the UUP candidate: he was elected as an independent anti-Agreement unionist and later formed the United Unionist Assembly Party with Boyd Douglas and Denis Watson, who are already Independent Unionists here (book pp. 152, 501 and the chronology, p. 131; Wikipedia's Belfast North and Fraser Agnew articles give 'Ind. Unionist'). Read from the booklet's page image: nothing was transferred to or from Alban Maginness at the fourth stage (he held the quota of 5,876 from the third); the record gave him another candidate's -261.64. Sam McAughtry was excluded at the fourth stage with Peter Emerson, Steven Doran, Kevin Blair and Dolores Quinn, and his 261.64 votes were transferred; the record stopped at his third-stage total.",
       "category": "party-labels",
       "operations": [
         {
@@ -300629,10 +300739,46 @@
           "set": {
             "Transfers": "0.00"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Sam McAughtry",
+          "set": {
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Sam McAughtry",
+          "count": "3",
+          "set": {
+            "Status": "Excluded"
+          }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countGroup.141",
+          "value": {
+            "Candidate_First_Pref_Votes": "255",
+            "Candidate_Id": "22539",
+            "Constituency_Number": "",
+            "Count_Number": "4",
+            "Firstname": "Sam",
+            "Occurred_On_Count": "3",
+            "Party_Colour": "#DC241F",
+            "Party_Name": "Labour Party of Northern Ireland",
+            "Status": "Excluded",
+            "Surname": "McAughtry",
+            "Total_Votes": "0.00",
+            "Transfers": "-261.64",
+            "candidateName": "Sam McAughtry",
+            "id": 141
+          }
         }
       ],
       "alsoBatches": [
-        "arith-audit-2026-11-11"
+        "arith-audit-2026-11-11",
+        "w69-eoni-sheets-2026-12-26"
       ]
     },
     {
@@ -302552,9 +302698,23 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/96na.htm",
           "accessed": "2026-12-17"
+        },
+        {
+          "title": "Northern Ireland Election 1996: results, p. 3 (delegates elected from the regional lists)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112108/http://www.eoni.org.uk/getmedia/29d99be0-e441-4ca9-9752-4269b6cdf22c/northern_ireland_election_results_1996-2",
+          "accessed": "2026-12-26",
+          "kind": "official"
+        },
+        {
+          "title": "The 1996 Forum Elections: top-up members",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/ff96.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
         }
       ],
-      "reason": "William McClure on the DUP regional list is (William) James McClure, DUP chairman and Convention member, already on file; Billy Hutchinson on the PUP list is the PUP's Billy Hutchinson already on file. The list rows carried ids no other candidacy uses. The list row now carries his person id. Nothing in the results changes. The province-wide figures are the sum of the eighteen constituency counts: 754,296 votes polled, 1,908 invalid and 752,388 valid, which is also the sum of the lists' votes. The record had 754,376 polled and 752,468 valid, 80 more than the constituencies. (w58-records, 17 Dec 2026) John White, UDP candidate in North Belfast and a regional member elected from the UDP list in 1996, is the UDP's John White born in 1950, who stood again in North Belfast in 1998 (person 112880); he carried the number of John White, Farmers' Party and Cumann na nGaedheal TD for Donegal 1923-33. Two men: both list rows now carry 112880. Thomas (Tommy) English, UDP candidate in North Belfast and eighth on the UDP's regional list in 1996, was born in 1960; he carried the number of Thomas English, Unionist councillor for Belfast Dock ward in 1923-25. Two men: the Forum candidate is given a number of his own (179003). John Robb, Oliver McMullan's running mate in North Antrim and on his regional list in 1996, is Dr John Robb, the Ballymoney surgeon and former senator, born on 24 February 1932; he carried the number of John Robb, Ballywalter councillor of North Down Rural District in 1930. Two men: the Forum candidate is given a number of his own (179004). Nothing in the results changes.",
+      "reason": "William McClure on the DUP regional list is (William) James McClure, DUP chairman and Convention member, already on file; Billy Hutchinson on the PUP list is the PUP's Billy Hutchinson already on file. The list rows carried ids no other candidacy uses. The list row now carries his person id. Nothing in the results changes. The province-wide figures are the sum of the eighteen constituency counts: 754,296 votes polled, 1,908 invalid and 752,388 valid, which is also the sum of the lists' votes. The record had 754,376 polled and 752,468 valid, 80 more than the constituencies. (w58-records, 17 Dec 2026) John White, UDP candidate in North Belfast and a regional member elected from the UDP list in 1996, is the UDP's John White born in 1950, who stood again in North Belfast in 1998 (person 112880); he carried the number of John White, Farmers' Party and Cumann na nGaedheal TD for Donegal 1923-33. Two men: both list rows now carry 112880. Thomas (Tommy) English, UDP candidate in North Belfast and eighth on the UDP's regional list in 1996, was born in 1960; he carried the number of Thomas English, Unionist councillor for Belfast Dock ward in 1923-25. Two men: the Forum candidate is given a number of his own (179003). John Robb, Oliver McMullan's running mate in North Antrim and on his regional list in 1996, is Dr John Robb, the Ballymoney surgeon and former senator, born on 24 February 1932; he carried the number of John Robb, Ballywalter councillor of North Down Rural District in 1930. Two men: the Forum candidate is given a number of his own (179004). Nothing in the results changes. The two regional seats of the UUP, SDLP, DUP, Alliance and UKUP went to the next people on each list who had not been elected in a constituency; the order of seats named the first two on the list instead.",
       "category": "person-identity",
       "operations": [
         {
@@ -302591,11 +302751,112 @@
           "op": "set",
           "path": "Constituency.forum.rows.16.list_candidates.1.person_id",
           "value": 179004
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.0.candidate_name",
+          "value": "John Gorman"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.0.candidate_rank",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.1.candidate_name",
+          "value": "Antony Alcock"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.1.candidate_rank",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.2.candidate_name",
+          "value": "Jonathan Stephenson"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.2.candidate_rank",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.3.candidate_name",
+          "value": "Dorita Field"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.3.candidate_rank",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.4.candidate_name",
+          "value": "Gregory Campbell"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.4.candidate_rank",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.5.candidate_name",
+          "value": "Eric Smyth"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.5.candidate_rank",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.8.candidate_name",
+          "value": "Seamus Close"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.8.candidate_rank",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.9.candidate_name",
+          "value": "Eileen Bell"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.9.candidate_rank",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.10.candidate_name",
+          "value": "Cedric Wilson"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.10.candidate_rank",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.11.candidate_name",
+          "value": "Conor Cruise O'Brien"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.forum.sequence.11.candidate_rank",
+          "value": 3
         }
       ],
       "alsoBatches": [
         "arith-audit-2026-11-11",
-        "w58-records-2026-12-17"
+        "w58-records-2026-12-17",
+        "w69-eoni-sheets-2026-12-26"
       ]
     },
     {
@@ -313424,7 +313685,7 @@
       "source": {
         "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, p. 29",
         "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
-        "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
+        "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
         "accessed": "2026-11-11"
       },
       "reason": "The booklet prints Pat McNamee's seventh-stage total as 5,534.53; the record had 5,334.53. The printed figure is kept.",
@@ -346221,7 +346482,7 @@
         "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-11-12"
       },
-      "reason": "Armagh Area A (20 May 1981): 4,293 votes were polled (4,118 valid and 175 invalid; the sheet's 73.6% of 5,833 electors), not 4,196; the handwritten poll on the Electoral Office's declaration sheet was misread. Robert Cummings (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "reason": "Robert Cummings (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP. The votes polled were 4,296 and the invalid votes 178; the record had 4,293 and 175.",
       "category": "arithmetic",
       "operations": [
         {
@@ -346236,10 +346497,21 @@
             "Party_Name": "UUUP",
             "Party_As_Printed": "United Un."
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "4296"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "178"
         }
       ],
       "alsoBatches": [
-        "w60-data-2026-12-20"
+        "w60-data-2026-12-20",
+        "w69-eoni-sheets-2026-12-26"
       ],
       "additionalSources": [
         {
@@ -368590,7 +368862,7 @@
         "url": "https://www.ark.ac.uk/elections/xls/lgov/1989/lg89-BT-Castle.xls",
         "accessed": "2026-10-27"
       },
-      "reason": "The total poll (12,326) was missing; taken from ARK. Frank Millar is Independent Unionist at the council elections of 17 May 1989; the Electoral Office's declaration sheet prints \"U\". Nelson McCausland is Independent Unionist at the council elections of 17 May 1989; the Electoral Office's declaration sheet prints \"UU\". The sheet gives Nelson McCausland only the party's name, but the results sites and the newspapers cited put this candidate apart from the party's official candidates. Civgraph had plain Independent.",
+      "reason": "The total poll (12,326) was missing; taken from ARK. Frank Millar is Independent Unionist at the council elections of 17 May 1989; the Electoral Office's declaration sheet prints \"U\". Nelson McCausland is Independent Unionist at the council elections of 17 May 1989; the Electoral Office's declaration sheet prints \"UU\". The sheet gives Nelson McCausland only the party's name, but the results sites and the newspapers cited put this candidate apart from the party's official candidates. Civgraph had plain Independent. The invalid votes were 323, which with the 12,003 valid votes makes the 12,326 votes polled; the record had none.",
       "category": "figures",
       "operations": [
         {
@@ -368615,10 +368887,16 @@
             "Party_As_Printed": "UU",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "323"
         }
       ],
       "alsoBatches": [
-        "w62-labels-bh-2026-12-23"
+        "w62-labels-bh-2026-12-23",
+        "w69-eoni-sheets-2026-12-26"
       ],
       "additionalSources": [
         {
@@ -368674,7 +368952,7 @@
         "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-BT-Castle.xls",
         "accessed": "2026-10-27"
       },
-      "reason": "The total poll (12,331) was missing; taken from ARK. Nelson McCausland is Independent Unionist at the council elections of 19 May 1993; the Electoral Office's declaration sheet prints \"Ulster Unionist\". The sheet gives Nelson McCausland only the party's name, but the results sites and the newspapers cited put this candidate apart from the party's official candidates. Civgraph had plain Independent.",
+      "reason": "The total poll (12,331) was missing; taken from ARK. Nelson McCausland is Independent Unionist at the council elections of 19 May 1993; the Electoral Office's declaration sheet prints \"Ulster Unionist\". The sheet gives Nelson McCausland only the party's name, but the results sites and the newspapers cited put this candidate apart from the party's official candidates. Civgraph had plain Independent. The invalid votes were 346, which with the 11,985 valid votes makes the 12,331 votes polled; the record had none.",
       "category": "figures",
       "operations": [
         {
@@ -368690,10 +368968,16 @@
             "Party_As_Printed": "Ulster Unionist",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "346"
         }
       ],
       "alsoBatches": [
-        "w62-labels-bh-2026-12-23"
+        "w62-labels-bh-2026-12-23",
+        "w69-eoni-sheets-2026-12-26"
       ],
       "additionalSources": [
         {
@@ -368883,7 +369167,7 @@
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 34 (Strangford)",
           "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
-          "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
+          "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
           "kind": "official",
           "accessed": "2026-12-12"
         },
@@ -464512,7 +464796,7 @@
         {
           "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 24 (North Antrim)",
           "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive)",
-          "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
+          "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
           "kind": "official",
           "accessed": "2026-12-12"
         },
@@ -466369,9 +466653,23 @@
           "url": "https://irishnewsarchive.com/",
           "kind": "newspaper",
           "accessed": "2026-12-20"
+        },
+        {
+          "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, pp. 9-10",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
+          "accessed": "2026-12-26",
+          "kind": "official"
+        },
+        {
+          "title": "South Belfast 1998",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98sb.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
         }
       ],
-      "reason": "Niall Cusack stood in Belfast South in 1998 as Labour, the label of the nine candidates of Malachi Curran's Labour Party of Northern Ireland: Elliott and Flackes count his 62 votes in that party's 2,729, and ARK and the News Letter print Labour. No source read names him as a member; the party is read from the shared label and total.",
+      "reason": "Niall Cusack stood in Belfast South in 1998 as Labour, the label of the nine candidates of Malachi Curran's Labour Party of Northern Ireland: Elliott and Flackes count his 62 votes in that party's 2,729, and ARK and the News Letter print Labour. No source read names him as a member; the party is read from the shared label and total. The candidate shown as \"Grant Dillion\" is Grant Dillon, as the result sheet prints the name.",
       "category": "party-labels",
       "operations": [
         {
@@ -466380,7 +466678,19 @@
           "set": {
             "Party_Name": "Labour Party of Northern Ireland"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Grant Dillion",
+          "set": {
+            "candidateName": "Grant Dillon",
+            "Firstname": "Grant",
+            "Surname": "Dillon"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w69-eoni-sheets-2026-12-26"
       ]
     },
     {
@@ -470066,7 +470376,7 @@
           "accessed": "2026-12-22"
         }
       ],
-      "reason": "Hugh Anderson stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent. Margaret McStraw is Independent SDLP at the council elections of 20 May 1981; the Electoral Office's declaration sheet prints \"S.D.L.P. (Indp.)\". Civgraph had plain Independent.",
+      "reason": "Hugh Anderson stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent. Margaret McStraw is Independent SDLP at the council elections of 20 May 1981; the Electoral Office's declaration sheet prints \"S.D.L.P. (Indp.)\". Civgraph had plain Independent. The valid votes were 7,876, which is also the total of the first preferences; the record had 7,576.",
       "category": "party-labels",
       "operations": [
         {
@@ -470086,10 +470396,16 @@
             "Party_As_Printed": "S.D.L.P. (Indp.)",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "7876"
         }
       ],
       "alsoBatches": [
-        "w62-labels-bh-2026-12-23"
+        "w62-labels-bh-2026-12-23",
+        "w69-eoni-sheets-2026-12-26"
       ]
     },
     {
@@ -494492,6 +494808,251 @@
             "Transfers": "-472.35",
             "Total_Votes": "0.00"
           }
+        }
+      ]
+    },
+    {
+      "batch": "w69-eoni-sheets-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/upper-bann.json",
+      "source": {
+        "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, pp. 37-39",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "Upper Bann 1998",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98ub.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "reason": "The candidate shown as \"Tom Trench\" is Tom French, as the result sheet prints the name.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Tom Trench",
+          "set": {
+            "candidateName": "Tom French",
+            "Firstname": "Tom",
+            "Surname": "French"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w69-eoni-sheets-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/east-londonderry.json",
+      "source": {
+        "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, pp. 15-16",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "East Londonderry 1998",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98el.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "reason": "The candidate shown as \"Roger McPherson\" is Robert McPherson, as the result sheet prints the name.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Roger McPherson",
+          "set": {
+            "candidateName": "Robert McPherson",
+            "Firstname": "Robert",
+            "Surname": "McPherson"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w69-eoni-sheets-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/north-down.json",
+      "source": {
+        "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, pp. 26-27",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "North Down 1998",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98nd.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "reason": "The candidate shown as \"Brain Wilson\" is Brian Wilson, as the result sheet prints the name.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Brain Wilson",
+          "set": {
+            "candidateName": "Brian Wilson",
+            "Firstname": "Brian",
+            "Surname": "Wilson"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w69-eoni-sheets-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/belfast-east.json",
+      "source": {
+        "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, pp. 4-6",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "East Belfast 1998 (Joe Bell)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98eb.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        },
+        {
+          "title": "Candidates 2001: East Belfast (Lawrence John)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/f01cands.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "reason": "The candidate shown as \"Joesph Bell\" is Joseph Bell, as the result sheet prints the name. The candidate shown as \"Lawernce John\" is Lawrence John, as the result sheet prints the name.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Joesph Bell",
+          "set": {
+            "candidateName": "Joseph Bell",
+            "Firstname": "Joseph",
+            "Surname": "Bell"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Lawernce John",
+          "set": {
+            "candidateName": "Lawrence John",
+            "Firstname": "Lawrence",
+            "Surname": "John"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w69-eoni-sheets-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/armagh-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1973, Armagh: Area C (PDF p. 14)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government elections 1973-1981: Armagh",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgarmagh.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "reason": "The valid poll was 5,439 and the invalid votes 166; the record had the two figures the wrong way round.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "5439"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "166"
+        }
+      ]
+    },
+    {
+      "batch": "w69-eoni-sheets-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/erne-north.json",
+      "source": {
+        "title": "Local Government Election Results 1985, Fermanagh: Erne North (PDF p. 60)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government elections: Fermanagh",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgfermanagh.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "reason": "The valid votes were 6,349, which is also the total of the first preferences; the record had 67, the number of invalid votes.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "6349"
+        }
+      ]
+    },
+    {
+      "batch": "w69-eoni-sheets-2026-12-26",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/bann-valley.json",
+      "source": {
+        "title": "Local Government Election Results 1997, Ballymoney: Bann Valley (PDF p. 23)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "accessed": "2026-12-26",
+        "kind": "official"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government elections: Ballymoney",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgballymoney.htm",
+          "accessed": "2026-12-26",
+          "kind": "results-compilation"
+        }
+      ],
+      "reason": "The valid votes were 3,975 and the invalid votes 80; the record had the two figures the wrong way round. The first preferences add up to 3,975.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "3975"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "80"
         }
       ]
     }
