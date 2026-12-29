@@ -23038,7 +23038,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=213&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 6 candidates with first preferences summing to the valid poll of 4595, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 6 candidates with first preferences summing to the valid poll of 4595, and 4 elected for 4 seats. Checked on 29 December 2026 against the Department's results book (p. 129), which gives the electorate as 5,638 (not 6,127).",
       "category": "gap-fill",
       "operations": [
         {
@@ -23124,13 +23124,24 @@
         {
           "op": "set",
           "path": "meta.electorate",
-          "value": 6127
+          "value": 5638
         },
         {
           "op": "set",
           "path": "meta.total_poll",
           "value": 4665
         }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1979, p. 129 (Athlone LEA, Roscommon County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=137",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
@@ -290582,9 +290593,15 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/1979_United_Kingdom_general_election_in_Northern_Ireland",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Election Results 1968-99, p. 552",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "Before 1982 the party's Northern Ireland section stood as the Republican Clubs (styled Republican Clubs The Workers' Party from about 1979); Walker prints Rep Clubs for every candidate in 1979 and for Tom Moore in August 1981. The Workers' Party name was adopted in April 1982.",
+      "reason": "Before 1982 the party's Northern Ireland section stood as the Republican Clubs (styled Republican Clubs The Workers' Party from about 1979); Walker prints Rep Clubs for every candidate in 1979 and for Tom Moore in August 1981. The Workers' Party name was adopted in April 1982. The electorate is 72,834, not 73,161: Walker (p. 33) and Elliott and Flackes (p. 552) both print 72,834.",
       "category": "party-labels",
       "operations": [
         {
@@ -290601,7 +290618,15 @@
           "set": {
             "Party_As_Printed": "Anti-H-Block/Proxy Political Prisoner"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "72834"
         }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
@@ -293072,7 +293097,7 @@
         "url": null,
         "accessed": "2026-11-02"
       },
-      "reason": "Walker prints the affiliation in full as 'Anti-H-Block/Armagh Political Prisoner'. The label stays Anti H-Block; the full description is kept as printed. Bobby Sands polled 30,492, not 30,493: the book prints 30,492 with a majority of 1,446 over Harry West's 29,046, and Wikipedia's infobox gives 30,492 and a valid poll of 59,538, which is 30,492 plus 29,046 (its results table's 30,493 does not add up). Valid and total poll lowered by one; the book's 3,280 spoilt ballots are as Civgraph has.",
+      "reason": "Walker prints the affiliation in full as 'Anti-H-Block/Armagh Political Prisoner'. The label stays Anti H-Block; the full description is kept as printed. Bobby Sands polled 30,492, not 30,493: the book prints 30,492 with a majority of 1,446 over Harry West's 29,046, and Wikipedia's infobox gives 30,492 and a valid poll of 59,538, which is 30,492 plus 29,046 (its results table's 30,493 does not add up). Valid and total poll lowered by one; the book's 3,280 spoilt ballots are as Civgraph has. The electorate is 72,283, not 72,349: Walker (p. 33) and Elliott and Flackes (p. 552) both print 72,283.",
       "category": "party-labels",
       "operations": [
         {
@@ -293099,10 +293124,16 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "62818"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "72283"
         }
       ],
       "alsoBatches": [
-        "elliott-flackes-1999-2026-11-06"
+        "elliott-flackes-1999-2026-11-06",
+        "w81-disagreements-2026-12-29"
       ],
       "additionalSources": [
         {
@@ -295063,7 +295094,7 @@
         "url": "https://www.thegazette.co.uk/Belfast/issue/2635/page/259",
         "accessed": "2026-11-02"
       },
-      "reason": "The Gazette returns John Edward Maginnis for Armagh, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners.",
+      "reason": "The Gazette returns John Edward Maginnis for Armagh, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners. The electorate is 86,847, not 86,846: Walker (p. 28) and Elliott and Flackes (p. 531) both print 86,847.",
       "category": "winners",
       "operations": [
         {
@@ -295072,7 +295103,29 @@
           "set": {
             "Status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "86847"
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 28 (general election, 1970)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "accessed": "2026-12-29"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Election Results 1968-99, p. 531",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-12-29"
+        }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
@@ -295168,7 +295221,7 @@
         "url": "https://www.thegazette.co.uk/Belfast/issue/2635/page/259",
         "accessed": "2026-11-02"
       },
-      "reason": "The Gazette returns Francis McManus for Fermanagh and Sauth Tyrone, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners.",
+      "reason": "The Gazette returns Francis McManus for Fermanagh and Sauth Tyrone, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners. The electorate is 70,381, not 70,641: Walker (p. 28) and Elliott and Flackes (p. 531) both print 70,381.",
       "category": "winners",
       "operations": [
         {
@@ -295177,7 +295230,29 @@
           "set": {
             "Status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "70381"
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 28 (general election, 1970)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "accessed": "2026-12-29"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Election Results 1968-99, p. 531",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-12-29"
+        }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
@@ -295245,7 +295320,7 @@
         "url": "https://www.thegazette.co.uk/Belfast/issue/2635/page/259",
         "accessed": "2026-11-02"
       },
-      "reason": "The Gazette returns Ian Richard Kyle Paisley for North Antrim, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners.",
+      "reason": "The Gazette returns Ian Richard Kyle Paisley for North Antrim, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners. The electorate is 79,930, not 80,510: Walker (p. 28) and Elliott and Flackes (p. 530) both print 79,930.",
       "category": "winners",
       "operations": [
         {
@@ -295254,7 +295329,29 @@
           "set": {
             "Status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "79930"
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 28 (general election, 1970)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "accessed": "2026-12-29"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Election Results 1968-99, p. 530",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-12-29"
+        }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
@@ -295266,7 +295363,7 @@
         "url": "https://www.thegazette.co.uk/Belfast/issue/2635/page/259",
         "accessed": "2026-11-02"
       },
-      "reason": "The Gazette returns James Alexander Kilfedder for North Down, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners.",
+      "reason": "The Gazette returns James Alexander Kilfedder for North Down, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners. The electorate is 121,196, not 121,284: Walker (p. 28) and Elliott and Flackes (p. 531) both print 121,196.",
       "category": "winners",
       "operations": [
         {
@@ -295275,7 +295372,29 @@
           "set": {
             "Status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "121196"
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 28 (general election, 1970)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "accessed": "2026-12-29"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Election Results 1968-99, p. 531",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-12-29"
+        }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
@@ -295287,7 +295406,7 @@
         "url": "https://www.thegazette.co.uk/Belfast/issue/2635/page/259",
         "accessed": "2026-11-02"
       },
-      "reason": "The Gazette returns James Henry Molyneaux for South Antrim, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners.",
+      "reason": "The Gazette returns James Henry Molyneaux for South Antrim, whom Civgraph had not marked elected; the 1970 Northern Ireland results carried no winners. The electorate is 143,274, not 144,743: Walker (p. 28) and Elliott and Flackes (p. 530) both print 143,274.",
       "category": "winners",
       "operations": [
         {
@@ -295296,7 +295415,29 @@
           "set": {
             "Status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "143274"
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 28 (general election, 1970)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "accessed": "2026-12-29"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Election Results 1968-99, p. 530",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-12-29"
+        }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {
@@ -295329,7 +295470,7 @@
         "url": "https://www.thegazette.co.uk/Belfast/issue/2635/page/259",
         "accessed": "2026-11-02"
       },
-      "reason": "The Gazette returns Josephine Bernadette Devlin (Unity) for Mid Ulster; Civgraph had no winner marked. Name kept in Civgraph's form.",
+      "reason": "The Gazette returns Josephine Bernadette Devlin (Unity) for Mid Ulster; Civgraph had no winner marked. Name kept in Civgraph's form. The electorate is 77,143, not 78,473: Walker (p. 28) and Elliott and Flackes (p. 531) both print 77,143.",
       "category": "winners",
       "operations": [
         {
@@ -295338,7 +295479,29 @@
           "set": {
             "Status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "77143"
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 28 (general election, 1970)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "accessed": "2026-12-29"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Election Results 1968-99, p. 531",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "accessed": "2026-12-29"
+        }
+      ],
+      "alsoBatches": [
+        "w81-disagreements-2026-12-29"
       ]
     },
     {

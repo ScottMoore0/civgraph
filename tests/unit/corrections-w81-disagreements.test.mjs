@@ -35,3 +35,26 @@ test('Loughrea, 1985: the first count of the Department\'s book, which adds up t
   assert.deepEqual([contest.meta.valid_poll, contest.meta.quota, contest.seats], [15994, 2000, 7]);
   assert.ok(excepted.has(`${FILES}ireland-local/1985-06-20/loughrea.json`), 'the total poll and spoilt votes are the newspapers\'');
 });
+
+test('electorates two books print alike, where the site had another (Walker pp. 28 and 33; Elliott and Flackes pp. 530, 531 and 552)', () => {
+  /** @type {Record<string, number>} */
+  const BOOKS = {
+    '1970-06-18/north-antrim': 79930, '1970-06-18/south-antrim': 143274, '1970-06-18/armagh': 86847, '1970-06-18/north-down': 121196,
+    '1970-06-18/fermanagh-and-south-tyrone': 70381, '1970-06-18/mid-ulster': 77143,
+    '1981-04-09/fermanagh-and-south-tyrone': 72283, '1981-08-20/fermanagh-and-south-tyrone': 72834,
+  };
+  /** The turnout Elliott and Flackes print beside each. @type {Record<string, number>} */
+  const TURNOUT = { '1970-06-18/north-antrim': 73.4, '1970-06-18/south-antrim': 68.0, '1970-06-18/fermanagh-and-south-tyrone': 91.2, '1970-06-18/mid-ulster': 91.4, '1981-08-20/fermanagh-and-south-tyrone': 88.6 };
+  for (const [slug, electorate] of Object.entries(BOOKS)) {
+    const info = contestOf(`house-of-commons-of-the-united-kingdom/${slug}`).Constituency.countInfo;
+    assert.equal(Number(info.Total_Electorate), electorate, slug);
+    const printed = TURNOUT[slug];
+    if (printed) assert.ok([info.Total_Poll, info.Valid_Poll].some((poll) => Math.abs((100 * Number(poll)) / electorate - printed) <= 0.15), `${slug}: ${printed}`);
+  }
+});
+
+test('Athlone (Roscommon), 1979: the electorate of the Department\'s book, between those of 1974 and 1985', () => {
+  const electorate = (/** @type {string} */ day) => Number(contestOf(`ireland-local/${day}/athlone-roscommon`).meta.electorate);
+  assert.equal(electorate('1979-06-07'), 5638);
+  assert.ok(electorate('1974-06-18') < 5638 && 5638 < electorate('1985-06-20'));
+});
