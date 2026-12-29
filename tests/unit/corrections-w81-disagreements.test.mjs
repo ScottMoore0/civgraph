@@ -67,7 +67,7 @@ const shown = (id, field) => { const d = referenceDate(dates, id, field); return
 test('dates two works give, or the minutes of the man\'s own council', () => {
   assert.deepEqual(shown('109578', 'born')?.slice(0, 2), ['1936-09-14', true], 'Kemmy: the Dictionary of Irish Biography and Potter');
   assert.match(String(shown('109578', 'born')?.[2]), /vol\. 5, p\. 102; Matthew Potter/);
-  assert.deepEqual(shown('100461', 'born')?.slice(0, 2), ['1874-01-28', true], 'Larkin: the Dictionary and Nevin; Boylan gives 21 January 1876');
+  assert.deepEqual(shown('100461', 'born')?.slice(0, 2), ['1874-01-28', true], 'Larkin: the Dictionary, which lists Nevin\'s book; Boylan gives 21 January 1876, which Nevin says Larkin believed');
   assert.equal(dates.people['100461'].also.born.first.born, '1876-01-21');
   assert.deepEqual(shown('101174', 'died')?.slice(0, 2), ['1966-03', true], 'Joseph McGrath: 25 March in the Dictionary, 26 March in Wikipedia, March in Boylan');
   assert.deepEqual(shown('900076', 'born')?.slice(0, 2), ['1927-09-25', true], 'Gordon Wilson: Wikipedia, and September 1927 in Boylan');
@@ -84,7 +84,7 @@ test('thirty-seven people: the Dictionary of Irish Biography before a date Wikid
   const mine = [];
   for (const [id, e] of Object.entries(/** @type {Record<string, any>} */ (dates.people))) {
     const from = [e.facts?.includes(TAG) && e, ...Object.values(e.also || {}).filter((a) => a.facts.includes(TAG))].filter(Boolean);
-    if (!from.length || ['109578', '100461'].includes(id)) continue;   // two works each, above
+    if (!from.length || ['109578', '100461'].includes(id)) continue;   // above
     mine.push(id);
     for (const [field, was] of Object.entries(e.preferOver)) {
       const [value, first, source] = shown(id, field) || [];
