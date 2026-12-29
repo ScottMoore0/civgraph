@@ -40,13 +40,17 @@ writes those terms, and after import_journal_person_facts.py.
 Journal of the County Louth Archaeological and Historical Society. Its rows are in the repository, data/facts/drogheda-articles-offices.json. The
 same rule of names. Run it after county-histories, whose mayor of 1506 is the mayor of 1515 ("2d time Mayor").
 
+--set dublin-mayors (w85-gaps-1): the Lord Mayors and sheriffs of Dublin 1787 to 1883 in the years the sets before lack, from the list in Thom's
+Official Directory for 1884, p. 1328. Its rows are in the repository, data/facts/dublin-mayors-1787-1883.json. Run it after old-mayors and
+council-directories, whose people it uses.
+
 The rows of the other sets are prepared outside the repository, one file for all the books of a set, so a person named in two of them is one person.
 A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself. In the directories set the lives of 1973 give
 the years of other terms too, printed with the post.
 
-Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 945001, 950001, 953001). The committed register fixes which id is whose: an id is
+Persons no one on Civgraph matches are registered from the first id of the set (910001, 916001, 921001, 930001, 934001, 945001, 950001, 953001, 965001). The committed register fixes which id is whose: an id is
 never moved or used again, and a person missing from the register stops the step (--register adds new ones at the end). A person the set
 registered whom person_id_confirmed_merges.csv has since joined to another is not written, and the terms are the other's.
 
@@ -208,6 +212,17 @@ SETS = {
             'the day of the oath; startBy is the date of the notice where it prints none; stillInPostOn is the last notice that has the person in the '
             'post. Each term has its issue, date and page. Written by scripts/ingest/facts/import_books_offices.py --set belfast-gazette-bodies from '
             'data/facts/belfast-gazette-bodies.json (w80-gazette).'),
+    },
+    'dublin-mayors': {
+        'out': os.path.join(TENURES_DIR, 'dublin-mayors-1787-1883.json'),
+        'register': os.path.join(FACTS_DIR, 'dublin-mayors-register.json'),
+        'ids': (965001, 965999),
+        'tag': '@w85-dublin-mayors',
+        'description': (
+            'Lord Mayors and sheriffs of Dublin from 1787 to 1883 in the years the Calendar of Ancient Records and the directories read before do '
+            "not give, from the list on p. 1328 of Thom's Official Directory for 1884. The list gives a year of office, not a day: startBy is the "
+            'year it began and the note says the year as printed. Of two sheriffs a year the last pair is that of 1840; from 1841 there is one. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set dublin-mayors from data/facts/dublin-mayors-1787-1883.json (w85-gaps-1).'),
     },
 }
 # A prepared row that names the wrong man of a family: (person, office, start) -> (the person, what proves it).

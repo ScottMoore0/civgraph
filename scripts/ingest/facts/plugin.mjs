@@ -293,6 +293,11 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette', '--rows', 'data/facts/belfast-gazette-offices.json', '--write'],
     },
     // The other public offices the Gazette prints (w80-gazette). After belfast-gazette, whose people it joins.
+    // The years of Dublin's Lord Mayors and sheriffs that old-mayors and council-directories lack (w85-gaps-1). After both: it uses their people.
+    'dublin-mayors': {
+      title: 'Load the Lord Mayors and sheriffs of Dublin 1787 to 1883 from the list in Thom\'s Official Directory for 1884 (data/offices/tenures/dublin-mayors-1787-1883.json, persons from 965001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'dublin-mayors', '--rows', 'data/facts/dublin-mayors-1787-1883.json', '--write'],
+    },
     'belfast-gazette-bodies': {
       title: "Load the resident magistrates and District Judges (Magistrates' Courts) of Northern Ireland 1922-2025 and the members of thirteen public boards 1931-2001 from the Belfast Gazette (data/offices/tenures/belfast-gazette-bodies.json, persons from 958001)",
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette-bodies', '--rows', 'data/facts/belfast-gazette-bodies.json', '--write'],
