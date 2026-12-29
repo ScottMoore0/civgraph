@@ -1,7 +1,53 @@
 {
  "schemaVersion": 1,
- "description": "Mayors of Drogheda in 13 years for which D'Alton's list (1844) names nobody: 1354, 1472 to 1478, 1504, 1505, 1515, 1548 and 1585, from three articles in the Journal of the County Louth Archaeological and Historical Society (Mac Iomhair 1961, Nicholls 1972, Bradley 1981). startBy is the year the article prints, or the day it shows the mayor in office. A year in which two sources name different men, or whose mayor has no certain year or first name, is left out. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-articles from data/facts/drogheda-articles-offices.json (w79-gaps-votes).",
+ "description": "Mayors of Drogheda in 13 years for which D'Alton's list (1844) names nobody: 1354, 1472 to 1478, 1504, 1505, 1515, 1548 and 1585, from three articles in the Journal of the County Louth Archaeological and Historical Society (Mac Iomhair 1961, Nicholls 1972, Bradley 1981); and two aldermen of 21 February 1664, from the hearth money roll a fourth prints (McNeill 1926). startBy is the year the article prints, or the day it shows the mayor in office. A year in which two sources name different men, or whose mayor has no certain year or first name, is left out. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-articles from data/facts/drogheda-articles-offices.json (w79-gaps-votes).",
  "tenures": [
+  {
+   "id": "alderman-drogheda-corporation:953015:by-1664-02-21",
+   "personId": "953015",
+   "officeId": "alderman-drogheda-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1664-02-21",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the article, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "McNeill, Charles, 'Hearth Money Rolls of County Louth', Journal of the County Louth Archaeological Society 6(2) (1926), pp. 79-87",
+     "url": "https://doi.org/10.2307/27728225",
+     "page": "86",
+     "citation": "McNeill, Hearth Money Rolls of County Louth (1926), p. 86",
+     "fact": "alderman-1664-george-peppard@w79-drogheda-articles"
+    }
+   ]
+  },
+  {
+   "id": "alderman-drogheda-corporation:953016:by-1664-02-21",
+   "personId": "953016",
+   "officeId": "alderman-drogheda-corporation",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1664-02-21",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: a name in the article, joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "McNeill, Charles, 'Hearth Money Rolls of County Louth', Journal of the County Louth Archaeological Society 6(2) (1926), pp. 79-87",
+     "url": "https://doi.org/10.2307/27728225",
+     "page": "87",
+     "citation": "McNeill, Hearth Money Rolls of County Louth (1926), p. 87",
+     "fact": "alderman-1664-thomas-dyce@w79-drogheda-articles"
+    }
+   ]
+  },
   {
    "id": "mayor-drogheda-corporation:953001:by-1354",
    "personId": "953001",

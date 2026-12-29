@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 // scripts/ingest/facts/import_books_offices.py --set drogheda-articles, from the committed rows.
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readJson = (file) => JSON.parse(readFileSync(path.join(ROOT, file), 'utf8'));
-const { tenures } = readJson('data/offices/tenures/journal-drogheda-mayors.json');
+const { tenures: all } = readJson('data/offices/tenures/journal-drogheda-mayors.json');
+const tenures = all.filter((t) => t.officeId === 'mayor-drogheda-corporation');
 const dalton = readJson('data/offices/tenures/books-county-histories.json').tenures.filter((t) => t.officeId === 'mayor-drogheda-corporation');
 const { persons } = readJson('data/elections/persons/non-candidate-persons.json');
 const year = (t) => t.startBy.slice(0, 4);
@@ -18,9 +19,18 @@ test('fifteen terms in thirteen years, none of them a year the list has', () => 
   const held = new Set(dalton.map(year));
   for (const t of tenures) {
     assert.ok(!held.has(year(t)), t.id);
-    assert.ok(t.officeId === 'mayor-drogheda-corporation' && t.start === null && t.end === null, t.id);
+    assert.ok(t.start === null && t.end === null, t.id);
     assert.ok(t.citations.length === 1 && /^\d+$/.test(t.citations[0].page) && t.citations[0].url.startsWith('https://doi.org/'), t.id);
   }
+});
+
+test('the two aldermen of the hearth money roll of 1664 whom the minutes do not name', () => {
+  const names = new Map(persons.map((p) => [p.personId, p.displayName]));
+  const aldermen = all.filter((t) => t.officeId !== 'mayor-drogheda-corporation');
+  assert.deepEqual(aldermen.map((t) => [names.get(t.personId), t.officeId, t.startBy, t.citations[0].page]),
+    [['George Peppard', 'alderman-drogheda-corporation', '1664-02-21', '86'], ['Thomas Dyce', 'alderman-drogheda-corporation', '1664-02-21', '87']]);
+  const minutes = readJson('data/offices/tenures/drogheda-corporation-1649-1842.json').tenures.filter((t) => t.officeId === 'alderman-drogheda-corporation');
+  for (const t of aldermen) assert.ok(!minutes.some((m) => names.get(m.personId) === names.get(t.personId) && String(m.start || m.startBy) < '1700'), t.id);
 });
 
 test('years in which two sources name different men, or whose mayor is uncertain, stay out', () => {

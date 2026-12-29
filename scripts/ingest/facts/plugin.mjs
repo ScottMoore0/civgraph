@@ -277,7 +277,7 @@ export default definePlugin({
     // Years D'Alton's list of the mayors of Drogheda leaves empty (w79-gaps-votes). After county-histories, one of whose mayors it uses. Its rows
     // are in the repository.
     'drogheda-articles': {
-      title: 'Load the mayors of Drogheda named in three journal articles, 1354 to 1585 (data/offices/tenures/journal-drogheda-mayors.json, persons from 953001)',
+      title: 'Load the mayors of Drogheda named in three journal articles, 1354 to 1585, and two aldermen of 1664 (data/offices/tenures/journal-drogheda-mayors.json, persons from 953001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'drogheda-articles', '--rows', 'data/facts/drogheda-articles-offices.json', '--write'],
     },
     // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,

@@ -36,7 +36,7 @@ wrote: the term keeps its id and gets the day the notice prints and the notice a
 book, a second source that agrees with the notice. Its "honours" rows add a notice to an entry of honours.json. Run it after every step that
 writes those terms, and after import_journal_person_facts.py.
 
---set drogheda-articles (w79-gaps-votes): the mayors of Drogheda in 13 years for which D'Alton names nobody, 1354 to 1585, from three articles in the
+--set drogheda-articles (w79-gaps-votes): the mayors of Drogheda in 13 years for which D'Alton names nobody, 1354 to 1585, and two aldermen of 1664, from four articles in the
 Journal of the County Louth Archaeological and Historical Society. Its rows are in the repository, data/facts/drogheda-articles-offices.json. The
 same rule of names. Run it after county-histories, whose mayor of 1506 is the mayor of 1515 ("2d time Mayor").
 
@@ -190,7 +190,8 @@ SETS = {
         'tag': '@w79-drogheda-articles',
         'description': (
             'Mayors of Drogheda in 13 years for which D\'Alton\'s list (1844) names nobody: 1354, 1472 to 1478, 1504, 1505, 1515, 1548 and 1585, from '
-            'three articles in the Journal of the County Louth Archaeological and Historical Society (Mac Iomhair 1961, Nicholls 1972, Bradley 1981). '
+            'three articles in the Journal of the County Louth Archaeological and Historical Society (Mac Iomhair 1961, Nicholls 1972, Bradley 1981); and two '
+            'aldermen of 21 February 1664, from the hearth money roll a fourth prints (McNeill 1926). '
             'startBy is the year the article prints, or the day it shows the mayor in office. A year in which two sources name different men, or whose '
             'mayor has no certain year or first name, is left out. Written by scripts/ingest/facts/import_books_offices.py --set drogheda-articles from '
             'data/facts/drogheda-articles-offices.json (w79-gaps-votes).'),
