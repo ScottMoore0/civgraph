@@ -119,6 +119,8 @@ def take(folder, slug, books, gaz, n, by_eye):
                     [r for r in rows if not r.y and r.eye_name == x['label'] and x['sheet'] in r.sheets.values() and (r.id == i or not r.id)]
             if 'acres' in x and any(r.id for r in found):       # its own line before the same line read again from a sheet of several pages
                 found = [r for r in found if r.id]
+            if 'acres' in x and len(found) > 1 and len({r.page for r in found}) == 1:       # one printed line, read twice from its sheet
+                found = found[:1]
             if len(found) != 1:
                 n['gaps: line not found'] += 1
                 print('gaps: line not found:', book, x['page'], x['y'], x['label'], i)

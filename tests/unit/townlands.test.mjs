@@ -38,6 +38,8 @@ test('a name is found from its first letters, then from any of them', () => {
   const pieces = withPieces([...people, { ...Object.fromEntries(Object.keys(people[0] || {}).map((c) => [c, ''])), Id: '99998', Geography: 'Part of Ardree', Part_of: 'tl-kildare-5201', Shared_with: 'Ardree' }]);
   assert.equal(findTownlands(pieces, '').length, 3, 'so is one it draws in pieces');
   assert.deepEqual([of(pieces, '99998').Geography, of(pieces, '99998').Population_1891, of(pieces, '99998').Shared_with], ['Part of Ardree', of(people, '5201').Population_1891, 'Ardree']);
+  const some = withPieces([...people, { ...Object.fromEntries(Object.keys(people[0] || {}).map((c) => [c, ''])), Id: '99998', Population_1851: '7', Part_of: 'tl-kildare-5201' }]);
+  assert.deepEqual([of(some, '99998').Population_1851, of(some, '99998').Population_1891], ['7', ''], 'a piece with figures of its own keeps them, and only them');
 });
 
 test('figures no check confirms are marked, and no change is drawn from them', () => {

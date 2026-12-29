@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import history_townland_readings as readings
@@ -484,6 +485,47 @@ class DrawnAgain(unittest.TestCase):
             self.assertEqual([(r['Id'], r['Geography'], r['Same_ground_as']) for r in rows('land')], [('9', 'Quay', 'tl-dublin-1'), ('2', 'Trim', '')])
             self.assertEqual(rows('about')[0]['Pages'], '1851@dublin:4 1891@louth:7')
             self.assertEqual(len((out / 'dublin-land.csv').read_text(encoding='utf-8').splitlines()), 2)
+
+
+class PartsByBook(unittest.TestCase):
+    """A townland that some books print whole and today's maps draw in two counties (townland-parts-by-book.json)."""
+    BY_BOOK = {'galway': {'9': {'of': 'tl-roscommon-1', 'books': ['1851']}}}
+
+    def test_the_ground_of_a_book_is_that_of_all_the_shapes_it_prints(self):
+        with patch.object(T, 'BY_BOOK', self.BY_BOOK):
+            self.assertEqual(T.ground_by_book({'Galway': {'9': 140}, 'Roscommon': {'1': 85}}), {'Roscommon': {'1': {'1851': 140}}})
+
+    def test_the_part_has_the_figures_of_those_books_only(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(T, 'BY_BOOK', self.BY_BOOK):
+            out = Path(folder)
+            for county, i, full in (('galway', '9', False), ('roscommon', '1', True)):
+                for table in T.TABLES:
+                    figures = {'people': {'Population_1851': 84, 'Population_1861': 57, 'Change_1841_1911_pct': 3, 'Unclear': '1841 1861'}, 'houses': {'Houses_1851': 13, 'Unclear': ''},
+                               'land': {'Acres_1851': 224, 'Acres_1891': 84, 'Unclear': 'area 1851, area 1891'}, 'about': {'Males_1851': 40, 'Pages': '1851:4 1891:7'}}[table]
+                    base = {'Id': i, **({} if table == 'about' else {'Geography': 'Kilgarve', 'Parish': 'Creagh', 'County': county.title()})}
+                    T.write(out / f'{county}-{table}.csv', [{**base, **{k: v if full else '' for k, v in figures.items()}, 'Part_of': '', 'Shared_with': ''}])
+            for _ in range(2):      # twice gives the same
+                T.parts_by_book(out, ['roscommon'])
+            read = lambda county, table: next(csv.DictReader((out / f'{county}-{table}.csv').read_text(encoding='utf-8').splitlines()))
+            row = read('galway', 'people')
+            self.assertEqual([row[c] for c in ('Population_1851', 'Population_1861', 'Change_1841_1911_pct', 'Unclear', 'Part_of', 'Shared_with')], ['84', '', '', '1841', 'tl-roscommon-1', 'Kilgarve (Roscommon; 1841 to 1851 only)'])
+            row = read('galway', 'land')
+            self.assertEqual([row[c] for c in ('Acres_1851', 'Acres_1891', 'Unclear')], ['224', '', 'area 1851'])
+            self.assertEqual(read('galway', 'about')['Pages'], '1851@roscommon:4')
+            self.assertEqual([read('roscommon', 'people')[c] for c in ('Population_1861', 'Part_of', 'Shared_with')], ['57', '', 'Kilgarve (Galway; 1841 to 1851 only)'])
+
+    def test_a_later_book_does_not_answer_for_the_whole_of_1891(self):
+        line = lambda **figures: SimpleNamespace(values={}, reads={'1': figures})
+        mine = {'1891': [line(p1891=718)], '1901': [line(p1891=42, p1901=40)]}
+        whole = {'1891': 529, '1901': 246, '1911': 246}
+        self.assertEqual(T.keep_to_their_ground(dict(mine), whole)['1901'][0].reads, {'1': {'p1901': 40}})
+        self.assertEqual(T.keep_to_their_ground(dict(mine), {**whole, '1891': 246})['1901'][0].reads, {'1': {'p1891': 42, 'p1901': 40}})
+
+    def test_every_part_is_drawn_once_and_is_no_piece_of_another_kind(self):
+        for county, parts in T.BY_BOOK.items():
+            for i, part in parts.items():
+                self.assertNotIn(i, {**T.PIECES.get(county, {}), **T.SECOND.get(county, {})})
+                self.assertTrue(part['books'] and set(part['books']) <= set(T.BOOKS))
 
 
 class PageOfALine(unittest.TestCase):

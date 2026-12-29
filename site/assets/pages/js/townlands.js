@@ -12,7 +12,7 @@ import {
 } from './townlands-model.js';
 
 /** The tables are on the data origin, which answers civgraph.net only: a local server passes them through /_r/. */
-const DATA = `${location.hostname === 'localhost' ? '/_r' : SITE.dataOrigin}/data/census/derived/townland-tables-7`;
+const DATA = `${location.hostname === 'localhost' ? '/_r' : SITE.dataOrigin}/data/census/derived/townland-tables-8`;
 const SHOWN = 60;
 
 /** @typedef {import('./townlands-model.js').Row} Row */
