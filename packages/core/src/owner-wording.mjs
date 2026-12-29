@@ -21,15 +21,20 @@
  *   election-terms:<class>           the label of a class of source in the election downloads' terms
  *                                    (data/elections/open-data-terms.json, classes)
  *   source-kind:<kind>               a kind of source's label (data/registries/source-kinds.json)
+ *   voting-system:<system>           a voting system's name (data/registries/election-types.json)
  *   source-text:<file>:<start>        a note of Civgraph's in a printed text the site gives in full
  *                                    (data/texts/<file>.md), named by its first words
  *   row-facts:<row>                  what a catalogue row is, as a sentence or quotation and a table
  *                                    (data/catalogue/row-facts.json; packages/core/src/row-facts.mjs)
  *   contest-source-check:<contest>   the check note of a contest's own source, the contest named by its file
  *                                    (ireland-local/1934-06-26/galway; data/elections-source/data/elections)
+ *   contest-source-note:<contest>    the note on how a contest is held, in its own file (sourceNote)
+ *   contest-correction:<contest>:<field>   what a contest's correction record puts before readers: its reason, or a text it
+ *                                    sets (electorateSource, sourceNote; data/elections/corrections/source-checked-fixes.json)
  *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
- *   tenure-note:<term>:<start>       a part of the note of a term from the council minute books, named by its first
- *                                    words (data/offices/tenures/council-minute-books.json, notePart below)
+ *   tenure-note:<term>:<start>       a part of the note of a term from the council minute books or of a chair of the Dáil or Seanad,
+ *                                    named by its first words (data/offices/tenures/council-minute-books.json and
+ *                                    oireachtas-chairs.json, notePart below)
  *   code-label:<file>:<words>        a label written in a page's own code (codeLabel below)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.

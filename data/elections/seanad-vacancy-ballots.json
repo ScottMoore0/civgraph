@@ -1,0 +1,364 @@
+{
+ "schemaVersion": 1,
+ "description": "The thirteen seats of the Seanad of the Irish Free State that fell empty between 1922 and 1929 and that the Seanad filled itself, voting afresh on fewer names each time, from the debates of the day (Seanad Éireann debates; facts and citations only; each figure read twice in the debate). announced: the sitting at which the vacancy was announced. ballots: votesEach is the names each member could mark, papers the ballot papers handed in, purpose 'place' a ballot for second place in the last ballot, castingVote the Cathaoirleach's; a vote of null is a name on the ballot whose votes the debate does not give. members: the Houses of the Oireachtas code of a name that was not elected and that the debate's qualifications identify. Read by scripts/ingest/seanad/free_state.py.",
+ "vacancies": [
+  {
+   "date": "1923-02-21",
+   "seatOf": "Eamonn Mansfield",
+   "vacatedBy": "resignation",
+   "announced": "1922-12-12",
+   "debateSection": 10,
+   "elected": "William Cummins",
+   "ballots": [
+    {
+     "votes": {
+      "William Cummins": null
+     }
+    }
+   ]
+  },
+  {
+   "date": "1923-11-28",
+   "seatOf": "Thomas MacPartlin",
+   "vacatedBy": "death",
+   "announced": "1923-10-23",
+   "debateSection": 2,
+   "elected": "Thomas Foran",
+   "ballots": [
+    {
+     "votes": {
+      "Thomas Foran": null
+     }
+    }
+   ]
+  },
+  {
+   "date": "1923-12-12",
+   "seatOf": "Sir Horace Plunkett",
+   "vacatedBy": "resignation",
+   "announced": "1923-11-28",
+   "debateSection": 6,
+   "elected": "Samuel Lombard Brown",
+   "ballots": [
+    {
+     "votesEach": 2,
+     "votes": {
+      "Samuel Lombard Brown": null,
+      "Denis McCullough": null,
+      "Marquis MacSwiney": null
+     }
+    },
+    {
+     "votesEach": 1,
+     "votes": {
+      "Samuel Lombard Brown": 27,
+      "Denis McCullough": 26
+     }
+    }
+   ]
+  },
+  {
+   "date": "1925-02-04",
+   "seatOf": "Sir Hutcheson Poë",
+   "vacatedBy": "resignation",
+   "announced": "1924-12-09",
+   "debateSection": 2,
+   "elected": "Douglas Hyde",
+   "ballots": [
+    {
+     "votes": {
+      "Douglas Hyde": null
+     }
+    }
+   ]
+  },
+  {
+   "date": "1925-03-05",
+   "seatOf": "George Sigerson",
+   "vacatedBy": "death",
+   "announced": "1925-02-18",
+   "debateSection": 4,
+   "elected": "John O'Neill",
+   "ballots": [
+    {
+     "votesEach": 3,
+     "papers": 50,
+     "votes": {
+      "John O'Neill": 31,
+      "Patrick McCartan": 26,
+      "Sir Robert Woods": 20,
+      "Robert Donovan": 18,
+      "George O'Callaghan Westropp": 10
+     }
+    },
+    {
+     "votesEach": 2,
+     "papers": 51,
+     "votes": {
+      "John O'Neill": 30,
+      "Patrick McCartan": 29,
+      "Sir Robert Woods": 19
+     }
+    },
+    {
+     "votesEach": 1,
+     "votes": {
+      "John O'Neill": 26,
+      "Patrick McCartan": 25
+     }
+    }
+   ],
+   "members": {
+    "Patrick McCartan": "Patrick-McCartan.D.1919-01-21"
+   },
+   "sourcePersonIds": {
+    "Sir Robert Woods": "wikipedia:Robert Woods (surgeon)"
+   }
+  },
+  {
+   "date": "1926-02-10",
+   "seatOf": "the Earl of Dunraven",
+   "vacatedBy": "resignation",
+   "announced": "1926-01-27",
+   "debateSection": 4,
+   "elected": "Samuel Lombard Brown",
+   "ballots": [
+    {
+     "votes": {
+      "Samuel Lombard Brown": 40,
+      "Daniel Patrick Moran": 10
+     }
+    }
+   ]
+  },
+  {
+   "date": "1927-01-26",
+   "seatOf": "Stephen O'Mara",
+   "vacatedBy": "death",
+   "announced": "1926-11-19",
+   "debateSection": 5,
+   "elected": "P. J. Brady",
+   "ballots": [
+    {
+     "votesEach": 3,
+     "votes": {
+      "P. J. Brady": 29,
+      "Seán Milroy": 25,
+      "Richard Butler": 21,
+      "Robert Andrew Anderson": 20,
+      "John O'Neill": 11,
+      "Frederick Summerfield": 8
+     }
+    },
+    {
+     "votesEach": 2,
+     "votes": {
+      "P. J. Brady": 26,
+      "Seán Milroy": 22,
+      "Richard Butler": 13
+     }
+    },
+    {
+     "votesEach": 1,
+     "votes": {
+      "P. J. Brady": 26,
+      "Seán Milroy": 21
+     }
+    }
+   ],
+   "members": {
+    "Seán Milroy": "Seán-Milroy.D.1922-09-09",
+    "Richard Butler": "Richard-A-Butler.S.1922-06-12",
+    "John O'Neill": "John-O'Neill.S.1925-03-05",
+    "Frederick Summerfield": "Frederick-M-Summerfield.S.1945-03-07"
+   }
+  },
+  {
+   "date": "1927-03-23",
+   "seatOf": "Martin Fitzgerald",
+   "vacatedBy": "death",
+   "announced": "1927-03-09",
+   "debateSection": 2,
+   "elected": "Patrick Hooper",
+   "ballots": [
+    {
+     "votesEach": 2,
+     "votes": {
+      "Patrick Hooper": 35,
+      "Robert Andrew Anderson": 21,
+      "Seán Milroy": 21,
+      "Peter de Loughry": 13
+     }
+    },
+    {
+     "votesEach": 1,
+     "purpose": "place",
+     "castingVote": "Seán Milroy",
+     "votes": {
+      "Robert Andrew Anderson": 30,
+      "Seán Milroy": 30
+     }
+    },
+    {
+     "votesEach": 1,
+     "votes": {
+      "Patrick Hooper": 34,
+      "Seán Milroy": 16
+     }
+    }
+   ],
+   "members": {
+    "Seán Milroy": "Seán-Milroy.D.1922-09-09",
+    "Peter de Loughry": "Peter-De-Loughry.S.1922-12-06"
+   }
+  },
+  {
+   "date": "1928-03-01",
+   "seatOf": "the Earl of Mayo",
+   "vacatedBy": "death",
+   "announced": "1928-02-15",
+   "debateSection": 6,
+   "elected": "Sir Walter Nugent",
+   "ballots": [
+    {
+     "votes": {
+      "The McGillycuddy": 27,
+      "Sir Walter Nugent": 26,
+      "Thomas Johnson": 19,
+      "Robert Andrew Anderson": 8
+     }
+    },
+    {
+     "votes": {
+      "Sir Walter Nugent": 27,
+      "The McGillycuddy": 24
+     }
+    }
+   ],
+   "members": {
+    "The McGillycuddy": "McGillycuddy-of-the-Reeks.S.1928-12-06",
+    "Thomas Johnson": "Thomas-Johnson.D.1922-09-09"
+   }
+  },
+  {
+   "date": "1929-04-10",
+   "seatOf": "William Sears",
+   "vacatedBy": "death",
+   "announced": "1929-03-26",
+   "debateSection": 9,
+   "elected": "Sir Nugent Everard",
+   "ballots": [
+    {
+     "votes": {
+      "Sir Nugent Everard": 32,
+      "Richard Butler": 31,
+      "Laurence O'Neill": 22,
+      "George Gavan Duffy": 19,
+      "Seán McGarry": 13
+     }
+    },
+    {
+     "votes": {
+      "Sir Nugent Everard": 32,
+      "Richard Butler": 25,
+      "Laurence O'Neill": 21
+     }
+    },
+    {
+     "votes": {
+      "Sir Nugent Everard": 29,
+      "Richard Butler": 21
+     }
+    }
+   ],
+   "members": {
+    "Richard Butler": "Richard-A-Butler.S.1922-06-12",
+    "Laurence O'Neill": "Laurence-O'Neill.D.1922-09-09",
+    "George Gavan Duffy": "George-Gavan-Duffy.D.1919-01-21",
+    "Seán McGarry": "Seán-McGarry.D.1921-08-16"
+   }
+  },
+  {
+   "date": "1929-06-20",
+   "seatOf": "Alice Stopford Green",
+   "vacatedBy": "death",
+   "announced": "1929-06-05",
+   "debateSection": 3,
+   "elected": "Kathleen Browne",
+   "ballots": [
+    {
+     "votes": {
+      "Kathleen Browne": 25,
+      "Julia Anne O'Donovan": 25,
+      "Mary Cosgrave": 19
+     }
+    },
+    {
+     "votes": {
+      "Kathleen Browne": 26,
+      "Julia Anne O'Donovan": 22
+     }
+    }
+   ]
+  },
+  {
+   "date": "1929-06-20",
+   "seatOf": "the Marquess of Lansdowne",
+   "vacatedBy": "resignation",
+   "announced": "1929-06-05",
+   "debateSection": 3,
+   "elected": "Laurence O'Neill",
+   "ballots": [
+    {
+     "votes": {
+      "Laurence O'Neill": 31,
+      "Lord Farnham": 22,
+      "Sir George McKenzie Franks": 12
+     }
+    },
+    {
+     "votes": {
+      "Laurence O'Neill": 26,
+      "Lord Farnham": 23
+     }
+    }
+   ]
+  },
+  {
+   "date": "1929-10-23",
+   "seatOf": "Sir Nugent Everard",
+   "vacatedBy": "death",
+   "announced": "1929-07-17",
+   "debateSection": 3,
+   "elected": "Richard Butler",
+   "ballots": [
+    {
+     "votes": {
+      "Richard Butler": 28,
+      "P. J. Brady": 17,
+      "Sir George McKenzie Franks": 17,
+      "Michael Staines": 16
+     }
+    },
+    {
+     "purpose": "place",
+     "castingVote": "Sir George McKenzie Franks",
+     "votes": {
+      "Sir George McKenzie Franks": 24,
+      "P. J. Brady": 21
+     }
+    },
+    {
+     "votes": {
+      "Richard Butler": 34,
+      "Sir George McKenzie Franks": 11
+     }
+    }
+   ],
+   "members": {
+    "P. J. Brady": "Patrick-J-Brady.S.1927-01-26",
+    "Michael Staines": "Michael-Staines.D.1919-01-21"
+   }
+  }
+ ]
+}

@@ -3,29 +3,57 @@
   "date": "1925-03-05",
   "constituency": "Irish Free State",
   "seats": 1,
-  "source_url": "https://en.wikipedia.org/wiki/1922_Seanad",
+  "source_url": "https://www.oireachtas.ie/en/debates/debate/seanad/1925-03-05/4/",
   "source": {
-    "title": "Wikipedia, \"1922 Seanad\"",
-    "publisher": "Wikimedia Foundation",
-    "url": "https://en.wikipedia.org/wiki/1922_Seanad",
-    "kind": "web",
-    "check": "The winners are the members the Houses of the Oireachtas seat from this day (api.oireachtas.ie, member codes); the article names them."
+    "title": "Seanad Éireann debates, 5 March 1925",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1925-03-05/4/",
+    "kind": "official"
   },
   "sources": [
+    {
+      "title": "Seanad Éireann debates, 18 February 1925",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1925-02-18/",
+      "kind": "official"
+    },
     {
       "title": "Houses of the Oireachtas, members of the Seanad of 1922, 1925, 1928, 1931 and 1934",
       "publisher": "Houses of the Oireachtas",
       "url": "https://api.oireachtas.ie/",
       "kind": "official"
+    },
+    {
+      "title": "Wikipedia, \"1922 Seanad\"",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/1922_Seanad",
+      "kind": "web"
     }
   ],
+  "partyLabels": "none-recorded",
+  "cause": "To fill the seat of George Sigerson (Seanad Éireann debates, 18 February 1925)",
   "sourceNote": "Filed under 1925-03-05, the day the Houses of the Oireachtas give as the start of the winner's membership.",
   "Constituency": {
     "countInfo": {
       "Constituency_Name": "Irish Free State",
       "Number_Of_Seats": "1",
       "Seat_Type": "Senator",
-      "Candidates_Recorded": "winners"
+      "Ballots": [
+        {
+          "number": 1,
+          "votesEach": 3,
+          "papers": 50
+        },
+        {
+          "number": 2,
+          "votesEach": 2,
+          "papers": 51
+        },
+        {
+          "number": 3,
+          "votesEach": 1
+        }
+      ]
     },
     "countGroup": [
       {
@@ -37,9 +65,135 @@
         "Party_Name": "Cumann na nGaedheal",
         "Candidate_First_Pref_Votes": "",
         "Transfers": "",
-        "Total_Votes": "",
+        "Total_Votes": "31",
         "Status": "Elected",
-        "Occurred_On_Count": "1",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "1",
+        "Firstname": "Patrick",
+        "Surname": "McCartan",
+        "candidateName": "Patrick McCartan",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "26",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "3",
+        "Count_Number": "1",
+        "Firstname": "Sir Robert",
+        "Surname": "Woods",
+        "candidateName": "Sir Robert Woods",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "20",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": "wikipedia:Robert Woods (surgeon)"
+      },
+      {
+        "Candidate_Id": "4",
+        "Count_Number": "1",
+        "Firstname": "Robert",
+        "Surname": "Donovan",
+        "candidateName": "Robert Donovan",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "18",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "5",
+        "Count_Number": "1",
+        "Firstname": "George",
+        "Surname": "O'Callaghan Westropp",
+        "candidateName": "George O'Callaghan Westropp",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "10",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "1",
+        "Count_Number": "2",
+        "Firstname": "John",
+        "Surname": "O'Neill",
+        "candidateName": "John O'Neill",
+        "Party_Name": "Cumann na nGaedheal",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "30",
+        "Status": "Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "2",
+        "Firstname": "Patrick",
+        "Surname": "McCartan",
+        "candidateName": "Patrick McCartan",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "29",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "3",
+        "Count_Number": "2",
+        "Firstname": "Sir Robert",
+        "Surname": "Woods",
+        "candidateName": "Sir Robert Woods",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "19",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": "wikipedia:Robert Woods (surgeon)"
+      },
+      {
+        "Candidate_Id": "1",
+        "Count_Number": "3",
+        "Firstname": "John",
+        "Surname": "O'Neill",
+        "candidateName": "John O'Neill",
+        "Party_Name": "Cumann na nGaedheal",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "26",
+        "Status": "Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "3",
+        "Firstname": "Patrick",
+        "Surname": "McCartan",
+        "candidateName": "Patrick McCartan",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "25",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
         "source_person_id": ""
       }
     ]

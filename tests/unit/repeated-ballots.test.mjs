@@ -88,7 +88,7 @@ test('any other contest is untouched: no ballots, no change of system', () => {
   delete plain.Constituency.countInfo.Ballots;
   const r = summarizeResult(plain, 'x');
   assert.equal(r.ballots, undefined);
-  const entry = { bodySlug: 'seanad-eireann', date: '1925-03-05', body: 'Seanad Éireann' };
+  const entry = { bodySlug: 'seanad-eireann', date: '1931-12-06', body: 'Seanad Éireann' };
   assert.notEqual(classifyElectionResult(entry, r, {}).votingSystem, REPEATED_BALLOT);
   assert.equal(classifyElectionResult(entry, summarizeResult(RAW, 'x'), {}).votingSystem, REPEATED_BALLOT);
 });

@@ -355,12 +355,13 @@ def run_winners_only(terms: dict[int, dict], ie_dir: Path, links: list, doubtful
 def run_free_state(links: list, dates: dict) -> int:
     """The Seanad of the Irish Free State, 1922-1936 (free_state.py, from
     data/elections/seanad-free-state.json): one contest per election day; two by-elections on one
-    day (two vacancies filled together) are one contest of two seats."""
+    day (two vacancies filled together) are one contest of two seats, unless each has its own name (1929-06-20)."""
     module = __import__('runpy').run_path(str(Path(__file__).resolve().parent / 'free_state.py'))
-    by_day: dict[str, tuple[dict, list]] = {}
+    by_day: dict[tuple[str, str], tuple[dict, list]] = {}
     for day, data, day_links in module['contests'](REPO, SLUG, BODY):
-        if day in by_day:
-            held, held_links = by_day[day]
+        at = (day, data['constituency'])
+        if at in by_day:
+            held, held_links = by_day[at]
             offset = len({r['Candidate_Id'] for r in held['Constituency']['countGroup']})
             for row in data['Constituency']['countGroup']:
                 held['Constituency']['countGroup'].append({**row, 'Candidate_Id': str(int(row['Candidate_Id']) + offset)})
@@ -371,8 +372,8 @@ def run_free_state(links: list, dates: dict) -> int:
             if seats_of and all(seats_of):
                 held['cause'] = f"To fill the seats of {' and '.join(m.group(1) for m in seats_of)} ({seats_of[0].group(2)})"
             continue
-        by_day[day] = (data, list(day_links))
-    for day, (data, day_links) in sorted(by_day.items()):
+        by_day[at] = (data, list(day_links))
+    for (day, _), (data, day_links) in sorted(by_day.items()):
         folder = OUT / day
         folder.mkdir(parents=True, exist_ok=True)
         name = f'{slugify(data["constituency"])}.json'

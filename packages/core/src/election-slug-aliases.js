@@ -148,6 +148,8 @@ export const RETIRED_CONTEST_SLUGS = [
   // were filed as one contest for two seats (Seanad debates, 1 May 2018; The Irish Times, 27 April
   // 2018): the day's own page lists both.
   ['seanad-eireann-2018-04-27-agricultural-panel', 'seanad-eireann-2018-04-27'],
+  // The two seats the Seanad filled on 20 June 1929, each by its own ballots, were filed as one contest (Seanad debates of that day).
+  ['seanad-eireann-1929-06-20-irish-free-state', 'seanad-eireann-1929-06-20'],
   // A Castlereagh Rural division misprinted under the Belfast Rural heading (12cd5ac496).
   ['belfast-rural-district-council-1936-06-04-dundonald', 'castlereagh-rural-district-council-1936-06-04-dundonald'],
   // Staging's names for divisions refiled under their own (12cd5ac496): Dungannon Rural 1952

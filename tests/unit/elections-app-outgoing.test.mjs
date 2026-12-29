@@ -38,6 +38,16 @@ test('a by-election replaces the member its cause names; one that names nobody l
   assert.deepEqual([not.lost, not.notStanding], [[], []]);
 });
 
+test('two seats of one constituency filled on one day under names of their own belong to it', () => {
+  const previous = { date: '1928-12-06', contests: [seat('Irish Free State', 2, [who('1', 'Alice Green', true), who('2', 'Earl of Kerry', true)])] };
+  const between = [{ date: '1929-06-20', contests: [
+    seat('Irish Free State (seat of Alice Green)', 1, [who('5', 'Eve Five', true)], { cause: 'To fill the seat of Alice Green (Seanad debates)' }),
+    seat('Irish Free State (seat of the Earl of Kerry)', 1, [who('6', 'Fay Six', true)], { cause: 'To fill the seat of the Earl of Kerry (Seanad debates)' }),
+  ] }];
+  const out = outgoingMembers({ previous, between, current: { date: '1931-12-06', contests: [seat('Irish Free State', 2, [who('6', 'Fay Six', true)])] } });
+  assert.deepEqual([out.unknown, names(out.notStanding), out.sitting], [[], ['Eve Five'], 2]);
+});
+
 test('a departure leaves the seat empty; a member who came back at a by-election is sitting', () => {
   const previous = { date: '2016-01-01', contests: [seat('A', 1, [who('1', 'Ann One', true)])] };
   const current = { date: '2020-01-01', contests: [seat('A', 1, [who('7', 'Gus Seven', true)])] };

@@ -3,43 +3,74 @@
   "date": "1926-02-10",
   "constituency": "Irish Free State",
   "seats": 1,
-  "source_url": "https://en.wikipedia.org/wiki/1925_Seanad",
+  "source_url": "https://www.oireachtas.ie/en/debates/debate/seanad/1926-02-10/4/",
   "source": {
-    "title": "Wikipedia, \"1925 Seanad\"",
-    "publisher": "Wikimedia Foundation",
-    "url": "https://en.wikipedia.org/wiki/1925_Seanad",
-    "kind": "web",
-    "check": "The winners are the members the Houses of the Oireachtas seat from this day (api.oireachtas.ie, member codes); the article names them."
+    "title": "Seanad Éireann debates, 10 February 1926",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1926-02-10/4/",
+    "kind": "official"
   },
   "sources": [
+    {
+      "title": "Seanad Éireann debates, 27 January 1926",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1926-01-27/",
+      "kind": "official"
+    },
     {
       "title": "Houses of the Oireachtas, members of the Seanad of 1922, 1925, 1928, 1931 and 1934",
       "publisher": "Houses of the Oireachtas",
       "url": "https://api.oireachtas.ie/",
       "kind": "official"
+    },
+    {
+      "title": "Wikipedia, \"1925 Seanad\"",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/1925_Seanad",
+      "kind": "web"
     }
   ],
+  "partyLabels": "none-recorded",
+  "cause": "To fill the seat of the Earl of Dunraven (Seanad Éireann debates, 27 January 1926)",
   "sourceNote": "Filed under 1926-02-10, the day the Houses of the Oireachtas give as the start of the winner's membership.",
   "Constituency": {
     "countInfo": {
       "Constituency_Name": "Irish Free State",
       "Number_Of_Seats": "1",
       "Seat_Type": "Senator",
-      "Candidates_Recorded": "winners"
+      "Ballots": [
+        {
+          "number": 1
+        }
+      ]
     },
     "countGroup": [
       {
         "Candidate_Id": "1",
         "Count_Number": "1",
-        "Firstname": "Samuel",
-        "Surname": "Lombard Brown",
+        "Firstname": "Samuel Lombard",
+        "Surname": "Brown",
         "candidateName": "Samuel Lombard Brown",
         "Party_Name": "Independent",
         "Candidate_First_Pref_Votes": "",
         "Transfers": "",
-        "Total_Votes": "",
+        "Total_Votes": "40",
         "Status": "Elected",
-        "Occurred_On_Count": "1",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "1",
+        "Firstname": "Daniel Patrick",
+        "Surname": "Moran",
+        "candidateName": "Daniel Patrick Moran",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "10",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
         "source_person_id": ""
       }
     ]
