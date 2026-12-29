@@ -21,7 +21,7 @@ const fixed = (file) => applySourceCheckedFixes(file, JSON.parse(readFileSync(fi
 const byName = (rows) => Map.groupBy([...rows].sort((a, b) => a.Count_Number - b.Count_Number), (r) => r.candidateName ?? `${r.Firstname} ${r.Surname}`);
 
 test('each corrected count follows from stage to stage, and names the sheet', () => {
-  assert.ok(records.length >= 60);
+  assert.equal(records.length, 133);
   for (const r of records) {
     assert.ok([r.source, ...(r.additionalSources || [])].some((s) => /^Local (?:Government|Council) Election.*\(PDF pp?\. /.test(s?.title)), r.sourceFile);
     for (const [name, rows] of byName(fixed(r.sourceFile).Constituency.countGroup)) rows.slice(1).forEach((row, i) => {
@@ -49,6 +49,17 @@ test('figures as the sheets print them', () => {
   ])) {
     const row = byName(fixed(`${PREFIX}${file}.json`).Constituency.countGroup).get(name)?.find((x) => Number(x.Count_Number) === stage);
     assert.deepEqual([row?.Transfers, row?.Total_Votes], [transfer, total], `${file} ${name}`);
+  }
+});
+
+test('stages the import had left out are there, and the stage of election with them', () => {
+  for (const [file, name, stages, electedAt, total] of /** @type {[string, string, number, string, string][]} */ ([
+    ['1973-05-30/derry-area-e', 'Albert McCartney', 15, '15', '1715.78'], ['1973-05-30/lg73-nod-area-d', 'Ian Kerr', 10, '10', '894.54'],
+    ['1981-05-20/derry-area-c', 'John McChrystal', 10, '10', '897.15'], ['1985-05-15/newcastle', 'Hugh McDowell', 4, '4', '897.00'],
+    ['2005-05-05/bannside', 'Tommy Nicholl', 5, '5', '1772.11'],
+  ])) {
+    const rows = byName(fixed(`${PREFIX}${file}.json`).Constituency.countGroup).get(name) ?? [];
+    assert.deepEqual([rows.length, rows.at(-1)?.Occurred_On_Count, rows.at(-1)?.Total_Votes], [stages, electedAt, total], `${file} ${name}`);
   }
 });
 

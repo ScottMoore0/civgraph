@@ -131,7 +131,8 @@
     "elliott-1921-72-2026-12-28": "Votes at six elections to the Northern Ireland Parliament (1923 to 1949), the name of the Unionist candidate for Mid Tyrone in 1949, one spelling (North Tyrone, 1938) and two electorates (Enniskillen, 1969; Mid Tyrone, 1953), put right where two sources print the same. Every result of 1921 to 1970 was compared with Elliott's printed pages on 28 December 2026.",
     "ni-council-figure-sources-2026-12-29": "Thirty-three council contests of 1973 to 2019 whose record cited Wikipedia beside ARK's spreadsheet or the Electoral Office's result sheet without saying which gave the figures. Each was compared with ARK's sheet or the Electoral Office's page; the record now names the one that prints them. Seven stage totals were found wrong and put right, and two candidates' later stages added.",
     "council-stage-totals-ark-2026-12-29": "Council contests of 1973 to 2011 whose stage totals differed from ARK's result spreadsheets. Each figure was read again, twice, on the Electoral Office's own count sheet; ours was changed where the sheet's column of that stage adds up to the valid poll and ours does not. Where ARK had the slip, or no column settles it, ours is kept.",
-    "council-stage-totals-sheets-2026-12-29": "The same comparison for council contests of 1973 to 2005 where ARK and Civgraph shared the figure or ARK gives none: a transfer or total is changed only where the Electoral Office's count sheet, read twice, adds up with it."
+    "council-stage-totals-sheets-2026-12-29": "The same comparison for council contests of 1973 to 2005 where ARK and Civgraph shared the figure or ARK gives none: a transfer or total is changed only where the Electoral Office's count sheet, read twice, adds up with it.",
+    "council-later-stages-2026-12-29": "Stages the Electoral Office's count sheets of 1973 to 2005 print for a candidate and the import left out, with the stage of election that follows from them (the first stage at or over the quota, or the last stage for a seat filled without it)."
   },
   "records": [
     {
@@ -1706,7 +1707,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgderry.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "The four United Loyalist candidates (Craig 1,294, Bond 1,126, Robinson 960, Hegarty 767) were missing, three of them elected, so Courtrey, Millar and Gormley wrongly showed as elected; valid poll was 862 for 8,262 and spoilt 74 for 94. ARK gives the first preferences and seats per party; Wikipedia (from the EONI count sheets) gives forenames and who was elected.",
+      "reason": "The four United Loyalist candidates (Craig 1,294, Bond 1,126, Robinson 960, Hegarty 767) were missing, three of them elected, so Courtrey, Millar and Gormley wrongly showed as elected; valid poll was 862 for 8,262 and spoilt 74 for 94. ARK gives the first preferences and seats per party; Wikipedia (from the EONI count sheets) gives forenames and who was elected. Derry Area A (30 May 1973): Robert Bond: stages 2 to 6 added; Gormley: stage 6 added; Gordon Hegarty: stages 2 to 8 added; Millar: stage 7 added; Robinson: stages 2 to 8 added, as the Electoral Office's count sheet gives them (PDF pp. 106-107).",
       "category": "missing-candidates",
       "operations": [
         {
@@ -1826,6 +1827,141 @@
             "Status": "Excluded",
             "Occurred_On_Count": "5"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Robert Bond",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "34.56",
+              "total": "1160.56"
+            },
+            {
+              "count": "3",
+              "transfer": "3.16",
+              "total": "1163.72"
+            },
+            {
+              "count": "4",
+              "transfer": "0.00",
+              "total": "1163.72"
+            },
+            {
+              "count": "5",
+              "transfer": "9.24",
+              "total": "1172.96"
+            },
+            {
+              "count": "6",
+              "transfer": "17.00",
+              "total": "1189.96"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Gormley",
+          "stages": [
+            {
+              "count": "6",
+              "transfer": "-499.56",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Gordon Hegarty",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "10.64",
+              "total": "777.64"
+            },
+            {
+              "count": "3",
+              "transfer": "1.00",
+              "total": "778.64"
+            },
+            {
+              "count": "4",
+              "transfer": "1.08",
+              "total": "779.72"
+            },
+            {
+              "count": "5",
+              "transfer": "3.08",
+              "total": "782.80"
+            },
+            {
+              "count": "6",
+              "transfer": "4.08",
+              "total": "786.88"
+            },
+            {
+              "count": "7",
+              "transfer": "2.08",
+              "total": "788.96"
+            },
+            {
+              "count": "8",
+              "transfer": "-788.96",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Millar",
+          "stages": [
+            {
+              "count": "7",
+              "transfer": "-564.08",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Robinson",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "54.64",
+              "total": "1014.64"
+            },
+            {
+              "count": "3",
+              "transfer": "6.00",
+              "total": "1020.64"
+            },
+            {
+              "count": "4",
+              "transfer": "0.00",
+              "total": "1020.64"
+            },
+            {
+              "count": "5",
+              "transfer": "3.32",
+              "total": "1023.96"
+            },
+            {
+              "count": "6",
+              "transfer": "10.08",
+              "total": "1034.04"
+            },
+            {
+              "count": "7",
+              "transfer": "1.00",
+              "total": "1035.04"
+            },
+            {
+              "count": "8",
+              "transfer": "748.00",
+              "total": "1783.04"
+            }
+          ]
         }
       ],
       "additionalSources": [
@@ -1834,7 +1970,17 @@
           "publisher": "Wikipedia (STV count boxes citing the EONI results)",
           "url": "https://en.wikipedia.org/wiki/1973_Londonderry_City_Council_election",
           "accessed": "2026-10-18"
+        },
+        {
+          "title": "Local Government Election Results 1973, Derry: Area A (PDF pp. 106-107)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-29"
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -1846,7 +1992,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgderry.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "The four United Loyalist candidates (Barr 1,659, Jeffrey 960, Hay 875, Heathley 874) were missing, three of them elected, so Morrison, McCloskey and Kelly wrongly showed as elected; spoilt votes were 105 for 104. ARK gives the first preferences and seats per party; Wikipedia (from the EONI count sheets) gives forenames and who was elected. Derry Area B (30 May 1973): Kelly at stage 6: a transfer of 5 (not 205) and a total of 330.24 (not 530.24); McCloskey at stage 6: a transfer of 130 (not 135) and a total of 343 (not 348); McCloskey at stage 7: a transfer of 17 (not 12), as the Electoral Office's count sheet gives them (PDF p. 108).",
+      "reason": "The four United Loyalist candidates (Barr 1,659, Jeffrey 960, Hay 875, Heathley 874) were missing, three of them elected, so Morrison, McCloskey and Kelly wrongly showed as elected; spoilt votes were 105 for 104. ARK gives the first preferences and seats per party; Wikipedia (from the EONI count sheets) gives forenames and who was elected. Derry Area B (30 May 1973): Kelly at stage 6: a transfer of 5 (not 205) and a total of 330.24 (not 530.24); McCloskey at stage 6: a transfer of 130 (not 135) and a total of 343 (not 348); McCloskey at stage 7: a transfer of 17 (not 12), as the Electoral Office's count sheet gives them (PDF p. 108). Derry Area B (30 May 1973): Anna Hay: stages 2 to 8 added; T. G. Heathley: stages 2 to 8 added; Jeffrey: stages 2 to 8 added; Kelly: stage 7 added; McCloskey: stage 8 added; Morrison: stage 8 added, as the Electoral Office's count sheet gives them (PDF p. 108).",
       "category": "missing-candidates",
       "operations": [
         {
@@ -1988,6 +2134,162 @@
             "Transfers": "17.00",
             "Total_Votes": "360.00"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Anna Hay",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "155.04",
+              "total": "1030.04"
+            },
+            {
+              "count": "3",
+              "transfer": "0.00",
+              "total": "1030.04"
+            },
+            {
+              "count": "4",
+              "transfer": "0.00",
+              "total": "1030.04"
+            },
+            {
+              "count": "5",
+              "transfer": "3.00",
+              "total": "1033.04"
+            },
+            {
+              "count": "6",
+              "transfer": "2.24",
+              "total": "1035.28"
+            },
+            {
+              "count": "7",
+              "transfer": "2.24",
+              "total": "1037.52"
+            },
+            {
+              "count": "8",
+              "transfer": "1.00",
+              "total": "1038.52"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "T. G. Heathley",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "165.36",
+              "total": "1039.36"
+            },
+            {
+              "count": "3",
+              "transfer": "0.00",
+              "total": "1039.36"
+            },
+            {
+              "count": "4",
+              "transfer": "0.00",
+              "total": "1039.36"
+            },
+            {
+              "count": "5",
+              "transfer": "5.00",
+              "total": "1044.36"
+            },
+            {
+              "count": "6",
+              "transfer": "0.24",
+              "total": "1044.60"
+            },
+            {
+              "count": "7",
+              "transfer": "1.00",
+              "total": "1045.60"
+            },
+            {
+              "count": "8",
+              "transfer": "1.00",
+              "total": "1046.60"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Jeffrey",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "57.12",
+              "total": "1017.12"
+            },
+            {
+              "count": "3",
+              "transfer": "0.00",
+              "total": "1017.12"
+            },
+            {
+              "count": "4",
+              "transfer": "0.00",
+              "total": "1017.12"
+            },
+            {
+              "count": "5",
+              "transfer": "1.48",
+              "total": "1018.60"
+            },
+            {
+              "count": "6",
+              "transfer": "1.00",
+              "total": "1019.60"
+            },
+            {
+              "count": "7",
+              "transfer": "0.00",
+              "total": "1019.60"
+            },
+            {
+              "count": "8",
+              "transfer": "2.00",
+              "total": "1021.60"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Kelly",
+          "stages": [
+            {
+              "count": "7",
+              "transfer": "-330.24",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "McCloskey",
+          "stages": [
+            {
+              "count": "8",
+              "transfer": "-360.00",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Morrison",
+          "stages": [
+            {
+              "count": "8",
+              "transfer": "-485.00",
+              "total": "0.00"
+            }
+          ]
         }
       ],
       "additionalSources": [
@@ -2006,7 +2308,8 @@
         }
       ],
       "alsoBatches": [
-        "council-stage-totals-sheets-2026-12-29"
+        "council-stage-totals-sheets-2026-12-29",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -2118,7 +2421,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgderry.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "The three United Loyalist candidates (Allen 1,519, McCartney 893, Walker 515) were missing, two of them elected, so Craig and S. Gallagher wrongly showed as elected. ARK gives the first preferences and seats per party; Wikipedia (from the EONI count sheets) gives forenames and who was elected. Derry Area E (30 May 1973): Dan Casey at stage 8: a transfer of 12 (not 192) and a total of 1,025.36 (not 1,205.36); Dan Casey at stage 9: a transfer of 30 (not -150), as the Electoral Office's count sheet gives them (PDF pp. 113-114).",
+      "reason": "The three United Loyalist candidates (Allen 1,519, McCartney 893, Walker 515) were missing, two of them elected, so Craig and S. Gallagher wrongly showed as elected. ARK gives the first preferences and seats per party; Wikipedia (from the EONI count sheets) gives forenames and who was elected. Derry Area E (30 May 1973): Dan Casey at stage 8: a transfer of 12 (not 192) and a total of 1,025.36 (not 1,205.36); Dan Casey at stage 9: a transfer of 30 (not -150), as the Electoral Office's count sheet gives them (PDF pp. 113-114). Derry Area E (30 May 1973): S. Gallagher: stage 14 added; Albert McCartney: stages 2 to 15 added; Walker: stages 2 to 15 added, as the Electoral Office's count sheet gives them (PDF pp. 113-114).",
       "category": "missing-candidates",
       "operations": [
         {
@@ -2224,6 +2527,169 @@
             "Transfers": "30.00",
             "Total_Votes": "1055.36"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "S. Gallagher",
+          "stages": [
+            {
+              "count": "14",
+              "transfer": "-547.36",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Albert McCartney",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "207.90",
+              "total": "1100.90"
+            },
+            {
+              "count": "3",
+              "transfer": "0.00",
+              "total": "1100.90"
+            },
+            {
+              "count": "4",
+              "transfer": "1.54",
+              "total": "1102.44"
+            },
+            {
+              "count": "5",
+              "transfer": "0.18",
+              "total": "1102.62"
+            },
+            {
+              "count": "6",
+              "transfer": "1.00",
+              "total": "1103.62"
+            },
+            {
+              "count": "7",
+              "transfer": "0.00",
+              "total": "1103.62"
+            },
+            {
+              "count": "8",
+              "transfer": "2.00",
+              "total": "1105.62"
+            },
+            {
+              "count": "9",
+              "transfer": "0.00",
+              "total": "1105.62"
+            },
+            {
+              "count": "10",
+              "transfer": "5.72",
+              "total": "1111.34"
+            },
+            {
+              "count": "11",
+              "transfer": "0.00",
+              "total": "1111.34"
+            },
+            {
+              "count": "12",
+              "transfer": "38.44",
+              "total": "1149.78"
+            },
+            {
+              "count": "13",
+              "transfer": "44.00",
+              "total": "1193.78"
+            },
+            {
+              "count": "14",
+              "transfer": "2.00",
+              "total": "1195.78"
+            },
+            {
+              "count": "15",
+              "transfer": "520.00",
+              "total": "1715.78"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Walker",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "50.04",
+              "total": "565.04"
+            },
+            {
+              "count": "3",
+              "transfer": "0.00",
+              "total": "565.04"
+            },
+            {
+              "count": "4",
+              "transfer": "0.18",
+              "total": "565.22"
+            },
+            {
+              "count": "5",
+              "transfer": "1.00",
+              "total": "566.22"
+            },
+            {
+              "count": "6",
+              "transfer": "1.00",
+              "total": "567.22"
+            },
+            {
+              "count": "7",
+              "transfer": "1.00",
+              "total": "568.22"
+            },
+            {
+              "count": "8",
+              "transfer": "0.00",
+              "total": "568.22"
+            },
+            {
+              "count": "9",
+              "transfer": "0.00",
+              "total": "568.22"
+            },
+            {
+              "count": "10",
+              "transfer": "0.00",
+              "total": "568.22"
+            },
+            {
+              "count": "11",
+              "transfer": "0.18",
+              "total": "568.40"
+            },
+            {
+              "count": "12",
+              "transfer": "16.44",
+              "total": "584.84"
+            },
+            {
+              "count": "13",
+              "transfer": "13.00",
+              "total": "597.84"
+            },
+            {
+              "count": "14",
+              "transfer": "0.18",
+              "total": "598.02"
+            },
+            {
+              "count": "15",
+              "transfer": "-598.02",
+              "total": "0.00"
+            }
+          ]
         }
       ],
       "additionalSources": [
@@ -2243,7 +2709,8 @@
       ],
       "internalNote": "Brian Brown: candidate id T2147718429 was shared with candidates of the same name in other councils (kept by Limavady); given T2147718429-derry.",
       "alsoBatches": [
-        "council-stage-totals-sheets-2026-12-29"
+        "council-stage-totals-sheets-2026-12-29",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -2255,7 +2722,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgnorthdown.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Loyalist candidates Thomas Barkley (444) and Campbell McCormick (344) were missing; neither was elected. ARK gives first preferences and seats per party; Wikipedia (from the EONI count sheets) gives the count each was elected or excluded on. North Down Area A (30 May 1973): Maurice Butler at stage 2: a transfer of 184.80 (not 204.80) and a total of 1,160.80 (not 1,180.80); Bertie McConnell at stage 4: a transfer of 0.54 (not 1.44) and a total of 1,103.09 (not 1,103.99); Bertie McConnell at stage 5: a transfer of 6.40 (not 5.50); Bertie McConnell at stage 6: a transfer of 169 (not 139) and a total of 1,278.49 (not 1,248.49), as the Electoral Office's count sheet gives them (PDF p. 137).",
+      "reason": "Loyalist candidates Thomas Barkley (444) and Campbell McCormick (344) were missing; neither was elected. ARK gives first preferences and seats per party; Wikipedia (from the EONI count sheets) gives the count each was elected or excluded on. North Down Area A (30 May 1973): Maurice Butler at stage 2: a transfer of 184.80 (not 204.80) and a total of 1,160.80 (not 1,180.80); Bertie McConnell at stage 4: a transfer of 0.54 (not 1.44) and a total of 1,103.09 (not 1,103.99); Bertie McConnell at stage 5: a transfer of 6.40 (not 5.50); Bertie McConnell at stage 6: a transfer of 169 (not 139) and a total of 1,278.49 (not 1,248.49), as the Electoral Office's count sheet gives them (PDF p. 137). North Down Area A (30 May 1973): Thomas Barkley: stages 2 to 8 added; Campbell McCormick: stages 2 to 5 added, as the Electoral Office's count sheet gives them (PDF p. 137).",
       "category": "missing-candidates",
       "operations": [
         {
@@ -2340,6 +2807,73 @@
             "Transfers": "169.00",
             "Total_Votes": "1278.49"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Thomas Barkley",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "8.40",
+              "total": "452.40"
+            },
+            {
+              "count": "3",
+              "transfer": "8.05",
+              "total": "460.45"
+            },
+            {
+              "count": "4",
+              "transfer": "0.18",
+              "total": "460.63"
+            },
+            {
+              "count": "5",
+              "transfer": "280.29",
+              "total": "740.92"
+            },
+            {
+              "count": "6",
+              "transfer": "4.05",
+              "total": "744.97"
+            },
+            {
+              "count": "7",
+              "transfer": "0.00",
+              "total": "744.97"
+            },
+            {
+              "count": "8",
+              "transfer": "92.42",
+              "total": "837.39"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Campbell McCormick",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "21.70",
+              "total": "365.70"
+            },
+            {
+              "count": "3",
+              "transfer": "6.75",
+              "total": "372.45"
+            },
+            {
+              "count": "4",
+              "transfer": "0.24",
+              "total": "372.69"
+            },
+            {
+              "count": "5",
+              "transfer": "-372.69",
+              "total": "0.00"
+            }
+          ]
         }
       ],
       "additionalSources": [
@@ -2358,7 +2892,8 @@
         }
       ],
       "alsoBatches": [
-        "council-stage-totals-sheets-2026-12-29"
+        "council-stage-totals-sheets-2026-12-29",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -3991,7 +4526,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgnorthdown.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Loyalist candidates Ian Kerr (461, elected) and Arthur Millar (212) were missing, so Henry McCourt wrongly showed as elected. ARK gives first preferences and seats per party; Wikipedia (from the EONI count sheets) gives the count each was elected or excluded on.",
+      "reason": "Loyalist candidates Ian Kerr (461, elected) and Arthur Millar (212) were missing, so Henry McCourt wrongly showed as elected. ARK gives first preferences and seats per party; Wikipedia (from the EONI count sheets) gives the count each was elected or excluded on. North Down Area D (30 May 1973): Ian Kerr: stages 2 to 10 added; Arthur Millar: stages 2 to 3 added, as the Electoral Office's count sheet gives them (PDF pp. 141-142).",
       "category": "missing-candidates",
       "operations": [
         {
@@ -4048,6 +4583,73 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "North Down Area D"
+        },
+        {
+          "op": "candidateStages",
+          "name": "Ian Kerr",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "6.00",
+              "total": "467.00"
+            },
+            {
+              "count": "3",
+              "transfer": "185.00",
+              "total": "652.00"
+            },
+            {
+              "count": "4",
+              "transfer": "7.00",
+              "total": "659.00"
+            },
+            {
+              "count": "5",
+              "transfer": "12.00",
+              "total": "671.00"
+            },
+            {
+              "count": "6",
+              "transfer": "6.00",
+              "total": "677.00"
+            },
+            {
+              "count": "7",
+              "transfer": "6.00",
+              "total": "683.00"
+            },
+            {
+              "count": "8",
+              "transfer": "7.40",
+              "total": "690.40"
+            },
+            {
+              "count": "9",
+              "transfer": "2.50",
+              "total": "692.90"
+            },
+            {
+              "count": "10",
+              "transfer": "201.64",
+              "total": "894.54"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Arthur Millar",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "10.00",
+              "total": "222.00"
+            },
+            {
+              "count": "3",
+              "transfer": "-222.00",
+              "total": "0.00"
+            }
+          ]
         }
       ],
       "additionalSources": [
@@ -4056,7 +4658,17 @@
           "publisher": "Wikipedia (STV count boxes citing the EONI results)",
           "url": "https://en.wikipedia.org/wiki/1973_North_Down_Borough_Council_election",
           "accessed": "2026-10-18"
+        },
+        {
+          "title": "Local Government Election Results 1973, North Down: Area D (PDF pp. 141-142)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "accessed": "2026-12-29"
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -4068,7 +4680,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgderry.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Loyalist (UUUC) candidates T.G. Heathley (189) and W. Gurney (84) were missing; neither was elected, and with them the first preferences add up to the valid poll of 6,759.",
+      "reason": "Loyalist (UUUC) candidates T.G. Heathley (189) and W. Gurney (84) were missing; neither was elected, and with them the first preferences add up to the valid poll of 6,759. Derry Area B (18 May 1977): William Gurney: stages 2 to 3 added; T. G. Heathley: stages 2 to 5 added, as the Electoral Office's count sheet gives them (PDF pp. 5-6).",
       "category": "missing-candidates",
       "operations": [
         {
@@ -4119,6 +4731,48 @@
           "set": {
             "Candidate_Id": "T1334979769-derry"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "William Gurney",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "0.00",
+              "total": "84.00"
+            },
+            {
+              "count": "3",
+              "transfer": "-84.00",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "T. G. Heathley",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "1.00",
+              "total": "190.00"
+            },
+            {
+              "count": "3",
+              "transfer": "56.00",
+              "total": "246.00"
+            },
+            {
+              "count": "4",
+              "transfer": "1.00",
+              "total": "247.00"
+            },
+            {
+              "count": "5",
+              "transfer": "-247.00",
+              "total": "0.00"
+            }
+          ]
         }
       ],
       "additionalSources": [
@@ -4127,9 +4781,19 @@
           "publisher": "Wikipedia (STV count boxes citing the EONI results)",
           "url": "https://en.wikipedia.org/wiki/1977_Londonderry_City_Council_election",
           "accessed": "2026-10-18"
+        },
+        {
+          "title": "Local Government Election Results 1977, Derry: Area B (PDF pp. 5-6)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "original": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "accessed": "2026-12-29"
         }
       ],
-      "internalNote": "Thomas Robinson: candidate id T1334979769 was shared with candidates of the same name in other councils (kept by Larne); given T1334979769-derry."
+      "internalNote": "Thomas Robinson: candidate id T1334979769 was shared with candidates of the same name in other councils (kept by Larne); given T1334979769-derry.",
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
+      ]
     },
     {
       "batch": "ni-and-dail-2026-10-18",
@@ -4701,7 +5365,7 @@
         "url": "https://www.ark.ac.uk/elections/85-89lgnewtownabbey.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Newtownabbey Labour candidates T. Davidson (81) and L. Prior (37) were missing; both were excluded on the first count, and with them the first preferences add up to the valid poll of 5,100.",
+      "reason": "Newtownabbey Labour candidates T. Davidson (81) and L. Prior (37) were missing; both were excluded on the first count, and with them the first preferences add up to the valid poll of 5,100. Antrim Line (15 May 1985): Thomas Davidson: stage 2 added; Lindsay Prior: stage 2 added, as the Electoral Office's count sheet gives them (PDF p. 105).",
       "category": "missing-candidates",
       "operations": [
         {
@@ -4757,6 +5421,28 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Antrim Line"
+        },
+        {
+          "op": "candidateStages",
+          "name": "Thomas Davidson",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "-81.00",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Lindsay Prior",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "-37.00",
+              "total": "0.00"
+            }
+          ]
         }
       ],
       "additionalSources": [
@@ -4791,10 +5477,13 @@
         "validPoll": 4,
         "spoiled": 4,
         "quota": 4,
-        "seats": 4
+        "seats": 4,
+        "counts@Thomas Davidson": 4,
+        "counts@Lindsay Prior": 4
       },
       "alsoBatches": [
-        "ni-council-figure-sources-2026-12-29"
+        "ni-council-figure-sources-2026-12-29",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -189230,9 +189919,42 @@
           "set": {
             "Candidate_Id": "T1555798777-omagh"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Patrick McCrory",
+          "stages": [
+            {
+              "count": "5",
+              "transfer": "-297.68",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Bernard McGrath",
+          "stages": [
+            {
+              "count": "6",
+              "transfer": "-514.58",
+              "total": "0.00"
+            }
+          ]
         }
       ],
-      "internalNote": "Bernard McGrath: candidate id T1555798777 was shared with candidates of the same name in other councils (kept by Fermanagh and Omagh); given T1555798777-omagh."
+      "internalNote": "Bernard McGrath: candidate id T1555798777 was shared with candidates of the same name in other councils (kept by Fermanagh and Omagh); given T1555798777-omagh.",
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
+      ],
+      "source": {
+        "title": "Local Government Election Results 1977, Omagh: Area D (PDF p. 56)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "original": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Omagh Area D (18 May 1977): Patrick McCrory: stage 5 added; Bernard McGrath: stage 6 added, as the Electoral Office's count sheet gives them (PDF p. 56)."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -192117,9 +192839,38 @@
           "set": {
             "Candidate_Id": "T29893361-armagh"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Thomas Black",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "32.00",
+              "total": "1041.00"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Thomas Black",
+          "set": {
+            "Occurred_On_Count": "2"
+          }
         }
       ],
-      "internalNote": "Thomas Johnston: candidate id T29893361 was shared with candidates of the same name in other councils (kept by Fermanagh); given T29893361-armagh."
+      "internalNote": "Thomas Johnston: candidate id T29893361 was shared with candidates of the same name in other councils (kept by Fermanagh); given T29893361-armagh.",
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
+      ],
+      "source": {
+        "title": "Local Government Election Results 1985, Armagh: Cusher (PDF p. 76)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Cusher (15 May 1985): Thomas Black: stage 2 added, elected at stage 2 (not 1), as the Electoral Office's count sheet gives them (PDF p. 76)."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -230235,6 +230986,13 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/xls/lgov/1977/lg77-OMA-Area-B.xls",
           "accessed": "2026-11-12"
+        },
+        {
+          "title": "Local Government Election Results 1977, Omagh: Area B (PDF p. 53)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "original": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "accessed": "2026-12-29"
         }
       ],
       "operations": [
@@ -230564,12 +231322,78 @@
             "Transfers": "9.12",
             "Total_Votes": "725.12"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Joseph Anderson",
+          "stages": [
+            {
+              "count": "3",
+              "transfer": "163.21",
+              "total": "904.21"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Patrick Bogan",
+          "stages": [
+            {
+              "count": "4",
+              "transfer": "29.07",
+              "total": "754.19"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Patrick Donnelly",
+          "stages": [
+            {
+              "count": "4",
+              "transfer": "3.04",
+              "total": "783.61"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Kevin McNaboe",
+          "stages": [
+            {
+              "count": "4",
+              "transfer": "1.33",
+              "total": "721.52"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Anderson",
+          "set": {
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Bogan",
+          "set": {
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Donnelly",
+          "set": {
+            "Occurred_On_Count": "4"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (Packie Donnelly, Alliance, 223); every count rebuilt from ARK's result spreadsheet (3 stages, quota 792). Every stage now adds up to the valid poll of 3,958. Omagh Area B (18 May 1977): Patrick Donnelly at stage 2: a transfer of 43 (not 43) and a total of 780 (not 780); Patrick Donnelly at stage 3: a transfer of 0.57 (not 0.57) and a total of 780.57 (not 780.57); Joseph Anderson at stage 2: a transfer of 19 (not 19) and a total of 741 (not 741); Kevin McNaboe at stage 2: a transfer of 44 (not 44) and a total of 720 (not 720); Kevin McNaboe at stage 3: a transfer of 0.19 (not 0.19) and a total of 720.19 (not 720.19); Patrick Bogan at stage 2: a transfer of 87 (not 87) and a total of 716 (not 716); Patrick Bogan at stage 3: a transfer of 9.12 (not 9.12) and a total of 725.12 (not 725.12), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage.",
+      "reason": "1 candidate the import had left out restored (Packie Donnelly, Alliance, 223); every count rebuilt from ARK's result spreadsheet (3 stages, quota 792). Every stage now adds up to the valid poll of 3,958. Omagh Area B (18 May 1977): Patrick Donnelly at stage 2: a transfer of 43 (not 43) and a total of 780 (not 780); Patrick Donnelly at stage 3: a transfer of 0.57 (not 0.57) and a total of 780.57 (not 780.57); Joseph Anderson at stage 2: a transfer of 19 (not 19) and a total of 741 (not 741); Kevin McNaboe at stage 2: a transfer of 44 (not 44) and a total of 720 (not 720); Kevin McNaboe at stage 3: a transfer of 0.19 (not 0.19) and a total of 720.19 (not 720.19); Patrick Bogan at stage 2: a transfer of 87 (not 87) and a total of 716 (not 716); Patrick Bogan at stage 3: a transfer of 9.12 (not 9.12) and a total of 725.12 (not 725.12), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage. Omagh Area B (18 May 1977): Joseph Anderson: stage 3 added, elected at stage 3 (not 2); Patrick Bogan: stage 4 added, elected at stage 4 (not 3); Patrick Donnelly: stage 4 added, elected at stage 4 (not 3); Kevin McNaboe: stage 4 added, as the Electoral Office's count sheet gives them (PDF p. 53).",
       "internalNote": "Patrick Donnelly, Omagh councillor 1973-85, is not the South Armagh MP Patrick Donnelly, who died in 1947 (Wikipedia; Wikidata Q7146390). Given the id T4234802399-omagh so the registry stops joining him to the MP.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -237970,7 +238794,7 @@
         "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg01-NoD-Bangor-West\"); it is the Bangor West electoral area of North Down council, as ARK Northern Ireland Elections names it. Bangor West (7 June 2001): Royston Davies at stage 6: a transfer of 111.42 (not 111.41) and a total of 1,077.86 (not 1,077.85), as the Electoral Office's count sheet gives them (PDF pp. 117-118).",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg01-NoD-Bangor-West\"); it is the Bangor West electoral area of North Down council, as ARK Northern Ireland Elections names it. Bangor West (7 June 2001): Royston Davies at stage 6: a transfer of 111.42 (not 111.41) and a total of 1,077.86 (not 1,077.85), as the Electoral Office's count sheet gives them (PDF pp. 117-118). Bangor West (7 June 2001): Royston Davies: stage 7 added, elected at stage 7 (not 6), as the Electoral Office's count sheet gives them (PDF pp. 117-118).",
       "category": "names",
       "operations": [
         {
@@ -237986,10 +238810,29 @@
             "Transfers": "111.42",
             "Total_Votes": "1077.86"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Royston Davies",
+          "stages": [
+            {
+              "count": "7",
+              "transfer": "73.00",
+              "total": "1150.86"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Royston Davies",
+          "set": {
+            "Occurred_On_Count": "7"
+          }
         }
       ],
       "alsoBatches": [
-        "council-stage-totals-sheets-2026-12-29"
+        "council-stage-totals-sheets-2026-12-29",
+        "council-later-stages-2026-12-29"
       ],
       "additionalSources": [
         {
@@ -294760,7 +295603,7 @@
         "url": "https://www.ark.ac.uk/elections/flg81.htm",
         "accessed": "2026-11-02"
       },
-      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. Ann Donnelly is D.T.U.C. at the council elections of 20 May 1981; the Electoral Office's declaration sheet prints \"D.T.U.C.\". Civgraph had plain Independent. Derry Area C (20 May 1981): John McChrystal at stage 9: a transfer of 0 (not 132) and a total of 765.15 (not 897.15), as the Electoral Office's count sheet gives them (PDF pp. 6-7).",
+      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. Ann Donnelly is D.T.U.C. at the council elections of 20 May 1981; the Electoral Office's declaration sheet prints \"D.T.U.C.\". Civgraph had plain Independent. Derry Area C (20 May 1981): John McChrystal at stage 9: a transfer of 0 (not 132) and a total of 765.15 (not 897.15), as the Electoral Office's count sheet gives them (PDF pp. 6-7). Derry Area C (20 May 1981): John McChrystal: stage 10 added, elected at stage 10 (not 9), as the Electoral Office's count sheet gives them (PDF pp. 6-7).",
       "category": "party-labels",
       "operations": [
         {
@@ -294804,11 +295647,30 @@
             "Transfers": "0.00",
             "Total_Votes": "765.15"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "John McChrystal",
+          "stages": [
+            {
+              "count": "10",
+              "transfer": "132.00",
+              "total": "897.15"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "John McChrystal",
+          "set": {
+            "Occurred_On_Count": "10"
+          }
         }
       ],
       "alsoBatches": [
         "w62-labels-bh-2026-12-23",
-        "council-stage-totals-sheets-2026-12-29"
+        "council-stage-totals-sheets-2026-12-29",
+        "council-later-stages-2026-12-29"
       ],
       "additionalSources": [
         {
@@ -297188,7 +298050,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgomagh.htm",
         "accessed": "2026-11-02"
       },
-      "reason": "ARK lists the candidate as 'Ind Rep'. The import has Independent, and Wikipedia's party column Independent Republican.",
+      "reason": "ARK lists the candidate as 'Ind Rep'. The import has Independent, and Wikipedia's party column Independent Republican. Omagh Area D (20 May 1981): John Johnston: stage 7 added; Patrick Walsh: stage 6 added, as the Electoral Office's count sheet gives them (PDF pp. 57-58).",
       "category": "party-labels",
       "operations": [
         {
@@ -297198,6 +298060,40 @@
             "Party_As_Printed": "Ind Rep",
             "Party_Name": "Independent Republican"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "John Johnston",
+          "stages": [
+            {
+              "count": "7",
+              "transfer": "-467.75",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Patrick Walsh",
+          "stages": [
+            {
+              "count": "6",
+              "transfer": "-325.85",
+              "total": "0.00"
+            }
+          ]
+        }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Omagh: Area D (PDF pp. 57-58)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "original": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "accessed": "2026-12-29"
         }
       ]
     },
@@ -300746,7 +301642,7 @@
           "accessed": "2026-11-12"
         }
       ],
-      "reason": "Roy Beggs, R. J. Semple, Nelson Stewart and Bob Morrow stood as Loyalists (the Loyalist Coalition), not for the UUP: ARK and Wikipedia label them Loyalist, and Elliott and Flackes's 1973 table (p. 532) gives Larne 8 Loyalist Coalition members and 1 Official Unionist, which these labels produce. Larne Area B (30 May 1973): 3,432 votes were polled (3,375 valid and 57 invalid), as the Electoral Office's declaration sheet gives them, not 3,439.",
+      "reason": "Roy Beggs, R. J. Semple, Nelson Stewart and Bob Morrow stood as Loyalists (the Loyalist Coalition), not for the UUP: ARK and Wikipedia label them Loyalist, and Elliott and Flackes's 1973 table (p. 532) gives Larne 8 Loyalist Coalition members and 1 Official Unionist, which these labels produce. Larne Area B (30 May 1973): 3,432 votes were polled (3,375 valid and 57 invalid), as the Electoral Office's declaration sheet gives them, not 3,439. Larne Area B (30 May 1973): Semple: elected at stage 2 (not 3), as the Electoral Office's count sheet gives them (PDF p. 92).",
       "category": "party-labels",
       "operations": [
         {
@@ -300785,10 +301681,18 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "3432"
+        },
+        {
+          "op": "candidate",
+          "name": "Semple",
+          "set": {
+            "Occurred_On_Count": "2"
+          }
         }
       ],
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -343537,13 +344441,43 @@
         "url": "https://web.archive.org/web/20190806055505id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
         "accessed": "2026-11-12"
       },
-      "reason": "The votes polled were 8,579, as the Electoral Office's booklet prints them (8,432 valid + 147 invalid); the 5,879 shown transposed two digits.",
+      "reason": "The votes polled were 8,579, as the Electoral Office's booklet prints them (8,432 valid + 147 invalid); the 5,879 shown transposed two digits. Lurgan (15 May 1985): Sydney Cairns: stage 6 added, elected at stage 6 (not 5), as the Electoral Office's count sheet gives them (PDF p. 71).",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "8579"
+        },
+        {
+          "op": "candidateStages",
+          "name": "Sydney Cairns",
+          "stages": [
+            {
+              "count": "6",
+              "transfer": "0.00",
+              "total": "1019.52"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Sydney Cairns",
+          "set": {
+            "Occurred_On_Count": "6"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1985, Craigavon: Lurgan (PDF p. 71)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-29"
         }
       ]
     },
@@ -343575,13 +344509,43 @@
         "url": "https://web.archive.org/web/20190806055505id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
         "accessed": "2026-11-12"
       },
-      "reason": "The quota was 1,138 (9,100 valid votes, 7 seats), as the Electoral Office's booklet prints it; the 1,136 shown was a slip.",
+      "reason": "The quota was 1,138 (9,100 valid votes, 7 seats), as the Electoral Office's booklet prints it; the 1,136 shown was a slip. Killultagh (15 May 1985): Henry McGiffin: stage 4 added, elected at stage 4 (not 3), as the Electoral Office's count sheet gives them (PDF p. 97).",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Quota",
           "value": "1138"
+        },
+        {
+          "op": "candidateStages",
+          "name": "Henry McGiffin",
+          "stages": [
+            {
+              "count": "4",
+              "transfer": "19.95",
+              "total": "1144.79"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Henry McGiffin",
+          "set": {
+            "Occurred_On_Count": "4"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1985, Lisburn: Killultagh (PDF p. 97)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-29"
         }
       ]
     },
@@ -371584,7 +372548,7 @@
           "accessed": "2026-12-29"
         }
       ],
-      "reason": "Corrected to the Electoral Office's official result sheet (p. 93; owner approval, 4 Dec 2026): Peter Fitzpatrick's stage 5 transfer is +14.91 (441.63), not +14.81 (441.53), and 441.63 are transferred on his exclusion at stage 6; Anthony Dickinson's stage 3 transfer is +229.44, not +228.44, and his stage 4 transfer +45.68, not +46.68 (672.04 either way). Newcastle (15 May 1985): Ethel Smyth at stage 2: a transfer of 383.76 (not 383.75) and a total of 1,117.76 (not 1,117.75), as the Electoral Office's count sheet gives them (PDF p. 93).",
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 93; owner approval, 4 Dec 2026): Peter Fitzpatrick's stage 5 transfer is +14.91 (441.63), not +14.81 (441.53), and 441.63 are transferred on his exclusion at stage 6; Anthony Dickinson's stage 3 transfer is +229.44, not +228.44, and his stage 4 transfer +45.68, not +46.68 (672.04 either way). Newcastle (15 May 1985): Ethel Smyth at stage 2: a transfer of 383.76 (not 383.75) and a total of 1,117.76 (not 1,117.75), as the Electoral Office's count sheet gives them (PDF p. 93). Newcastle (15 May 1985): Hugh McDowell: stages 2 to 4 added, elected at stage 4 (not 1), as the Electoral Office's count sheet gives them (PDF p. 93).",
       "category": "stages",
       "operations": [
         {
@@ -371631,11 +372595,40 @@
             "Transfers": "383.76",
             "Total_Votes": "1117.76"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Hugh McDowell",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "0.00",
+              "total": "855.00"
+            },
+            {
+              "count": "3",
+              "transfer": "0.00",
+              "total": "855.00"
+            },
+            {
+              "count": "4",
+              "transfer": "42.00",
+              "total": "897.00"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Hugh McDowell",
+          "set": {
+            "Occurred_On_Count": "4"
+          }
         }
       ],
       "sourceNote": "The Electoral Office's sheet for Newcastle (1985) has three slips of its own: its header gives the valid poll as 5,120, where its TOTALS row and the candidates' votes give 6,120 (the figure kept); it prints Anthony Dickinson's stage 3 total as 625.36, where 396.92 + 229.44 and its stage 4 total of 672.04 give 626.36 (the figure used); and it prints Ethel Smyth's stage 2 transfer as 383.76 against a total of 1,117.75 (734 + 383.75), with a surplus of 242.76 (the figures kept are 383.75 and 1,117.75).",
       "alsoBatches": [
-        "council-stage-totals-ark-2026-12-29"
+        "council-stage-totals-ark-2026-12-29",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -371825,9 +372818,16 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/xls/lgov/1997/lg97-LIS-Downshire.xls",
           "accessed": "2026-12-04"
+        },
+        {
+          "title": "Local Government Election Results 1997, Lisburn: Downshire (PDF p. 99)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "original": "http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "Corrected to the Electoral Office's official result sheet (p. 99; owner approval, 4 Dec 2026): William Bleakes's stage 2 transfer is +28.90 (874.90), not -61.10 (784.90). Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 99; owner approval, 4 Dec 2026): William Bleakes's stage 2 transfer is +28.90 (874.90), not -61.10 (784.90). Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give. Downshire (21 May 1997): William Bleakes: stage 3 added, elected at stage 3 (not 2), as the Electoral Office's count sheet gives them (PDF p. 99).",
       "category": "stages",
       "operations": [
         {
@@ -371838,7 +372838,28 @@
             "Transfers": "28.90",
             "Total_Votes": "874.90"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "William Bleakes",
+          "stages": [
+            {
+              "count": "3",
+              "transfer": "14.10",
+              "total": "889.00"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "William Bleakes",
+          "set": {
+            "Occurred_On_Count": "3"
+          }
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -465480,9 +466501,16 @@
           "url": "https://irishnewsarchive.com/?a=d&d=BTG19850517.1.38",
           "kind": "newspaper",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1985, Belfast: Oldpark (PDF pp. 146-147)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "Paddy Devlin (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"L.P. (N.I.)\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998. Nelson McCausland stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"IND. U.\". Civgraph had plain Independent.",
+      "reason": "Paddy Devlin (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"L.P. (N.I.)\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998. Nelson McCausland stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"IND. U.\". Civgraph had plain Independent. Oldpark (15 May 1985): Gerard McGuigan: stages 9 to 10 added, elected at stage 10 (not 8), as the Electoral Office's count sheet gives them (PDF pp. 146-147).",
       "category": "party-labels",
       "operations": [
         {
@@ -465501,10 +466529,34 @@
             "Party_As_Printed": "IND. U.",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Gerard McGuigan",
+          "stages": [
+            {
+              "count": "9",
+              "transfer": "0.00",
+              "total": "2030.70"
+            },
+            {
+              "count": "10",
+              "transfer": "77.00",
+              "total": "2107.70"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Gerard McGuigan",
+          "set": {
+            "Occurred_On_Count": "10"
+          }
         }
       ],
       "alsoBatches": [
-        "w62-labels-2026-12-22"
+        "w62-labels-2026-12-22",
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -467841,9 +468893,16 @@
           "url": "https://irishnewsarchive.com/?a=d&d=DYJ19810522.1.5",
           "kind": "newspaper",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1981, Derry: Area D (PDF pp. 8-9)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "original": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "Colm Fox is D.T.U.C. at the council elections of 20 May 1981; the Electoral Office's declaration sheet prints \"D.T.U.C.\". Civgraph had plain Independent.",
+      "reason": "Colm Fox is D.T.U.C. at the council elections of 20 May 1981; the Electoral Office's declaration sheet prints \"D.T.U.C.\". Civgraph had plain Independent. Derry Area D (20 May 1981): Margaret Buchanan: stages 2 to 7 added, elected at stage 7 (not 1), as the Electoral Office's count sheet gives them (PDF pp. 8-9).",
       "category": "party-labels",
       "operations": [
         {
@@ -467854,7 +468913,53 @@
             "Party_As_Printed": "D.T.U.C.",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Margaret Buchanan",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "0.00",
+              "total": "507.00"
+            },
+            {
+              "count": "3",
+              "transfer": "0.56",
+              "total": "507.56"
+            },
+            {
+              "count": "4",
+              "transfer": "1.00",
+              "total": "508.56"
+            },
+            {
+              "count": "5",
+              "transfer": "0.00",
+              "total": "508.56"
+            },
+            {
+              "count": "6",
+              "transfer": "0.31",
+              "total": "508.87"
+            },
+            {
+              "count": "7",
+              "transfer": "20.31",
+              "total": "529.18"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Margaret Buchanan",
+          "set": {
+            "Occurred_On_Count": "7"
+          }
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -468845,9 +469950,16 @@
           "url": "https://irishnewsarchive.com/?a=d&d=BTG19810522.1.40",
           "kind": "newspaper",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1981, Coleraine: Area A (PDF pp. 16-17)",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "original": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "William Watt stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un\". Civgraph had plain Independent.",
+      "reason": "William Watt stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un\". Civgraph had plain Independent. Coleraine Area A (20 May 1981): Gerard O'Kane: stages 4 to 8 added, elected at stage 8 (not 3), as the Electoral Office's count sheet gives them (PDF pp. 16-17).",
       "category": "party-labels",
       "operations": [
         {
@@ -468858,7 +469970,48 @@
             "Party_As_Printed": "Indp. Un",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Gerard O'Kane",
+          "stages": [
+            {
+              "count": "4",
+              "transfer": "0.00",
+              "total": "975.70"
+            },
+            {
+              "count": "5",
+              "transfer": "1.00",
+              "total": "976.70"
+            },
+            {
+              "count": "6",
+              "transfer": "3.00",
+              "total": "979.70"
+            },
+            {
+              "count": "7",
+              "transfer": "0.00",
+              "total": "979.70"
+            },
+            {
+              "count": "8",
+              "transfer": "0.56",
+              "total": "980.26"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Gerard O'Kane",
+          "set": {
+            "Occurred_On_Count": "8"
+          }
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -491770,7 +492923,7 @@
         "original": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
         "accessed": "2026-12-29"
       },
-      "reason": "Armagh Area D (30 May 1973): Norman Creswell at stage 10: a transfer of 10.17 (not 10.87) and a total of 790.23 (not 790.93); Norman Creswell at stage 11: a transfer of 4.39 (not 3.69); Robert Mercer at stage 10: a transfer of 21.29 (not 21.31) and a total of 802.83 (not 802.85); Robert Mercer at stage 11: a total of 802.83 (not 802.85); Robert Mercer at stage 12: a total of 805.83 (not 805.85); Robert Mercer at stage 13: a transfer of 104.29 (not 104.27); Oliver Tobin at stage 12: a transfer of 129 (not 131) and a total of 673.39 (not 675.39); Oliver Tobin at stage 13: a transfer of 202 (not 200), as the Electoral Office's count sheet gives them (PDF pp. 15-16).",
+      "reason": "Armagh Area D (30 May 1973): Norman Creswell at stage 10: a transfer of 10.17 (not 10.87) and a total of 790.23 (not 790.93); Norman Creswell at stage 11: a transfer of 4.39 (not 3.69); Robert Mercer at stage 10: a transfer of 21.29 (not 21.31) and a total of 802.83 (not 802.85); Robert Mercer at stage 11: a total of 802.83 (not 802.85); Robert Mercer at stage 12: a total of 805.83 (not 805.85); Robert Mercer at stage 13: a transfer of 104.29 (not 104.27); Oliver Tobin at stage 12: a transfer of 129 (not 131) and a total of 673.39 (not 675.39); Oliver Tobin at stage 13: a transfer of 202 (not 200), as the Electoral Office's count sheet gives them (PDF pp. 15-16). Armagh Area D (30 May 1973): Robert Mercer: stage 14 added, elected at stage 14 (not 13), as the Electoral Office's count sheet gives them (PDF pp. 15-16).",
       "category": "stages",
       "operations": [
         {
@@ -491844,7 +492997,28 @@
             "Transfers": "202.00",
             "Total_Votes": "875.39"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Robert Mercer",
+          "stages": [
+            {
+              "count": "14",
+              "transfer": "0.00",
+              "total": "910.12"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Robert Mercer",
+          "set": {
+            "Occurred_On_Count": "14"
+          }
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -492286,7 +493460,7 @@
         "original": "http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
         "accessed": "2026-12-29"
       },
-      "reason": "Enniskillen (5 May 2005): Raymond Ferguson at stage 7: a transfer of 5 (not 7) and a total of 948.73 (not 950.73); Patricia Rodgers at stage 7: a transfer of 128 (not 201) and a total of 900.96 (not 973.96), as the Electoral Office's count sheet gives them (PDF pp. 57-58).",
+      "reason": "Enniskillen (5 May 2005): Raymond Ferguson at stage 7: a transfer of 5 (not 7) and a total of 948.73 (not 950.73); Patricia Rodgers at stage 7: a transfer of 128 (not 201) and a total of 900.96 (not 973.96), as the Electoral Office's count sheet gives them (PDF pp. 57-58). Enniskillen (5 May 2005): Raymond Ferguson: stage 8 added; Patricia Rodgers: stage 8 added, elected at stage 8 (not 7), as the Electoral Office's count sheet gives them (PDF pp. 57-58).",
       "category": "stages",
       "operations": [
         {
@@ -492306,7 +493480,39 @@
             "Transfers": "128.00",
             "Total_Votes": "900.96"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Raymond Ferguson",
+          "stages": [
+            {
+              "count": "8",
+              "transfer": "2.00",
+              "total": "950.73"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Patricia Rodgers",
+          "stages": [
+            {
+              "count": "8",
+              "transfer": "73.00",
+              "total": "973.96"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Patricia Rodgers",
+          "set": {
+            "Occurred_On_Count": "8"
+          }
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -492662,7 +493868,7 @@
         "original": "http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
         "accessed": "2026-12-29"
       },
-      "reason": "Clogher Valley (21 May 1997): Brian Kilpatrick at stage 2: a transfer of 0 (not -339) and a total of 339 (not 0), as the Electoral Office's count sheet gives them (PDF p. 67).",
+      "reason": "Clogher Valley (21 May 1997): Brian Kilpatrick at stage 2: a transfer of 0 (not -339) and a total of 339 (not 0), as the Electoral Office's count sheet gives them (PDF p. 67). Clogher Valley (21 May 1997): Brian Kilpatrick: stage 3 added, as the Electoral Office's count sheet gives them (PDF p. 67).",
       "category": "stages",
       "operations": [
         {
@@ -492673,7 +493879,21 @@
             "Transfers": "0.00",
             "Total_Votes": "339.00"
           }
+        },
+        {
+          "op": "candidateStages",
+          "name": "Brian Kilpatrick",
+          "stages": [
+            {
+              "count": "3",
+              "transfer": "-339.00",
+              "total": "0.00"
+            }
+          ]
         }
+      ],
+      "alsoBatches": [
+        "council-later-stages-2026-12-29"
       ]
     },
     {
@@ -492753,6 +493973,304 @@
           "set": {
             "Transfers": "-365.00",
             "Total_Votes": "85.72"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "council-later-stages-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/lisburn-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1981, Lisburn: Area A (PDF p. 101)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "original": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Lisburn Area A (20 May 1981): Jim Wells: stage 2 added, elected at stage 2 (not 1), as the Electoral Office's count sheet gives them (PDF p. 101).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateStages",
+          "name": "Jim Wells",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "20.70",
+              "total": "1024.70"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Jim Wells",
+          "set": {
+            "Occurred_On_Count": "2"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "council-later-stages-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/benbradagh.json",
+      "source": {
+        "title": "Local Government Election Results 1985, Limavady: Benbradagh (PDF p. 14)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Benbradagh (15 May 1985): Max Gault: stage 4 added, elected at stage 4 (not 3), as the Electoral Office's count sheet gives them (PDF p. 14).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateStages",
+          "name": "Max Gault",
+          "stages": [
+            {
+              "count": "4",
+              "transfer": "186.26",
+              "total": "666.74"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Max Gault",
+          "set": {
+            "Occurred_On_Count": "4"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "council-later-stages-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/clogher-valley.json",
+      "source": {
+        "title": "Local Government Election Results 1985, Dungannon: Clogher Valley (PDF p. 65)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Clogher Valley (15 May 1985): Samuel Brush: stages 2 to 3 added, elected at stage 3 (not 1), as the Electoral Office's count sheet gives them (PDF p. 65).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateStages",
+          "name": "Samuel Brush",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "0.84",
+              "total": "1001.84"
+            },
+            {
+              "count": "3",
+              "transfer": "67.00",
+              "total": "1068.84"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Brush",
+          "set": {
+            "Occurred_On_Count": "3"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "council-later-stages-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/craigavon-central.json",
+      "source": {
+        "title": "Local Government Election Results 1985, Craigavon: Craigavon Central (PDF p. 68)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Craigavon Central (15 May 1985): Brid Rodgers: stages 2 to 4 added, elected at stage 4 (not 1), as the Electoral Office's count sheet gives them (PDF p. 68).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateStages",
+          "name": "Brid Rodgers",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "0.00",
+              "total": "883.00"
+            },
+            {
+              "count": "3",
+              "transfer": "0.64",
+              "total": "883.64"
+            },
+            {
+              "count": "4",
+              "transfer": "90.00",
+              "total": "973.64"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Brid Rodgers",
+          "set": {
+            "Occurred_On_Count": "4"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "council-later-stages-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/armagh-city.json",
+      "source": {
+        "title": "Local Government Election Results 1989, Armagh: Armagh City (PDF p. 65)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "original": "http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Armagh City (17 May 1989): John Doogan: stages 2 to 3 added, elected at stage 3 (not 1), as the Electoral Office's count sheet gives them (PDF p. 65).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateStages",
+          "name": "John Doogan",
+          "stages": [
+            {
+              "count": "2",
+              "transfer": "0.00",
+              "total": "898.00"
+            },
+            {
+              "count": "3",
+              "transfer": "60.41",
+              "total": "958.41"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "John Doogan",
+          "set": {
+            "Occurred_On_Count": "3"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "council-later-stages-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/orchard.json",
+      "source": {
+        "title": "Local Government Election Results 1997, Armagh: Orchard (PDF p. 82)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "original": "http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Orchard (21 May 1997): Olive Whitten: stage 4 added, elected at stage 4 (not 3), as the Electoral Office's count sheet gives them (PDF p. 82).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateStages",
+          "name": "Olive Whitten",
+          "stages": [
+            {
+              "count": "4",
+              "transfer": "0.00",
+              "total": "960.30"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Olive Whitten",
+          "set": {
+            "Occurred_On_Count": "4"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "council-later-stages-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/2005-05-05/bannside.json",
+      "source": {
+        "title": "Local Government Election Results 2005, Ballymena: Bannside (PDF p. 36)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20190806054738id_/http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
+        "original": "http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Bannside (5 May 2005): Monica Digney: stage 5 added, elected at stage 5 (not 4); Samuel Gaston: stage 5 added, elected at stage 5 (not 4); Tommy Nicholl: stage 5 added, elected at stage 5 (not 4); William Wilkinson: stage 5 added, as the Electoral Office's count sheet gives them (PDF p. 36).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateStages",
+          "name": "Monica Digney",
+          "stages": [
+            {
+              "count": "5",
+              "transfer": "0.00",
+              "total": "1152.07"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Samuel Gaston",
+          "stages": [
+            {
+              "count": "5",
+              "transfer": "281.00",
+              "total": "1476.71"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "Tommy Nicholl",
+          "stages": [
+            {
+              "count": "5",
+              "transfer": "622.00",
+              "total": "1772.11"
+            }
+          ]
+        },
+        {
+          "op": "candidateStages",
+          "name": "William Wilkinson",
+          "stages": [
+            {
+              "count": "5",
+              "transfer": "-1108.80",
+              "total": "0.00"
+            }
+          ]
+        },
+        {
+          "op": "candidate",
+          "name": "Monica Digney",
+          "set": {
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Gaston",
+          "set": {
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Tommy Nicholl",
+          "set": {
+            "Occurred_On_Count": "5"
           }
         }
       ]
