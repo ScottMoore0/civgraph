@@ -15,6 +15,8 @@
  *   - a parliamentary return by its volume and page in the House of Commons Papers (HC 1901 vol. LXIV p. 413), or a
  *     paper that is one table throughout by its session and number (HC 1824 (577), the census of 1821; Return 126 of
  *     1894, whose columns are of two years);
+ *   - a paper of returns on parliamentary electors or a constituency's people, once by its session and number (H.C. 1844 (435)),
+ *     whichever of its years or columns is drawn; a Command paper by its volume and page, which the source's title gives;
  *   - a report's table by its author, year and first page (Harrison 1972 p. xvi);
  *   - a table of the census county books of 1851 to 1911 by its census, which the source's title
  *     names: the townland table (1851 townland table) or a numbered one (Table XXIX of 1901).
@@ -46,7 +48,7 @@ export function sourceTables(entry) {
   const unknown = [];
   const title = entry.source?.title || '';
   const listed = String(entry.table || '').replace(/^Tables (\d+) and (\d+)$/, 'Table $1; Table $2').replaceAll('Flexible Table Builder, ', 'Flexible Table Builder:');
-  for (const part of listed.split(/; | and |, /)) {
+  for (const part of listed.split(/; | and |, (?!\d+\*\))/)) {
     const code = part.trim();
     // No table named is not a table of no name: the count below reports such an entry unless its source is listed.
     if (!code || NOT_TABLES.has(code)) continue;
@@ -68,6 +70,12 @@ export function sourceTables(entry) {
     // A parliamentary return by its place in the House of Commons Papers (the 1901 return of local
     // government electors, HC 1901 vol. LXIV p. 413, whose sessional number is not known).
     else if (/^HC \d{4} (vol\. [IVXLC]+ p\. \d+|\(\d+\))$/.test(code)) tables.push(code);
+    else if (/^H\.C\. \d{4}(-\d{1,2})? \(\d+[^()]*\)$/.test(code)) tables.push(code.replace('H.C.', 'HC'));
+    else if (/^Command paper \d{4}$/.test(code)) {
+      const place = title.slice(title.indexOf(`(${code}, `) + 1).match(/^Command paper \d{4}, [ivxlc]+, \d+/);
+      if (place) tables.push(place[0]);
+      else unknown.push(code);
+    }
     else if (/^\d{4} Return \d+ of \d{4}$/.test(code)) tables.push(code.slice(5)); // one return, whichever year's column is drawn
     // A table of a printed census volume (the CSO's scanned reports of 1936 to 1981).
     else if (/^\d{4} Volume \d+ Table \d+$/.test(code)) tables.push(code);

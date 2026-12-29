@@ -246,7 +246,7 @@ function statistic(r, counties) {
   return {
     id, type: 'data-entry', name: `${kind.name} ${r.year} (by county)`, slug: id, category: 'data-population', description: '',
     valueColumn: kind.column, valueLabel: first ? `Freeholders ${r.basis}` : `Electors of the county, outside its boroughs, ${LABEL_SEEN[r.table] ?? r.basis}`, logarithmic: false, tableColumns,
-    keywords: ['historic', 'data', 'county', 'westminster', ...kind.words, String(r.year)], table: paper.cite.replace(/,.*$/, ''),
+    keywords: ['historic', 'data', 'county', 'westminster', ...kind.words, String(r.year)], table: paper.cite.replace(/^(H\.C\. \S+ \([^)]*\)|[^,]*),.*$/, '$1'),
     source: sourceOf(paper, r.paper.slice(0, 4)),
     geography: 'counties-ireland', csv: counties.file, joinKey: 'COUNTY', csvKeyColumn: 'COUNTY', areaType: 'County', jurisdiction: 'ireland', provider: 'House of Commons',
     columnLabels: Object.fromEntries(tableColumns.flatMap((c) => (LABELS[c] ? [[c, LABELS[c]]] : []))),
