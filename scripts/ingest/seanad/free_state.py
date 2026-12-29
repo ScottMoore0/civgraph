@@ -55,6 +55,7 @@ def ballot_contest(data: dict, links: list[dict], vacancy: dict, two_that_day: b
     cited, announced = debate(day, vacancy['debateSection']), debate(vacancy['announced'])
     out = {**data, 'constituency': place, 'partyLabels': 'none-recorded', 'source_url': cited['url'], 'source': cited,
            'sources': [announced, *data['sources'], {k: v for k, v in data['source'].items() if k != 'check'}],
+           'figureSources': {'all': 1, **({f"party@{vacancy['elected']}": len(data['sources']) + 3} if party.get(vacancy['elected']) else {})},
            'cause': f"To fill the seat of {vacancy['seatOf']} ({announced['title']})"}
     out['sourceNote'] = out.pop('sourceNote')
     del out['Constituency']

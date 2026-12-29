@@ -1,10 +1,8 @@
 /**
  * An election decided by repeated ballots (packages/core/src/repeated-ballots.mjs): fresh votes on
  * fewer names each time. The example is the Seanad by-election of 5 March 1925, test data only
- * (tests/fixtures/repeated-ballot/); the harder shapes are those of 12 December 1923 (a ballot whose
+ * (the repeated-ballot fixture); the harder shapes are those of 12 December 1923 (a ballot whose
  * figures were not given) and 23 March 1927 (a ballot for second place, tied, decided by a casting vote).
- *
- *   node --test tests/unit/repeated-ballots.test.mjs
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
