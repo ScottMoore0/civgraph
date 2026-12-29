@@ -136,14 +136,16 @@ export const UNOPPOSED_SEATS_NOTE = 'Seats returned unopposed count as seats but
  *   'unopposed'     no poll was held: isUncontestedResult() (every candidate returned unopposed,
  *                   or the contest marked uncontested with no vote recorded, or a seat filed at
  *                   the Union, which a page words as UNION_NO_POLL_TEXT);
- *   'polled'        a vote is recorded;
+ *   'polled'        a vote is recorded, or the contest lists the ballots that decided it
+ *                   (`ballots`, repeated-ballots.mjs), whether or not the source gives figures;
  *   'not-recorded'  no vote is recorded and the contest is not known to be unopposed: the votes
  *                   are missing from the sources, not zero, and a page says "votes not recorded".
  * @typedef {'unopposed' | 'polled' | 'not-recorded'} PollStatus
- * @param {{ contestStatus?: unknown, validPoll?: unknown, candidatesRecorded?: unknown, candidates?: Array<Record<string, unknown>> } | null | undefined} result
+ * @param {{ contestStatus?: unknown, validPoll?: unknown, ballots?: unknown, candidatesRecorded?: unknown, candidates?: Array<Record<string, unknown>> } | null | undefined} result
  * @returns {PollStatus}
  */
 export function contestPollStatus(result) {
+  if (Array.isArray(result?.ballots) && result.ballots.length) return 'polled';
   if (isUncontestedResult(result)) return 'unopposed';
   const candidates = Array.isArray(result?.candidates) ? result.candidates : [];
   const polled = votesOf(result?.validPoll) > 0
@@ -160,12 +162,13 @@ export function contestPollStatus(result) {
  * (unit test elections-app-unopposed.test.mjs). A row whose sources name only the winners
  * (isWinnersOnlyRecord) was polled, but its votes are not known; a seat filed at the Union
  * (isUnionRollRecord) had no poll. A row says `votesPartlyRecorded` where only some candidates'
- * votes are in the sources: polled, with no valid poll and nobody known to have led.
- * @param {{ validPoll?: unknown, leadingVotes?: unknown, votesPartlyRecorded?: unknown, candidateCount?: unknown, seatsTotal?: unknown, candidatesRecorded?: unknown } | null | undefined} row
+ * votes are in the sources: polled, with no valid poll and nobody known to have led; and `ballots`
+ * where repeated ballots decided it: polled, with no valid poll.
+ * @param {{ validPoll?: unknown, leadingVotes?: unknown, ballots?: unknown, votesPartlyRecorded?: unknown, candidateCount?: unknown, seatsTotal?: unknown, candidatesRecorded?: unknown } | null | undefined} row
  * @returns {PollStatus}
  */
 export function summaryPollStatus(row) {
-  if (votesOf(row?.validPoll) > 0 || votesOf(row?.leadingVotes) > 0 || row?.votesPartlyRecorded === true) return 'polled';
+  if (votesOf(row?.validPoll) > 0 || votesOf(row?.leadingVotes) > 0 || votesOf(row?.ballots) > 0 || row?.votesPartlyRecorded === true) return 'polled';
   if (isUnionRollRecord(row)) return 'unopposed';
   if (isWinnersOnlyRecord(row)) return 'not-recorded';
   const candidates = votesOf(row?.candidateCount);

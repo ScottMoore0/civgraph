@@ -3,30 +3,58 @@
   "date": "1929-10-23",
   "constituency": "Irish Free State",
   "seats": 1,
-  "source_url": "https://en.wikipedia.org/wiki/1928_Seanad",
+  "source_url": "https://www.oireachtas.ie/en/debates/debate/seanad/1929-10-23/3/",
   "source": {
-    "title": "Wikipedia, \"1928 Seanad\"",
-    "publisher": "Wikimedia Foundation",
-    "url": "https://en.wikipedia.org/wiki/1928_Seanad",
-    "kind": "web",
-    "check": "The winners are the members the Houses of the Oireachtas seat from this day (api.oireachtas.ie, member codes); the article names them."
+    "title": "Seanad Éireann debates, 23 October 1929",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1929-10-23/3/",
+    "kind": "official"
   },
   "sources": [
+    {
+      "title": "Seanad Éireann debates, 17 July 1929",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1929-07-17/",
+      "kind": "official"
+    },
     {
       "title": "Houses of the Oireachtas, members of the Seanad of 1922, 1925, 1928, 1931 and 1934",
       "publisher": "Houses of the Oireachtas",
       "url": "https://api.oireachtas.ie/",
       "kind": "official"
+    },
+    {
+      "title": "Wikipedia, \"1928 Seanad\"",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/1928_Seanad",
+      "kind": "web"
     }
   ],
-  "cause": "To fill the seat of Sir Nugent Everard (Wikipedia, 1928 Seanad)",
+  "figureSources": {
+    "all": 1,
+    "party@Richard Butler": 4
+  },
+  "cause": "To fill the seat of Sir Nugent Everard (Seanad Éireann debates, 17 July 1929)",
+  "partyLabels": "none-recorded",
   "sourceNote": "Filed under 1929-10-23, the day the Houses of the Oireachtas give as the start of the winner's membership.",
   "Constituency": {
     "countInfo": {
       "Constituency_Name": "Irish Free State",
       "Number_Of_Seats": "1",
       "Seat_Type": "Senator",
-      "Candidates_Recorded": "winners"
+      "Ballots": [
+        {
+          "number": 1
+        },
+        {
+          "number": 2,
+          "purpose": "place",
+          "castingVote": "Sir George McKenzie Franks"
+        },
+        {
+          "number": 3
+        }
+      ]
     },
     "countGroup": [
       {
@@ -38,9 +66,107 @@
         "Party_Name": "Independent",
         "Candidate_First_Pref_Votes": "",
         "Transfers": "",
-        "Total_Votes": "",
+        "Total_Votes": "28",
         "Status": "Elected",
-        "Occurred_On_Count": "1",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "1",
+        "Firstname": "P. J.",
+        "Surname": "Brady",
+        "candidateName": "P. J. Brady",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "17",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "3",
+        "Count_Number": "1",
+        "Firstname": "Sir George McKenzie",
+        "Surname": "Franks",
+        "candidateName": "Sir George McKenzie Franks",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "17",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "4",
+        "Count_Number": "1",
+        "Firstname": "Michael",
+        "Surname": "Staines",
+        "candidateName": "Michael Staines",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "16",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "3",
+        "Count_Number": "2",
+        "Firstname": "Sir George McKenzie",
+        "Surname": "Franks",
+        "candidateName": "Sir George McKenzie Franks",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "24",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "2",
+        "Firstname": "P. J.",
+        "Surname": "Brady",
+        "candidateName": "P. J. Brady",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "21",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "1",
+        "Count_Number": "3",
+        "Firstname": "Richard",
+        "Surname": "Butler",
+        "candidateName": "Richard Butler",
+        "Party_Name": "Independent",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "34",
+        "Status": "Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "3",
+        "Count_Number": "3",
+        "Firstname": "Sir George McKenzie",
+        "Surname": "Franks",
+        "candidateName": "Sir George McKenzie Franks",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "11",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
         "source_person_id": ""
       }
     ]

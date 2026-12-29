@@ -64,6 +64,7 @@ export interface ElectionsSummaryAnswer {
     stagesRecorded?: "recorded" | "first-count" | "missing";
     /** The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
     tiedParties?: string[] | null;
+    ballots?: number;
     [key: string]: unknown;
   }>;
   [key: string]: unknown;

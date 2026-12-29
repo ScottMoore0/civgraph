@@ -61,11 +61,11 @@ export function ago(date, today) {
   return days === 0 ? 'today' : `${countNoun(days, 'day')} ago`;
 }
 
-/** The next step a row gives, or '' where it gives none. @param {Source} s */
+/** The next step a row gives, or '' where it gives none or says the source is closed ("Finished: …", "Not to be used: …"). @param {Source} s */
 export function nextStepOf(s) {
   const own = s.upkeep.nextStep.trim();
   const step = /^as the public ledger says\.?$/i.test(own) ? s.public?.nextStep?.trim() ?? own : own;
-  return /^(none|nothing)\.?$/i.test(step) ? '' : step;
+  return /^((none|nothing)\.?$|(finished|not to be used):)/i.test(step) ? '' : step;
 }
 
 /** Whether a next step asks something of the owner. "(owner, 15 Dec 2026)" is what he has said already. @param {string} step */

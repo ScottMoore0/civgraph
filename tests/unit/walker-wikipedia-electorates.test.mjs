@@ -53,6 +53,8 @@ test('the Walker pre-1918 file is counted and has one record per contest', () =>
 // Figures Walker prints for two seats of the same election, checked on the page.
 const SHARED_AS_PRINTED = new Set([
   '1885-11-24|8083', // Galway East (p. 132) and Tyrone Mid (p. 135)
+  '1886-07-01|8083', // the same two seats (pp. 139 and 141)
+  '1886-07-01|7827', // Cork North (p. 137) and Limerick West (p. 139)
 ]);
 
 test('no two seats of one election share a Walker figure unless he prints it so', () => {

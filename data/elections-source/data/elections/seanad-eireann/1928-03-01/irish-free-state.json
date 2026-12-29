@@ -3,43 +3,137 @@
   "date": "1928-03-01",
   "constituency": "Irish Free State",
   "seats": 1,
-  "source_url": "https://en.wikipedia.org/wiki/1925_Seanad",
+  "source_url": "https://www.oireachtas.ie/en/debates/debate/seanad/1928-03-01/6/",
   "source": {
-    "title": "Wikipedia, \"1925 Seanad\"",
-    "publisher": "Wikimedia Foundation",
-    "url": "https://en.wikipedia.org/wiki/1925_Seanad",
-    "kind": "web",
-    "check": "The winners are the members the Houses of the Oireachtas seat from this day (api.oireachtas.ie, member codes); the article names them."
+    "title": "Seanad Éireann debates, 1 March 1928",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1928-03-01/6/",
+    "kind": "official"
   },
   "sources": [
+    {
+      "title": "Seanad Éireann debates, 15 February 1928",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/seanad/1928-02-15/",
+      "kind": "official"
+    },
     {
       "title": "Houses of the Oireachtas, members of the Seanad of 1922, 1925, 1928, 1931 and 1934",
       "publisher": "Houses of the Oireachtas",
       "url": "https://api.oireachtas.ie/",
       "kind": "official"
+    },
+    {
+      "title": "Wikipedia, \"1925 Seanad\"",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/1925_Seanad",
+      "kind": "web"
     }
   ],
+  "figureSources": {
+    "all": 1,
+    "party@Sir Walter Nugent": 4
+  },
+  "partyLabels": "none-recorded",
+  "cause": "To fill the seat of the Earl of Mayo (Seanad Éireann debates, 15 February 1928)",
   "sourceNote": "Filed under 1928-03-01, the day the Houses of the Oireachtas give as the start of the winner's membership.",
   "Constituency": {
     "countInfo": {
       "Constituency_Name": "Irish Free State",
       "Number_Of_Seats": "1",
       "Seat_Type": "Senator",
-      "Candidates_Recorded": "winners"
+      "Ballots": [
+        {
+          "number": 1
+        },
+        {
+          "number": 2
+        }
+      ]
     },
     "countGroup": [
       {
         "Candidate_Id": "1",
         "Count_Number": "1",
-        "Firstname": "Sir",
-        "Surname": "Walter Nugent",
+        "Firstname": "The",
+        "Surname": "McGillycuddy",
+        "candidateName": "The McGillycuddy",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "27",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "1",
+        "Firstname": "Sir Walter",
+        "Surname": "Nugent",
         "candidateName": "Sir Walter Nugent",
         "Party_Name": "Independent",
         "Candidate_First_Pref_Votes": "",
         "Transfers": "",
-        "Total_Votes": "",
+        "Total_Votes": "26",
         "Status": "Elected",
-        "Occurred_On_Count": "1",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "3",
+        "Count_Number": "1",
+        "Firstname": "Thomas",
+        "Surname": "Johnson",
+        "candidateName": "Thomas Johnson",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "19",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "4",
+        "Count_Number": "1",
+        "Firstname": "Robert Andrew",
+        "Surname": "Anderson",
+        "candidateName": "Robert Andrew Anderson",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "8",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "2",
+        "Count_Number": "2",
+        "Firstname": "Sir Walter",
+        "Surname": "Nugent",
+        "candidateName": "Sir Walter Nugent",
+        "Party_Name": "Independent",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "27",
+        "Status": "Elected",
+        "Occurred_On_Count": "",
+        "source_person_id": ""
+      },
+      {
+        "Candidate_Id": "1",
+        "Count_Number": "2",
+        "Firstname": "The",
+        "Surname": "McGillycuddy",
+        "candidateName": "The McGillycuddy",
+        "Party_Name": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "",
+        "Total_Votes": "24",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
         "source_person_id": ""
       }
     ]

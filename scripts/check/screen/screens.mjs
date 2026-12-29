@@ -6,11 +6,9 @@
  * (packages/loader/src/local-api.mjs), and hands back what came out.
  */
 import { SITE } from '@civgraph/config/config.js';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import * as esbuild from 'esbuild';
 import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { answerRecordApi } from '@civgraph/loader/local-api.mjs';
 
@@ -61,31 +59,27 @@ function installFetch() {
   });
 }
 
-/** The election manager, bundled as the map app bundles it, with maplibre-gl stubbed out. */
-async function managerClass() {
-  const out = await esbuild.build({
-    stdin: {
-      contents: `export { Test2ElectionManager } from './packages/map/app/election-manager.js';
-        export { selectedResultKey } from './packages/map/src/election/panel-model.mjs';
-        export { fetchElectionManifest } from './packages/map/src/election/transport.mjs';`,
-      resolveDir: REPO_ROOT, loader: 'js',
-    },
-    bundle: true, write: false, format: 'esm', platform: 'neutral', absWorkingDir: REPO_ROOT, logLevel: 'error',
-    plugins: [{
-      name: 'stub-maplibre',
-      setup(build) {
-        build.onResolve({ filter: /^maplibre-gl$/ }, () => ({ path: 'maplibre-gl', namespace: 'stub' }));
-        build.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export default {};', loader: 'js' }));
-      },
-    }],
+/** What stands in for maplibre-gl, which draws on a page: nothing here draws. */
+const MAPLIBRE_STUB = 'data:text/javascript,export default {};';
+
+/**
+ * The election manager and the two helpers the comparison calls, imported as they stand, with
+ * maplibre-gl stubbed out. Not bundled: esbuild reads every folder above its sources and gives up
+ * when another program has one locked, and in the clean copy (scripts/check/clean.mjs) the folder
+ * above is this computer's temporary folder (29 Dec 2026).
+ */
+export async function managerModules() {
+  const hooks = registerHooks({
+    resolve: (specifier, context, next) => (specifier === 'maplibre-gl' ? { url: MAPLIBRE_STUB, shortCircuit: true } : next(specifier, context)),
   });
-  // From a file, not a data: address, which would put the whole bundle in every stack trace.
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'civgraph-screens-'));
   try {
-    const file = path.join(dir, 'manager.mjs');
-    writeFileSync(file, /** @type {import('esbuild').OutputFile} */ (out.outputFiles[0]).text);
-    return await import(pathToFileURL(file).href);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+    const [{ Test2ElectionManager }, { selectedResultKey }, { fetchElectionManifest }] = await Promise.all([
+      import('@civgraph/map/app/election-manager.js'),
+      import('@civgraph/map/election/panel-model.mjs'),
+      import('@civgraph/map/election/transport.mjs'),
+    ]);
+    return { Test2ElectionManager, selectedResultKey, fetchElectionManifest };
+  } finally { hooks.deregister(); }
 }
 
 /**
@@ -103,11 +97,11 @@ function layerService() {
 /** The map app's results panel. */
 export async function openMapPanel() {
   installFetch();
-  const { Test2ElectionManager, selectedResultKey, fetchElectionManifest } = await managerClass();
+  const { Test2ElectionManager, selectedResultKey, fetchElectionManifest } = await managerModules();
   const metadataService = layerService();
   const mapController = { resolveLayer: (/** @type {unknown} */ id) => metadataService.getLayer(id) };
-  /** @type {Manager} */
-  const manager = new Test2ElectionManager({ app: { metadataService }, mapController, onError() {} });
+  // Its methods are put on it as it loads (installMethods), which its class does not say.
+  const manager = /** @type {Manager} */ (/** @type {unknown} */ (new Test2ElectionManager({ app: { metadataService }, mapController, onError() {} })));
   manager.catalogue = await fetchElectionManifest();
   /** @param {string} key */
   async function open(key) {

@@ -578,6 +578,8 @@ test.describe('on a phone, a finger on the list scrolls the list, not the map', 
       const map = window.__civgraphTest2.mapController.map;
       return { ...map.getCenter(), zoom: map.getZoom() };
     });
+    // The map may still be easing to the step's areas: the swipe is measured from a map at rest.
+    await page.waitForFunction(() => !window.__civgraphTest2.mapController.map.isMoving());
     const before = await camera();
     const box = await panel.locator('.timeline-changes-panel__list').boundingBox();
     const x = box.x + box.width / 2;

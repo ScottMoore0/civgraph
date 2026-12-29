@@ -70,7 +70,8 @@ export default definePlugin({
     directoryWhosWho: { env: 'CIVGRAPH_DIRECTORY_WHOSWHO', description: 'the office holders of Ireland: A Directory 1981 and Who\'s Who, What\'s What and Where in Ireland (1973) as w65-directory-whoswho prepared them, with the bishops and High Sheriffs of w68-offices (w68-directories-import.json: institutions, offices, persons, tenures)' },
     limerickSheriffs: { env: 'CIVGRAPH_LIMERICK_SHERIFFS', description: 'the bailiffs and sheriffs of Limerick as w68-offices prepared them from the list w65-books read (w68-limerick-import.json: offices, persons, tenures)' },
     oldMayors: { env: 'CIVGRAPH_OLD_MAYORS', description: 'the mayors, sovereigns, bailiffs and sheriffs of Dublin, Cork, Youghal and Belfast before 1842 as w68-old-mayors prepared them (old-mayors-import.json: institutions, offices, persons, tenures)' },
-    countyHistories: { env: 'CIVGRAPH_COUNTY_HISTORIES', description: 'the yearly officers of Galway, Drogheda, Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of five counties as w68-old-mayors read them in county and town histories (county-histories-import.json: institutions, offices, persons, tenures)' },
+    countyHistories: { env: 'CIVGRAPH_COUNTY_HISTORIES', description: 'the yearly officers of Galway, Drogheda, Waterford, New Ross, Clonmel and Kilkenny and the High Sheriffs of five counties as w68-old-mayors read them in county and town histories (county-histories-import-2.json: institutions, offices, persons, tenures)' },
+    droghedaMinutes: { env: 'CIVGRAPH_DROGHEDA_MINUTES', description: 'the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda 1649-1842 as w75-drogheda read them in the minutes of the corporation (drogheda-1649-import.json: institutions, offices, persons, tenures)' },
     limerickMayorsPeople: { env: 'CIVGRAPH_LIMERICK_MAYORS_PEOPLE', description: 'the holders as w65-books prepared them (people.csv: name, the person Civgraph holds, dates, occupation, page)' },
     limerickMayorsTerms: { env: 'CIVGRAPH_LIMERICK_MAYORS_TERMS', description: 'their terms (terms.csv: name, office, start, end, how it began and ended, page)' },
     dibDates: { env: 'CIVGRAPH_DIB_DATES', description: 'the dates of birth and death of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-dates.json: people, also)' },
@@ -237,6 +238,12 @@ export default definePlugin({
       title: 'Load the new facts of the stage-6 papers (data/offices/tenures/academic-papers.json, party events, dates of birth and death)',
       argv: ['python', 'scripts/ingest/facts/import_papers_new_facts.py', '--stage6', '{input:stage6Papers}', '--images', '{input:stage6Images}', '--write'],
     },
+    // The chairs of the two Houses of the Oireachtas from the start (28 Dec 2026, w79-gaps-votes), each election read in the Official
+    // Report. After every step that writes a tenure of the four offices.
+    'oireachtas-chairs': {
+      title: 'Load the chairs and deputy chairs of Dáil Éireann and Seanad Éireann from the start (data/offices/tenures/oireachtas-chairs.json)',
+      argv: ['python', 'scripts/ingest/facts/import_oireachtas_chairs.py', '--write'],
+    },
     // The mayors of Limerick (owner, 23 Dec 2026; w65-potter-boundary). After the steps above, whose offices and
     // persons it leaves alone.
     'limerick-mayors': {
@@ -261,6 +268,18 @@ export default definePlugin({
       title: 'Load the yearly officers and High Sheriffs in the county and town histories (data/offices/tenures/books-county-histories.json, fourteen new offices, persons from 934001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'county-histories', '--rows', '{input:countyHistories}', '--write'],
     },
+    // The corporation's own minutes (owner, 28 Dec 2026; w75-drogheda). After county-histories, whose people it uses and which leaves these terms
+    // to it, and after council-minutes, which registers the town clerk of 1842 and the councillor of 1899.
+    'drogheda-minutes': {
+      title: 'Load the mayors, sheriffs, aldermen, recorders and town clerks of Drogheda 1649-1842 from its minutes (data/offices/tenures/drogheda-corporation-1649-1842.json, one new office, persons from 945001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'drogheda-minutes', '--rows', '{input:droghedaMinutes}', '--write'],
+    },
+    // Years D'Alton's list of the mayors of Drogheda leaves empty (w79-gaps-votes). After county-histories, one of whose mayors it uses. Its rows
+    // are in the repository.
+    'drogheda-articles': {
+      title: 'Load the mayors of Drogheda named in three journal articles, 1354 to 1585, and two aldermen of 1664 (data/offices/tenures/journal-drogheda-mayors.json, persons from 953001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'drogheda-articles', '--rows', 'data/facts/drogheda-articles-offices.json', '--write'],
+    },
     // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,
     // whose people and offices it shares.
     'dib-bishops': {
@@ -272,6 +291,11 @@ export default definePlugin({
     'belfast-gazette': {
       title: 'Load the ministers, lieutenants, high sheriffs, senators, judges and council commissioners of Northern Ireland from the Belfast Gazette 1922-2026 (data/offices/tenures/belfast-gazette.json, 35 new offices, the dates of 142 terms held, the notices of seven senators in honours.json, persons from 950001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette', '--rows', 'data/facts/belfast-gazette-offices.json', '--write'],
+    },
+    // The other public offices the Gazette prints (w80-gazette). After belfast-gazette, whose people it joins.
+    'belfast-gazette-bodies': {
+      title: "Load the resident magistrates and District Judges (Magistrates' Courts) of Northern Ireland 1922-2025 and the members of thirteen public boards 1931-2001 from the Belfast Gazette (data/offices/tenures/belfast-gazette-bodies.json, persons from 958001)",
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette-bodies', '--rows', 'data/facts/belfast-gazette-bodies.json', '--write'],
     },
     // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
     // living needs an office or an election (birth_date_rule.py).

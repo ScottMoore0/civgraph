@@ -7,6 +7,7 @@
  *   'stages'    real stage-by-stage totals: the full sheet, transfers and the flow diagram;
  *   'order'     the count at which each candidate was elected or excluded, but totals padded
  *               unchanged across stages (some Irish sources): first preferences plus the order;
+ *   'ballots'   repeated ballots: fresh votes on fewer names, nothing transferred;
  *   'single'    one round of votes (first past the post, or a one-count STV result);
  *   'unopposed' no poll: the members returned unopposed (packages/core/src/unopposed.mjs);
  *   'none'      no votes recorded and not known to be unopposed ("votes not recorded").
@@ -17,6 +18,7 @@ import { contestStages, electionOrder } from '../../../pkg/core/src/stv-stages.m
 import { nonTransferableNoteFor, paperValueFor, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { contestCountWord } from '../../../pkg/core/src/contest-outcomes.mjs';
 import { printedLabelBeside } from '../../../pkg/core/src/party-names.mjs';
+import { ballotsOf } from '../../../pkg/core/src/repeated-ballots.mjs';
 import { num } from './format.js';
 
 /**
@@ -42,7 +44,7 @@ import { num } from './format.js';
  * from the count where unambiguous: electedOrderBasis); the note the non-transferable row carries
  * (`ntNote`); and where a ballot paper is worth more than one vote in the printed figures (the
  * Seanad panels, 1,000), the figures as votes, the value divided out, unless `showValues`.
- * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown, bodySlug?: unknown, votingSystem?: unknown, name?: unknown, showValues?: boolean }} contest  the contest row as the API gives it, the election's body, the contest's name (its count word: core contestCountWord) and the contest's system
+ * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown, bodySlug?: unknown, votingSystem?: unknown, name?: unknown, showValues?: boolean, ballots?: unknown }} contest  the contest row as the API gives it, the election's body, the contest's name (its count word: core contestCountWord) and the contest's system
  */
 export function countSheet(candidates, contest = {}) {
   const paper = paperValueFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name, validPoll: contest.validPoll });
@@ -104,9 +106,11 @@ export function countSheet(candidates, contest = {}) {
   }
   const votes = rows.some((r) => r.firstPrefs !== null);
   const ordered = rows.some((r) => (r.electedAt || 0) > 1 || (r.excludedAt || 0) > 1);
+  const ballots = ballotsOf(contest);
   /** @type {SheetKind} */
   let kind = 'single';
-  if (!votes) {
+  if (ballots) kind = 'ballots';
+  else if (!votes) {
     kind = contestPollStatus({ candidates: candidates || [], contestStatus: contest.contestStatus }) === 'unopposed' ? 'unopposed' : 'none';
   } else if (stages.length > 1 && moving) kind = 'stages';
   else if (ordered) kind = 'order';
@@ -144,10 +148,11 @@ export function countSheet(candidates, contest = {}) {
   });
   return {
     kind,
-    stages: kind === 'stages' ? stages : stages.slice(0, 1),
+    stages: kind === 'stages' || kind === 'ballots' ? stages : stages.slice(0, 1),
     rows: sorted,
     quota: scaled(num(contest.quota)),
-    validPoll: scaled(num(contest.validPoll)) ?? (votes && !missingFirstPrefs(rows.filter((r) => !r.autoReturned), contest.seatsTotal).length ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
+    ballots,
+    validPoll: ballots ? null : scaled(num(contest.validPoll)) ?? (votes && !missingFirstPrefs(rows.filter((r) => !r.autoReturned), contest.seatsTotal).length ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
     nonTransferable: ntByCount,
     seats: num(contest.seatsTotal),
     word: contestCountWord({ bodySlug: /** @type {string} */ (contest.bodySlug ?? ''), contest: /** @type {string} */ (contest.name ?? '') }),

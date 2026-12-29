@@ -1,13 +1,13 @@
 // The Dáil count sheets read from the official volumes (oireachtas-dail-count-sheets.json, and the 1952-68
 // bye-elections in oireachtas-dail-byelection-sheets.json) must close
-// by their own arithmetic, and every one must have the count sidecar the election manifest reads.
+// (and three of 29 November 2019 from the returning officers' own sheets) by their own arithmetic, and every one must have the count sidecar the election manifest reads.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const FILES = ['oireachtas-dail-count-sheets.json', 'oireachtas-dail-byelection-sheets.json'];
-/** @type {{ records: { file: string, date: string, validPoll: number, quota: number, seats: number, numCounts: number,
+/** @type {{ records: { file: string, date: string, issuedBy?: string, validPoll: number, quota: number, seats: number, numCounts: number,
  *   nonTransferable: (number | null)[], candidates: { name: string, counts: (number | null)[], electedAt: number | null }[] }[] }} */
 const doc = { records: FILES.flatMap((file) => JSON.parse(readFileSync(path.join('data', 'elections', file), 'utf8')).records) };
 
@@ -47,8 +47,14 @@ test('every sheet has its count sidecar', () => {
   for (const r of doc.records) {
     const side = path.join('data', 'elections', 'dail-wikipedia-counts', r.date, path.basename(r.file));
     assert.ok(existsSync(side), side);
-    assert.equal(JSON.parse(readFileSync(side, 'utf8')).source, 'Houses of the Oireachtas', side);
+    assert.equal(JSON.parse(readFileSync(side, 'utf8')).source, r.issuedBy || 'Houses of the Oireachtas', side);
   }
+});
+
+test('29 November 2019: three result sheets, which agree with every figure the contests already had', () => {
+  const own = doc.records.filter((r) => r.issuedBy);
+  assert.deepEqual(own.map((r) => [path.basename(r.file, '.json'), r.numCounts, 'differsFromSourceFile' in r]).sort(), [['cork-north-central', 10, false], ['dublin-fingal', 8, false], ['dublin-mid-west', 9, false]]);
+  for (const r of own) assert.equal(JSON.parse(readFileSync(path.join('data/elections/dail-wikipedia-counts', r.date, path.basename(r.file)), 'utf8')).importedAt, '2026-12-29');
 });
 
 test('the 1969-89 electorates: valid poll and invalid votes make the total, and the columns the printed national totals', () => {

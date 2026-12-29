@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Local authorities dissolved by ministers of the Irish state since 1922, from Matthew Potter's table and the pages cited (the owner's answer of 27 December 2026 to question 133). `restored` and `abolished` are the table's years, except where another page cited gives the month or the day: for Dublin (1969) and Naas (1985) the table's 1973 and 1988 are the years the first commissioner went and the former members were made commissioners, and p. 304 gives the return of an elected council. `commissioners` are those a source names; without it, none is named in the sources read. Loaded by scripts/ingest/facts/import_council_dissolutions.py.",
+ "description": "Local authorities dissolved by ministers of the Irish state since 1922, from Matthew Potter's table and the pages cited (the owner's answer of 27 December 2026 to question 133). `restored` and `abolished` are the table's years, except where another page cited gives the month or the day: for Dublin (1969) and Naas (1985) the table's 1973 and 1988 are the years the first commissioner went and the former members were made commissioners, and p. 304 gives the return of an elected council. For Bray (1969) the table's 1973 is not the return of an elected council: commissioners still sat on 22 February 1974, and by p. 304 no dissolved council could be restored before the local elections, held in June 1974. 1974 stands for those elections; no page read prints the day Bray's council returned. `commissioners` are those a source names; without it, none is named in the sources read. Loaded by scripts/ingest/facts/import_council_dissolutions.py.",
  "sources": {
   "potter": {
    "kind": "book",
@@ -19,6 +19,12 @@
    "title": "Minutes of Leitrim County Council, 12 June 1923 (Leitrim County Library, Leitrim County Council Minute Book, May 1920 - July 1924)",
    "publisher": "Leitrim County Library",
    "url": "https://leitrimdoc.ie/wp-content/uploads/2023/04/Leitrim-Council-Minute-Book_May1920-July1924.pdf"
+  },
+  "wicklow": {
+   "kind": "official",
+   "title": "Minutes of Wicklow County Council, 22 February 1974 (Wicklow County Archives, WCCA/WCC/M41 (1974, part 1))",
+   "publisher": "Wicklow County Archives",
+   "url": "https://www.wicklow.ie/Portals/0/adam/Documents/mLqsOLQoSUODM8EPN4WoQA/Link/wcca_wcc_m41_1974_part1.pdf"
   }
  },
  "added": [
@@ -461,10 +467,20 @@
   {
    "institution": "council-bray-udc",
    "dissolved": "1969",
-   "restored": "1973",
+   "restored": "1974",
    "replacedBy": "commissioner",
+   "commissioners": [
+    {
+     "name": "T. Byrne"
+    },
+    {
+     "name": "C. Bishop"
+    }
+   ],
    "cite": [
-    "potter:445"
+    "potter:445",
+    "potter:304",
+    "wicklow:image 48"
    ]
   },
   {

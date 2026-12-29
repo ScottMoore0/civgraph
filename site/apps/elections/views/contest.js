@@ -23,6 +23,7 @@ import { STV_VIEW_TEXT, ntLabelHtml, ntNoteHtml, stvParts, wireStepper } from '.
 import { ORDER_TEXT, countEvents, countLabel, fill, orderText, quotaFraction, wordText } from '../lib/stv.js';
 import { SOURCE_WORDS, sourceWords, sourcesLead, strongestFirst } from '../lib/source-words.js';
 import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
+import { anyParty, BALLOT_TEXT, ballotTable } from '../../../pkg/core/src/repeated-ballots.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { exclusionShownAt } from '../../../pkg/core/src/stv-stages.mjs';
 import { referendumContestHtml } from './referendum.js';
@@ -41,6 +42,7 @@ export const LIST_TEXT = Object.freeze({ list: 'List', seats: 'Seats won', membe
 const KIND_NOTE = {
   stages: 'The full count, stage by stage, as the sources give it.',
   order: 'The sources give the first preferences and the count at which each candidate was elected or excluded, but not the totals at each count, so no transfers are shown.',
+  ballots: '',
   single: '',
   unopposed: 'No poll was held: the members below were returned unopposed.',
   none: 'No votes are recorded for this contest in the sources Civgraph holds; only the candidates are known.',
@@ -63,13 +65,13 @@ export async function render(root, route, ctx) {
   // regional pool is filed as 'ordinal', the registry's name for a referendum, so it takes the
   // election's.
   const system = c['votingSystem'] && c['votingSystem'] !== 'ordinal' ? String(c['votingSystem']) : detail.votingSystem;
-  const stv = isStv(system);
+  const stv = isStv(system) && !c['ballots'];
   // A party-list contest (the 1996 Forum): its lists, their seats and members, no majority (fix 6).
   const list = isListSystem(c['votingSystem'] || detail.votingSystem);
   const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (result.candidates || []), {
     quota: c['quota'], validPoll: c['validPoll'] ?? c['totalVotes'], seatsTotal: c['seatsTotal'], nonTransferable: c['nonTransferable'],
     contestStatus: c['contestStatus'] || detail.contestStatus, bodySlug: detail.bodySlug, name: c['constituency'] ?? c['name'],
-    votingSystem: c['votingSystem'] || detail.votingSystem, showValues: route.query.get('values') === '1',
+    votingSystem: c['votingSystem'] || detail.votingSystem, showValues: route.query.get('values') === '1', ballots: c['ballots'],
   });
   const valid = sheet.validPoll;
   const share = (/** @type {number | null} */ v) => (v !== null && valid ? (100 * v) / valid : null);
@@ -77,7 +79,7 @@ export async function render(root, route, ctx) {
   // contest has no runner-up, so no majority.
   const limits = contestLimits(sheet, c);
   const votesNote = votesMissingNote(limits.votesMissing, fmtInt);
-  const majority = !stv && !list && !limits.losersMissing && !limits.votesMissing ? (num(c['majority']) ?? fptpMajority(sheet)) : null;
+  const majority = !stv && !list && !sheet.ballots && !limits.losersMissing && !limits.votesMissing ? (num(c['majority']) ?? fptpMajority(sheet)) : null;
   // The source's turnout, else worked out from the total or the valid poll (lib/format.js turnoutOf).
   const turnoutFigure = turnoutOf({ ...c, validPoll: num(c['validPoll']) ?? (limits.losersMissing || limits.votesMissing ? null : num(c['totalVotes'])) }, c['votingSystem'] || detail.votingSystem);
   const turnout = turnoutFigure ? turnoutFigure.pct : null;
@@ -101,6 +103,7 @@ export async function render(root, route, ctx) {
     sheet.kind !== 'unopposed' && num(c['spoiled']) !== null ? ['Spoiled ballots', fmtInt(c['spoiled'])] : null,
     sheet.kind !== 'unopposed' && valid !== null ? ['Valid poll', `${fmtInt(valid)}${how(derived.valid, 'shares', METHOD_NOTE.validDerived)}`] : null,
     sheet.kind !== 'unopposed' && turnout !== null ? ['Turnout', `${fmtPct(turnout)}${how(derived.turnout, 'turnout', turnoutFigure?.basis === 'valid-poll' ? METHOD_NOTE.turnoutFromValid : METHOD_NOTE.turnoutDerived)}`] : null,
+    sheet.ballots ? [BALLOT_TEXT.heading, fmtInt(sheet.ballots.length)] : null,
     stv && sheet.quota !== null ? ['Quota', fmtInt(sheet.quota)] : null,
     majority !== null && sheet.kind !== 'unopposed' ? ['Majority', `${fmtInt(majority)}${valid ? ` (${fmtPct((100 * majority) / valid)})` : ''}${how(derived.majority, 'majority', METHOD_NOTE.majorityDerived)}`] : null,
   ].filter(Boolean);
@@ -115,6 +118,8 @@ export async function render(root, route, ctx) {
     table = `<div class="cg-table-wrap"><table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col">Result</th></tr></thead><tbody>${
       sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour, r.partyId)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (union ? '<span class="cg-badge cg-badge--success">Member at the Union</span>' : sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
     }</tbody></table></div>`;
+  } else if (sheet.kind === 'ballots') {
+    table = ballotsTableHtml(sheet);
   } else if (sheet.kind === 'stages') {
     table = `<div class="cg-table-wrap el-sheet-wrap" id="el-sheet-full">${stageTableHtml(sheet, stv)}</div>`;
   } else {
@@ -180,7 +185,7 @@ export async function render(root, route, ctx) {
     <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>
     ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}${partial}
     ${limits.notes.map((l) => limitHtml(l, esc, 'cg-notice', l.id === 'losers' ? methodLink('losers') : '')).join('')}${votesNote ? limitHtml(votesNote, esc) : ''}
-    <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${stvp?.stepper ? `<p class="el-narrow-only"><button type="button" class="cg-button" data-sheet-toggle aria-expanded="false" aria-controls="el-sheet-full">${esc(STV_VIEW_TEXT.fullTable)}</button></p>` : ''}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
+    <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : sheet.kind === 'ballots' ? BALLOT_TEXT.heading : 'Result'}</h2>${valuesSwitchHtml(sheet)}${stvp?.stepper ? `<p class="el-narrow-only"><button type="button" class="cg-button" data-sheet-toggle aria-expanded="false" aria-controls="el-sheet-full">${esc(STV_VIEW_TEXT.fullTable)}</button></p>` : ''}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
     ${stvp ? stvp.stepper : ''}
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
@@ -232,6 +237,24 @@ export function officialCheckSection(c, candidates) {
   const notes = Array.isArray(c['contestNotes']) ? /** @type {Array<{ label?: string, text?: string }>} */ (c['contestNotes']) : [];
   const left = notes.filter((n) => n.label === OFFICIAL_CHECK_TEXT.heading && n.text).map((n) => `<p>${esc(n.text)}</p>`).join('');
   return `<section aria-labelledby="el-corrected" class="el-official-check"><h2 id="el-corrected">${esc(OFFICIAL_CHECK_TEXT.heading)}</h2>${officialCheckHtml(table, esc)}${left}</section>`;
+}
+
+/**
+ * A contest decided by repeated ballots: each candidate's votes at each ballot, and under them what
+ * the source gives of each. A name not on a ballot is a dash, never 0 and never blank.
+ * @param {ReturnType<typeof countSheet>} sheet
+ */
+export function ballotsTableHtml(sheet) {
+  const table = ballotTable(sheet.rows, sheet.ballots || [], (r) => ({ elected: r.elected, counts: r.cells }));
+  const party = anyParty(sheet.rows.map((r) => r.party));
+  const absent = `<td class="num el-absent"><span role="img" aria-label="${esc(BALLOT_TEXT.absent)}">–</span></td>`;
+  return `<div class="cg-table-wrap" tabindex="0" role="region" aria-label="${esc(BALLOT_TEXT.heading)}"><table class="cg-table cg-table--compact cg-table--sticky-first cg-table--ballots el-sheet">
+      <thead><tr><th scope="col">Candidate</th>${party ? '<th scope="col">Party</th>' : ''}${table.columns.map((h) => `<th scope="col" class="num">${esc(h)}</th>`).join('')}<th scope="col">Outcome</th></tr></thead>
+      <tbody>${table.rows.map(({ row, votes }) => `<tr${row.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(row)}</th>${party ? `<td>${partyChip(row.party, row.colour, row.partyId)}${asPrintedHtml(row.party, row.partyAsPrinted, esc)}</td>` : ''}${
+        votes.map((v) => (v === null ? absent : `<td class="num">${typeof v === 'number' ? fmtInt(v) : esc(v)}</td>`)).join('')}<td>${outcome(row, false)}</td></tr>`).join('')}${
+        table.facts.map((f) => `<tr class="cg-table__fact"><th scope="row">${esc(f.label)}</th>${party ? '<td></td>' : ''}${
+        f.cells.map((v) => `<td class="num">${v === null ? esc(BALLOT_TEXT.notRecorded) : typeof v === 'number' ? fmtInt(v) : esc(v)}</td>`).join('')}<td></td></tr>`).join('')}</tbody>
+    </table></div><p class="el-muted" data-ballots-key>– ${esc(BALLOT_TEXT.absent)}</p>`;
 }
 
 /** How many counts fit across a printed page (portrait A4). */

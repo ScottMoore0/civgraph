@@ -1,5 +1,5 @@
 // The House of Commons returns of electors in Ireland, 1830 to 1884 (stream w67-electors-1803-87; owner, 25 Dec 2026):
-// what electors-returns.csv says is what the citations, the 47 filled electorates and the 2 corrected ones carry, and nothing else.
+// what electors-returns.csv says is what the citations, the 61 filled electorates and the 2 corrected ones carry, and nothing else.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -26,9 +26,9 @@ test('PRET-01 400 electorates cite the return they agree with, in the form the s
   }
 });
 
-test('PRET-02 47 contests that held no electorate have it: 14 from the register in force, 21 from the last count before, 12 boroughs of 1830', () => {
+test('PRET-02 61 contests that held no electorate have it: 25 from the register in force, 24 from the last count before, 12 boroughs of 1830', () => {
   const fills = rows.filter((r) => ['fills', 'last', 'entitled'].includes(r.use));
-  assert.deepEqual(['fills', 'last', 'entitled'].map((u) => fills.filter((r) => r.use === u).length), [14, 21, 12]);
+  assert.deepEqual(['fills', 'last', 'entitled'].map((u) => fills.filter((r) => r.use === u).length), [25, 24, 12]);
   assert.deepEqual(inBatch(JSON.parse(read(FIXES))), own.map(fill));
   for (const r of fills.map(fill)) {
     const contest = JSON.parse(read(r.sourceFile));
@@ -50,12 +50,12 @@ test('PRET-03 every row names a contest file, once', () => {
 test('PRET-04 putting the fills in again writes the same corrections file, and a later batch after them stays', () => {
   const text = read(FIXES);
   const fills = own.map(fill);
-  if (inBatch(JSON.parse(text)).length && JSON.parse(text).records.at(-1).batch === BATCH) assert.equal(withFills(text, fills), text);
+  assert.equal(withFills(text, fills), text);
   const small = '{\n  "batches": {\n    "x": "one"\n  },\n  "records": [\n    {\n      "batch": "x"\n    }\n  ]\n}\n';
   const once = withFills(small, fills);
   assert.equal(withFills(once, fills), once);
   const later = once.replace(/\n {2}\]\n\}\n$/, ',\n    {\n      "batch": "y"\n    }\n  ]\n}\n');
-  assert.deepEqual(JSON.parse(withFills(later, fills)).records.map((/** @type {{ batch: string }} */ r) => r.batch), ['x', 'y', ...fills.map(() => BATCH)]);
+  assert.deepEqual(JSON.parse(withFills(later, fills)).records.map((/** @type {{ batch: string }} */ r) => r.batch), ['x', ...fills.map(() => BATCH), 'y']);
 });
 
 test('PRET-05 Belfast in 1841 and Cork City in 1847 show the return\'s figure, and say what was shown before', () => {
@@ -75,7 +75,7 @@ test('PRET-05 Belfast in 1841 and Cork City in 1847 show the return\'s figure, a
 test('PRET-06 a count that is not of the contest\'s own register shows its date, and is before the election', () => {
   for (const r of rows.filter((row) => ['last', 'entitled'].includes(row.use))) {
     const label = String(fill(r).operations[1]?.value);
-    const year = Number(/(1[78]\d\d)(?=[^\d(]*\()/.exec(label.replace(/;.*?\(/, ' ('))?.[1]);
+    const year = Number(/(1[78]\d\d)(?:-\d\d)?(?=[^\d(]*\()/.exec(label.replace(/;.*?\(/, ' ('))?.[1]);
     assert.ok(year && year <= Number(r.contest.slice(0, 4)), `${r.contest}: ${label}`);
   }
 });

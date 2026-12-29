@@ -1,4 +1,5 @@
-"""Dail bye-elections 1952-68: the count sheets of the 15th-19th Dail result volumes, read by eye.
+"""Dail bye-elections 1952-68: the count sheets of the 15th-19th Dail result volumes, read by eye;
+and three of 29 November 2019 from the returning officers' own sheets (2019.txt).
 
 The transcripts (data/elections/oireachtas-dail-byelection-transcripts/15th.txt ... 19th.txt) hold one
 block a sheet, every figure as printed:
@@ -41,6 +42,20 @@ TRANSCRIPTS = DATA / 'oireachtas-dail-byelection-transcripts'
 OUT = DATA / 'oireachtas-dail-byelection-sheets.json'
 IMPORTED = '2026-12-06'
 TITLE = 'Election Results and Transfer of Votes'
+# The result sheets a returning officer issued by itself, by contest: who issued it, its title and address.
+DUBLIN = {'publisher': 'Dublin County Returning Officer', 'site': 'https://dublincountyreturningofficer.com/images/2019-11/'}
+# Cork's report is cited by the page that links to it: the report itself has more in it than the count sheet.
+CORK = {'publisher': 'Cork City Returning Officer', 'page': 'https://corkreturningofficer.com/bye-election-november-2019/2019-bye-election-result-city'}
+OWN_SHEETS = {
+    '2019-11-29/dublin-fingal': {**DUBLIN, 'file': '2019_Results_Sheet_Fingal.pdf', 'title': 'Dáil bye-election, 29 November 2019: Dublin Fingal, result sheet'},
+    '2019-11-29/dublin-mid-west': {**DUBLIN, 'file': '2019_Results_Sheet_Mid-West.pdf', 'title': 'Dáil bye-election, 29 November 2019: Dublin Mid-West, result sheet'},
+    '2019-11-29/cork-north-central': {**CORK, 'file': 'Bye_Election_Reports_Cork_North-Central.pdf', 'title': 'Dáil bye-election, 29 November 2019: Cork North-Central, result sheet'},
+}
+OWN_IMPORTED = '2026-12-29'
+
+
+def own_sheet(sheet):
+    return OWN_SHEETS.get(f"{sheet['date']}/{sheet['file'][:-5]}")
 
 
 def norm(s: str) -> str:
@@ -68,7 +83,7 @@ def parse(text: str):
             for cell in later:
                 gain, _, result = cell.partition('=')
                 counts.append(int(result) if result else None)
-                transfers.append(None if cell == '.' else int(gain))
+                transfers.append(None if gain in ('', '.') else int(gain))
             sheets[-1]['nt' if name == 'NT' else 'rows'] = (counts, transfers) if name == 'NT' else [*sheets[-1]['rows'], (name, counts, transfers)]
     return sheets, single
 
@@ -122,7 +137,7 @@ def record(sheet, doc):
             diffs.append(f"{label}: sheet {sheet[label]}, source file {doc['meta'].get(key)}")
     return {
         'date': sheet['date'], 'file': f"dail-eireann/{sheet['date']}/{sheet['file']}", 'constituency': doc['constituency'],
-        'volume': EARLIER_VOLUMES[sheet['vol']]['file'], 'pdfPage': sheet['pdfPage'], 'electorate': sheet['electorate'],
+        'volume': (own_sheet(sheet) or EARLIER_VOLUMES.get(sheet['vol']))['file'], 'pdfPage': sheet['pdfPage'], 'electorate': sheet['electorate'],
         'validPoll': sheet['validPoll'], 'quota': sheet['quota'], 'seats': sheet['seats'], 'numCounts': n, 'method': 'eye',
         'candidates': rows, 'nonTransferable': [None] + [c or 0 for c in sheet['nt'][0][1:]],
         **({'differsFromSourceFile': diffs} if diffs else {}),
@@ -140,10 +155,13 @@ def printed_party(printed: str):
     return m.group(1) if m else None
 
 
-def sidecar(rec, vol):
+def sidecar(rec, vol, own):
+    if own:
+        return {**sidecar({**rec}, None, None), 'source': own['publisher'], 'pageTitle': own['title'], 'pageUrl': own.get('page') or own['site'] + own['file'],
+                'sectionTitle': '', 'importedAt': OWN_IMPORTED}
     return {
         'schemaVersion': 1, 'source': 'Houses of the Oireachtas', 'pageTitle': f'Dáil Éireann, {TITLE}',
-        'pageUrl': f"{volume_url(vol)}#page={rec['pdfPage']}", 'pages': f"PDF p. {rec['pdfPage']}",
+        'pageUrl': f"{volume_url(vol) if vol else ''}#page={rec['pdfPage']}", 'pages': f"PDF p. {rec['pdfPage']}",
         'sectionTitle': f"{rec['volume']}, PDF p. {rec['pdfPage']}",
         'electionDate': rec['date'], 'constituency': rec['constituency'], 'numCounts': rec['numCounts'], 'importedAt': IMPORTED,
         'meta': {'valid_poll': rec['validPoll'], 'quota': rec['quota'], 'seats': rec['seats']},
@@ -160,7 +178,7 @@ def dump(path: Path, doc, indent: int) -> None:
 
 def main() -> None:
     records, singles = [], []
-    for vol in EARLIER_VOLUMES:
+    for vol in [*EARLIER_VOLUMES, '2019']:
         path = TRANSCRIPTS / f'{vol}.txt'
         sheets, single = parse(path.read_text(encoding='utf-8')) if path.exists() else ([], [])
         singles += [{'file': f"dail-eireann/{s['date']}/{s['file']}", 'volume': EARLIER_VOLUMES[vol]['file'], 'pdfPage': s['pdfPage']} for s in single]
@@ -170,15 +188,17 @@ def main() -> None:
             if fails := close(sheet):
                 raise SystemExit(f"{vol} p. {sheet['pdfPage']} {sheet['date']}/{sheet['file']}: {'; '.join(fails)}")
             rec = record(sheet, json.loads((SOURCE / sheet['date'] / sheet['file']).read_text(encoding='utf-8')))
+            if own := own_sheet(sheet):
+                rec['issuedBy'] = own['publisher']
             records.append(rec)
-            dump(SIDECARS / rec['date'] / sheet['file'], sidecar(rec, vol), 2)
+            dump(SIDECARS / rec['date'] / sheet['file'], sidecar(rec, vol, own_sheet(sheet)), 2)
             for d in rec.get('differsFromSourceFile', []):
                 print(f"{rec['file']}: {d}")
     dump(OUT, {
         'schemaVersion': 1,
         'description': ('Count sheets of the Dail bye-elections of 1952-68 that went past a first count, read by eye from the official '
                         'volumes Election Results and Transfer of Votes (Dail Eireann; Stationery Office, Dublin) as scanned by the '
-                        'Oireachtas Library; every sheet closes by its own arithmetic. Arrays per candidate are indexed by count; null '
+                        'Oireachtas Library, and three of 29 November 2019 from the returning officers\' own sheets (issuedBy); every sheet closes by its own arithmetic. Arrays per candidate are indexed by count; null '
                         'after a candidate is excluded. differsFromSourceFile lists figures where the sheet and the imported '
                         'ElectionsIreland file disagree: the sheet is the official figure. singleCount lists the bye-elections whose '
                         'sheet prints one count only, compared with the figures shown.'),

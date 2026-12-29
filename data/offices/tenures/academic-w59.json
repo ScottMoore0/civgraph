@@ -3,28 +3,6 @@
  "description": "Tenures from the first 34 academic works the owner holds, read by stream w58-academic (the Irish political data yearbooks of Irish Political Studies, 2001-2020, and the Northern Ireland Executive of 1999; owner's decisions of 18 December 2026): opposition front benches, Oireachtas and Northern Ireland Assembly committee chairs and deputy chairs, the Policing Board, the Parades Commission, Northern Ireland Office ministers, Secretaries of State and their shadows. A yearbook's list of the holders at a date gives \"in post by\" and \"still in post on\", never a start; a start or an end is taken only where the yearbook prints the day of the change. Tenures settled by two independent sources carry both. Facts only, each cited to the work and page. Written by scripts/ingest/facts/import_academic_ledger.py. Schema: data/schemas/tenures.schema.json.",
  "tenures": [
   {
-   "id": "cathaoirleach:119411:by-2011-12-31",
-   "personId": "119411",
-   "officeId": "cathaoirleach",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "startBy": "2011-12-31",
-   "matchedBy": "the person the w58-academic ledger joined on name, party and the seats held in the period",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Murphy, Philip, 'Republic of Ireland 2011', Irish Political Studies 27(2) (2012), pp. 171-249",
-     "page": "173",
-     "url": "https://doi.org/10.1080/07907184.2012.675168",
-     "fact": "r09-0084"
-    }
-   ]
-  },
-  {
    "id": "fianna-fail-seanad-leader:100661:by-2014-12",
    "personId": "100661",
    "officeId": "fianna-fail-seanad-leader",
@@ -1634,109 +1612,6 @@
      "page": "171",
      "url": "https://doi.org/10.1080/07907184.2012.675168",
      "fact": "r09-0016"
-    }
-   ]
-  },
-  {
-   "id": "leas-chathaoirleach:101847:by-2011-12-31",
-   "personId": "101847",
-   "officeId": "leas-chathaoirleach",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "startBy": "2011-12-31",
-   "matchedBy": "the person the w58-academic ledger joined on name, party and the seats held in the period",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Murphy, Philip, 'Republic of Ireland 2011', Irish Political Studies 27(2) (2012), pp. 171-249",
-     "page": "173",
-     "url": "https://doi.org/10.1080/07907184.2012.675168",
-     "fact": "r09-0085"
-    }
-   ]
-  },
-  {
-   "id": "leas-cheann-comhairle:101267:by-2004-10",
-   "personId": "101267",
-   "officeId": "leas-cheann-comhairle",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "startBy": "2004-10",
-   "stillInPostOn": "2006-10",
-   "matchedBy": "the person the w58-academic ledger joined on name, party and the seats held in the period",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "'Republic of Ireland [data section, Oct. 2004]', Irish Political Studies 21(1) (2006), pp. 15-84",
-     "page": "16",
-     "url": "https://doi.org/10.1080/07907180500525554",
-     "fact": "r13-0055"
-    },
-    {
-     "kind": "academic",
-     "title": "'Republic of Ireland [data section, Oct. 2005]', Irish Political Studies 22(2) (2007), pp. 139-225",
-     "page": "141",
-     "url": "https://doi.org/10.1080/07907180701419292",
-     "fact": "r14-0055"
-    },
-    {
-     "kind": "academic",
-     "title": "'Republic of Ireland 2006 [and 2007]', Irish Political Studies 23(2) (2008), pp. 197-339",
-     "page": "199",
-     "url": "https://doi.org/10.1080/07907180802042423",
-     "fact": "r04-0055"
-    }
-   ]
-  },
-  {
-   "id": "leas-cheann-comhairle:100647:by-2007-10",
-   "personId": "100647",
-   "officeId": "leas-cheann-comhairle",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "startBy": "2007-10",
-   "matchedBy": "the person the w58-academic ledger joined on name, party and the seats held in the period",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "'Republic of Ireland 2006 [and 2007]', Irish Political Studies 23(2) (2008), pp. 197-339",
-     "page": "248",
-     "url": "https://doi.org/10.1080/07907180802042423",
-     "fact": "r04-0139"
-    }
-   ]
-  },
-  {
-   "id": "leas-cheann-comhairle:102015:by-2011-12-31",
-   "personId": "102015",
-   "officeId": "leas-cheann-comhairle",
-   "start": null,
-   "startPrecision": null,
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "startBy": "2011-12-31",
-   "matchedBy": "the person the w58-academic ledger joined on name, party and the seats held in the period",
-   "citations": [
-    {
-     "kind": "academic",
-     "title": "Murphy, Philip, 'Republic of Ireland 2011', Irish Political Studies 27(2) (2012), pp. 171-249",
-     "page": "173",
-     "url": "https://doi.org/10.1080/07907184.2012.675168",
-     "fact": "r09-0083"
     }
    ]
   },

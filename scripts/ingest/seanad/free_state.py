@@ -6,10 +6,11 @@ path), from data/elections/seanad-free-state.json (free_state_sources.py):
       values stay in the data file, as the losers' are not on record);
   the 1925 popular election: every candidate's first preferences and the count at which each was
       elected or excluded (the stage-by-stage figures are not on file);
-  the by-elections: the winner only.
+  the by-elections: from 1923 to 1929 every ballot the Seanad took for a seat it filled itself
+      (data/elections/seanad-vacancy-ballots.json, from the debates of the day); later ones the winner only.
 
-Every Free State seat was national, so each contest's constituency is "Irish Free State", and its
-franchise says who voted. The 1922 nominations by the President of the Executive Council are not
+Every Free State seat was national, so each contest's constituency is "Irish Free State" (with the
+seat's last holder where two were filled on one day), and its franchise says who voted. The 1922 nominations by the President of the Executive Council are not
 elections: build_seanad_nominees.py writes them as tenures.
 """
 from __future__ import annotations
@@ -19,13 +20,60 @@ from pathlib import Path
 
 CONSTITUENCY = 'Irish Free State'
 SOURCE_FILE = 'data/elections/seanad-free-state.json'
+BALLOTS_FILE = 'data/elections/seanad-vacancy-ballots.json'
+MONTHS = 'January February March April May June July August September October November December'.split()
+TWO_WORD_SURNAMES = ("O'Callaghan Westropp", 'de Loughry', 'Gavan Duffy')
 BY_ELECTION_FRANCHISE = None  # who filled a casual vacancy is not stated in the sources on file
+
+
+def debate(day: str, section: int | None = None) -> dict:
+    """The Seanad debates of a day as a source."""
+    y, m, d = day.split('-')
+    return {'title': f'Seanad Éireann debates, {int(d)} {MONTHS[int(m) - 1]} {y}', 'publisher': 'Houses of the Oireachtas',
+            'url': f"https://www.oireachtas.ie/en/debates/debate/seanad/{day}/{f'{section}/' if section else ''}", 'kind': 'official'}
+
+
+def ballot_contest(data: dict, links: list[dict], vacancy: dict, two_that_day: bool) -> tuple[dict, list[dict]]:
+    """A by-election with its ballots: a row a name a ballot (packages/core/src/repeated-ballots.mjs), the debate
+    first among its sources, and a link for each losing name the debate's qualifications identify."""
+    day, place = data['date'], CONSTITUENCY + (f" (seat of {vacancy['seatLabel']})" if two_that_day else '')
+    names = list(vacancy['ballots'][0]['votes'])
+    party = {r['candidateName']: r['Party_Name'] for r in data['Constituency']['countGroup']}
+    info = {'Constituency_Name': place, 'Number_Of_Seats': '1', 'Seat_Type': 'Senator',
+            'Ballots': [{'number': n, **{k: v for k, v in b.items() if k != 'votes'}} for n, b in enumerate(vacancy['ballots'], 1)]}
+    rows = []
+    for number, ballot in enumerate(vacancy['ballots'], 1):
+        for name, votes in ballot['votes'].items():
+            last = next((s for s in TWO_WORD_SURNAMES if name.endswith(f' {s}')), name.rsplit(' ', 1)[-1])
+            first = name[:-len(last)].strip()
+            rows.append({
+                'Candidate_Id': str(names.index(name) + 1), 'Count_Number': str(number), 'Firstname': first, 'Surname': last, 'candidateName': name,
+                'Party_Name': party.get(name, ''), 'Candidate_First_Pref_Votes': '', 'Transfers': '', 'Total_Votes': '' if votes is None else str(votes),
+                'Status': 'Elected' if name == vacancy['elected'] else 'Not Elected', 'Occurred_On_Count': '',
+                'source_person_id': vacancy.get('sourcePersonIds', {}).get(name, ''),
+            })
+    cited, announced = debate(day, vacancy['debateSection']), debate(vacancy['announced'])
+    out = {**data, 'constituency': place, 'partyLabels': 'none-recorded', 'source_url': cited['url'], 'source': cited,
+           'sources': [announced, *data['sources'], {k: v for k, v in data['source'].items() if k != 'check'}],
+           'figureSources': {'all': 1, **({f"party@{vacancy['elected']}": len(data['sources']) + 3} if party.get(vacancy['elected']) else {})},
+           'cause': f"To fill the seat of {vacancy['seatOf']} ({announced['title']})"}
+    out['sourceNote'] = out.pop('sourceNote')
+    del out['Constituency']
+    out['Constituency'] = {'countInfo': info, 'countGroup': rows}
+    held = [{**link, 'constituency': place, 'candidateId': str(names.index(vacancy['elected']) + 1)} for link in links]
+    held += [{'system': 'oireachtas', 'id': code, 'election': links[0]['election'], 'constituency': place, 'name': name,
+              'candidateId': str(names.index(name) + 1), 'confidence': 'high',
+              'citations': [{**{k: cited[k] for k in ('title', 'publisher', 'url')}, 'accessed': '2026-12-28'}]}
+             for name, code in vacancy.get('members', {}).items()]
+    return out, held
 
 
 def contests(repo: Path, slug: str, body: str) -> list[tuple[str, dict, list[dict]]]:
     """(day, contest file, Oireachtas links) for every Free State election event."""
     doc = json.loads((repo / SOURCE_FILE).read_text(encoding='utf-8'))
     sources = doc['sources']
+    vacancies = json.loads((repo / BALLOTS_FILE).read_text(encoding='utf-8'))['vacancies']
+    days = [v['date'] for v in vacancies]
     out = []
     for event in doc['events']:
         if event['kind'] == 'nomination':
@@ -69,8 +117,8 @@ def contests(repo: Path, slug: str, body: str) -> list[tuple[str, dict, list[dic
         if event.get('pollDate'):
             notes.append(f"The poll was held on {event['pollDate']}.")
         if event['house'] == '1922' and event['kind'] == 'general':
-            notes.append(f"{event['candidatesStood']} candidates stood; Wikipedia gives the first-preference values of the {seats} winners "
-                         f"(kept in {SOURCE_FILE}), but not the others', so no figures are shown.")
+            notes.append(f"{event['candidatesStood']} candidates stood; Wikipedia gives the first-preference values of the {seats} winners, "
+                         "but not the others', so no figures are shown.")
         if full:
             notes.append('Only the first count and the count at which each candidate was elected or excluded are on file; '
                          'the transfers of the 65 counts are not.')
@@ -92,5 +140,10 @@ def contests(repo: Path, slug: str, body: str) -> list[tuple[str, dict, list[dic
             data['cause'] = f"To fill the seat of {event['replaced']} (Wikipedia, {event['house']} Seanad)"
         data['sourceNote'] = ' '.join(notes)
         data['Constituency'] = {'countInfo': info, 'countGroup': rows}
+        vacancy = next((v for v in vacancies if (v['date'], v['elected']) == (day, rows[0]['candidateName'])), None)
+        if day in days and not vacancy:
+            raise SystemExit(f'FAIL: {BALLOTS_FILE}: {day}: no ballots for the seat {rows[0]["candidateName"]} won')
+        if vacancy:
+            data, links = ballot_contest(data, links, vacancy, days.count(day) > 1)
         out.append((day, data, links))
     return out

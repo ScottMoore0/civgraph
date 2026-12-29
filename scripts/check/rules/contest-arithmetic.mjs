@@ -68,6 +68,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isWinnersOnlyRecord } from '@civgraph/core/unopposed.mjs';
+import { ballotsOf } from '@civgraph/core/repeated-ballots.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const ALLOWLIST = path.join(ROOT, 'data', 'elections', 'corrections', 'contest-arithmetic-allowlist.json');
@@ -165,6 +166,23 @@ export function checkContest(c) {
   }
   if (!cands.length) {
     missing('candidates', 'no candidates recorded');
+    return out;
+  }
+
+  // ---- repeated ballots: no valid poll, no transfers; each ballot stands by itself
+  const ballots = ballotsOf(c.info);
+  if (ballots) {
+    const at = (/** @type {Cand} */ k, /** @type {number} */ n) => k.stages.get(n)?.total ?? null;
+    const first = /** @type {import('@civgraph/core/repeated-ballots.mjs').Ballot} */ (ballots[0]).number;
+    for (const b of ballots) {
+      const sum = polled.reduce((s, k) => s + (at(k, b.number) ?? 0), 0);
+      if (!sum) missing('ballot-votes', `ballot ${b.number} has no votes recorded`);
+      if (b.papers !== null && b.votesEach !== null && sum > b.papers * b.votesEach) fail('ballot-votes', `ballot ${b.number}: ${sum} votes on ${b.papers} papers of ${b.votesEach} each`);
+      for (const k of polled) if (at(k, b.number) !== null && at(k, first) === null) fail('ballot-names', `${k.name} on ballot ${b.number}, not on the first`);
+    }
+    const last = /** @type {import('@civgraph/core/repeated-ballots.mjs').Ballot} */ (ballots[ballots.length - 1]);
+    const top = Math.max(...polled.map((k) => at(k, last.number) ?? -1));
+    for (const k of polled.filter((x) => x.elected)) if ((at(k, last.number) ?? -1) < top) fail('ballot-winner', `${k.name} elected with ${at(k, last.number)} at the last ballot, whose most is ${top}`);
     return out;
   }
 

@@ -6,6 +6,8 @@ const { defineConfig } = require('@playwright/test');
 // failed, which passed only while a layer whose data never arrived still read as loaded.
 module.exports = defineConfig({
   testDir: '.',
+  // Refuses to run against a map app bundle older than its sources.
+  globalSetup: require('node:path').join(__dirname, '..', '..', 'scripts', 'check', 'browser', 'fresh-bundle.mjs'),
   testMatch: /.*\.spec\.cjs$/,
   timeout: 60000,
   fullyParallel: false,

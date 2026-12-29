@@ -63,6 +63,16 @@ FREE_STATE_OFFICE = {
              'Article 82). A vacancy among them was filled by election.'),
     'citations': [{'kind': 'web', 'title': 'Wikipedia, "1922 Seanad"', 'url': 'https://en.wikipedia.org/wiki/1922_Seanad', 'accessed': '2026-11-14'}],
 }
+# Four of the thirty resigned before the day the member record gives as their end (the end of a term, or a death): the sitting
+# at which the Seanad heard of it, by its debates (owner, 29 Dec 2026: the month only, "resigned"). member code -> sitting.
+RESIGNED = {
+    'Horace-Plunkett.S.1922-06-12': '1923-11-28',
+    'William-Hutcheson-Poë.S.1922-06-12': '1924-12-09',
+    'Windham-Wyndham-Quin.S.1922-06-12': '1926-01-27',
+    'Henry-Petty-Fitzmaurice.S.1922-06-12': '1929-06-05',
+}
+DEBATES_URL = 'https://www.oireachtas.ie/en/debates/debate/seanad/{day}/'
+MONTHS = 'January February March April May June July August September October November December'.split()
 ACCESSED = '2026-11-14'
 MEMBER_URL = 'https://www.oireachtas.ie/en/members/member/{code}/'
 
@@ -82,6 +92,12 @@ def ordinal(n: int) -> str:
 def member_citation(code: str, name: str) -> dict:
     return {'kind': 'official', 'title': f'Houses of the Oireachtas, member record: {name}', 'publisher': 'Houses of the Oireachtas',
             'url': MEMBER_URL.format(code=urllib.parse.quote(code, safe="-.'")), 'accessed': ACCESSED}
+
+
+def debates_citation(day: str) -> dict:
+    y, m, d = day.split('-')
+    return {'kind': 'official', 'title': f'Seanad Éireann debates, {int(d)} {MONTHS[int(m) - 1]} {y}', 'publisher': 'Houses of the Oireachtas',
+            'url': DEBATES_URL.format(day=day)}
 
 
 def nominations() -> list[dict]:
@@ -140,7 +156,7 @@ def free_state_nominations() -> list[dict]:
             if end == term_end:
                 break
         out.append({'code': m['code'], 'name': m['name'], 'died': died.get(m['code'], ''), 'house': 1922, 'houseEnd': term_end,
-                    'start': start, 'end': end, 'office': FREE_STATE_OFFICE['id'],
+                    'start': start, 'end': RESIGNED.get(m['code'], end), 'resigned': RESIGNED.get(m['code']), 'office': FREE_STATE_OFFICE['id'],
                     'note': f"Nominated for {m['termYears']} years (Constitution of the Irish Free State, Article 82)"})
     return out
 
@@ -162,6 +178,8 @@ def read_checks() -> dict[str, dict]:
 def ended(n: dict) -> str | None:
     if not n['end']:
         return None
+    if n.get('resigned'):
+        return 'resigned'
     if n['died'] and n['died'] == n['end']:
         return 'died'
     if n['houseEnd'] and n['end'] == n['houseEnd'][:10]:
@@ -219,11 +237,12 @@ def main(argv: list[str]) -> int:
         else:
             unsettled.append(f"{code} ({n['name']}, {ordinal(n['house'])} Seanad)")
             continue
+        resigned = n.get('resigned')
         tenures.append({
             'id': f"{n['office']}:{int(person)}:{n['start']}", 'personId': str(int(person)), 'officeId': n['office'],
-            'start': n['start'], 'startPrecision': 'day', 'end': n['end'], 'endPrecision': 'day' if n['end'] else None,
+            'start': n['start'], 'startPrecision': 'day', 'end': n['end'][:7] if resigned else n['end'], 'endPrecision': 'month' if resigned else 'day' if n['end'] else None,
             'began': 'appointed', 'ended': ended(n), 'note': n['note'], 'matchedBy': how,
-            'citations': [member_citation(code, n['name']), *extra.get(f"{n['office']}:{int(person)}:{n['start']}", [])],
+            'citations': [member_citation(code, n['name']), *([debates_citation(resigned)] if resigned else []), *extra.get(f"{n['office']}:{int(person)}:{n['start']}", [])],
         })
     if unsettled:
         print(f'FAIL: {len(unsettled)} nominee(s) join no person by member code and are not in {CHECKS.name}:', file=sys.stderr)

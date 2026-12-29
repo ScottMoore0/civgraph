@@ -342,6 +342,10 @@ test('the double-spelled divisions take their official DED names: every round re
 // The contest files the November 2026 council rounds deleted, renamed or refiled (12cd5ac496,
 // 22c749eecb): their published addresses answer 301 to where the content lives now.
 const RETIRED = new Map([
+  // The two Seanad by-elections of 27 April 2018 were one contest: the day's page lists both.
+  ['seanad-eireann-2018-04-27-agricultural-panel', 'seanad-eireann-2018-04-27'],
+  // The two seats of 20 June 1929 too.
+  ['seanad-eireann-1929-06-20-irish-free-state', 'seanad-eireann-1929-06-20'],
   // Skibbereen and Muinebeag, misspelt in twelve council contests, as the Department and the census print them
   ['ireland-local-1960-06-23-mhuinebeag', 'ireland-local-1960-06-23-muinebeag'],
   ['ireland-local-1967-06-28-mhuinebeag', 'ireland-local-1967-06-28-muinebeag'],

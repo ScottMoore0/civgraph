@@ -16,6 +16,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { contestStatusForResult } from '@civgraph/core/election-domain.mjs';
 import { contestPollStatus, POLL_STATUS_TEXT, summaryPollStatus } from '@civgraph/core/unopposed.mjs';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { areaRows } from '../../site/apps/elections/lib/scales.js';
@@ -34,6 +35,11 @@ test('core: a contest is unopposed only when its candidates or its status say so
   assert.equal(contestPollStatus({ candidates: [{ status: 'Elected', firstPrefs: null }, { status: 'Not elected', firstPrefs: null }] }), 'not-recorded');
   assert.equal(contestPollStatus({ candidates: [{ status: 'Elected', firstPrefs: null }] }), 'not-recorded', 'one candidate with no status is not known to be unopposed');
   assert.equal(contestPollStatus({ candidates: [] }), 'not-recorded');
+  // One name put to a ballot whose figures the source does not give (the Seanad, 21 February 1923).
+  const oneName = { seatsTotal: 1, ballots: [{ number: 1 }], candidates: [{ status: 'Elected', elected: true, firstPrefs: null }] };
+  assert.equal(contestStatusForResult(oneName), 'contested');
+  assert.equal(contestPollStatus({ ...oneName, contestStatus: 'contested' }), 'polled');
+  assert.equal(contestStatusForResult({ ...oneName, ballots: null }), 'uncontested', 'the same with no ballot is an unopposed return');
   assert.equal(POLL_STATUS_TEXT['not-recorded'], 'votes not recorded');
 });
 
@@ -125,14 +131,14 @@ test('parity over the records build: the summary rows and the candidates agree o
       if (!candidates.has(id)) candidates.set(id, []);
       candidates.get(id).push({ status: row.status, unopposed: row.unopposed === 1, firstPrefs: row.firstPrefs, finalVotes: row.finalVotes });
     }
-    /** @type {Map<string, Array<{ seq: number, contestStatus: unknown }>>} */
+    /** @type {Map<string, Array<{ seq: number, contestStatus: unknown, ballots: unknown }>>} */
     const contests = new Map();
     for (const row of db.prepare('SELECT election_key AS k, seq, name, meta FROM contests').iterate()) {
       const id = `${row.k}|${row.name}`;
       let meta = {};
       try { meta = JSON.parse(String(row.meta || '{}')); } catch { /* none */ }
       if (!contests.has(id)) contests.set(id, []);
-      contests.get(id).push({ seq: Number(row.seq), contestStatus: meta.contestStatus ?? null });
+      contests.get(id).push({ seq: Number(row.seq), contestStatus: meta.contestStatus ?? null, ballots: meta.ballots ?? null });
     }
     let compared = 0;
     const differ = [];
@@ -145,7 +151,7 @@ test('parity over the records build: the summary rows and the candidates agree o
         if (!contest) continue;
         compared += 1;
         const fromRow = summaryPollStatus(r);
-        const fromCandidates = contestPollStatus({ contestStatus: contest.contestStatus, validPoll: r.validPoll, candidates: candidates.get(`${k}|${contest.seq}`) || [] });
+        const fromCandidates = contestPollStatus({ contestStatus: contest.contestStatus, ballots: contest.ballots, validPoll: r.validPoll, candidates: candidates.get(`${k}|${contest.seq}`) || [] });
         if (fromRow !== fromCandidates) differ.push(`${k} ${r.constituency}: summary ${fromRow}, candidates ${fromCandidates}`);
       }
     }

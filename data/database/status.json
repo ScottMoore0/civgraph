@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:48:09.437Z",
+  "generatedAt": "2026-12-29T05:45:14.564Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -298,7 +298,7 @@
         "licence": "Crown copyright, Open Government Licence",
         "unit": "items",
         "known": {
-          "value": 202,
+          "value": 203,
           "approximate": false,
           "basis": "Acts, Orders and Statutory Rules for Northern Ireland on legislation.gov.uk whose titles name boundaries, electoral areas, constituencies, wards or elections (a title search, so it misses some), together with any further items the site cites."
         },
@@ -306,11 +306,11 @@
           {
             "key": "cited",
             "label": "Cited on the site",
-            "value": 125
+            "value": 126
           }
         ],
         "facts": [
-          "186 found by the title search, and 16 more that the site cites."
+          "186 found by the title search, and 17 more that the site cites."
         ],
         "note": "Many older boundary orders (extensions of towns, for example) are not on legislation.gov.uk at all; the site cites those from the Belfast Gazette instead.",
         "detail": null,
@@ -461,7 +461,7 @@
           "known": 1482,
           "onSite": 1482,
           "full": 1482,
-          "verified": 1421
+          "verified": 1424
         },
         "segments": [
           {
@@ -493,7 +493,7 @@
             "known": 575,
             "onSite": 575,
             "full": 575,
-            "verified": 569,
+            "verified": 572,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           }
         ]
@@ -828,7 +828,7 @@
         "totals": {
           "known": 1643,
           "onSite": 1588,
-          "full": 1477,
+          "full": 1491,
           "verified": 1588
         },
         "segments": [
@@ -1947,7 +1947,7 @@
             ],
             "known": 87,
             "onSite": 87,
-            "full": 21,
+            "full": 35,
             "verified": 87,
             "notHeld": 0,
             "basis": null

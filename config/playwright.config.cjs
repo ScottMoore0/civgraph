@@ -6,6 +6,8 @@ const ROOT = path.join(__dirname, '..');
 
 module.exports = defineConfig({
   testDir: path.join(ROOT, 'tests', 'browser'),
+  // Refuses to run against a map app bundle older than its sources.
+  globalSetup: path.join(ROOT, 'scripts', 'check', 'browser', 'fresh-bundle.mjs'),
   outputDir: path.join(ROOT, 'test-results'),
   timeout: 30000,
   fullyParallel: false,

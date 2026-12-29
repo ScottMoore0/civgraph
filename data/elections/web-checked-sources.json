@@ -75,6 +75,10 @@
    "note": "Dail contests 2002-2026 compared count by count with the Houses of the Oireachtas results volumes (data.oireachtas.ie): every candidate's first preferences and total at each count. Where the records had no counts after the first, or only the first preferences repeated, the counts were taken from the volume. Citations only."
   },
   {
+   "id": "dail-official-counts-2026-12-28",
+   "note": "The Dáil by-election of 27 October 2011 in Dublin West, from the Houses of the Oireachtas results sheet: first preferences compared, and the totals at every count taken from it. Citations only."
+  },
+  {
    "id": "ark-2026-11-29",
    "note": "Northern Ireland contests 1922-2024 compared figure by figure with ARK Northern Ireland Elections (Nicholas Whyte): its per-contest count spreadsheets (1973-2011) and its result pages, as fetched on 27-29 Oct 2026. Compared where ARK gives them: candidates, first preferences (votes), the stage totals, who was elected (where ARK marks it), the electorate, total poll, valid poll, quota and seats. checked is true where every compared figure agrees; otherwise the check says what differed. ARK's results are used with credit (owner, 29 Nov 2026). Figures and citations only."
   },
@@ -121552,6 +121556,24 @@
    ],
    "disagreements": [],
    "check": "Every candidate's first preferences and total at each of the 19 counts compared with the results sheet (pp. 64-65); all agree."
+  },
+  {
+   "batch": "dail-official-counts-2026-12-28",
+   "file": "dail-eireann/2011-10-27/dublin-west.json",
+   "title": "Dáil Bye-election, 27 October 2011: Constituency of Dublin West",
+   "publisher": "Houses of the Oireachtas",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2011/2011-10-27_bye-elections-to-the-31st-dail-constituency-of-dublin-west_en.pdf",
+   "accessed": "2026-12-28",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "first preferences",
+    "valid poll",
+    "totals at every count"
+   ],
+   "disagreements": [],
+   "check": "Every candidate's first preferences compared with the results sheet (p. 1); all agree. The totals at all 5 counts are taken from it."
   },
   {
    "batch": "dail-official-counts-2026-11-29",

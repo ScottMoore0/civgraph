@@ -57,6 +57,7 @@ test('the owner\'s earlier words are not a question to him; "as the public ledge
   assert.equal(namesOwner('Upload it (owner yes needed)'), true);
   assert.equal(nextStepOf(row('a', { public: { nextStep: 'Take the tables' } }, 'As the public ledger says')), 'Take the tables');
   assert.deepEqual(['None', 'none.', 'Nothing', 'None left but one'].map((s) => nextStepOf(row('a', {}, s))), ['', '', '', 'None left but one']);
+  assert.deepEqual(['Finished: every table is on the site', 'Not to be used: the owner said no', 'Finished pages 1 to 9; read the rest'].map((s) => nextStepOf(row('a', {}, s))), ['', '', 'Finished pages 1 to 9; read the rest']);
 });
 
 test('stuck: held up with its reason, moved too long ago, and no date said plainly', () => {

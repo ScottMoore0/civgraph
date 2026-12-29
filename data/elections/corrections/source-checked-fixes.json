@@ -2,7 +2,13 @@
   "schemaVersion": 1,
   "description": "Corrections found by checking contests against a named source. Each record names the imported file, the source that shows the right figures, and why. The raw file stays as imported; scripts/build-test2-election-manifest.mjs (applySourceCheckedFixes) lays the operations over it at build time and shows the reason in the contest's 'Corrected' note. Operations: set {path, value}; candidate {name, set}; addCandidate {row}; replaceCandidates {candidates}.",
   "batches": {
-    "parliamentary-returns-2026-12-25": "The number of electors at 14 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 21 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
+    "ni-census-electors-2026-12-28": "The number of electors at 11 uncontested elections in Northern Ireland that held none: three Stormont by-elections of 1937, five of 1949 to 1951, and three Westminster returns of 1951, from the censuses of Northern Ireland of 1937 and 1951, which print the electors of each constituency on the register then in force. Each figure was read on the printed page; men and women add to it, or the column to its total (28 Dec 2026).",
+    "electors-two-sources-2026-12-29": "The electorate of Dublin in March 1820, and of Kinsale, New Ross (twice), Waterford and Newry in 1831, where the History of Parliament's volumes and the boundary commissioners differ (owner, 29 Dec 2026). Facts and citations only.",
+    "freeholders-1825-2026-12-29": "The electorate of 28 counties at the general election of June 1826, and of Tyrone and County Carlow at the by-elections of 1825 and 1826: the freeholders on the registers of April 1825, from the House of Commons returns, H.C. 1825 (312) and (434), each figure or its classes read on the page image (owner, 29 Dec 2026). Fermanagh, Cork and Tipperary stay without one, as their clerks say that many on the register could no longer vote; Donegal made no return. Facts and citations only; the scans are not republished.",
+    "boundary-commissioners-1831-2026-12-28": "The electors of 20 Irish cities and boroughs at the general election of 1831 that held none, from the count the boundary commissioners made for the reform bill (present constituency: freemen, freeholders and householders). Every figure was read twice on the printed page and every column adds up to its total. For 14 the History of Parliament gives the same number, or the same number rounded; for Clonmel, Downpatrick, Dungannon, Enniskillen, Limerick City and Lisburn it gives another, and the count is used (owner, 29 Dec 2026). Wexford stays without one. Facts and citation only; the scans are not republished.",
+    "seanad-press-2026-12-28": "Two Seanad by-elections of 2009 that were held with the winner only: the votes of 14 December from The Irish Times, and the return without a poll in November.",
+    "parliamentary-returns-2026-12-25": "The number of electors at 25 by-elections of 1841 to 1873 that held none, and at the general elections of 1841 in Belfast and 1847 in Cork City that showed another figure, from House of Commons returns of the register in force when each was held; at 24 more contests of 1834 to 1885, the last count before the election; and in 12 boroughs at the general election of 1830, the number returned that spring as entitled to vote (owner, 26 Dec 2026). The date of the count stands beside each figure. Each figure was read twice from the printed page (stream w67-electors-1803-87). Facts and citations only; the scans are not republished.",
+    "seanad-1922-official-report-2026-12-28": "The Seanad election of 7 December 1922 by the Dáil: the electorate and the poll from the official report on its conduct.",
     "ni-and-dail-2026-10-18": "Northern Ireland local government 1973-2011, the 1996 Forum (Belfast East) and two 2014 D\u00e1il by-elections, checked against ARK Northern Ireland Elections, Wikipedia and ElectionsIreland.org.",
     "roi-local-2026-10-18": "Irish local elections checked against IrelandElection.com (the independent check) and ElectionsIreland.org (the site Civgraph's figures were first taken from): winners not marked as elected, seat counts, quotas, and contests imported with no candidates or no votes, filled only where every candidate has a first preference that adds up to the page's valid poll and the winners equal the seats. Fills for 1974, 1979 and 1985 apply when those years are published.",
     "dail-byelections-2026-10-18": "D\u00e1il by-elections 2009-2021 imported with second-count figures as first preferences, missing candidates or a stray row, checked against ElectionsIreland.org and Wikipedia.",
@@ -78,7 +84,7 @@
     "w48-ni-1967-2026-12-07": "Belfast Area G in May 1973: the party printed for Joe Boyle in the returning officer's notice of poll.",
     "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book).",
     "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished.",
-    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
+    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996, 1997, 1998, 2000, 2001 and 2015: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as published by the Houses of the Oireachtas (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
     "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only.",
     "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
     "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the journal-articles extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
@@ -121,9 +127,1573 @@
     "w67-ballot-names-2-2026-12-26": "The three candidates of the Erne East by-election of 21 May 1986, named by the Statement of Persons Nominated: the result sheet prints surnames only, and the forename John given to the SDLP candidate was taken from the candidate of 1985.",
     "w68-party-labels-2026-12-26": "The parties of 66 Dáil candidates of 1954 to 1997 shown as Independent, without a party or under another label, from the parties printed in the official results volumes (owner, 26 Dec 2026): 59 on the volume alone, and 7 of 1954 to 1961 with an independent source beside it.",
     "w67-ballot-names-3-2026-12-26": "Shena Conn's forename (Londonderry, 1973 and 1975), and the party labels of Austin Currie (Fermanagh and South Tyrone, 1979: Independent SDLP) and George Seawright (Belfast North, 1987: Protestant Unionist), as the official notice and result booklet and Walker's volume print them (owner, 26 Dec 2026).",
-    "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own."
+    "w68-testing-2-names-2026-12-26": "Downpatrick, 2023: the Alliance member shown as \"Ireland\" is Cadogan Enright, as the Electoral Office's result sheet prints him. The last of the 67 council candidates imported with the end of a party's name for their own.",
+    "elliott-1921-72-2026-12-28": "Votes at six elections to the Northern Ireland Parliament (1923 to 1949), the name of the Unionist candidate for Mid Tyrone in 1949, one spelling (North Tyrone, 1938) and two electorates (Enniskillen, 1969; Mid Tyrone, 1953), put right where two sources print the same. Every result of 1921 to 1970 was compared with Elliott's printed pages on 28 December 2026."
   },
   "records": [
+    {
+      "batch": "electors-two-sources-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/dublin.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Dublin",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/dublin",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "Electorate: 1,800 to 3,400 (History of Parliament, 1820-1832)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3400"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote: about 3,400 in 1820 (History of Parliament, 1820-1832)"
+        }
+      ]
+    },
+    {
+      "batch": "electors-two-sources-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/kinsale.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Kinsale",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/kinsale",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "Electorate: 176 to 64 (History of Parliament, 1820-1832)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "64"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
+        }
+      ]
+    },
+    {
+      "batch": "electors-two-sources-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/new-ross.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): New Ross",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/new-ross",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "Electorate: 38 to 24 (History of Parliament, 1820-1832)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "24"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
+        }
+      ]
+    },
+    {
+      "batch": "electors-two-sources-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-08-15/new-ross.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): New Ross",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/new-ross",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "Electorate: 38 to 24 (History of Parliament, 1820-1832)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "24"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
+        }
+      ]
+    },
+    {
+      "batch": "electors-two-sources-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/waterford-city.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. vii",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Electorate: 1,300 to 980 (H.C. 1831-2 (519), p. vii)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "980"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. vii)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/clonmel.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "94"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/dungannon.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "12"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/enniskillen.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "14"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/limerick-city.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. vii",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2413"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. vii)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/lisburn.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. x",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "141"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. x)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/antrim.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "6572"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-armagh.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "7076"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-carlow.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3546"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/clare.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13967"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 4)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/down.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "14115"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 5)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/kildare.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1234"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 6)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/king-s-county.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1244"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 7)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/leitrim.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "6108"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 7)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-londonderry.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 8",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4657"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 8)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-longford.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 8",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3523"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 8)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/mayo.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "20462"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 9)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/meath.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1805"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 10)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/queen-s-county.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "5470"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 10)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/roscommon.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "9325"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/tyrone.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "9042"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-waterford.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2566"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-wexford.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "9227"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/wicklow.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 13",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1402"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-sligo.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (434), xxii, 105), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "6582"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (434), xxii, 105, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1825-06-27/county-tyrone.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 11",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "9042"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 11)"
+        }
+      ]
+    },
+    {
+      "batch": "freeholders-1825-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-04-06/county-carlow.json",
+      "source": {
+        "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244191-1001",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3546"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/armagh.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/bandon.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/belfast.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/carlow.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/cashel.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "26"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/ennis.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/sligo.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/tralee.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/carrickfergus.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. vii",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "851"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. vii)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/dublin.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. vii",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "5700"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. vii)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/galway-borough.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. vii",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2094"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. vii)"
+        }
+      ]
+    },
+    {
+      "batch": "boundary-commissioners-1831-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/dungarvan.json",
+      "source": {
+        "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. x",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244803-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "871"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. x)"
+        }
+      ]
+    },
+    {
+      "batch": "seanad-press-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2009-12-14/agricultural-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "The Irish Times, 15 December 2009: Green Party's Ó Brolcháin wins Seanad byelection",
+        "publisher": "The Irish Times",
+        "url": "https://www.irishtimes.com/news/green-party-s-o-brolchain-wins-seanad-byelection-1.790106",
+        "accessed": "2026-12-28",
+        "kind": "newspaper"
+      },
+      "additionalSources": [
+        {
+          "title": "The Irish Times, 14 December 2009: Ex-Green mayor wins Seanad seat",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/news/ex-green-mayor-wins-seanad-seat-1.850612",
+          "accessed": "2026-12-28",
+          "kind": "newspaper"
+        }
+      ],
+      "reason": "Votes of the 3 candidates: The Irish Times, 15 December 2009.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "205"
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Niall",
+              "Surname": "Ó Brolcháin",
+              "candidateName": "Niall Ó Brolcháin",
+              "Party_Name": "Green",
+              "Candidate_First_Pref_Votes": "119",
+              "Transfers": "",
+              "Total_Votes": "119",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Owen",
+              "Surname": "Bannigan",
+              "candidateName": "Owen Bannigan",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "54",
+              "Transfers": "",
+              "Total_Votes": "54",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:739"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "James",
+              "Surname": "Heffernan",
+              "candidateName": "James Heffernan",
+              "Party_Name": "Irish Labour",
+              "Candidate_First_Pref_Votes": "32",
+              "Transfers": "",
+              "Total_Votes": "32",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:8736"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-press-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2009-11-25/administrative-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: James Carroll",
+        "publisher": "ElectionsIreland.org (Christopher Took and Seán Donnelly)",
+        "url": "https://electionsireland.org/candidate.cfm?ID=9899",
+        "accessed": "2026-12-28",
+        "kind": "results-compilation"
+      },
+      "additionalSources": [
+        {
+          "title": "Wikipedia, James Carroll (Louth politician)",
+          "publisher": "Wikimedia Foundation",
+          "url": "https://en.wikipedia.org/wiki/James_Carroll_(Louth_politician)",
+          "accessed": "2026-12-28",
+          "kind": "web"
+        }
+      ],
+      "reason": "Deemed elected without a poll: the only candidate nominated.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1998-06-23/labour-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 72",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 1 other candidate are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidate has none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "217000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108501"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 217 valid papers make a valid poll of 217,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "John",
+              "Surname": "Cregan",
+              "candidateName": "John Cregan",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "120000",
+              "Transfers": "",
+              "Total_Votes": "120000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Sam",
+              "Surname": "McAughtry",
+              "candidateName": "Sam McAughtry",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "97000",
+              "Transfers": "",
+              "Total_Votes": "97000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2000-06-02/agricultural-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 72",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 2 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "217000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108501"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 217 valid papers make a valid poll of 217,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Seán",
+              "Surname": "Ó Fearghaíl",
+              "candidateName": "Seán Ó Fearghaíl",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "109000",
+              "Transfers": "",
+              "Total_Votes": "109000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Bernard",
+              "Surname": "McGuinness",
+              "candidateName": "Bernard McGuinness",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "75000",
+              "Transfers": "",
+              "Total_Votes": "75000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "James",
+              "Surname": "Townsend",
+              "candidateName": "James Townsend",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "33000",
+              "Transfers": "",
+              "Total_Votes": "33000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2000-06-02/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 73",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 2 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "216000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 216 valid papers make a valid poll of 216,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Jim",
+              "Surname": "Glennon",
+              "candidateName": "Jim Glennon",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "118000",
+              "Transfers": "",
+              "Total_Votes": "118000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "J. J.",
+              "Surname": "Mannion",
+              "candidateName": "J. J. Mannion",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "67000",
+              "Transfers": "",
+              "Total_Votes": "67000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Declan",
+              "Surname": "Bree",
+              "candidateName": "Declan Bree",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "31000",
+              "Transfers": "",
+              "Total_Votes": "31000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2001-12-18/agricultural-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, July 2002, and Bye-Elections to 1997-2002 Seanad (Dublin: Stationery Office), p. 73",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 1 other candidate are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidate has none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "208000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "104001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 208 valid papers make a valid poll of 208,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "M.",
+              "Surname": "J. Nolan",
+              "candidateName": "M. J. Nolan",
+              "Party_Name": "Fianna Fáil",
+              "Candidate_First_Pref_Votes": "116000",
+              "Transfers": "",
+              "Total_Votes": "116000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Michael",
+              "Surname": "Fitzgerald",
+              "candidateName": "Michael Fitzgerald",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "92000",
+              "Transfers": "",
+              "Total_Votes": "92000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2015-11-13/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas: Seanad General Election, April 2016, and Bye-Elections to 2011-16 Seanad (Dublin: Stationery Office), p. 86",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2017/2017-07-19_seanad-general-election-april-2016-and-bye-elections-to-2011-16-seanad_en.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 3 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "188000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "94001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 188 valid papers make a valid poll of 188,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Máiría",
+              "Surname": "Cahill",
+              "candidateName": "Máiría Cahill",
+              "Party_Name": "Irish Labour",
+              "Candidate_First_Pref_Votes": "122000",
+              "Transfers": "",
+              "Total_Votes": "122000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "Keith",
+              "Surname": "Swanick",
+              "candidateName": "Keith Swanick",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "38000",
+              "Transfers": "",
+              "Total_Votes": "38000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "Sinéad",
+              "Surname": "Burke",
+              "candidateName": "Sinéad Burke",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "18000",
+              "Transfers": "",
+              "Total_Votes": "18000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Jerry",
+              "Surname": "Beades",
+              "candidateName": "Jerry Beades",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "10000",
+              "Transfers": "",
+              "Total_Votes": "10000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-1922-official-report-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1922-12-06/irish-free-state.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL063618: Report on the Conduct of the First Election to Seanad Eireann, pp. 3-4 of the scan",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20160303230952id_/http://opac.oireachtas.ie/AWData/Library3/Library2/DL063618.pdf",
+        "accessed": "2026-12-28",
+        "kind": "official"
+      },
+      "reason": "Electorate and poll: official report on the election.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "81"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "81"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "81"
+        },
+        {
+          "op": "set",
+          "path": "sourceNote",
+          "value": "Filed under 1922-12-06, the day the Houses of the Oireachtas give as the start of the 1922 Seanad's term. The poll was held on 1922-12-07. 112 candidates stood; Wikipedia gives the first-preference values of the 30 winners, but not the others', so no candidate's votes are shown."
+        }
+      ]
+    },
     {
       "batch": "ni-and-dail-2026-10-18",
       "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/derry-area-a.json",
@@ -281119,8 +282689,32 @@
             "Surname": "Thompson",
             "candidateName": "Frederick Thompson"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13355"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of December 1936 (Census of Northern Ireland 1937, Preliminary Report, Table 12, p. 19)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "ni-census-electors-2026-12-28"
+      ],
+      "additionalSources": [
+        {
+          "title": "Census of Population of Northern Ireland, 1937: Preliminary Report, Table 12, p. 19",
+          "publisher": "Government of Northern Ireland",
+          "kind": "official",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "electorate": 2
+      }
     },
     {
       "batch": "stormont-names-2026-11-01",
@@ -471323,20 +472917,27 @@
           "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-cavan",
           "kind": "academic",
           "accessed": "2026-10-01"
+        },
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 4",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "The 4,706 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 5). It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 4,706 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 5). It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "7814"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 4)"
         },
         {
           "op": "set",
@@ -471345,9 +472946,13 @@
         }
       ],
       "alsoBatches": [
-        "w58-return-1829-votes-2026-12-17"
+        "w58-return-1829-votes-2026-12-17",
+        "freeholders-1825-2026-12-29"
       ],
-      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 5) prints other votes: Maxwell 2,751 (shown: Henry Maxwell, 2,854); Saunderson 2,676 (shown: Alexander Saunderson, 2,673); Southwell 1,944 (shown: Robert Henry Southwell, 1,917); Coote 1,877 (shown: Charles Coote, 1,901). The figures shown are kept; the return has misprints of its own."
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 5) prints other votes: Maxwell 2,751 (shown: Henry Maxwell, 2,854); Saunderson 2,676 (shown: Alexander Saunderson, 2,673); Southwell 1,944 (shown: Robert Henry Southwell, 1,917); Coote 1,877 (shown: Charles Coote, 1,901). The figures shown are kept; the return has misprints of its own.",
+      "figureSources": {
+        "electorate": 3
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471366,27 +472971,40 @@
           "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-dublin",
           "kind": "academic",
           "accessed": "2026-10-01"
+        },
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 5",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "The 2,676 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 10). It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 2,676 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 10). It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "4338"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 5)"
         },
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "2676"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "freeholders-1825-2026-12-29"
+      ],
+      "figureSources": {
+        "electorate": 3
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471398,22 +473016,23 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 7,500 shown before as the electorate is the History of Parliament's number of voters in 1826, which it gives as at least 7,500: people who voted, and a lower bound, so it is not shown as the total poll; the number of electors is not known.",
+      "reason": "The 7,500 shown before as the electorate is the History of Parliament's number of voters in 1826, which it gives as at least 7,500: people who voted, and a lower bound, so it is not shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "16406"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (434), xxii, 105, p. 1)"
         }
       ],
       "alsoBatches": [
-        "w58-return-1829-votes-2026-12-17"
+        "w58-return-1829-votes-2026-12-17",
+        "freeholders-1825-2026-12-29"
       ],
       "additionalSources": [
         {
@@ -471422,9 +473041,19 @@
           "url": "https://archive.org/details/op1244488-1001",
           "kind": "official",
           "accessed": "2026-12-16"
+        },
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (434), xxii, 105), p. 1",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
         }
       ],
-      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 13) prints other votes: Daly 6,106 (shown: James Daly, 6,206); Lambert 3,901 (shown: James Staunton Lambert, 3,635); Martin 3,450 (shown: Richard Martin, 3,719); Kirwan 78 (shown: John Kirwan, 81). The figures shown are kept; the return has misprints of its own."
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 13) prints other votes: Daly 6,106 (shown: James Daly, 6,206); Lambert 3,901 (shown: James Staunton Lambert, 3,635); Martin 3,450 (shown: Richard Martin, 3,719); Kirwan 78 (shown: John Kirwan, 81). The figures shown are kept; the return has misprints of its own.",
+      "figureSources": {
+        "electorate": 3
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471443,27 +473072,40 @@
           "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-kerry",
           "kind": "academic",
           "accessed": "2026-10-01"
+        },
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 6",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "The 2,437 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 13). It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 2,437 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 13). It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "6716"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 6)"
         },
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "2437"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "freeholders-1825-2026-12-29"
+      ],
+      "figureSources": {
+        "electorate": 3
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471521,27 +473163,40 @@
           "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-westmeath",
           "kind": "academic",
           "accessed": "2026-10-01"
+        },
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 12",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "The 2,507 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 22). It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 2,507 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 22). It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "2847"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 12)"
         },
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "2507"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "freeholders-1825-2026-12-29"
+      ],
+      "figureSources": {
+        "electorate": 3
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471859,18 +473514,27 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 36 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "additionalSources": [
+        {
+          "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244803-1001",
+          "kind": "official",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "reason": "Electorate 71, not 36: 36 is the number who voted (History of Parliament, 1820-1832).",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "71"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
         },
         {
           "op": "set",
@@ -471889,25 +473553,40 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 378 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 378 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "493"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. x)"
         },
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "378"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "boundary-commissioners-1831-2026-12-28"
+      ],
+      "additionalSources": [
+        {
+          "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. x",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244803-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "figureSources": {
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -471959,25 +473638,31 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 554 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "reason": "The 554 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
-          "value": ""
+          "value": "624"
         },
         {
           "op": "set",
           "path": "electorateSource",
-          "value": ""
+          "value": "554 voted and 70 more were on the list (History of Parliament, 1820-1832)"
         },
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "554"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "electors-two-sources-2026-12-29"
+      ],
+      "figureSources": {
+        "electorate": 1
+      }
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -473144,7 +474829,33 @@
       },
       "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 14) prints other votes: Clarke 772 (shown: Hon. Charles Harward Butler Clarke, 785); Ponsonby 575 (shown: Viscount Duncannon (John William Ponsonby), 568); Pierce Butler 328 (shown: Lt Col. Hon. Pierce Butler, 325). The figures shown are kept; the return has misprints of its own.",
       "category": "source-check",
-      "operations": []
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1172"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 7)"
+        }
+      ],
+      "alsoBatches": [
+        "freeholders-1825-2026-12-29"
+      ],
+      "additionalSources": [
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 7",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "figureSources": {
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-return-1829-votes-2026-12-17",
@@ -473158,7 +474869,33 @@
       },
       "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 15) prints other votes: Fitzgibbon 4,539 (shown: Col. Hon. Richard Hobart Fitzgibbon, 4,524); Lloyd 3,054 (shown: Thomas Lloyd, 3,058); O'Grady 2,462 (shown: Capt. Standish O'Grady, 2,468). The figures shown are kept; the return has misprints of its own.",
       "category": "source-check",
-      "operations": []
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "12786"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 8)"
+        }
+      ],
+      "alsoBatches": [
+        "freeholders-1825-2026-12-29"
+      ],
+      "additionalSources": [
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 8",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "figureSources": {
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-return-1829-votes-2026-12-17",
@@ -473172,7 +474909,33 @@
       },
       "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 18) prints other votes: Dawson 860 (shown: Alexander Dawson, 862); Foster 571 (shown: John Leslie Foster, 552); Fortescue 556 (shown: Matthew Fortescue, 547). The figures shown are kept; the return has misprints of its own.",
       "category": "source-check",
-      "operations": []
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2872"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 9)"
+        }
+      ],
+      "alsoBatches": [
+        "freeholders-1825-2026-12-29"
+      ],
+      "additionalSources": [
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 9",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "figureSources": {
+        "electorate": 2
+      }
     },
     {
       "batch": "w58-return-1829-votes-2026-12-17",
@@ -473188,6 +474951,16 @@
       "category": "source-check",
       "operations": [
         {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "7124"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders on the registers of April 1825 (House of Commons return, H.C. 1825 (312), xxii, 91, p. 10)"
+        },
+        {
           "op": "candidate",
           "name": "Walter Taylor",
           "set": {
@@ -473197,7 +474970,8 @@
         }
       ],
       "alsoBatches": [
-        "w59-papers-owner-2026-12-18"
+        "w59-papers-owner-2026-12-18",
+        "freeholders-1825-2026-12-29"
       ],
       "additionalSources": [
         {
@@ -473212,9 +474986,19 @@
           "publisher": "Royal Irish Academy",
           "kind": "academic",
           "accessed": "2026-12-18"
+        },
+        {
+          "title": "Return of the number of freeholders in each county in Ireland entitled to vote at the election of Members of Parliament (H.C. 1825 (312), xxii, 91), p. 10",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244191-1001",
+          "kind": "official",
+          "accessed": "2026-12-29"
         }
       ],
-      "reason": "The fourth candidate was shown as Walter Taylor, Walker's spelling (p. 38). Stooks Smith's Register (p. 237) and the return of 1829 (p. 19) both print Walter Tyler. Owner decision of 18 Dec 2026."
+      "reason": "The fourth candidate was shown as Walter Taylor, Walker's spelling (p. 38). Stooks Smith's Register (p. 237) and the return of 1829 (p. 19) both print Walter Tyler. Owner decision of 18 Dec 2026.",
+      "figureSources": {
+        "electorate": 4
+      }
     },
     {
       "batch": "w58-return-1829-votes-2026-12-17",
@@ -474098,9 +475882,28 @@
         "kind": "academic",
         "accessed": "2026-12-18"
       },
+      "additionalSources": [
+        {
+          "title": "Parliamentary Representation, Ireland: further returns, reports from commissioners and plans (H.C. 1831-2 (519)), p. ix",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244803-1001",
+          "kind": "official",
+          "accessed": "2026-12-28"
+        }
+      ],
       "reason": "265 people voted: Stooks Smith's Register (p. 234) prints 265 voted, and in this one-seat contest the votes shown add to 265.",
       "category": "figures",
       "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "450"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors counted by the boundary commissioners in 1831-32 (House of Commons paper, H.C. 1831-2 (519), p. ix)"
+        },
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
@@ -485467,6 +487270,910 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Electors registered on 1 February 1847 (House of Commons return, H.C. 1847 (470), lvi, 189, p. 5)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1842-05-26/londonderry.json",
+      "source": {
+        "title": "Returns of parliamentary electors in Ireland, 1842-3 (Parliamentary Papers 1844, xliii, 323), p. 18",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246130-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1300"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register in January 1842 who could vote then or within six months (House of Commons return, Parliamentary Papers 1844, xliii, 323, p. 18)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1842-06-10/meath.json",
+      "source": {
+        "title": "Returns of parliamentary electors in Ireland, 1842-3 (Parliamentary Papers 1844, xliii, 323), p. 22",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246130-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1351"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register in January 1842 who could vote then or within six months (House of Commons return, Parliamentary Papers 1844, xliii, 323, p. 22)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1844-06-18/enniskillen.json",
+      "source": {
+        "title": "Abstracts of returns of the number of parliamentary electors registered in Ireland in 1835, 1837 and 1844 (H.C. 1844 (435), xliii, 503), p. 8",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246131-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "238"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered from 1 February 1836 to 1 February 1844 (House of Commons return, H.C. 1844 (435), xliii, 503, p. 8)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1845-06-03/down.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 28",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2076"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors entitled to vote on 2 February 1845 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 28)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1845-08-20/belfast.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "4806"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered from 1 February 1837 to 1 February 1845 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 5)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1845-12-22/antrim.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 28",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2289"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors entitled to vote on 2 February 1845 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 28)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-07-21/roscommon.json",
+      "source": {
+        "title": "Returns of the number of parliamentary electors registered in Ireland in 1835, 1837, 1845 and 1846 (H.C. 1846 (469), xlii, 215), p. 30",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246370-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1097"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors entitled to vote on 2 February 1846 (House of Commons return, H.C. 1846 (469), xlii, 215, p. 30)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1849-02-20/donegal.json",
+      "source": {
+        "title": "Abstract of return of the number of persons on the registries in Ireland as parliamentary electors in January 1849 (H.C. 1849 (210), xlix, 465), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246862-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "713"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the registers in January 1849 who could vote then (House of Commons return, H.C. 1849 (210), xlix, 465, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1849-06-01/county-limerick.json",
+      "source": {
+        "title": "Abstract of return of the number of persons on the registries in Ireland as parliamentary electors in January 1849 (H.C. 1849 (210), xlix, 465), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1246862-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1096"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the registers in January 1849 who could vote then (House of Commons return, H.C. 1849 (210), xlix, 465, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1851-04-23/cork-city.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3039"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1860-06-15/belfast.json",
+      "source": {
+        "title": "Returns of the area, population and number of parliamentary voters in each county and borough in Ireland (H.C. 1860 (128), lv, 261), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1248367-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "3303"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Voters on the register in March 1860 (House of Commons return, H.C. 1860 (128), lv, 261, p. 6)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-08/portarlington.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "71"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1852-03-22/coleraine.json",
+      "source": {
+        "title": "Abstract return of the number of registered electors in each county, city, town and borough in Ireland (H.C. 1851 (383), l, 879), p. 1",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247203-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "222"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered under the Act of 1850, returned in 1851 (House of Commons return, H.C. 1851 (383), l, 879, p. 1)"
+        }
+      ]
+    },
+    {
+      "batch": "parliamentary-returns-2026-12-25",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1853-12-21/clonmel.json",
+      "source": {
+        "title": "Abstract of return of the number of electors on the register of 1852-53 in each county, city and borough in Ireland (H.C. 1852-3 (957), lxxxiii, 413), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1247322-1001",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "328"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of 1852-53 (House of Commons return, H.C. 1852-3 (957), lxxxiii, 413, p. 3)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-05-07/foyle.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1937: Preliminary Report, Table 12, p. 20",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "15325"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of December 1936 (Census of Northern Ireland 1937, Preliminary Report, Table 12, p. 20)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1937-05-15/belfast-windsor.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1937: Preliminary Report, Table 12, p. 19",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "19015"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of December 1936 (Census of Northern Ireland 1937, Preliminary Report, Table 12, p. 19)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-10-24/enniskillen.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "12378"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1950-01-20/carrick.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "22356"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-02-02/antrim-borough.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "21189"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-06-18/city-of-londonderry.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "17802"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1951-12-10/south-antrim.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 6, p. 13",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "23858"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register as published on 1 April 1949 (Census of Northern Ireland 1951, Preliminary Report, Table 6, p. 13)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-05-19/londonderry.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 5, p. 12",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "72267"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of 1 April 1951 (Census of Northern Ireland 1951, Preliminary Report, Table 5, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/armagh.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 5, p. 12",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "71973"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of 1 April 1951 (Census of Northern Ireland 1951, Preliminary Report, Table 5, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "ni-census-electors-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/londonderry.json",
+      "source": {
+        "title": "Census of Population of Northern Ireland, 1951: Preliminary Report, Table 5, p. 12",
+        "publisher": "Government of Northern Ireland",
+        "kind": "official",
+        "accessed": "2026-12-28"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "72267"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors on the register of 1 April 1951 (Census of Northern Ireland 1951, Preliminary Report, Table 5, p. 12)"
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1923-05-02/belfast-west.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 31",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 47",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Philip James Woods": 1
+      },
+      "reason": "Philip James Woods: 25,761 to 27,219 (Elliott, p. 31; Walker, p. 47)",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Philip James Woods",
+          "set": {
+            "Candidate_First_Pref_Votes": "27219.00",
+            "Total_Votes": "27219.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-dock.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 40",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 56",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Harry Midgley": 1
+      },
+      "reason": "Harry Midgley: 1,943 to 1,923 (Elliott, p. 40; Walker, p. 56)",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Harry Midgley",
+          "set": {
+            "Candidate_First_Pref_Votes": "1923.00",
+            "Total_Votes": "1923.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/belfast-willowfield.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 48",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 56",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Arthur Black": 1
+      },
+      "reason": "Arthur Black: 7,615 to 7,616 (Elliott, p. 48; Walker, p. 56)",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Arthur Black",
+          "set": {
+            "Candidate_First_Pref_Votes": "7616.00",
+            "Total_Votes": "7616.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1929-05-22/belfast-woodvale.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 50",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 50",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@John William Nixon": 1
+      },
+      "reason": "John William Nixon: 9,904 to 9,094 (Elliott, p. 50; Walker, p. 50)",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John William Nixon",
+          "set": {
+            "Candidate_First_Pref_Votes": "9094.00",
+            "Total_Votes": "9094.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1933-11-30/city-of-londonderry.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 77",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 53",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@C. G. Millar": 1
+      },
+      "reason": "C. G. Millar: 2,214 to 2,124 (Elliott, p. 77; Walker, p. 53)",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "C. G. Millar",
+          "set": {
+            "Candidate_First_Pref_Votes": "2124.00",
+            "Total_Votes": "2124.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/north-tyrone.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 84",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 65",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "votes@Thomas Lyons": 1
+      },
+      "reason": "Thomas Lyons: 8,107 to 8,017 (Elliott, p. 84; Walker, p. 65)",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Thomas Lyons",
+          "set": {
+            "Candidate_First_Pref_Votes": "8017.00",
+            "Total_Votes": "8017.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1949-02-10/mid-tyrone.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 83",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 65",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "candidates@Robert Alexander Campbell": 2
+      },
+      "reason": "F. G. Patterson to Robert Alexander Campbell (Elliott, p. 83; Walker, p. 65)",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "1518911",
+          "set": {
+            "Firstname": "Robert Alexander",
+            "Surname": "Campbell",
+            "candidateName": "Robert Alexander Campbell"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1938-02-09/north-tyrone.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 84",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 57",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "candidates@T. Elliott": 1
+      },
+      "reason": "T. Elliot to T. Elliott (Elliott, p. 84; Walker, p. 57)",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "11205474",
+          "set": {
+            "Firstname": "T.",
+            "Surname": "Elliott",
+            "candidateName": "T. Elliott"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1969-02-24/enniskillen.json",
+      "source": {
+        "title": "Sydney Elliott (ed.), Northern Ireland Parliamentary Election Results 1921-1972 (Chichester: Political Reference Publications, 1973), p. 74",
+        "publisher": "Political Reference Publications, Chichester",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 80",
+          "publisher": "Royal Irish Academy, Dublin",
+          "kind": "academic",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "Electorate: 11,695 (Elliott, p. 74; Walker, p. 80)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "11695"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973), p. 74; the same figure in B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (1992), p. 80"
+        }
+      ]
+    },
+    {
+      "batch": "elliott-1921-72-2026-12-28",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/mid-tyrone.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 68",
+        "publisher": "Royal Irish Academy, Dublin",
+        "kind": "academic",
+        "accessed": "2026-12-28"
+      },
+      "additionalSources": [
+        {
+          "title": "David Boothroyd, Northern Ireland House of Commons Election Results, Tyrone, Mid Tyrone [49]",
+          "publisher": "David Boothroyd",
+          "url": "http://www.election.demon.co.uk/stormont/tyrone.html",
+          "archiveUrl": "https://web.archive.org/web/20200116135107/http://www.election.demon.co.uk/stormont/tyrone.html",
+          "kind": "web",
+          "accessed": "2026-11-01"
+        }
+      ],
+      "figureSources": {
+        "electorate": 1
+      },
+      "reason": "Electorate: 13,698 (Walker, p. 68; Boothroyd)",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "13698"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (1992), p. 68; the same figure in David Boothroyd, Northern Ireland House of Commons Election Results"
         }
       ]
     }

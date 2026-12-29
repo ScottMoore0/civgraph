@@ -75,6 +75,12 @@ export const ELECTION_SLUG_ALIASES = [
   // The North Antrim recall petition of 2018, filed under 29 August until 23 Dec 2026: it is filed
   // by its last day of signing, 19 September (owner, 23 Dec 2026).
   ['house-of-commons-of-the-united-kingdom-2018-08-29', 'house-of-commons-of-the-united-kingdom-2018-09-19'],
+  // The Seanad by-election of December 2001: its poll was on 18 December (election-date-renames.mjs).
+  ['seanad-eireann-2001-12-20', 'seanad-eireann-2001-12-18'],
+  // Coleraine and Limavady polled on 16 October 1946, not on the ordinary day, 18 September
+  // (election-date-renames.mjs; 29 Dec 2026).
+  ['coleraine-borough-council-1946-09-18', 'coleraine-borough-council-1946-10-16'],
+  ['limavady-urban-district-council-1946-09-18', 'limavady-urban-district-council-1946-10-16'],
   // Athlone "26 July 1803" was the History of Parliament's date for William Handcock's return at
   // the 1802 general election, filed as a by-election of its own until 4 Dec 2026 (owner
   // approval): the round and its one contest go to the 1802 general election.
@@ -142,6 +148,12 @@ export function retiredRoundTarget(value) {
 // rounds, 22c749eecb round 2; each was in sitemaps/browse-elections.xml), and the district
 // electoral areas of 1973-2011 published under ARK's import code.
 export const RETIRED_CONTEST_SLUGS = [
+  // The two Seanad by-elections of 27 April 2018, one for each sub-panel of the Agricultural Panel,
+  // were filed as one contest for two seats (Seanad debates, 1 May 2018; The Irish Times, 27 April
+  // 2018): the day's own page lists both.
+  ['seanad-eireann-2018-04-27-agricultural-panel', 'seanad-eireann-2018-04-27'],
+  // The two seats the Seanad filled on 20 June 1929, each by its own ballots, were filed as one contest (Seanad debates of that day).
+  ['seanad-eireann-1929-06-20-irish-free-state', 'seanad-eireann-1929-06-20'],
   // A Castlereagh Rural division misprinted under the Belfast Rural heading (12cd5ac496).
   ['belfast-rural-district-council-1936-06-04-dundonald', 'castlereagh-rural-district-council-1936-06-04-dundonald'],
   // Staging's names for divisions refiled under their own (12cd5ac496): Dungannon Rural 1952

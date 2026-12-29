@@ -83,6 +83,9 @@ function seatOfCause(seats, c) {
 /** A contest's identities: its folded name, then its own keys. @param {Contest} c */
 const identities = (c) => [`name:${foldWords(c.name)}`, ...(c.keys || [])];
 
+/** The constituency a by-election's name begins with, where two seats of one were filled on one day: "Irish Free State (seat of …)", "Agricultural Panel (Oireachtas Sub-Panel)". @param {Contest} c */
+const wholeName = (c) => `name:${foldWords(c.name.replace(/ \((?:seat of .+|.+ Sub-Panel)\)$/, ''))}`;
+
 /**
  * @param {{ previous: Poll, between: readonly Poll[], current: Poll, departures?: readonly Departure[], replaced?: Replaced | undefined }} input
  * @returns {Outgoing}
@@ -114,7 +117,7 @@ export function outgoingMembers({ previous, between, current, departures = [], r
   const unplaced = [];
   for (const poll of [...between].sort((a, b) => a.date.localeCompare(b.date))) {
     for (const c of poll.contests) {
-      const key = identities(c).find((k) => byKey.has(k));
+      const key = [...identities(c), wholeName(c)].find((k) => byKey.has(k));
       const seat = key ? byKey.get(key) : seatOfCause(seats, c);
       if (!seat) { unplaced.push(c.name); continue; }
       const winners = returned(c, poll.date);
