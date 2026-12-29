@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Count sheets of the Dail bye-elections of 1952-68 that went past a first count, read by eye from the official volumes Election Results and Transfer of Votes (Dail Eireann; Stationery Office, Dublin) as scanned by the Oireachtas Library; every sheet closes by its own arithmetic. Arrays per candidate are indexed by count; null after a candidate is excluded. differsFromSourceFile lists figures where the sheet and the imported ElectionsIreland file disagree: the sheet is the official figure. singleCount lists the bye-elections whose sheet prints one count only, compared with the figures shown.",
+ "description": "Count sheets of the Dail bye-elections of 1952-68 that went past a first count, read by eye from the official volumes Election Results and Transfer of Votes (Dail Eireann; Stationery Office, Dublin) as scanned by the Oireachtas Library, and three of 29 November 2019 from the returning officers' own sheets (issuedBy); every sheet closes by its own arithmetic. Arrays per candidate are indexed by count; null after a candidate is excluded. differsFromSourceFile lists figures where the sheet and the imported ElectionsIreland file disagree: the sheet is the official figure. singleCount lists the bye-elections whose sheet prints one count only, compared with the figures shown.",
  "source": {
   "publisher": "Houses of the Oireachtas",
   "title": "Election Results and Transfer of Votes",
@@ -16,7 +16,7 @@
  },
  "method": "scripts/ingest/oireachtas/import_dail_byelection_sheets.py",
  "counts": {
-  "contests": 26,
+  "contests": 29,
   "singleCount": 11
  },
  "records": [
@@ -2345,6 +2345,1197 @@
     114,
     2070
    ]
+  },
+  {
+   "date": "2019-11-29",
+   "file": "dail-eireann/2019-11-29/cork-north-central.json",
+   "constituency": "Cork North Central",
+   "volume": "Bye_Election_Reports_Cork_North-Central.pdf",
+   "pdfPage": 1,
+   "electorate": 85524,
+   "validPoll": 25567,
+   "quota": 12784,
+   "seats": 1,
+   "numCounts": 10,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Colm Burke",
+     "party": "Fine Gael",
+     "printedName": "Burke, Colm (F.G.)",
+     "counts": [
+      5385,
+      5386,
+      5398,
+      5431,
+      5469,
+      5593,
+      5684,
+      6118,
+      6972,
+      null
+     ],
+     "transfers": [
+      null,
+      1,
+      12,
+      33,
+      38,
+      124,
+      91,
+      434,
+      854,
+      -6972
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Excluded"
+    },
+    {
+     "name": "Martin Condon",
+     "party": "Non party/Independent",
+     "printedName": "Condon, Martin",
+     "counts": [
+      291,
+      294,
+      347,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      3,
+      53,
+      -347,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "James Coughlan",
+     "party": "Workers'",
+     "printedName": "Coughlan, James (W.P.)",
+     "counts": [
+      281,
+      285,
+      290,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      4,
+      5,
+      -290,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Thomas Gould",
+     "party": "Sinn Féin",
+     "printedName": "Gould, Thomas (S.F.)",
+     "counts": [
+      5041,
+      5042,
+      5077,
+      5275,
+      5368,
+      5479,
+      5935,
+      6184,
+      7130,
+      8044
+     ],
+     "transfers": [
+      null,
+      1,
+      35,
+      198,
+      93,
+      111,
+      456,
+      249,
+      946,
+      914
+     ],
+     "electedAt": null,
+     "lastCount": 10,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Sinéad Halpin",
+     "party": "Social Democrats",
+     "printedName": "Halpin, Sinead (S.D.)",
+     "counts": [
+      644,
+      644,
+      652,
+      727,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      null,
+      8,
+      75,
+      -727,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Charlie Keddy",
+     "party": "Non party/Independent",
+     "printedName": "Keddy, Charlie",
+     "counts": [
+      49,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -49,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Thomas Kiely",
+     "party": "Non party/Independent",
+     "printedName": "Kiely, Thomas (Non-P.)",
+     "counts": [
+      234,
+      248,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      14,
+      -248,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "John Maher",
+     "party": "Labour",
+     "printedName": "Maher, John (LAB.)",
+     "counts": [
+      2482,
+      2485,
+      2501,
+      2565,
+      2705,
+      2750,
+      2947,
+      3866,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      3,
+      16,
+      64,
+      140,
+      45,
+      197,
+      919,
+      -3866,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Excluded"
+    },
+    {
+     "name": "Oliver Moran",
+     "party": "Green/Comhaontas Glas",
+     "printedName": "Moran, Oliver (G.P.)",
+     "counts": [
+      1883,
+      1884,
+      1898,
+      1932,
+      2095,
+      2195,
+      2537,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      1,
+      14,
+      34,
+      163,
+      100,
+      342,
+      -2537,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Pádraig O'Sullivan",
+     "party": "Fianna Fail",
+     "printedName": "O'SULLIVAN, PADRAIG (F.F.)",
+     "counts": [
+      7148,
+      7154,
+      7177,
+      7202,
+      7250,
+      7451,
+      7544,
+      7878,
+      8657,
+      11633
+     ],
+     "transfers": [
+      null,
+      6,
+      23,
+      25,
+      48,
+      201,
+      93,
+      334,
+      779,
+      2976
+     ],
+     "electedAt": 10,
+     "lastCount": 10,
+     "status": "Elected"
+    },
+    {
+     "name": "Fiona Ryan",
+     "party": "Solidarity People Before Profit",
+     "printedName": "Ryan, Fiona (SPBP)",
+     "counts": [
+      1121,
+      1125,
+      1155,
+      1260,
+      1436,
+      1534,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      4,
+      30,
+      105,
+      176,
+      98,
+      -1534,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Finian Toomey",
+     "party": "Aontú",
+     "printedName": "Toomey, Finian (A)",
+     "counts": [
+      1008,
+      1015,
+      1042,
+      1070,
+      1098,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      7,
+      27,
+      28,
+      28,
+      -1098,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    5,
+    30,
+    105,
+    146,
+    565,
+    920,
+    1521,
+    2808,
+    5890
+   ],
+   "issuedBy": "Cork City Returning Officer"
+  },
+  {
+   "date": "2019-11-29",
+   "file": "dail-eireann/2019-11-29/dublin-fingal.json",
+   "constituency": "Dublin Fingal",
+   "volume": "2019_Results_Sheet_Fingal.pdf",
+   "pdfPage": 1,
+   "electorate": 99039,
+   "validPoll": 25090,
+   "quota": 12546,
+   "seats": 1,
+   "numCounts": 8,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Glenn Brady",
+     "party": "Non party/Independent",
+     "printedName": "Brady, Glenn",
+     "counts": [
+      670,
+      726,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      56,
+      -726,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tracey Carey",
+     "party": "Social Democrats",
+     "printedName": "Carey, Tracey (S.D.)",
+     "counts": [
+      1106,
+      1125,
+      1214,
+      1273,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      19,
+      89,
+      59,
+      -1273,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Lorraine Clifford Lee",
+     "party": "Fianna Fail",
+     "printedName": "Clifford-Lee, Lorraine (F.F.)",
+     "counts": [
+      4631,
+      4672,
+      4766,
+      4929,
+      5252,
+      5648,
+      6547,
+      7754
+     ],
+     "transfers": [
+      null,
+      41,
+      94,
+      163,
+      323,
+      396,
+      899,
+      1207
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Ann Graves",
+     "party": "Sinn Féin",
+     "printedName": "Graves, Ann (S.F.)",
+     "counts": [
+      1327,
+      1361,
+      1402,
+      1481,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      34,
+      41,
+      79,
+      -1481,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Charlie Keddy",
+     "party": "Non party/Independent",
+     "printedName": "Keddy, Charlie",
+     "counts": [
+      112,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -112,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Cormac McKay",
+     "party": "Non party/Independent",
+     "printedName": "McKay, Cormac",
+     "counts": [
+      46,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -46,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Dean Mulligan",
+     "party": "Independents 4 Change",
+     "printedName": "Mulligan, Dean (I.4.C)",
+     "counts": [
+      2550,
+      2606,
+      2745,
+      2909,
+      3754,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      56,
+      139,
+      164,
+      845,
+      -3754,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joe O'Brien",
+     "party": "Green/Comhaontas Glas",
+     "printedName": "O'BRIEN, JOE (G.P.)",
+     "counts": [
+      5744,
+      5837,
+      5965,
+      6091,
+      6784,
+      7984,
+      9183,
+      12315
+     ],
+     "transfers": [
+      null,
+      93,
+      128,
+      126,
+      693,
+      1200,
+      1199,
+      3132
+     ],
+     "electedAt": 8,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Gemma O'Doherty",
+     "party": "Non party/Independent",
+     "printedName": "O'Doherty, Gemma",
+     "counts": [
+      1026,
+      1088,
+      1149,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      62,
+      61,
+      -1149,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Peadar O'Kelly",
+     "party": "Non party/Independent",
+     "printedName": "O'Kelly, Peadar (Non-P.)",
+     "counts": [
+      350,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -350,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Dr James Reilly",
+     "party": "Fine Gael",
+     "printedName": "O'Reilly, James (F.G.)",
+     "counts": [
+      3707,
+      3753,
+      3803,
+      3882,
+      3992,
+      4200,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      46,
+      50,
+      79,
+      110,
+      208,
+      -4200,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Duncan Smith",
+     "party": "Labour",
+     "printedName": "Smith, Duncan (LAB.)",
+     "counts": [
+      3821,
+      3866,
+      3926,
+      4008,
+      4347,
+      4999,
+      6300,
+      null
+     ],
+     "transfers": [
+      null,
+      45,
+      60,
+      82,
+      339,
+      652,
+      1301,
+      -6300
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    56,
+    120,
+    517,
+    961,
+    2259,
+    3060,
+    5021
+   ],
+   "issuedBy": "Dublin County Returning Officer"
+  },
+  {
+   "date": "2019-11-29",
+   "file": "dail-eireann/2019-11-29/dublin-mid-west.json",
+   "constituency": "Dublin Mid West",
+   "volume": "2019_Results_Sheet_Mid-West.pdf",
+   "pdfPage": 1,
+   "electorate": 73152,
+   "validPoll": 19237,
+   "quota": 9619,
+   "seats": 1,
+   "numCounts": 9,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "David Gardiner",
+     "party": "Workers'",
+     "printedName": "Gardiner, David (W.P.)",
+     "counts": [
+      317,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -317,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Paul Gogarty",
+     "party": "Non party/Independent",
+     "printedName": "Gogarty, Paul Nicholas",
+     "counts": [
+      2435,
+      2557,
+      2680,
+      2840,
+      3176,
+      3731,
+      4099,
+      5063,
+      null
+     ],
+     "transfers": [
+      null,
+      122,
+      123,
+      160,
+      336,
+      555,
+      368,
+      964,
+      -5063
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Excluded"
+    },
+    {
+     "name": "Emer Higgins",
+     "party": "Fine Gael",
+     "printedName": "Higgins, Emer (F.G.)",
+     "counts": [
+      3576,
+      3603,
+      3703,
+      3748,
+      3959,
+      4362,
+      4583,
+      5287,
+      7144
+     ],
+     "transfers": [
+      null,
+      27,
+      100,
+      45,
+      211,
+      403,
+      221,
+      704,
+      1857
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Peter Kavanagh",
+     "party": "Green/Comhaontas Glas",
+     "printedName": "Kavanagh, Peter (G.P.)",
+     "counts": [
+      1222,
+      1268,
+      1393,
+      1544,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      46,
+      125,
+      151,
+      -1544,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Charlie Keddy",
+     "party": "Non party/Independent",
+     "printedName": "Keddy, Charlie",
+     "counts": [
+      95,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -95,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Peter Madden",
+     "party": "Non party/Independent",
+     "printedName": "Madden, Peter (Non-P.)",
+     "counts": [
+      71,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -71,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Anne Marie McNally",
+     "party": "Social Democrats",
+     "printedName": "McNally, Anne-Marie (S.D.)",
+     "counts": [
+      788,
+      845,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      57,
+      -845,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Shane Moynihan",
+     "party": "Fianna Fail",
+     "printedName": "Moynihan, Shane (F.F.)",
+     "counts": [
+      2264,
+      2304,
+      2360,
+      2394,
+      2564,
+      2758,
+      2894,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      40,
+      56,
+      34,
+      170,
+      194,
+      136,
+      -2894,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Ruth Nolan",
+     "party": "Independents 4 Change",
+     "printedName": "Nolan, Ruth (I.4.C)",
+     "counts": [
+      271,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -271,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Kellie Sweeney",
+     "party": "Solidarity People Before Profit",
+     "printedName": "Sweeney, Kellie (SPBP)",
+     "counts": [
+      983,
+      1138,
+      1281,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      155,
+      143,
+      -1281,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Francis Timmons",
+     "party": "Non party/Independent",
+     "printedName": "Timmons, Francis",
+     "counts": [
+      1299,
+      1365,
+      1410,
+      1590,
+      1807,
+      1929,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      66,
+      45,
+      180,
+      217,
+      122,
+      -1929,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joanna Tuffy",
+     "party": "Labour",
+     "printedName": "Tuffy, Joanna (LAB.)",
+     "counts": [
+      1294,
+      1333,
+      1442,
+      1547,
+      1775,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      39,
+      109,
+      105,
+      228,
+      -1775,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Mark Ward",
+     "party": "Sinn Féin",
+     "printedName": "WARD, MARK (S.F.)",
+     "counts": [
+      4622,
+      4729,
+      4812,
+      5228,
+      5426,
+      5616,
+      6293,
+      6652,
+      7669
+     ],
+     "transfers": [
+      null,
+      107,
+      83,
+      416,
+      198,
+      190,
+      677,
+      359,
+      1017
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    95,
+    156,
+    346,
+    530,
+    841,
+    1368,
+    2235,
+    4424
+   ],
+   "issuedBy": "Dublin County Returning Officer"
   }
  ],
  "singleCount": [
