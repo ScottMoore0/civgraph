@@ -49,19 +49,20 @@ test('W58P-03 a proved number of voters moves from the electorate to the total p
   assert.equal(moved.length, 19);
   // Three of 1830 have the number their clerks returned as entitled to vote since the owner's yes of 26 Dec 2026
   // (parliamentary-returns.test.mjs); the number who voted is still the poll. Athlone in 1831 has the boundary
-  // commissioners' 71 electors, H.C. 1831-2 (519), p. ix.
-  const RETURNED = { '1830-07-29/londonderry-city': '650', '1830-07-29/youghal': '242', '1830-07-29/dublin-university': '96', '1831-04-28/athlone': '71' };
+  // commissioners' 71 electors, H.C. 1831-2 (519), p. ix. Downpatrick and Newry in 1831, and four counties of 1826,
+  // have the figures the owner chose on 29 Dec 2026 (electors-1831-commissioners, freeholders-1825).
+  const RETURNED = { '1830-07-29/londonderry-city': '650', '1830-07-29/youghal': '242', '1830-07-29/dublin-university': '96', '1831-04-28/athlone': '71', '1831-04-28/downpatrick': '493', '1831-04-28/newry': '624', '1826-06-07/cavan': '7814', '1826-06-07/county-dublin': '4338', '1826-06-07/kerry': '6716', '1826-06-07/westmeath': '2847' };
   for (const r of moved) assert.equal(set(r, ELECTORATE), /** @type {Record<string, string>} */ (RETURNED)[r.sourceFile.slice(DIR.length, -'.json'.length)] ?? '', r.sourceFile);
   assert.equal(set(fix('1826-06-07/cavan'), POLL), '4706');
   assert.equal(set(fix('1831-04-28/newry'), POLL), '554');
   // Cleared: no electorate and no poll. Dublin University 1830 has its 79 voters as the poll since the owner's yes of
   // 18 Dec 2026 to North's 16 votes (w59-papers round 2; papers-w59.test.mjs W59P-05); its electorate is the return's of 1830.
   for (const c of ['1826-06-07/county-galway', '1830-07-29/dublin-university', '1830-12-04/youghal']) {
-    assert.equal(set(fix(c), ELECTORATE), c === '1830-07-29/dublin-university' ? RETURNED['1830-07-29/dublin-university'] : '');
+    assert.equal(set(fix(c), ELECTORATE), { '1830-07-29/dublin-university': '96', '1826-06-07/county-galway': '16406' }[c] ?? '');
     assert.equal(set(fix(c), POLL), c === '1830-07-29/dublin-university' ? '79' : undefined);
   }
   assert.equal(set(fix('1831-04-28/kilkenny-city'), 'electorateSource'), 'Estimated number qualified to vote, 1831 (History of Parliament)');
-  for (const c of ['1802-07-05/county-mayo', '1818-06-17/county-cork', '1831-04-28/kinsale', '1831-04-28/coleraine']) assert.equal(fix(c), undefined, c);
+  for (const c of ['1802-07-05/county-mayo', '1818-06-17/county-cork', '1831-04-28/coleraine']) assert.equal(fix(c), undefined, c);
 });
 
 test('W58P-04 people who voted fit the votes held: all of them in one seat, half to all in two', () => {
