@@ -13,13 +13,13 @@ const { tenures } = readJson(`data/offices/tenures/${OUT}`);
 const others = readdirSync(path.join(ROOT, 'data/offices/tenures')).filter((f) => f.endsWith('.json') && f !== OUT).flatMap((f) => readJson(`data/offices/tenures/${f}`).tenures);
 const { persons } = readJson('data/elections/persons/non-candidate-persons.json');
 const { offices } = readJson('data/offices/offices.json');
-const LISTS = [1768, 1769, 1773, 1780, 1785, 1786];
+const LISTS = [1768, 1769, 1773, 1780, 1785, 1786, 1793, 1794, 1795, 1796, 1797, 1799, 1806];
 const YEARLY = /^(sovereign|mayor|provost|portreeve|burgomaster|sheriff|bailiff-(?!receiver))/;
 const own = (t) => +t.personId >= 967001 && +t.personId <= 967999;
 const at = (office, year) => tenures.filter((t) => t.officeId === office && +t.startBy <= year && +(t.stillInPostOn ?? t.startBy) >= year).map((t) => t.personId);
 
 test('every term is a man in post in the year of a list: no start or end is claimed, and each list is cited', () => {
-  assert.equal(tenures.length, 285);
+  assert.equal(tenures.length, 638);
   for (const t of tenures) {
     assert.ok(!t.start && !t.end && /^\d{4}$/.test(t.startBy), t.id);
     // the sheriffs of Londonderry are printed for the 2 February after the list
@@ -53,6 +53,10 @@ test('one man of several towns is one person, and men of one name are not joined
   assert.deepEqual(at('recorder-youghal-corporation', 1773), ['966072']); // James Dennis, named as Lord Chief Baron in 1780
   assert.ok(!at('sovereign-athlone', 1780).includes('126091')); // William Handcock, born in 1761
   assert.notEqual(at('recorder-galway-corporation', 1785)[0], at('town-clerk-galway-corporation', 1785)[0]); // James O'Hara the Younger and the Elder
+  assert.equal(at('recorder-boyle-corporation', 1806)[0], '900828'); // George King, 3rd Earl of Kingston
+  assert.deepEqual(at('recorder-boyle-corporation', 1799), []); // the 2nd Earl died that year: the list may mean him or the 3rd
+  assert.notEqual(at('provost-askeaton', 1806)[0], at('deputy-provost-askeaton', 1806)[0]); // Richard Taylor and Richard Taylor jun.
+  assert.notEqual(at('sovereign-athlone', 1768)[0], at('sovereign-athlone', 1796)[0]); // Richard Handcock, 28 years apart
 });
 
 test('no two offices of the towns share a name', () => {
