@@ -91,7 +91,7 @@ test('the office-holders joined to people already held: gone from the registered
 });
 
 test('a more exact date of the Dictionary extends the date shown, keeps what the first work gave, and is not used where another source contradicts it', () => {
-  const exact = people.filter(([, e]) => e.source === 'dib-2009' ? e.preferOver : Object.values(e.also || {}).some((a) => a.first && a.facts.includes(DIB)));
+  const exact = people.filter(([, e]) => e.source === 'dib-2009' ? e.preferOver && e.facts.includes(DIB) : Object.values(e.also || {}).some((a) => a.first && a.facts.includes(DIB)));
   assert.equal(exact.length, 113);
   for (const [id, e] of exact) for (const [f, a] of Object.entries(e.also || {})) if (a.first?.[f]) assert.ok(e[f].startsWith(`${a.first[f]}-`), `${id} ${f}`);
   assert.deepEqual([referenceDate(doc, '104163', 'died')?.value, doc.people['104163'].also.died.first.checkedAgainst.length], ['1997-04-07', 3], 'Robert Simpson');
