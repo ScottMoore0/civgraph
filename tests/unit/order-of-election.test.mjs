@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { summarizeResult } from '../../packages/core/src/election-domain.mjs';
+import { summarizeResult } from '@civgraph/core/election-domain.mjs';
 import { applyOrderOfElection, applySourceCheckedFixes } from '../../scripts/build/election-manifest/corrections.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
