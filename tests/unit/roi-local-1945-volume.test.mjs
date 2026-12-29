@@ -46,7 +46,7 @@ test('the figures of the volume add up, and a figure not read is blank and named
     assert.equal(new Set(c.candidates.map((x) => x.name)).size, c.candidates.length, c.file);
     if (c.meta.electorate) assert.ok(c.meta.electorate > c.meta.valid_poll, c.file);
   }
-  assert.equal(blank, 81);
+  assert.equal(blank, 79);
 });
 
 test('every seat has its member, but for the one the return leaves out at Fethard', () => {
@@ -68,7 +68,7 @@ test('the printed total of Galway stands over the newspaper’s', () => {
 test('the parties of 26 candidates follow the volume, and the imported files keep the label they came with', () => {
   /** @type {{ records: Array<{ batch: string, sourceFile: string, source: { url: string }, operations: Array<{ name: string, set: { party: string } }> }> }} */
   const fixes = read('data/elections/corrections/source-checked-fixes.json');
-  const batch = fixes.records.filter((r) => r.batch === 'local-1945-volume-2026-12-29');
+  const batch = fixes.records.filter((r) => r.batch === 'local-1945-volume-2026-12-29' && r.operations[0]?.name);
   assert.equal(batch.reduce((n, r) => n + r.operations.length, 0), 26);
   for (const record of batch) {
     assert.match(record.source.url, /1945-local-election-results\.pdf#page=\d+$/);
@@ -81,6 +81,7 @@ test('the parties of 26 candidates follow the volume, and the imported files kee
       assert.notDeepEqual(before[i], [op.set.party], `${record.sourceFile}: ${op.name}`);
     }
   }
+  assert.equal(applySourceCheckedFixes(path.join(ROOT, `${DIR}castlebar.json`), read(`${DIR}castlebar.json`)).meta.quota, 1550);
   const carrick = applySourceCheckedFixes(path.join(ROOT, `${DIR}carrick-on-shannon.json`), read(`${DIR}carrick-on-shannon.json`));
   assert.equal(carrick.candidates.find((/** @type {{ name: string }} */ c) => c.name === 'Peter Lynch').party, 'Irish Labour');
 });

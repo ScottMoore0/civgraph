@@ -485993,6 +485993,26 @@
           }
         }
       ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/castlebar.json",
+      "source": {
+        "title": "1945 Local Election Results, page 24 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=24",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Quota added: 1,550, as the volume prints it.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1550
+        }
+      ]
     }
   ]
 }
