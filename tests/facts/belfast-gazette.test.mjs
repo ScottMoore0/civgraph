@@ -44,10 +44,10 @@ test('a term another import wrote gets the day and the notice in its own file, a
   // a start outside the year the older book gives is a correction: the notice and a second source, not the Gazette, agree against it
   const corrected = rows.dated.filter((r) => r.corrects);
   assert.deepEqual(corrected.map((r) => [r.id, r.start]), [
-    ['ni-minister-of-labour:104189:1939', '1938-08-29'], ['ni-minister-of-education:104108:1933', '1937-12-01'],
+    ['ni-minister-of-commerce:56314:1969-05', '1969-01-24'], ['ni-minister-of-labour:104189:1939', '1938-08-29'], ['ni-minister-of-education:104108:1933', '1937-12-01'],
     ['ni-minister-of-public-security:103966:1942', '1943-05-06'], ['ni-minister-of-education:103966:1952', '1950-01-12'],
     ['ni-minister-of-home-affairs:103986:1945', '1949-11-04']]);
-  for (const r of corrected) assert.ok(r.citations.some((c) => c.startsWith('bg-')) && r.citations.some((c) => /^(hansard|dib2009)-/.test(c)), r.id);
+  for (const r of corrected) assert.ok(r.citations.some((c) => c.startsWith('bg-')) && r.citations.some((c) => /^(hansard|dib2009|cain)-/.test(c)), r.id);
   for (const r of rows.dated) {
     if (!files.has(r.file)) files.set(r.file, new Map(readJson(`data/offices/tenures/${r.file}`).tenures.map((t) => [t.id, t])));
     const t = files.get(r.file).get(r.id);
@@ -59,6 +59,14 @@ test('a term another import wrote gets the day and the notice in its own file, a
     assert.deepEqual(t.citations.filter((c) => c.fact?.endsWith(TAG)).map((c) => c.fact), r.citations.map((c) => c + TAG), r.id);
     assert.ok(t.citations.some((c) => !c.fact?.endsWith(TAG)), `${r.id}: the older source is gone`);
   }
+});
+
+test('Commerce in 1969: Faulkner to 24 January, Bradford from that day, and nobody between them', () => {
+  const held = fs.readdirSync(path.join(ROOT, 'data/offices/tenures')).filter((f) => f.endsWith('.json')).flatMap((f) => readJson(`data/offices/tenures/${f}`).tenures)
+    .filter((t) => t.officeId === 'ni-minister-of-commerce' && t.end >= '1969' && t.start < '1970');
+  assert.deepEqual(held.map((t) => [t.personId, t.start, t.end, t.ended]), [['54656', '1963-03-27', '1969-01-24', 'resigned'], ['56314', '1969-01-24', '1971-03', null]]);
+  assert.equal(rows.withdrawn.length, 1);
+  for (const r of rows.withdrawn) assert.ok(!readJson(`data/offices/tenures/${r.file}`).tenures.some((t) => t.id === r.id), r.id);
 });
 
 test('a senator the honours list has is not a second time here: the entry keeps its id and year and gets the notice', () => {

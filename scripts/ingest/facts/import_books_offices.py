@@ -33,7 +33,8 @@ term gets the day and the pages of the minutes there. Run it after county-histor
 lord and vice lieutenants, high sheriffs, senators and judges of Northern Ireland. Its rows are in the repository,
 data/facts/belfast-gazette-offices.json, read by eye from the page and checked against its text. Its "dated" rows are terms other steps
 wrote: the term keeps its id and gets the day the notice prints and the notice as a source, and where the row "corrects" the year of another
-book, a second source that agrees with the notice. Its "honours" rows add a notice to an entry of honours.json. Run it after every step that
+book, a second source that agrees with the notice. Its "withdrawn" rows are terms another book gives that the notices show nobody held.
+Its "honours" rows add a notice to an entry of honours.json. Run it after every step that
 writes those terms, and after import_journal_person_facts.py.
 
 --set drogheda-articles (w79-gaps-votes): the mayors of Drogheda in 13 years for which D'Alton names nobody, 1354 to 1585, and two aldermen of 1664, from four articles in the
@@ -349,7 +350,7 @@ def date_held_terms(rows, tag, write):
         t = doc['tenures'][found[0]]
         new = {k: r[k] for k in ('start', 'startBy') if r.get(k)} or r['was']
         now = {k: t[k] for k in ('start', 'startBy') if t.get(k)}
-        if (t['personId'], t['officeId']) != (r['personId'], r['officeId']) or now not in (new, {k: v for k, v in r['was'].items() if v}):
+        if (t['personId'], t['officeId']) != (r['personId'], r['officeId']) or now not in (new, {k: v for k, v in r['was'].items() if v and k != 'end'}):
             fail(f"{r['id']}: the term has changed since the notice was matched to it ({now})")
         if r.get('start'):
             t = {**{k: v for k, v in t.items() if k != 'startBy'}, 'start': r['start'], 'startPrecision': r['startPrecision']}
@@ -358,7 +359,7 @@ def date_held_terms(rows, tag, write):
         if r.get('began') and not t.get('began'):
             t = {**t, 'began': r['began']}
         if r.get('end'):
-            if t.get('end') not in (None, r['end']):
+            if t.get('end') not in (None, r['end'], r['was'].get('end')):
                 fail(f"{r['id']}: the term has another end ({t['end']})")
             t = {**t, 'end': r['end'], 'endPrecision': r['endPrecision'], 'ended': r['ended']}
         mine = [dict(c, fact=c['fact'] + tag) for c in r['citations']]
@@ -367,6 +368,20 @@ def date_held_terms(rows, tag, write):
     if write:
         for name, doc in files.items():
             dump(os.path.join(TENURES_DIR, name), doc)
+
+
+def withdraw_terms(rows, write):
+    """Take out terms another step wrote that an official notice shows nobody held: the row names the term, the person and why. A term
+    already out stays out."""
+    for r in rows:
+        path = os.path.join(TENURES_DIR, r['file'])
+        doc = load(path)
+        found = [t for t in doc['tenures'] if t['id'] == r['id']]
+        if any((t['personId'], t['officeId']) != (r['personId'], r['officeId']) for t in found):
+            fail(f"{r['id']}: the term is not the one the notice speaks against")
+        if found and write:
+            doc['tenures'] = [t for t in doc['tenures'] if t['id'] != r['id']]
+            dump(path, doc)
 
 
 def main():
@@ -455,6 +470,7 @@ def main():
                         'officialPersonIds': [], 'basis': p['basis'], 'citations': [dict(p['citation'], fact=p['citation']['fact'] + tag)]})
     persons.sort(key=lambda p: int(p['personId']))
     date_held_terms(rows.get('dated', []), tag, a.write)
+    withdraw_terms(rows.get('withdrawn', []), a.write)
     cite_honours(rows.get('honours'), notice, tag, a.write)
     print(f"{len(tenures)} tenures of {len({t['officeId'] for t in tenures})} offices ({added} new), {len(persons)} persons registered"
           + (f", {len(rows['dated'])} terms of other steps dated or cited" if rows.get('dated') else ''))
