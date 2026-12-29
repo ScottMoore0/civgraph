@@ -199,6 +199,9 @@ def add_to_directories(tenures, file):
         if t['start'] and h.get('startBy') and t['start'].startswith(h['startBy']):   # by 1884, and from 1 January 1884
             h['startBy'] = t['start']
         merge_into(h, t)
+        for k, how_k in (('start', 'began'), ('end', 'ended')):   # the directories print the year, the minutes the day
+            if h[k] and t[k] and h[f'{k}Precision'] == 'year' and t[k].startswith(h[k]):
+                h[k], h[f'{k}Precision'], h[how_k] = t[k], t[f'{k}Precision'], t[how_k]
         if not h['end'] and (h.get('stillInPostOn') or h.get('startBy') or h['start'])[:4] < last[:4] <= (dead[1] if dead else last)[:4]:   # the directories show him later than the minutes read, and not after his death was reported: the book was in print by then
             h['stillInPostOn'] = last
         elif dead and (h.get('stillInPostOn') or '')[:4] > dead[1]:   # the directories went on printing him: the last of them that is not after his death was reported

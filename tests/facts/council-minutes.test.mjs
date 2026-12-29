@@ -347,12 +347,12 @@ test('Ardee Corporation, 1661 to 1841: two portreeves at a time until Michaelmas
   assert.deepEqual(sitting('portreeve-ardee-corporation', '1694-05-01').map((t) => names.get(t.personId)).sort(), ['Alexander Robinson', 'Henry Allin']);
 });
 
-test('Ardee Corporation: the men who followed a portreeve dead or resigned, and five John Ruxtons kept apart', () => {
+test('Ardee Corporation: the men who followed a portreeve dead or resigned, and four John Ruxtons kept apart', () => {
   const at = (/** @type {string} */ start) => tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation' && t.start === start).map((t) => [names.get(t.personId), t.note]);
   assert.deepEqual(['1675-01-16', '1724-01-06', '1727-07-19', '1751-02-20', '1757-11-02', '1767-01-19'].flatMap(at), [['Timothy Armitage', 'In place of: William Armitage'], ['William Aston', 'In place of: Robert Parkinson'],
     ['William Ruxton', 'In place of: Henry, Lord Ferrard'], ['John Banks', 'In place of: William Ruxton'], ['John Banks', 'In place of: John Shirley'], ['John Ruxton', 'In place of: John Banks']]);
   const ruxtons = new Set(tenures.filter((t) => t.officeId === 'portreeve-ardee-corporation' && names.get(t.personId) === 'John Ruxton').map((t) => t.personId));
-  assert.equal(ruxtons.size, 5);
+  assert.equal(ruxtons.size, 4);   // the portreeve of 1758 and of 1767 is one man, by the owner's answer of 29 December 2026
   assert.ok(persons.filter((p) => +p.personId >= 942901 && +p.personId <= 942999).every((p) => p.basis.every((/** @type {string} */ o) => o.endsWith('-ardee-corporation'))));
 });
 
@@ -372,7 +372,7 @@ test('Galway from 1934 to 2014 and Wicklow from 1940 to 1980: no two chairs at o
 });
 
 test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 and 1946 have the notes the owner approved, three of Loughrea and the others named here the same words, and no other term says so', () => {
-  // the owner approved the wording on 28 December 2026 for the 23 of Galway and Wicklow; the three of Loughrea and the others have the same words by his rule J of 26 December 2026 (data/owner-wording.json)
+  // the owner approved the wording on 28 December 2026 for the 23 of Galway and Wicklow, and on 28 and 29 December by name for the others (data/owner-wording.json)
   /** @type {Record<string, string[]>} */
   const approved = {
     'Disqualified: rates not paid by 31 March 1942': [
@@ -397,7 +397,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-wicklow:940589:1937-05-10',
       'councillor-wicklow:940591:by-1921-06-18',
       'councillor-wicklow:940618:by-1934-07-10',
-      'councillor-wicklow:940640:by-1928-07-11',
+      'councillor-wicklow:940600:by-1928-07-11',
     ],
     'Disqualified: reason not given': [
       'councillor-galway-county:942012:by-1934-07-10',
@@ -424,7 +424,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-limerick-county:940146:1941-06-21',
       'councillor-limerick-county:940147:1941-06-21',
       'councillor-limerick-county:940157:by-1942-09-02',
-      'councillor-limerick-county:940177:by-1934-07-10',
+      'councillor-limerick-county:940063:by-1934-07-10',
       'councillor-limerick-county:940180:by-1934-07-10',
     ],
     'Disqualified: non-attendance at meetings': [
@@ -433,6 +433,8 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-inishowen-rural-district-council:943943:by-1915-03-08',
       'councillor-limerick-corporation:915047:by-1914-01-23',
       'councillor-limerick-corporation:944266:by-1920-01-30',
+      'councillor-limerick-county:940017:by-1925-07-06',   // these two by name, 29 December 2026
+      'councillor-limerick-county:940219:by-1926-08-28',
       'councillor-loughrea-town-commissioners:942413:by-1910-01-24',
       'councillor-loughrea-town-commissioners:942426:1923-01-18',
       'councillor-loughrea-town-commissioners:942428:by-1922-10-02',
@@ -579,13 +581,33 @@ test('one man in two or three services, by the owner\'s answer of 28 December 20
   assert.deepEqual(service('940586', 'councillor-wicklow'), ['1908-02-24 1914-02-23', '1914-06-08 1920-05-17', '1922-06-28 1925-02-28']);
   assert.deepEqual(service('940523', 'councillor-wicklow'), ['1920-06-18 1921-06-18', '1922-06-28 1925-06-08']);
   assert.deepEqual(service('940546', 'councillor-wicklow'), ['1920-02-16 1925-06-08', '1925-07-06 1928-05-21']);
-  // John J. Metcalfe of the later service stays apart, and so do the two halves of John Ruxton's
-  assert.deepEqual([service('940547', 'councillor-wicklow').length, service('943971', 'portreeve-ardee-corporation'), service('942943', 'portreeve-ardee-corporation')], [3, ['1758-09-29 1759-09-29'], ['1767-01-19 1767-09-29', '1769-09-29 1770-09-29']]);
+  assert.equal(service('940547', 'councillor-wicklow').length, 3);   // John J. Metcalfe of the later service stays apart
   const merges = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/);
   for (const pair of ['944328,944317', '940581,940637', '940586,940639', '940523,940518', '940546,940553']) {
     assert.ok(merges.some((l) => l.startsWith(`${pair},`)), pair);
     assert.equal(names.has(pair.split(',')[1]), false, pair);
   }
+});
+
+test('one man each, by the owner\'s answers of 29 December 2026: O\'Reilly of Wicklow, six of Limerick County Council, McDonough of Drogheda and John Ruxton of Ardee; two Mannions and two O\'Connors stay apart', () => {
+  const all = [...tenures, ...json('data/offices/tenures/drogheda-corporation-1649-1842.json').tenures];
+  const service = (/** @type {string} */ id, /** @type {string} */ office) => all.filter((t) => t.personId === id && t.officeId === office).map((t) => `${t.start || t.startBy} ${t.end || t.stillInPostOn || ''}`).sort();
+  const county = 'councillor-limerick-county';
+  assert.deepEqual(service('940600', 'councillor-wicklow'), ['1920-06-18 1925-06-08', '1928-07-11 1942-05-18', '1942-06-23 1953-07-13']);
+  assert.deepEqual(service('940063', county), ['1920-06-25 1928-05-26', '1934-07-10 1942-05-02', '1942-05-16 1950-04-15']);
+  assert.deepEqual(service('940021', county), ['1899-04-22 1902-05-31', '1902-06-16 1908-05-09', '1908-06-15 1911-06-19', '1911-06-19 1920-04-24']);
+  assert.deepEqual(service('123502', county), ['1908-06-15 1920-04-24']);
+  assert.deepEqual([service('940119', 'chair-glin-rural-district-council'), service('940119', county)], [['1922-06-26 1925-06-13'], ['1928-07-10 1934-06-09']]);
+  assert.deepEqual([service('940042', county), service('940042', 'chair-limerick-county')], [['1902-06-16 1920-04-24', '1925-07-06 1928-05-26'], ['1925-07-06 1928-07-10']]);
+  assert.deepEqual(service('940073', county), ['1909-06-15 1920-04-24', '1925-07-06 1934-06-09']);
+  assert.deepEqual([service('944166', 'councillor-drogheda-corporation'), service('944166', 'high-sheriff-drogheda-town')], [['1866-07-25 1874-11-25'], ['1879-01-01 ']]);
+  assert.deepEqual(service('943971', 'portreeve-ardee-corporation'), ['1758-09-29 1759-09-29', '1767-01-19 1767-09-29', '1769-09-29 1770-09-29']);
+  const merges = readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8').split(/\r?\n/);
+  for (const pair of ['940600,940640', '944166,945082', '940063,940177', '940021,940024', '123502,940111', '940042,940043', '940073,940074', '916165,944289', '916051,944545']) {
+    assert.ok(merges.some((l) => l.startsWith(`${pair},`)), pair);
+    assert.equal(names.has(pair.split(',')[1]), false, pair);
+  }
+  assert.deepEqual(['942720', '942723', '940234', '940213'].map((id) => names.get(id)), ['W. Mannion', 'W. B. Mannion', "Patrick O'Connor", "Patrick M. O'Connor"]);
 });
 
 test('Tuam and Loughrea: four members are persons held, and ten of names the records also have elsewhere are persons of their own (Scott, 28 December 2026)', () => {
@@ -651,15 +673,19 @@ test('Wicklow and Bray Urban District Councils: their town clerks, one at a time
   }
 });
 
-test('Limerick: the town clerks and city managers of the minutes follow one another, each man both, and none is joined to a man of the directories', () => {
+test('Limerick and Galway: the managers of the minutes are the men of the directories (the owner, 29 December 2026), and the minutes give the day where a directory prints the year', () => {
+  const all = [...tenures, ...json('data/offices/tenures/directory-1981-whos-who-1973.json').tenures];
+  const at = (/** @type {string} */ office) => all.filter((/** @type {any} */ t) => t.officeId === office && (t.start || t.startBy) > '1932').sort((/** @type {any} */ a, /** @type {any} */ b) => ((a.start || a.startBy) < (b.start || b.startBy) ? -1 : 1));
+  const of = (/** @type {string} */ office, /** @type {string} */ id) => at(office).filter((/** @type {any} */ t) => t.personId === id).map((/** @type {any} */ t) => [t.start, t.end || t.stillInPostOn, t.ended]);
   for (const office of ['town-clerk-limerick-corporation', 'chief-executive-council-limerick-city']) {
-    const held = chairs(office, '1932-12-14').filter((t) => t.citations.some((c) => c.title.startsWith('Minutes of ')));
+    const held = at(office);
     assert.ok(held.length >= 8, office);
-    held.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (held[i]); assert.ok((p.end || p.stillInPostOn) <= (t.start || t.startBy), t.id); });
-    assert.deepEqual(held.filter((t) => t.personId === '944289').map((t) => [t.start, t.end, t.ended]), [['1946-05-07', '1959-02-17', 'resigned']]);
-    assert.deepEqual(held.filter((t) => t.personId === '944545').map((t) => [t.start, t.stillInPostOn]), [['1959-10-05', '1972-12-11']]);
-    assert.ok(!held.some((t) => ['916165', '916051'].includes(t.personId)), office);   // whether they are one man is for the owner
+    held.slice(1).forEach((/** @type {any} */ t, /** @type {number} */ i) => assert.ok((held[i].end || held[i].stillInPostOn) <= (t.start || t.startBy), t.id));
+    assert.deepEqual(of(office, '916165'), [['1946-05-07', '1959-02-17', 'resigned']]);
   }
+  assert.deepEqual([of('town-clerk-limerick-corporation', '916051'), of('chief-executive-council-limerick-city', '916051')], [[['1959-10-05', '1972-12-11', null]], [['1959-10-05', '1980-11', null]]]);
+  assert.deepEqual([of('chief-executive-council-galway-county', '916192'), of('chief-executive-council-galway-county', '916044')], [[['1966-04-01', '1972-12-31', 'resigned']], [['1973-08-27', '1993-01-25', null]]]);
+  assert.deepEqual(at('secretary-galway-county').filter((/** @type {any} */ t) => t.personId === '916165').map((/** @type {any} */ t) => t.stillInPostOn), ['1946-03-23']);
 });
 
 test('Tuam: the town clerks of 1950 to 2012 follow one another, and the acting clerks of 1969 and 1979 are two entries', () => {
