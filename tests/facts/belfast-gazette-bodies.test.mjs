@@ -49,6 +49,24 @@ test('nobody is joined on the name alone, and everybody registered holds an offi
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
 });
 
+test('a person held already has the surname and a forename the notice prints', () => {
+  const registry = Object.values(readJson('data/elections/persons/person_registry.json').entities);
+  const held = new Map([...registry, ...readJson('data/elections/persons/non-candidate-persons.json').persons].map((p) => [String(p.personId), p]));
+  const words = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z' -]/g, '').split(' ').filter(Boolean);
+  const joined = new Set(rows.tenures.map((t) => t.person).filter((p) => !p.startsWith('+')));
+  assert.deepEqual(Object.keys(rows.joinedAs).sort(), [...joined].sort());
+  for (const [id, name] of Object.entries(rows.joinedAs)) {
+    const p = held.get(id);
+    assert.ok(p, `${id}: ${name}`);
+    const known = [p.displayName, ...(p.aliases || [])].flatMap(words);
+    const printed = words(name);
+    const surname = printed.pop();
+    assert.ok(known.includes(surname), `${id}: ${name} is not ${p.displayName}`);
+    const forenames = printed.filter((w) => w.length > 1 && w !== 'lord');
+    if (forenames.length) assert.ok(forenames.some((f) => known.some((k) => k === f || k === f[0] || (k.length > 2 && f.startsWith(k)))), `${id}: ${name} is not ${p.displayName}`);
+  }
+});
+
 test('no address, honours letters or rank is taken with a name', () => {
   assert.doesNotMatch(JSON.stringify(rows).replaceAll('Road Transport Board', ''), /\b(Road|Street|Avenue|Terrace|Drive|Lane|BT\d{1,2})\b/);
   // "Mrs" stays only where the notice prints nothing but the husband's name
