@@ -59,6 +59,13 @@ test('a new office is named as the site names its others, and every body of the 
   for (const i of rows.institutions) assert.equal(known.get(i.id), i.name);
 });
 
+test('every title beside a term is held by the sign-off, and none is made of two', () => {
+  const held = new Set(readJson('data/owner-wording.json').items.flatMap((/** @type {{ at: string[] }} */ i) => i.at));
+  for (const note of new Set(tenures.map((t) => t.note).filter(Boolean))) assert.ok(held.has(`tenure-title:municipal-corporations-1835:${note}`), note);
+  assert.deepEqual(tenures.filter((t) => t.officeId === 'portreeve-naas').map((t) => t.note), [undefined, undefined]);
+  assert.equal(tenures.find((t) => t.officeId === 'vice-sovereign-athlone').note, 'Deputy Sovereign');
+});
+
 test('three terms the directory of 1820 only showed now have the years the report prints', () => {
   const by = new Map(readJson('data/offices/tenures/council-directories.json').tenures.map((t) => [`${t.officeId} ${t.personId}`, t]));
   assert.equal(by.get('alderman-dublin-corporation 919649').start, '1818');
