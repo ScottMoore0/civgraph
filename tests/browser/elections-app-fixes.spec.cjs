@@ -69,6 +69,7 @@ test.describe('Civgraph Elections: el-fixes', () => {
     await expect(page.locator('h1')).toHaveText('Results maps');
     await expect(page.locator('.el-lead')).not.toContainText(/-alias|-vector/);
     await page.goto(`/elections/${NI_2022}/belfast-east/`);
+    await page.locator('details.el-sources summary').click();
     await expect(page.locator('ol.el-cites li').first()).toBeVisible();
     await expect(page.locator('#el-view')).not.toContainText(/inline-citation|article-citation|stated-coverage|source-url|figures-compared/);
     await expect(page.locator('#el-view')).not.toContainText('covers article');

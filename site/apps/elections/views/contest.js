@@ -34,6 +34,8 @@ import { votesWentHtml } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { OFFICIAL_CHECK_TEXT, contestCheckTable, officialCheckHtml } from '../../../pkg/core/src/official-check.mjs';
+import { icon } from '../lib/icons.js';
+import { chamberColour } from '../lib/chambers.js';
 
 /** A party-list contest's table (keys of data/i18n/strings/elections.txt). */
 export const LIST_TEXT = Object.freeze({ list: 'List', seats: 'Seats won', members: 'Members elected' });
@@ -146,11 +148,13 @@ export async function render(root, route, ctx) {
   const volume = volumeFor(resultVolumes, detail.key);
   const linksOut = (volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}</span></p>` : '')
     + literatureHtml(cites.literature);
-  const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
+  const sources = `<section aria-labelledby="el-sources" class="el-sources-section"><details class="el-fold el-sources"><summary><h2 id="el-sources">Sources</h2></summary>
+      <div class="el-fold__body">
       ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
         : '<p class="cg-notice cg-notice--warning">No source is recorded for this contest yet.</p>'}
       ${linksOut}
       <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</p>
+      </div></details>
     </section>`;
   // Rejected ballot papers by reason, and postal and proxy votes, where held (lib/ballot-papers.js).
   const ballotPapers = contestBallotPapersHtml(/** @type {import('../lib/ballot-papers.js').ContestBallotPapers | null} */ (c['ballotPapers'] ?? null), detail.ballotPaperStatistics, { esc, fmtInt, fmtPct, fmtDate });
@@ -177,9 +181,12 @@ export async function render(root, route, ctx) {
   ].filter((l) => l !== null).map((l) => limitHtml(/** @type {import('../lib/limits.js').Limit} */ (l), esc, 'cg-notice', l?.id === 'first-prefs-only' ? methodLink('coverage') : '')).join('');
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › <a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> › ${esc(c['name'] || c['constituency'])}</nav>
-    <header class="el-head">
+    <header class="el-head el-head--chamber" style="--chamber:${chamberColour(detail.bodySlug)}">
+      <div class="el-head__main">
       <h1>${esc(c['name'] || c['constituency'])}</h1>
       <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))} · <span data-system>${esc(systemName(system))}</span></p>
+      </div>
+      <span class="el-head__glyph" aria-hidden="true">${icon('hemicycle', { size: 34 })}</span>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
     <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>

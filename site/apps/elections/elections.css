@@ -377,3 +377,98 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 .official-check__mark { display: inline-block; margin-inline-start: 6px; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.75em; font-weight: 600; white-space: nowrap; }
 .official-check__sources { font-size: 0.875em; margin: 4px 0; }
 .official-check__from { font-weight: 600; }
+
+/* w88-elections-ui (29 Dec 2026, owner-approved stages): consolidated navigation, brand page
+   headers and cards, chamber colour accents, icons, and a denser layout on wide and small screens.
+   Scoped to .el-* so the shared components and the frozen PRONI and QUB apps are unchanged. */
+.el-main { max-width: 88rem; padding: var(--space-3) var(--space-4) var(--space-8); line-height: 1.45; }
+.el-main h2 { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-lg); font-family: var(--font-display); }
+.el-main h3 { margin: var(--space-3) 0 var(--space-1); }
+.el-main p { margin-top: 0; }
+.el-icon { flex: none; display: inline-block; vertical-align: -0.15em; }
+
+/* Navigation: four intent groups instead of a feature list. Each dropdown is a <details>, keyboard
+   operable without JavaScript; all routes keep their addresses and data-tab values. */
+.el-navbar { gap: 0.15rem; margin: 0 0 var(--space-3); padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-raised); align-items: center; }
+.el-navbar > a, .el-navgroup > summary { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.62rem; border-radius: var(--radius-md); color: var(--text-muted); font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.el-navbar > a:hover, .el-navgroup > summary:hover { background: var(--surface-sunken); color: var(--text); }
+.el-navbar > a[aria-current="page"] { background: var(--surface-sunken); color: var(--color-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--color-primary); }
+.el-navgroup { position: relative; }
+.el-navgroup > summary { list-style: none; }
+.el-navgroup > summary::-webkit-details-marker { display: none; }
+.el-navgroup[data-active] > summary { color: var(--color-primary); background: var(--surface-sunken); font-weight: 600; }
+.el-navgroup[open] > summary { color: var(--text); background: var(--surface-sunken); }
+.el-navgroup__chevron { opacity: 0.65; transition: transform 0.12s ease; }
+.el-navgroup[open] .el-navgroup__chevron { transform: rotate(180deg); }
+.el-navmenu { position: absolute; top: calc(100% + 0.3rem); left: 0; z-index: 40; min-width: 13.5rem; display: flex; flex-direction: column; gap: 1px; padding: 0.3rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16); }
+.el-navmenu a { display: flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0.55rem; border-radius: var(--radius-sm); color: var(--text); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+.el-navmenu a:hover { background: var(--surface-sunken); }
+.el-navmenu a[aria-current="page"] { background: var(--surface-sunken); color: var(--color-primary); font-weight: 600; }
+
+/* Brand page headers: the Civgraph navy/green wash, display face, and the chamber's left rule. */
+.el-head { position: relative; margin: 0 0 var(--space-3); padding: 0.75rem 1rem 0.7rem; border: 1px solid var(--border); border-left: 4px solid var(--chamber, var(--color-primary)); border-radius: var(--radius-lg); background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 7%, var(--surface)), var(--surface) 55%, color-mix(in srgb, var(--color-accent) 7%, var(--surface))); }
+.el-head h1 { margin: 0 0 0.15rem; font-family: var(--font-display); font-size: clamp(1.35rem, 1.12rem + 1vw, 1.75rem); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-primary-dark, var(--text)); }
+[data-theme="dark"] .el-head h1 { color: var(--text); }
+.el-head .el-lead { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
+.el-head--chamber { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.el-head__main { min-width: 0; }
+.el-head__glyph { flex: none; line-height: 0; color: var(--chamber, var(--color-primary)); opacity: 0.85; }
+.el-head .el-nav { margin-top: 0.3rem; justify-content: flex-start; gap: 1rem; font-size: var(--text-sm); }
+.el-crumbs { margin: 0 0 0.35rem; font-size: var(--text-xs); }
+
+/* Cards, chamber marks and body links. */
+.el-main .el-cards { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.6rem; }
+.el-main .cg-card { position: relative; padding: 0.65rem 0.8rem 0.7rem; border-top: 3px solid var(--chamber, var(--color-accent)); }
+.el-main .cg-card__title { margin-bottom: 0.15rem; font-size: var(--text-sm); }
+.el-main .cg-card__meta { font-size: var(--text-xs); }
+.el-body-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text); text-decoration: none; }
+.el-body-link .el-icon { color: var(--chamber, var(--color-primary)); }
+.el-body-link:hover span { text-decoration: underline; }
+
+/* Density: compact facts grid, tighter sections, collapsible sources, mobile filters. */
+.el-grid { gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.cg-facts.el-stats { gap: 0.2rem 0.8rem; margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.cg-facts.el-stats dt { font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.cg-facts.el-stats dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.el-fold { margin: var(--space-3) 0 0; }
+.el-fold > summary { padding: var(--space-1) 0; }
+.el-fold > summary h2 { display: inline; margin: 0; font-size: var(--text-lg); }
+.el-fold__body { padding-top: var(--space-1); }
+.el-sources-section { margin-top: var(--space-4); }
+.el-sources { padding-top: var(--space-1); border-top: 1px solid var(--border); }
+.el-sources > summary { color: var(--link); font-weight: 600; cursor: pointer; }
+.el-sources > summary h2 { font-size: var(--text-base); color: inherit; }
+.el-controls, .el-lookup-form, .el-data-filter, .el-map-filter { gap: var(--space-2); margin: 0 0 var(--space-3); }
+.el-controls label { gap: 2px; font-size: var(--text-xs); }
+.el-controls select, .el-controls input, .el-search input, .el-lookup-form input, .el-data-filter input, .el-data-filter select { padding: 0.35rem 0.5rem; font-size: var(--text-sm); }
+.el-search { margin-bottom: var(--space-3); }
+.el-search input { width: 100%; }
+
+@media (max-width: 40rem) {
+  .cg-facts.el-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem 0.55rem; }
+  .cg-facts.el-stats > div { display: block; }
+  .cg-facts.el-stats .el-stats__wide { grid-column: 1 / -1; }
+}
+@media (max-width: 22rem) {
+  .cg-facts.el-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .el-main { padding: var(--space-2) var(--space-3) var(--space-6); }
+  .el-main h2 { margin-top: var(--space-4); }
+  .el-head { padding: 0.65rem 0.75rem; }
+  .el-head__glyph { display: none; }
+  .el-main input, .el-main select { font-size: 1rem; }
+  .el-controls { align-items: stretch; }
+  .el-controls label { flex: 1 1 8rem; min-width: 0; }
+  .el-controls select, .el-controls input { width: 100%; }
+  .el-navbar[data-open] { display: flex; flex-direction: column; align-items: stretch; gap: 0.1rem; padding: 0.35rem; }
+  .el-navbar[data-open] > a, .el-navbar[data-open] .el-navgroup > summary { width: 100%; padding: 0.45rem 0.55rem; color: var(--text); font-weight: 600; }
+  .el-navbar[data-open] .el-navgroup { width: 100%; }
+  .el-navbar[data-open] .el-navgroup > .el-navmenu { position: static; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; margin: 0 0 0.25rem; padding: 0 0 0 0.35rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .el-navbar[data-open] .el-navgroup__chevron { display: none; }
+  .el-navbar[data-open] .el-navmenu a { padding: 0.35rem 0.45rem; font-size: var(--text-xs); white-space: normal; }
+  .el-navbar[data-open] .el-navmenu a span { overflow-wrap: anywhere; }
+}
+@media print {
+  .el-head { background: none; border: 0; border-left: 0; padding: 0; }
+}

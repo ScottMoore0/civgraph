@@ -9,3 +9,7 @@ export const electionsAppColours = colours.electionsApp;
 export const rampColours = colours.ramps;
 /** Browse's drawn map preview. */
 export const browseColours = colours.browse;
+/** The election shelves' colours by shelf (Dail, Seanad, Westminster, NI devolved, local, ...). */
+export const electionShelfColours = colours.catalogue.electionShelves;
+/** The bodies' colours (Commons, Assembly, Forum, Convention, European, local government). */
+export const chamberBodyColours = colours.catalogue.bodies;

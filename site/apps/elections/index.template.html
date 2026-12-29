@@ -197,21 +197,36 @@
 </header>
 <!-- /site:header -->
   <main id="main-content" class="el-main">
-    <button type="button" class="cg-button el-tools-toggle" aria-expanded="false" aria-controls="el-tools" hidden><span>Tools</span> <span class="el-tools-toggle__now" data-tools-now></span></button>
-    <nav class="cg-tabs__bar" id="el-tools" aria-label="Elections app">
-      <a href="/elections/" data-tab="home">Elections</a>
-      <a href="/elections/pivot/" data-tab="pivot">Pivot tables</a>
-      <a href="/elections/map/" data-tab="map">Maps</a>
-      <a href="/elections/compare/" data-tab="compare">Compare</a>
-      <a href="/elections/swing/" data-tab="swing">Swingometer</a>
-      <a href="/elections/notional/" data-tab="notional">Notional results</a>
-      <a href="/elections/methods/" data-tab="methods">Methods</a>
-      <a href="/elections/byelections/" data-tab="byelections">Bye-elections</a>
-      <a href="/elections/control/" data-tab="control">Council control</a>
-      <a href="/elections/lookup/" data-tab="lookup">Look up a place</a>
-      <a href="/elections/data/" data-tab="data">Data and API</a>
-      <a href="/elections/records/" data-tab="records">Records</a>
-      <a href="/elections/voters-religion/" data-tab="voters-religion">Voters’ religion</a>
+    <button type="button" class="cg-button el-tools-toggle" aria-expanded="false" aria-controls="el-tools" hidden><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span class="el-sr">Menu: </span><span class="el-tools-toggle__now" data-tools-now>Elections</span></button>
+    <nav class="cg-tabs__bar el-navbar" id="el-tools" aria-label="Elections app">
+      <a class="el-navbar__home" href="/elections/" data-tab="home"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span>Elections</span></a>
+      <details class="el-navgroup" data-nav-group="explore">
+        <summary><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg><span>Explore</span><svg aria-hidden="true" class="el-icon el-navgroup__chevron" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="el-navmenu" role="group" aria-label="Explore">
+          <a href="/elections/lookup/" data-tab="lookup"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Look up a place</span></a>
+          <a href="/elections/byelections/" data-tab="byelections"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z"/><path d="M22 19H2"/></svg><span>Bye-elections</span></a>
+          <a href="/elections/control/" data-tab="control"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/></svg><span>Council control</span></a>
+          <a href="/elections/records/" data-tab="records"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v5a6 6 0 0 1-12 0z"/><path d="M12 15v3"/><path d="M8 21h8"/><path d="M10 18h4"/></svg><span>Records</span></a>
+          <a href="/elections/voters-religion/" data-tab="voters-religion"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Voters’ religion</span></a>
+        </div>
+      </details>
+      <details class="el-navgroup" data-nav-group="analyse">
+        <summary><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg><span>Analyse</span><svg aria-hidden="true" class="el-icon el-navgroup__chevron" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="el-navmenu" role="group" aria-label="Analyse">
+          <a href="/elections/pivot/" data-tab="pivot"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></svg><span>Pivot tables</span></a>
+          <a href="/elections/compare/" data-tab="compare"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>Compare</span></a>
+          <a href="/elections/swing/" data-tab="swing"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg><span>Swingometer</span></a>
+          <a href="/elections/notional/" data-tab="notional"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg><span>Notional results</span></a>
+          <a href="/elections/map/" data-tab="map"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span>Results map</span></a>
+        </div>
+      </details>
+      <details class="el-navgroup" data-nav-group="data">
+        <summary><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg><span>Data &amp; methods</span><svg aria-hidden="true" class="el-icon el-navgroup__chevron" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="el-navmenu" role="group" aria-label="Data and methods">
+          <a href="/elections/data/" data-tab="data"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Data and API</span></a>
+          <a href="/elections/methods/" data-tab="methods"><svg aria-hidden="true" class="el-icon" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Methods</span></a>
+        </div>
+      </details>
     </nav>
     <div id="el-announcer" class="el-sr" aria-live="polite" aria-atomic="true"></div>
     <div id="el-view">

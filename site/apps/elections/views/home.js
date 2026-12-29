@@ -6,6 +6,8 @@ import { appUrl, esc, fmtDate } from '../lib/format.js';
 import { siteNumber } from '../../../pkg/core/src/format.js';
 import { countedElections } from '../../../pkg/map/src/ni-local-groups.mjs';
 import { mountSearch, searchFormHtml } from './search-box.js';
+import { icon } from '../lib/icons.js';
+import { chamberColour } from '../lib/chambers.js';
 import { ELECTIONS_HOME_ORDER, alsoListedUnderBody, electionsHomeGroup } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
 import { alsoListedSources, bodyListing, bodySummaries, latestPerBody } from '../lib/body-list.js';
 import { bodyStoryFrame, mountBodyStory } from './body-story.js';
@@ -51,19 +53,19 @@ export async function render(root, route, ctx) {
   // The newest general election of each parliament, assembly, office and local government body.
   const recent = latestPerBody(all, bodyGroup, GROUP_ORDER.filter((g) => g === electionsHomeGroup('') || g === electionsHomeGroup('local-government')));
   root.innerHTML = `
-    <header class="el-head">
+    <header class="el-head el-head--home">
       <h1>Civgraph Elections</h1>
       <p class="el-lead">${siteNumber(countedElections(/** @type {Parameters<typeof countedElections>[0]} */ (/** @type {unknown} */ (all))).length)} elections and referendums in Ireland and Northern Ireland, 1801 to today: seats and votes, full count sheets with transfers where the sources give them, and the source behind every figure.</p>
     </header>
     ${searchFormHtml()}
     <p class="el-home-links"><a href="/elections/lookup/">Look up a place: postcode, townland or electoral division</a> · <a href="/elections/data/">Data and API</a></p>
     <section aria-labelledby="el-recent"><h2 id="el-recent">${esc(HOME_TEXT.recent)}</h2>
-      <ul class="el-cards">${recent.map((e) => `<li><a class="cg-card" href="${appUrl.election(e.key)}"><span class="cg-card__title">${esc(e.displayTitle)}</span><span class="cg-card__meta">${esc(fmtDate(e.date))} · ${esc(e.body)}</span></a></li>`).join('')}</ul>
+      <ul class="el-cards">${recent.map((e) => `<li><a class="cg-card" href="${appUrl.election(e.key)}" style="--chamber:${chamberColour(e.bodySlug)}"><span class="cg-card__title">${esc(e.displayTitle)}</span><span class="cg-card__meta">${esc(fmtDate(e.date))} · ${esc(e.body)}</span></a></li>`).join('')}</ul>
     </section>
     ${[...groups].filter(([, bs]) => bs.length).map(([g, bs]) => `
       <section aria-label="${esc(g)}"><h2>${esc(g)}</h2>
         <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-bodies"><thead><tr><th scope="col">Body</th><th scope="col">Years</th><th scope="col" class="num">Elections</th><th scope="col" class="num">Bye-elections</th></tr></thead>
-        <tbody>${bs.sort((a, b) => b.n - a.n).map((b) => `<tr><th scope="row"><a href="${appUrl.body(b.slug)}">${esc(b.name)}</a></th><td>${b.from.slice(0, 4)}–${b.to.slice(0, 4)}</td><td class="num">${b.general}</td><td class="num">${b.by || ''}</td></tr>`).join('')}</tbody></table></div>
+        <tbody>${bs.sort((a, b) => b.n - a.n).map((b) => `<tr><th scope="row"><a class="el-body-link" href="${appUrl.body(b.slug)}" style="--chamber:${chamberColour(b.slug)}">${icon('hemicycle', { size: 14 })}<span>${esc(b.name)}</span></a></th><td>${b.from.slice(0, 4)}–${b.to.slice(0, 4)}</td><td class="num">${b.general}</td><td class="num">${b.by || ''}</td></tr>`).join('')}</tbody></table></div>
       </section>`).join('')}`;
   // The search: places, people, parties and elections (views/search-box.js, el-places).
   mountSearch(root, { elections: all, query: route.query }, ctx);
@@ -88,8 +90,11 @@ function renderBody(root, list, slug) {
   }
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › ${esc(name)}</nav>
-    <h1>${esc(name)}</h1>
-    <p class="el-lead">${siteNumber(list.length)} elections, ${String(list.at(-1)?.date).slice(0, 4)}–${/** @type {(typeof list)[number]} */ (list[0]).date.slice(0, 4)}.</p>
+    <header class="el-head el-head--chamber" style="--chamber:${chamberColour(slug)}">
+      <div class="el-head__main"><h1>${esc(name)}</h1>
+      <p class="el-lead">${siteNumber(list.length)} elections, ${String(list.at(-1)?.date).slice(0, 4)}–${/** @type {(typeof list)[number]} */ (list[0]).date.slice(0, 4)}.</p></div>
+      <span class="el-head__glyph" aria-hidden="true">${icon('hemicycle', { size: 34 })}</span>
+    </header>
     ${bodyStoryFrame()}
     ${partyStrengthFrame()}
     ${[...decades].map(([d, es]) => `<section><h2>${esc(d)}</h2><ul class="el-list">${es.map((e) => `<li><a href="${appUrl.election(e.key)}">${esc(e.displayTitle)}</a> <span class="el-muted">${esc(fmtDate(e.date))}${e.bodySlug !== slug ? ` · ${esc(e.body || e.bodySlug)}` : ''}${e.contestStatus === 'uncontested' ? ' · unopposed' : ''}</span></li>`).join('')}</ul></section>`).join('')}`;

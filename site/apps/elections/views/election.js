@@ -37,6 +37,8 @@ import { sourcesLead, strongestFirst } from '../lib/source-words.js';
 import { partyVotesNotRecorded } from '../../../pkg/core/src/unopposed.mjs';
 import { isPartyTotalsKey } from '../../../pkg/core/src/party-totals.mjs';
 import { renderPartyTotals } from './party-totals.js';
+import { icon } from '../lib/icons.js';
+import { chamberColour } from '../lib/chambers.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -192,10 +194,13 @@ export async function render(root, route, ctx) {
   const review = underReviewLimit(detail);
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › ${esc(fmtDate(detail.date))}</nav>
-    <header class="el-head">
+    <header class="el-head el-head--chamber" style="--chamber:${chamberColour(detail.bodySlug)}">
+      <div class="el-head__main">
       <h1>${esc(detail.title)}</h1>
       <p class="el-lead">${[fmtDate(detail.date), referendum ? '' : detail.kind || '', systemName(detail.votingSystem)].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
       <p class="el-nav">${before ? `<a href="${appUrl.election(before.key)}">← ${esc(before.displayTitle)}</a>` : ''}${after ? `<a href="${appUrl.election(after.key)}">${esc(after.displayTitle)} →</a>` : ''}</p>
+      </div>
+      <span class="el-head__glyph" aria-hidden="true">${icon('hemicycle', { size: 34 })}</span>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
     <dl class="cg-facts el-stats">
@@ -241,13 +246,15 @@ export async function render(root, route, ctx) {
     ${stvTransfers ? modelTransfersFrame() : ''}
     ${referendum ? '' : otherSystemsSection(detail.votingSystem, results)}
     ${embedOfferSection({ election: electionSlug(key), title: detail.title })}
-    <section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
+    <section aria-labelledby="el-sources" class="el-sources-section"><details class="el-fold el-sources"><summary><h2 id="el-sources">Sources</h2></summary>
+      <div class="el-fold__body">
       <p>Each contest page lists the sources of its own figures. For the election as a whole:</p>
       ${volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}. ${esc(LINKS_TEXT.volumeNote)}</span></p>` : ''}
       <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
       ${sourceTextsHtml(sourceTextsFor({ bodySlug: detail.bodySlug, from: detail.date, to: detail.date }))}
       ${agreeingArticlesHtml(detail.agreeingArticles)}
       ${literatureHtml(literature)}
+      </div></details>
     </section>`;
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.
   mountOtherSystems(root, detail, ctx);

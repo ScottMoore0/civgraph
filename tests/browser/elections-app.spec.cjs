@@ -24,6 +24,12 @@ async function online(request, url) {
   try { return (await request.get(url, { timeout: 8000 })).ok(); } catch { return false; }
 }
 
+/** Open a grouped tool from the consolidated navigation (the links live in a <details> menu). */
+async function clickTool(page, tab, group) {
+  if (group) await page.click(`#el-tools summary[data-nav-group="${group}"]`);
+  await page.click(`#el-tools a[data-tab="${tab}"]`);
+}
+
 /** Bytes a first view moves, as production would serve them: text compressed (Cloudflare gzips it), the rest as is. */
 function trackBytes(page) {
   const sizes = [];
@@ -115,6 +121,7 @@ test.describe('Civgraph Elections', () => {
     await expect(page.locator('table.el-sheet tbody tr.cg-elected')).toHaveCount(5);
     await expect(page.locator('.el-count-labels li').nth(1)).toContainText("Transfer of Naomi Long's surplus");
     await expect(page.locator('#el-quota')).toBeVisible();
+    await page.locator('details.el-sources summary').click();
     await expect(page.locator('ol.el-cites li').first()).toContainText('covers');
     await expect(page.locator('ol.el-cites .el-check').first()).toBeVisible();
     await shot(page, '03-contest-stv');
@@ -497,10 +504,10 @@ test.describe('Civgraph Elections', () => {
       await page.goto('/elections/swing/?e=northern-ireland-assembly-2022-05-05');
       await expect(page.locator('table.el-swing-parties')).toBeVisible({ timeout: 60000 });
       for (let i = 0; i < 3; i += 1) {
-        await page.click('.cg-tabs__bar a[data-tab="home"]');
+        await page.click('#el-tools a[data-tab="home"]');
         await expect(page.locator('#el-view')).toHaveAttribute('data-route', 'rendered');
         expect(await rootListeners(page, 'input')).toBe(0);
-        await page.click('.cg-tabs__bar a[data-tab="swing"]');
+        await clickTool(page, 'swing', 'analyse');
         await expect(page.locator('table.el-swing-parties')).toBeVisible({ timeout: 60000 });
         expect(await rootListeners(page, 'input')).toBe(1);
       }
@@ -512,7 +519,7 @@ test.describe('Civgraph Elections', () => {
       });
       await page.locator('input[type=range]').first().evaluate((el) => { el.value = '2'; el.dispatchEvent(new Event('input', { bubbles: true })); });
       expect(await page.evaluate(() => window.__replaced)).toBe(1);
-      await page.click('.cg-tabs__bar a[data-tab="notional"]');
+      await clickTool(page, 'notional', 'analyse');
       await expect(page.locator('h1')).toHaveText('Notional results', { timeout: 60000 });
       await expect(page.locator('#el-view')).toHaveAttribute('data-route', 'rendered', { timeout: 60000 });
       expect(await rootListeners(page, 'input')).toBe(1);

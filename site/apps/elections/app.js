@@ -46,6 +46,8 @@ const VIEWS = {
 };
 /** @type {Record<string, string>} */
 const TAB_OF = { home: 'home', body: 'home', election: 'home', contest: 'home', pivot: 'pivot', map: 'map', compare: 'compare', swing: 'swing', notional: 'notional', methods: 'methods', byelections: 'byelections', control: 'control', data: 'data', lookup: 'lookup', area: 'home', person: 'home', records: 'records', 'voters-religion': 'voters-religion', polls: '', live: '' };
+/** Which top-level group each tab belongs to (the bar has four groups plus home). */
+const GROUP_OF = { home: 'home', lookup: 'explore', byelections: 'explore', control: 'explore', records: 'explore', 'voters-religion': 'explore', pivot: 'analyse', compare: 'analyse', swing: 'analyse', notional: 'analyse', map: 'analyse', data: 'data', methods: 'data' };
 
 const root = /** @type {HTMLElement} */ (document.getElementById('el-view'));
 /** The page's own help with loading (lib/lifecycle.js PageHelp). */
@@ -58,17 +60,41 @@ const help = /** @type {{ civgraphElections?: import('./lib/lifecycle.js').PageH
 const toolsButton = /** @type {HTMLButtonElement | null} */ (document.querySelector('.el-tools-toggle'));
 const toolsBar = document.getElementById('el-tools');
 const toolsMenu = TOOLS_MENU.start();
+const navGroups = [...document.querySelectorAll('#el-tools details.el-navgroup')];
 /** @param {'open' | 'closed'} want */
 const setTools = (want) => {
   settle(toolsMenu, want);
   toolsButton?.setAttribute('aria-expanded', String(want === 'open'));
   toolsBar?.toggleAttribute('data-open', want === 'open');
+  // The phone sheet shows every group and its links; on desktop the dropdowns start closed.
+  for (const g of navGroups) /** @type {HTMLDetailsElement} */ (g).open = want === 'open';
+};
+/** Close every open desktop dropdown except `keep`. */
+const closeGroups = (/** @type {Element | null} */ keep = null) => {
+  for (const g of navGroups) if (g !== keep) /** @type {HTMLDetailsElement} */ (g).open = false;
 };
 if (toolsButton && toolsBar) {
   toolsButton.hidden = false;
   // The shell's own button and bar live as long as the page: their listeners stay.
   toolsButton.addEventListener('click', () => setTools(toolsMenu.state() === 'open' ? 'closed' : 'open'));
   toolsBar.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toolsMenu.state() === 'open') { setTools('closed'); toolsButton.focus(); } });
+  // Dropdowns: one open at a time; Escape closes; a click outside closes.
+  for (const g of navGroups) {
+    g.addEventListener('toggle', () => {
+      // While the phone sheet is open every group stays open; on desktop one dropdown at a time.
+      if (/** @type {HTMLDetailsElement} */ (g).open && !toolsBar?.hasAttribute('data-open')) closeGroups(g);
+    });
+  }
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('#el-tools, .el-tools-toggle')) {
+      if (!toolsBar?.hasAttribute('data-open')) closeGroups();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = navGroups.find((g) => /** @type {HTMLDetailsElement} */ (g).open);
+    if (open) { /** @type {HTMLDetailsElement} */ (open).open = false; /** @type {HTMLElement | null} */ (open.querySelector('summary'))?.focus(); }
+  });
 }
 /** EL-01: the route's state (state-machines.js ROUTE). */
 const routeRun = ROUTE.start();
@@ -103,12 +129,21 @@ async function render({ keepScroll = false } = {}) {
     location.replace(route.href);
     return;
   }
+  const activeTab = TAB_OF[route.view] || 'home';
+  let activeLabel = '';
   for (const a of document.querySelectorAll('.cg-tabs__bar a')) {
-    if (a.getAttribute('data-tab') === TAB_OF[route.view]) {
+    if (a.getAttribute('data-tab') === activeTab) {
       a.setAttribute('aria-current', 'page');
-      const now = document.querySelector('[data-tools-now]');
-      if (now) now.textContent = a.textContent || '';
+      activeLabel = a.textContent || '';
     } else a.removeAttribute('aria-current');
+  }
+  const now = document.querySelector('[data-tools-now]');
+  if (now) now.textContent = activeLabel || 'Elections';
+  const activeGroup = GROUP_OF[/** @type {keyof typeof GROUP_OF} */ (activeTab)] || 'home';
+  for (const g of navGroups) {
+    const on = g.getAttribute('data-nav-group') === activeGroup;
+    g.toggleAttribute('data-active', on);
+    /** @type {HTMLDetailsElement} */ (g).open = false;
   }
   setTools('closed');
   root.setAttribute('aria-busy', 'true');
