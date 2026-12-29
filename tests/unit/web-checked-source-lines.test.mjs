@@ -1,6 +1,6 @@
 // What the site says beside a source it compared with a contest (data/elections/web-checked-sources.json)
 // is about the contest as it stands: a difference that a later correction removed is no longer named
-// (tests/records/web-checked-source-lines.test.mjs compares the figures with the records build).
+// (the test of this name among the records tests compares the figures with the records build).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
