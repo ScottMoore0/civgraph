@@ -61,7 +61,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   incomplete?: unknown, provider?: unknown, sourceCredits?: unknown, licence?: string, license?: string, featureUnit?: string, featureCount?: number,
  *   description?: unknown, changeNote?: unknown, dataNote?: unknown, boundaryOrders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[],
  *   boundaryOrdersSource?: unknown, files?: { fgb?: unknown }, sourceDownloads?: unknown[], keywords?: string[],
- *   unlocated?: { n: number, of: number }, changesMade?: import('@civgraph/map/catalogue/catalogue-types.d.ts').CatalogueMapChange[],
+ *   unlocated?: { n: number, of: number },
  *   style?: { color?: string, fillColor?: string }, alternateDates?: { date: string, note?: string }[]
  * }} MapRecord
  */
@@ -1104,10 +1104,10 @@ for (const s of seriesOut) {
     if (details?.creator && (drawn.derivedFrom || details.creator !== (drawn.provider || []).join(', '))) drawn.creator = details.creator;
     if (own?.text?.length) { drawn.described = true; delete drawn.note; }
     // Facts of the record that its Details page keeps whatever its description says (owner, 26 Dec 2026).
+    // The "Changes made" row was removed at Phelim Birch's request (owner approved, 29 Dec 2026).
     const held = /** @type {MapRecord | undefined} */ (mapById.get(m.id));
     const facts = {
       ...(held?.unlocated ? { unlocated: { ...held.unlocated, unit: details?.count?.unit || out.maps[m.id]?.unit || s.name } } : {}),
-      ...(held?.changesMade ? { changesMade: held.changesMade } : {}),
     };
     if (!own && !sources.length && !downloads.length && !details && !Object.keys(facts).length) return;
     aboutDoc.maps[m.id] = {

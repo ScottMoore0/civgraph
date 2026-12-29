@@ -625,22 +625,15 @@ export function mapSourcesHtml(about, references, derived = []) {
     + (further.length ? `<div class="catalogue-detail__references" data-our-sources>${referencesHtml(further, last)}</div>` : '');
 }
 
-/** One change made to another's map, in words. @param {import('./catalogue-types.d.ts').CatalogueMapChange} c */
-function changeText(c) {
-  if ('wardNames' in c) return `Ward names: ${c.wardNames.join(' ↔ ')}`;
-  if ('redrawn' in c) return `Redrawn: ${c.redrawn.join(', ')}`;
-  return `${c.area ? `${c.area}: ` : ''}${c.from.join(', ')} → ${c.to}`;
-}
-
 /**
  * The rows a map's details list adds to the facts on its Details page (Phelim Birch's lists; owner,
  * 23 Dec 2026): its extent, how many features, its ID (their document's, where it gives one), its
- * licence and further information; and two facts of our own record: how many of its features have no
- * location, and what was changed in another's map, beside its licence.
+ * licence and further information; and one fact of our own record: how many of its features have no
+ * location. "Changes made" was removed at Phelim Birch's request (owner approved, 29 Dec 2026).
  * @param {import('./catalogue-types.d.ts').CatalogueMapDetails} details @param {string} id
- * @param {Pick<import('./catalogue-types.d.ts').CatalogueMapAbout, 'unlocated' | 'changesMade'>} [facts]
+ * @param {Pick<import('./catalogue-types.d.ts').CatalogueMapAbout, 'unlocated'>} [facts]
  */
-export function detailRowsHtml(details, id, { unlocated, changesMade = [] } = {}) {
+export function detailRowsHtml(details, id, { unlocated } = {}) {
   const link = (/** @type {string} */ url, /** @type {string} */ text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
   /** @type {Array<[string, string, string?]>} */
   const rows = [
@@ -650,7 +643,6 @@ export function detailRowsHtml(details, id, { unlocated, changesMade = [] } = {}
     ['ID', esc(id), 'mono'],
     ['Further information', (details.further || []).map((u) => link(u, u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))).join(', ')],
     ['Licence', (details.licence || []).map((l) => `${l.url ? link(l.url, l.name) : esc(l.name)}${l.credit?.length ? ` (${esc(l.credit.join(', '))})` : ''}`).join(', ')],
-    ['Changes made', esc(changesMade.map(changeText).join('; '))],
   ];
   return rows.filter(([, value]) => value).map(([label, value, look]) => `
                 <div class="catalogue-detail__meta-row" data-detail>
