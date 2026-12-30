@@ -16,14 +16,13 @@ import { MAP_COLOURS } from './views/colours.mjs';
 export const LOAD_ORDER_PALETTE = Object.freeze([.../** @type {string[]} */ (/** @type {unknown} */ (MAP_COLOURS.loadOrder) || [])]);
 
 /**
- * Layer categories (the layer metadata's `category`) whose maps keep the colours they were given,
- * because a colour there stands for a class: a rock type, a share of the population,
- * a referendum's side. Flood and water quality maps are drawn in one colour each, so they take the
- * load-order colours as every other map does (Phelim Birch, 2-3 Dec 2026).
+ * Layer categories whose maps keep the colours they were given even without a data-driven style.
+ * Geology, polling and referendum maps are drawn in one colour each, so they take the load-order
+ * colours as every other map does (Phelim Birch, 2-3 Dec 2026 and 30 Dec 2026); a map whose
+ * colours do stand for classes is recognised by its own style (fillColorExpression, colorScale or
+ * legend), below.
  */
-export const OWN_COLOUR_CATEGORIES = Object.freeze(new Set([
-  'Geology and Geophysics', 'geology', 'Population data', 'Referendums', 'Polling & Voting',
-]));
+export const OWN_COLOUR_CATEGORIES = Object.freeze(new Set(['Population data']));
 
 /** The geometries a load-order colour is for: boundaries (polygons and lines) and points. */
 const DRAWN = new Set(['polygon', 'line', 'point']);
