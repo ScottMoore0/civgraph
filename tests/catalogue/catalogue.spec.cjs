@@ -859,7 +859,7 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   expect(catalogue.mapLinks['wards-2001'] ?? catalogue.redirects['wards-2001']).toBeTruthy();
 });
 
-test('N28 live planning maps are dated as at their snapshot (owner, 11 Nov 2026)', async ({ page }) => {
+test('N28 live planning maps show their snapshot date alone (Phelim Birch, 29 Dec 2026)', async ({ page }) => {
   // data.gov.ie's national extract (ETL) of 20 Apr 2026; Roscommon's live layer, fetched 8 Jul 2026.
   const national = catalogue.maps['roi-national-planning-applications'];
   const roscommon = catalogue.maps['oda-map-00115-planning-application-boundaries-roscommon'];
@@ -874,7 +874,7 @@ test('N28 live planning maps are dated as at their snapshot (owner, 11 Nov 2026)
   await r.scrollIntoViewIfNeeded();
   // A one-map row carries its map's hover line on the row title (its Add button has none).
   const title = r.locator('[data-cn-expand="planning-applications-and-registers-planning-application-boundaries"]');
-  expect(await title.getAttribute('title')).toMatch(/^as at 20 Apr 2026 · /);
+  expect(await title.getAttribute('title')).toMatch(/^20 Apr 2026/);
 });
 
 test('N02 every view has an address; Back and Forward move between them', async ({ page }) => {

@@ -59,7 +59,8 @@ export const shortDate = (d) => formatDisplayDate(d);
 /**
  * A map's date. One stored as 1 January when only the year is known ("1977-01-01" for the
  * 1977 DEDs) reads as the year; a map named "1 Jan 1919", or in force from that day, keeps
- * its day (UX review 2026-10-31, L4). A snapshot of a live dataset reads "as at <date>". A map of
+ * its day (UX review 2026-10-31, L4). A snapshot of a live dataset reads as its date alone,
+ * "20 Apr 2026" (Phelim Birch, 29 Dec 2026, superseding "as at" of 1 Dec 2026). A map of
  * a span of years (a plan, a survey) reads "2022–2028" (Phelim Birch, 1-12 Dec 2026).
  * @param {{ date?: string | null, dateAsAt?: unknown, dateEffective?: string | null, dateEnd?: string | null, id?: string, name?: string, title?: string, kind?: string, years?: number[] } | null | undefined} r
  */
@@ -68,9 +69,8 @@ export const mapDate = (r) => {
   if (r?.kind === 'statistic' && r.years && r.years.length > 1) return span(r.years);
   const raw = String(r?.date ?? '').trim();
   if (r?.dateEnd && raw) return `${formatDisplayDate(raw)}–${formatDisplayDate(r.dateEnd)}`;
-  // A live dataset (planning applications) is dated by the snapshot Civgraph holds: "as at 20 Apr
-  // 2026" (owner, 11 Nov 2026; maps.json dateKind "as-at").
-  if (r?.dateAsAt && raw) return `as at ${formatDisplayDate(raw)}`;
+  // A live dataset (planning applications) is dated by the snapshot Civgraph holds, shown as the
+  // plain date "20 Apr 2026" (Phelim Birch, 29 Dec 2026; maps.json dateKind "as-at").
   if (r && /^\d{4}-01-01$/.test(raw) && r.dateEffective !== raw
     && !/\b1 Jan(uary)?\b|-01-01\b/i.test(`${r.id || ''} ${r.name || ''} ${r.title || ''}`)) return raw.slice(0, 4);
   return formatDisplayDate(r?.date);

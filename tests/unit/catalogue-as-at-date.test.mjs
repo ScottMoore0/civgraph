@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mapDate } from '@civgraph/map/catalogue/util.js';
 
-// Live planning layers are dated by the snapshot Civgraph holds, shown "as at <date>" (owner, 11 Nov 2026).
+// Live planning layers are dated by the snapshot Civgraph holds, shown as the plain date
+// (Phelim Birch, 29 Dec 2026, superseding "as at <date>" of 11 Nov 2026).
 
-test('a snapshot date reads "as at <date>"; other dates read as before', () => {
-  assert.equal(mapDate({ date: '2026-04-20', dateAsAt: true }), 'as at 20 Apr 2026');
+test('a snapshot date reads as its date alone; other dates read as before', () => {
+  assert.equal(mapDate({ date: '2026-04-20', dateAsAt: true }), '20 Apr 2026');
   assert.equal(mapDate({ date: '2026-04-20' }), '20 Apr 2026');
   assert.equal(mapDate({ date: '1977-01-01', id: 'eds-1977' }), '1977');
   assert.equal(mapDate({ date: '', dateAsAt: true }), '');

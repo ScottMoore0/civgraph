@@ -382,7 +382,7 @@ function addMap(id) {
     status: statusOf(m),
   };
   // A live dataset is dated by its snapshot (maps.json dateKind "as-at"), which the catalogue
-  // shows as "as at <date>", with what the snapshot is (dateNote) beside it.
+  // shows as the plain date (Phelim Birch, 29 Dec 2026), with what the snapshot is (dateNote) beside it.
   if (m.dateKind === 'as-at' && rec.date) rec.dateAsAt = true;
   // A map in force from 1 January itself (util.js mapDate reads any other 1 January as the year alone).
   if (/-01-01$/.test(rec.date) && m.dateEffective === rec.date && m.date === rec.date) rec.dateEffective = rec.date;
