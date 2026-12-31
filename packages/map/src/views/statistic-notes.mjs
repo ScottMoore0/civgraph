@@ -24,6 +24,10 @@ export const STATISTIC_NOTE_TEXT = Object.freeze({
   qualification: 'Qualification',
   notCounted: 'Not counted',
   changed: 'Boundaries since changed',
+  censusDate: 'Census date',
+  figuresFrom: 'Figures from',
+  kitchens: 'Kitchens counted',
+  ages: 'Ages',
 });
 
 /** @typedef {keyof typeof STATISTIC_NOTE_TEXT} NoteWord */

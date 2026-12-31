@@ -21,7 +21,7 @@ import os
 from pathlib import Path
 
 from history_deds_1911 import SQ_KM, map_join, place_of, titled
-from history_entries import CC_BY, DED_1926, entry
+from history_entries import CC_BY, DED_1926, FEMALE_SHARE, entry
 from history_lib import REPO, by_area, share, whole, write_csv
 
 TABLE = 'roi-1926-ded-ages-all-2026-12-26.csv'
@@ -107,7 +107,7 @@ def statistics(rows):
               topic='population-density-historic', topicLabel='Population density per km² (early censuses)', theme='population', unit='density', ramp='viridis', domain=[0.5, 50000], breaks=[15, 25, 35, 50, 100, 1000, 10000]),
         entry('roi-1926-female-share-ded', 'Female population share 1926 (by District Electoral Division)', value='Females_pct_1926', label='Female (%)',
               columns=['District', 'County', 'Males_1926', 'Females_1926', 'Population_1926', 'Females_pct_1926'], keywords=['female population share', 'women', 'sex', *WORDS], source=PRINT, **CSV, table='HCA25',
-              topic='female-share-historic', topicLabel='Female population share (1926)', theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
+              topic='female-share-historic', topicLabel=FEMALE_SHARE, theme='population', unit='percent', ramp='viridis', domain=[20, 65], breaks=[44, 46, 47.5, 49, 50, 52],
               numeratorColumn='Females_1926', denominator={'column': 'Population_1926', 'label': 'people'}),
         aged('under-15', 'People aged under 15', 'Under_15', 'Under_15_or_not_1926', 'people known to be under 15 or not', ['age', 'children'], 'under-15-historic', [23, 26, 28, 30, 32, 35],
              legendNote='Divisions are blank where the returns do not match the printed population, and some share one figure.',

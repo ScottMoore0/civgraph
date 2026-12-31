@@ -506,7 +506,9 @@ export class UrlStateMethods {
       const layers = (params.get('layers') || '').split(',')
         .map((id) => resolveLegacyLayerId(id.trim(), this.isKnownLayerId)).filter(Boolean);
       const featureMapId = resolveLegacyLayerId(params.get('featureMap') || '', this.isKnownLayerId);
-      await dataService.ensureStatistics(...layers, featureMapId, params.get('detail'), params.get('source'));
+      const detailId = resolveLegacyLayerId(params.get('detail'));
+      const sourceId = resolveLegacyLayerId(params.get('source') || '', this.isKnownLayerId);
+      await dataService.ensureStatistics(...layers, featureMapId, detailId, sourceId);
       const featureIdParam = params.get('featureId') || '';
       const featureNameParam = params.get('featureName') || '';
       if (this.hasElectionURLState(params, layers)) {
@@ -583,7 +585,6 @@ export class UrlStateMethods {
       this.syncCatalogueMapState();
       this.updateActiveLayers();
 
-      const detailId = params.get('detail');
       const page = parsePageParam(params.get('page'));
       if (page) {
         // Not awaited: a constituency page loads its elections' results, and the map behind it
@@ -602,7 +603,6 @@ export class UrlStateMethods {
         uiController.showCatalogueListView(false);
       }
 
-      const sourceId = resolveLegacyLayerId(params.get('source') || '', this.isKnownLayerId);
       if (sourceId) {
         /** @type {string | null} */
         this.currentSourceMapId = sourceId;

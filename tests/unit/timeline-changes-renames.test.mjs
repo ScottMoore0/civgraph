@@ -70,6 +70,9 @@ test('rename_verdict: a real rename, and the label differences that are not one'
     ['AGHAGALLON', 'Aghagallon_2', 'numbered part', { namesB: ['aghagallon 1', 'aghagallon 2'] }],
     ['GLASNEVIN', 'GLASNEVIN A', 'numbered part', { namesB: ['glasnevin a', 'glasnevin b'] }],
     ['CENTRAL', 'Central_Ards', 'numbered part'],
+    ['CASTLE (BANGOR)', 'BANGOR CASTLE', 'town in front', { namesA: ['castle', 'clifton', 'dufferin'], namesB: ['bangor castle', 'bangor clifton', 'bangor dufferin'] }],
+    ['CLIFTON', 'BANGOR CLIFTON', 'renamed', { namesA: ['clifton', 'bangor dufferin'], namesB: ['bangor castle', 'bangor clifton', 'bangor dufferin'] }],
+    ['North Louth', 'Louth', 'renamed', { namesA: ['north louth', 'north leitrim', 'north longford'], namesB: ['louth'] }],
     ['GLENDUN', 'Glenaan_&_Glendun', 'renamed'],
     // The 1918 constituencies write "Mayo N": their "Cork Mid" is the same convention.
     ['Mid Cork', 'Cork Mid', 'abbreviation', { namesB: ['cork mid', 'mayo n'] }],

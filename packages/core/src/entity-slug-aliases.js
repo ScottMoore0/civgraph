@@ -16,7 +16,7 @@
  * decision D6, renameNumberedFeatureId in layer-renames.mjs, which the records build uses too).
  */
 import { BARONY_PLACE_ALIASES } from './barony-place-aliases.js';
-import { renameNumberedFeatureId } from './layer-renames.mjs';
+import { ISLAND_STATISTIC_IDS, renameNumberedFeatureId } from './layer-renames.mjs';
 
 export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // The publisher page of the OpenDataNI account went when system-account publishers were dropped
@@ -50,6 +50,8 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // office keeps its first id (docs/facts-model.md).
   ['offices', 'chair-muine-bheag-town-commissioners', 'chair-bagnalstown-town-commissioners'],
   ['offices', 'chair-portlaoise-town-commissioners', 'chair-maryborough-town-commissioners'],
+  // The Republic's statistics the whole island's took in (owner, 26 Dec 2026).
+  ...ISLAND_STATISTIC_IDS.map(([from, to]) => /** @type {const} */ (['maps', from, to])),
 ]);
 
 /**

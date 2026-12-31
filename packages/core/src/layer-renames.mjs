@@ -131,6 +131,18 @@ export function renamePmtilesKey(keyOrUrl) {
  * Kept as a prefix rewrite rather than 26 entries so the table cannot fall out of step
  * with the rename.
  */
+/**
+ * The Republic's statistics by electoral division that the whole island's took in (owner, 26 Dec 2026:
+ * keep the fuller map and send the old address to it): the same figures, with Northern Ireland's
+ * divisions beside them. Each id is the island's with roi- for ireland-.
+ * @type {ReadonlyArray<readonly [string, string]>} [old id, new id]
+ */
+export const ISLAND_STATISTIC_IDS = [
+  '1911-1926-population-change', '1961-1966-population-change', '1966-1971-population-change',
+  '1926-population-density', '1951-population-density', '1961-population-density', '1966-population-density', '1971-population-density',
+  '1926-female-share',
+].map((name) => /** @type {const} */ ([`roi-${name}-ded`, `ireland-${name}-ded`]));
+
 /** @type {ReadonlyArray<readonly [string, string]>} [old prefix, new prefix] */
 export const LEGACY_LAYER_ID_PREFIXES = [
   ['roi-local-authorities-', 'local-authorities-'],
@@ -154,5 +166,6 @@ export const LEGACY_LAYER_ID_PREFIXES = [
   // Parliament map", w61-catalogue decision 4): the map is version 2 (PC_1920.fgb, which has
   // Rathlin Island in Antrim), and links to either version open it.
   ['stormont-1920-v1-vector', 'stormont-1920-vector'],
-  ['stormont-1920-v2-vector', 'stormont-1920-vector']
+  ['stormont-1920-v2-vector', 'stormont-1920-vector'],
+  ...ISLAND_STATISTIC_IDS
 ];

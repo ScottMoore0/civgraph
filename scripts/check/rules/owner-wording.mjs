@@ -3,7 +3,8 @@
 /**
  * Refuse while any wording written for the owner is a draft (packages/core/src/owner-wording.mjs;
  * data/owner-wording.json). The publish runs it before anything else (scripts/publish/publish.sh)
- * and stops on a refusal; npm run check:owner-wording runs it alone.
+ * and stops on a refusal; so does a map's name, topic, legend note or value label that is
+ * new or changed and not on the register (config/live-wording-baseline.json has those of before); npm run check:owner-wording runs it alone.
  *
  *   node scripts/check/rules/owner-wording.mjs           exit 1 while any item is a draft or changed
  *   node scripts/check/rules/owner-wording.mjs --list    print every item and its text; exit 0
@@ -14,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { patternKey } from '@civgraph/core/owner-notes.mjs';
 import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
 import { rowFactsText } from '@civgraph/core/row-facts.mjs';
-import { codeLabel, notePart, ordersText, pageText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { codeLabel, notePart, ordersText, pageText, shownNames, unregisteredNames, unregisteredWords, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
@@ -40,8 +41,8 @@ for (const file of readdirSync(partsDir).filter((f) => f.endsWith('.json'))) {
   for (const entry of doc.dataEntries) entries.set(String(entry['id']), entry);
 }
 
-/** @type {Map<string, { id: string, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }>} every map by id */
-const maps = new Map((/** @type {{ maps: { id: string, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
+/** @type {Map<string, { id: string, name?: string, hidden?: boolean, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }>} every map by id */
+const maps = new Map((/** @type {{ maps: { id: string, name?: string, hidden?: boolean, dataNote?: string, references?: { label: string, note?: string }[], boundaryOrders?: { divisions: string, made: string, purposes?: string[][] }[], boundaryOrdersSource?: string }[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/database/maps.json'), 'utf8')))).maps.map((map) => [map.id, map]));
 /** @type {Map<string, Record<string, unknown>>} the notes on electorates by id */
 const electorateNotes = new Map(/** @type {{ notes: Record<string, unknown>[] }} */ (JSON.parse(readFileSync(path.join(ROOT, 'data/elections/electorate-notes.json'), 'utf8'))).notes.map((note) => [String(note['id']), note]));
 
@@ -98,6 +99,7 @@ function textAt(place) {
     // A reference's facts as fields (packages/core/src/reference-fields.mjs) are its text: "Label: value" each.
     return reference?.note || referenceFieldsText(/** @type {{ fields?: import('@civgraph/core/reference-fields.mjs').ReferenceFields }} */ (reference || {}).fields) || null;
   }
+  if (kind === 'map-name') return maps.get(rest.join(':'))?.name ?? null;
   if (kind === 'map-data-note') return maps.get(rest.join(':'))?.dataNote ?? null;
   if (kind === 'map-orders') return ordersText(maps.get(rest.join(':')));
   if (kind === 'election-terms') return electionTerms[rest.join(':')]?.label ?? null;
@@ -154,7 +156,8 @@ const tableAt = (place) => {
   const [kind, id] = place.split(':');
   return kind === 'data-entry' ? tableOfEntry(ROOT, entries.get(String(id))) : null;
 };
-const refusals = wordingRefusals(register, textAt, { patternWords, tableAt });
+const baseline = JSON.parse(readFileSync(path.join(ROOT, 'config/live-wording-baseline.json'), 'utf8'));
+const refusals = [...wordingRefusals(register, textAt, { patternWords, tableAt }), ...unregisteredNames(register, shownNames(entries.values(), maps.values()), baseline), ...unregisteredWords(register, entries.values(), baseline)];
 if (refusals.length) {
   console.error(`owner-wording: ${refusals.length} item(s) of ${REGISTER} stop the publish:`);
   for (const line of refusals) console.error(`  - ${line}`);

@@ -11,6 +11,7 @@
  *   i18n:<key>                       a keyed line of data/i18n/strings/*.txt (its English)
  *   data-entry:<id>:<field>          a field of a statistic (data/database/data-entries/*.json),
  *                                    a dotted path for a nested one (cellText.Join.same)
+ *   map-name:<map>                   the name of a map (data/database/maps.json)
  *   facts-text:<file>:<key>          a text of data/facts/<file>.json, which an import writes into the
  *                                    facts it loads (the Northern Ireland Yearbooks' source notes)
  *   map-reference:<map>:<label>      the note of a map's reference (data/database/maps.json),
@@ -41,6 +42,11 @@
  *   page-text:<page>:<id>            the paragraph with that id on a page of site/pages (pageText below)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
+ *
+ * The register can only answer for what is on it, so a name written in the data and not listed would
+ * go out unseen: unregisteredNames below refuses every name of a map or statistic that is neither an
+ * item nor, unchanged, in config/live-wording-baseline.json (what the site showed on 28 Dec 2026), and
+ * unregisteredWords every topic, legend note and value label of a statistic whose words are new.
  *
  * Patterns (owner, 24 Dec 2026: "I approve the patterns and tables."): the register's `patterns`
  * sign off a sentence with blanks (packages/core/src/owner-notes.mjs), each with his words and day
@@ -160,6 +166,55 @@ export function wordingRefusals(register, textAt, sources = {}) {
     else if (!item.approved || item.approved.text !== text) out.push(`${item.id}: changed since the owner approved it`);
   }
   return out;
+}
+
+/**
+ * The names the site shows of its statistics and maps, each with its place; those of hidden ones are not read by anyone.
+ * @param {Iterable<{ id?: unknown, name?: unknown, hidden?: unknown }>} statistics
+ * @param {Iterable<{ id?: unknown, name?: unknown, hidden?: unknown }>} maps
+ * @returns {{ place: string, id: string, kind: 'statistics' | 'maps', text: string }[]}
+ */
+export function shownNames(statistics, maps) {
+  const shown = (/** @type {Iterable<{ id?: unknown, name?: unknown, hidden?: unknown }>} */ list) => [...list].filter((e) => !e.hidden).map((e) => ({ id: String(e.id), text: String(e.name ?? '') }));
+  return [
+    ...shown(statistics).map((e) => ({ ...e, place: `data-entry:${e.id}:name`, kind: /** @type {const} */ ('statistics') })),
+    ...shown(maps).map((e) => ({ ...e, place: `map-name:${e.id}`, kind: /** @type {const} */ ('maps') })),
+  ];
+}
+
+/**
+ * One line for every name that no item of the register names and that is not, letter for letter, the
+ * name the map had in the baseline.
+ * @param {WordingRegister} register
+ * @param {ReturnType<typeof shownNames>} names
+ * @param {{ statistics: Record<string, string>, maps: Record<string, string> }} baseline
+ * @returns {string[]}
+ */
+export function unregisteredNames(register, names, baseline) {
+  const listed = new Set((register.items || []).flatMap((item) => item.at || []));
+  return names.filter((n) => !listed.has(n.place) && !(Object.hasOwn(baseline[n.kind], n.id) && baseline[n.kind][n.id] === n.text))
+    .map((n) => `${n.place}: a name not on the register: "${n.text}"`);
+}
+
+/** The fields of a statistic whose words, besides its name, readers see on the map. */
+const WORD_FIELDS = /** @type {const} */ (['topicLabel', 'legendNote', 'valueLabel']);
+
+/**
+ * One line for every new topic, legend note and value label of a statistic that is shown and that no
+ * item of the register names: new when the site had those words, as that field, on no statistic.
+ * @param {WordingRegister} register
+ * @param {Iterable<Record<string, unknown>>} statistics
+ * @param {{ words: Record<typeof WORD_FIELDS[number], string[]> }} baseline
+ * @returns {string[]}
+ */
+export function unregisteredWords(register, statistics, baseline) {
+  const listed = new Set((register.items || []).flatMap((item) => item.at || []));
+  const shown = [...statistics].filter((e) => !e['hidden']);
+  return WORD_FIELDS.flatMap((field) => {
+    const before = new Set(baseline.words[field]);
+    return shown.filter((e) => e[field] && !before.has(String(e[field])) && !listed.has(`data-entry:${e['id']}:${field}`))
+      .map((e) => `data-entry:${e['id']}:${field}: words not on the register: "${e[field]}"`);
+  });
 }
 
 /**

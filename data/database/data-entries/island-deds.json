@@ -1,0 +1,1307 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1926-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1926 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1926-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1926",
+    "Acres",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population density",
+    "ded",
+    "irish free state",
+    "1926",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, population and area (HCA25); Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3 (Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/HCA25",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1926",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "parts": [
+    {
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1925-06-24",
+     "csv": "data/census/derived/island/ni-1926-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1926,
+   "table": "HCA25; 1926 County Reports Table 5",
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "noteFields": [
+    [
+     "censusDate",
+     "18 April 1926"
+    ]
+   ],
+   "legendNote": "The census gives no areas for Arklow and Ennis’s divisions, so those are measured from the map."
+  },
+  {
+   "id": "ireland-1951-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1951 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1951-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1951",
+    "Males_1951",
+    "Females_1951",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1951",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1951, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1951results/volume1/C_1951_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1950",
+   "csv": "data/census/derived/island/roi-1951-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1951",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1951 Volume 1 Table 11; 1951 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1949",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1950",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1950-04-01",
+     "csv": "data/census/derived/island/ni-1951-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1951,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "noteFields": [
+    [
+     "censusDate",
+     "8 April 1951"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 66 of 703 divisions, 14% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "ireland-1961-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1961 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1961-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1961",
+    "Males_1961",
+    "Females_1961",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1961",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1961, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1961results/volume1/C_1961_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1957",
+   "csv": "data/census/derived/island/roi-1961-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1961",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1961 Volume 1 Table 11; 1961 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1957",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1957",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1958-04-01",
+     "csv": "data/census/derived/island/ni-1961-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1961,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 9 April 1961; Northern Ireland: 23 April 1961"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 81 of 703 divisions, 22% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 1 of 622 divisions: Killyclooney (print not clear)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only."
+  },
+  {
+   "id": "ireland-1966-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1966 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1966-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1966",
+    "Males_1966",
+    "Females_1966",
+    "Page",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1966",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1966, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1966results/volume1/C_1966_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1966",
+   "csv": "data/census/derived/island/roi-1966-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1966",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1966 Volume 1 Table 11; 1971 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1963",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1966",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1969-04-02",
+     "csv": "data/census/derived/island/ni-1966-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1966,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 17 April 1966; Northern Ireland: 9 October 1966"
+    ],
+    [
+     "figuresFrom",
+     "Republic: 1966 census; Northern Ireland: 1971 census"
+    ],
+    [
+     "boundaries",
+     "Republic: 1966; Northern Ireland: 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 99 of 708 divisions, 29% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 3 of 609 divisions: Ballyards, Glenmakeeran, Moyra Castle (print not clear)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "ireland-1971-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1971 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1971-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1971",
+    "Males_1971",
+    "Females_1971",
+    "Page",
+    "Area_from",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "population density",
+    "ded",
+    "1971",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1971, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1971results/volume1/C_1971_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1971",
+   "csv": "data/census/derived/island/roi-1971-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1971",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1971 Volume 1 Table 11; 1971 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1971",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1971",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1969-04-02",
+     "csv": "data/census/derived/island/ni-1971-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1971,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    0.5,
+    50000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 18 April 1971; Northern Ireland: 25 April 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 99 of 708 divisions, 31% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 3 of 609 divisions: Ballyards, Glenmakeeran, Moyra Castle (print not clear)"
+    ]
+   ],
+   "legendNote": "The census gives no areas for Dublin City’s divisions, so those are measured from the map. Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "ireland-1926-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1926 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1926-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1926",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1926",
+    "Females_1926",
+    "Population_1926",
+    "Females_pct_1926"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "irish free state",
+    "1926",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, population and area (HCA25); Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3 (Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/HCA25",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1926",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "parts": [
+    {
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1925-06-24",
+     "csv": "data/census/derived/island/ni-1926-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1926,
+   "table": "HCA25; 1926 County Reports Table 5",
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1926",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   },
+   "noteFields": [
+    [
+     "censusDate",
+     "18 April 1926"
+    ]
+   ]
+  },
+  {
+   "id": "ireland-1951-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1951 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1951-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1951",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1951",
+    "Females_1951",
+    "Population_1951",
+    "Page",
+    "Females_pct_1951"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1951",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1951, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1951, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1951results/volume1/C_1951_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1950",
+   "csv": "data/census/derived/roi-1951-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1951",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1951 Volume 1 Table 11; 1951 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1919",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1949",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1950",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1950-04-01",
+     "csv": "data/census/derived/island/ni-1951-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1951,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1951",
+   "denominator": {
+    "column": "Population_1951",
+    "label": "people"
+   },
+   "noteFields": [
+    [
+     "censusDate",
+     "8 April 1951"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 66 of 703 divisions, 14% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here."
+  },
+  {
+   "id": "ireland-1961-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1961 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1961-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1961",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1961",
+    "Females_1961",
+    "Population_1961",
+    "Page",
+    "Females_pct_1961"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1961",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1961, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1961, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1961results/volume1/C_1961_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1957",
+   "csv": "data/census/derived/roi-1961-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1961",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1961 Volume 1 Table 11; 1961 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1957",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1957",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1921",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1958-04-01",
+     "csv": "data/census/derived/island/ni-1961-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1961,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1961",
+   "denominator": {
+    "column": "Population_1961",
+    "label": "people"
+   },
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 9 April 1961; Northern Ireland: 23 April 1961"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 81 of 703 divisions, 22% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. The areas added to Dundalk and Wexford are in the table only."
+  },
+  {
+   "id": "ireland-1971-female-share-ded",
+   "type": "data-entry",
+   "name": "Female population share 1971 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1971-female-share-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Females_pct_1971",
+   "valueLabel": "Female (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Males_1971",
+    "Females_1971",
+    "Population_1971",
+    "Page",
+    "Females_pct_1971"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "female population share",
+    "women",
+    "sex",
+    "ded",
+    "1971",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1971, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1971results/volume1/C_1971_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1971",
+   "csv": "data/census/derived/roi-1971-ded-sexes.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1971",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1971 Volume 1 Table 11; 1971 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1971",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1971",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1969-04-02",
+     "csv": "data/census/derived/island/ni-1971-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "year": 1971,
+   "topic": "female-share-historic",
+   "topicLabel": "Female population share (early censuses)",
+   "theme": "population",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    65
+   ],
+   "breaks": [
+    44,
+    46,
+    47.5,
+    49,
+    50,
+    52
+   ],
+   "numeratorColumn": "Females_1971",
+   "denominator": {
+    "column": "Population_1971",
+    "label": "people"
+   },
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 18 April 1971; Northern Ireland: 25 April 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 99 of 708 divisions, 31% of people"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "ireland-1911-1926-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1911 to 1926 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1911-1926-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1911_1926_pct",
+   "valueLabel": "Change 1911 to 1926 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1911",
+    "Population_1926",
+    "Change_1911_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1911",
+    "1926",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, population (HCA25); Registrar General for Northern Ireland, Census of Population of Northern Ireland 1926, the report of each county, Table 5, and county borough, Table 3 (Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/HCA25",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded-2026-12-26.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1926",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "parts": [
+    {
+     "geography": "eds-connacht-1926",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1926",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1926",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1926",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1925-06-24",
+     "csv": "data/census/derived/island/ni-1926-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "period": "1911–1926",
+   "table": "HCA25; 1926 County Reports Table 5",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured.",
+   "noteFields": [
+    [
+     "censusDate",
+     "2 April 1911 and 18 April 1926"
+    ],
+    [
+     "figuresFrom",
+     "1926 census"
+    ],
+    [
+     "boundaries",
+     "1926"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 73 of 701 divisions (67 have no 1911 population in the 1926 census, 6 an estimate)"
+    ]
+   ]
+  },
+  {
+   "id": "ireland-1961-1966-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1961 to 1966 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1961-1966-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1961_1966_pct",
+   "valueLabel": "Change 1961 to 1966 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1961",
+    "Population_1966",
+    "Page",
+    "Change_1961_1966_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1961",
+    "1966",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1966, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1966results/volume1/C_1966_VOL_1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-roi-1966",
+   "csv": "data/census/derived/island/roi-1966-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1966",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1966 Volume 1 Table 11; 1971 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1963",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1966",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1969-04-02",
+     "csv": "data/census/derived/island/ni-1966-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "period": "1961–1966",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 9 April 1961 and 17 April 1966; Northern Ireland: 23 April 1961 and 9 October 1966"
+    ],
+    [
+     "figuresFrom",
+     "Republic: 1966 census; Northern Ireland: 1971 census"
+    ],
+    [
+     "boundaries",
+     "Republic: 1966; Northern Ireland: 1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 99 of 708 divisions, 29% of people"
+    ],
+    [
+     "blank",
+     "Northern Ireland: 1 of 609 divisions: Ouley (print not clear)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray, Dundalk, Limerick City and Waterford City have one figure each. The area added to Wexford is in the table only."
+  },
+  {
+   "id": "ireland-1966-1971-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1966 to 1971 (all Ireland, by District Electoral Division)",
+   "slug": "ireland-1966-1971-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1966_1971_pct",
+   "valueLabel": "Change 1966 to 1971 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Shared_with",
+    "District",
+    "County",
+    "Population_1966",
+    "Population_1971",
+    "Page",
+    "Change_1966_1971_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1966",
+    "1971",
+    "ireland",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Census of Population 1971, Volume 1, Table 11: population and area of each District Electoral Division; Registrar General for Northern Ireland, Census of Population of Northern Ireland 1971, the report of each county and county borough, Table 4 (Open Government Licence v3.0)",
+    "url": "https://www.cso.ie/en/media/csoie/census/census1971results/volume1/C_1971_V1_T11.pdf",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1971",
+   "csv": "data/census/derived/island/roi-1971-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1971",
+   "jurisdiction": "ireland",
+   "provider": [
+    "CSO",
+    "Registrar General for Northern Ireland"
+   ],
+   "table": "1971 Volume 1 Table 11; 1971 County Reports Table 4",
+   "parts": [
+    {
+     "geography": "eds-connacht-1957",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-leinster-1971",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1971",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1963",
+     "csvKeyColumn": "fid_ulster"
+    },
+    {
+     "geography": "ded-1969-04-02",
+     "csv": "data/census/derived/island/ni-1971-ded.csv",
+     "csvKeyColumn": "civ_fid"
+    }
+   ],
+   "period": "1966–1971",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "noteFields": [
+    [
+     "censusDate",
+     "Republic: 17 April 1966 and 18 April 1971; Northern Ireland: 9 October 1966 and 25 April 1971"
+    ],
+    [
+     "figuresFrom",
+     "1971 census"
+    ],
+    [
+     "boundaries",
+     "1971"
+    ],
+    [
+     "notOnMap",
+     "Northern Ireland: 99 of 708 divisions, 31% of people"
+    ],
+    [
+     "blank",
+     "Republic: 1 of 3,308 divisions: Galvone B (no people in 1966)"
+    ]
+   ],
+   "legendNote": "Some towns’ figures include areas added after the boundary shown here. Bray and Dundalk have one figure each. The area added to Wexford is in the table only."
+  }
+ ]
+}
