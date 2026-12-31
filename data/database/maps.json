@@ -3706,7 +3706,14 @@
         "uninhabited",
         "mountains"
       ],
-      "featured": true
+      "featured": true,
+      "references": [
+        {
+          "label": "NASA Shuttle Radar Topography Mission (SRTM) Global 90m (SRTM GL3), via OpenTopography",
+          "url": "https://doi.org/10.5069/G9445JDF",
+          "note": "OpenTopography dataset OTSRTM.042013.4326.1 (3 arc-second / ~90 m WGS 84 global DEM). Public domain (NASA / US Government work); free use with attribution."
+        }
+      ]
     },
     {
       "id": "highlands-without-settlements",
