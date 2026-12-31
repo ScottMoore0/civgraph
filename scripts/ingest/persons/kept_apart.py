@@ -13,6 +13,9 @@ evidence. A group or person holding one of a row's keys_a is never joined to one
 keys_b: not on the name (build_person_registry_v2.py), not by a prior join, not by any class of
 merge_person_ids.py. It only ever keeps apart; it joins nothing. It is the counterpart of
 person_id_confirmed_merges.csv, which joins one man the papers show to be one.
+
+People registered as office-holders have none of those keys and are never joined on the name. A pair of
+them the owner keeps apart is named by the registry's own ids (p955202), so his answer is on record.
 """
 import csv
 import os

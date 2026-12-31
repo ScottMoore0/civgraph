@@ -78,10 +78,10 @@ test('offices: dated jurisdictions: a tenure must fall within a period of its of
   assert.equal(president?.institution, 'party-sinn-fein');
   assert.ok(tenuresOfOffice(registry, 'sinn-fein-president').some((t) => (t.start || '').startsWith('1917')));
   const spokes = registry.offices.offices.filter((o) => o.id.startsWith('sinn-fein-spokesperson-'));
-  assert.equal(spokes.length, 38);   // 35, Taoiseach and Whip from the yearbooks (w59-academic), and Brexit from the 2018 front bench (w60-data)
+  assert.equal(spokes.length, 49);   // 35, Taoiseach and Whip from the yearbooks (w59-academic), Brexit from the 2018 front bench (w60-data), and 11 from the 2002 list (w65-nealon)
   assert.ok(spokes.every((o) => o.institution === 'party-sinn-fein' && o.jurisdiction === 'ireland'));
-  // 46, 12 from the 2013 front bench a second source settled (w58-facts) and 35 yearbook tenures (w59-academic), one of them the same term as a 2013 one, and two more confirmed on the page images (w60-data: Brexit 2018, transport 2011)
-  assert.equal(spokes.reduce((n, o) => n + tenuresOfOffice(registry, o.id).length, 0), 94);
+  // 46, 12 from the 2013 front bench a second source settled (w58-facts) and 35 yearbook tenures (w59-academic), one of them the same term as a 2013 one, and two more confirmed on the page images (w60-data: Brexit 2018, transport 2011), and 14 of June 2002 (w65-nealon)
+  assert.equal(spokes.reduce((n, o) => n + tenuresOfOffice(registry, o.id).length, 0), 108);
   assert.ok(spokes.some((o) => tenuresOfOffice(registry, o.id).some((t) => t.startBy === '2012-12-31')));
   // a 2013 Dáil spokesperson tenure passes the checker
   const in2013 = clone();
@@ -113,7 +113,7 @@ test('offices: Fianna Fáil and the Green Party cover both jurisdictions, open, 
   const byId = institutionsById(registry);
   const periods = (/** @type {string} */ id) => byId.get(id)?.jurisdictions?.map((p) => [p.jurisdiction, p.from, p.until ?? null]);
   assert.deepEqual(periods('party-fianna-fail'), [['ireland', '1926-05-16', null], ['northern-ireland', '2007-12-10', null]]);
-  assert.deepEqual(periods('party-green-ie'), [['ireland', '1981-12', null], ['northern-ireland', '2006', null]]);
+  assert.deepEqual(periods('party-green-ie'), [['ireland', '1981-12', null], ['northern-ireland', '1990-02-12', '2006'], ['northern-ireland', '2006', null]]);
   for (const id of ['party-fianna-fail', 'party-green-ie']) assert.ok(byId.get(id)?.jurisdictions?.every((p) => p.citations?.length), `${id}: every period is cited`);
   assert.match(byId.get('party-fianna-fail')?.jurisdictions?.[1].note ?? '', /no candidates there since/);
   // The Green Party in Northern Ireland keeps its own entity; no second institution stands for it.

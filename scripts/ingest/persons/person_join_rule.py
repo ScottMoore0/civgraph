@@ -5,7 +5,8 @@ common), the same party, or a shared outside id (an ElectionsIreland, IrelandEle
 or the Wikidata item that holds it). A gap of more than 15 years between them, or a move across the border
 since 1922, goes to a person to check whatever else they share. The same ward or constituency of the same body
 within six years is enough by itself (owner, the same night: "Let the same ward within six years count as
-enough"): a councillor returned again in a round that prints no party. Until this rule a Cavan councillor of 1955-60
+enough"): a councillor returned again in a round that prints no party. So is a town council of the Republic and the
+county council's electoral area the town lies in, within six years (26 Dec 2026): most of them stand for both. Until this rule a Cavan councillor of 1955-60
 was joined to a Fermanagh candidate of 1985 because both were Patrick Reilly.
 
 It is tested on the result, not on each script that joins: a person's candidacies must hang together through
@@ -49,7 +50,7 @@ NO_PARTY = {'', 'independent', 'ind', 'non party', 'nonparty', 'no party recorde
 NORTH = {'Belfast', 'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Londonderry', 'Tyrone'}
 # Bodies whose constituencies hold too many counties to be a place two people share.
 WIDE_BODIES = {'ireland-european', 'european-parliament', 'seanad-eireann', 'ireland-president'}
-SOUTHERN_BODIES = {'ireland-local', 'ireland-european', 'ireland-president', 'seanad-eireann', 'limerick-mayor', 'udaras-na-gaeltachta'}
+SOUTHERN_BODIES = {'ireland-local', 'ireland-local-towns', 'ireland-european', 'ireland-president', 'seanad-eireann', 'limerick-mayor', 'udaras-na-gaeltachta'}
 NORTHERN_BODY = re.compile(r'^(northern-ireland|parliament-of-northern-ireland|local-government|european-parliament)')
 
 
@@ -59,12 +60,21 @@ def plain(text):
     return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]+', ' ', t)).strip()
 
 
+def town_of(constituency):
+    """The town of a borough or town council of the Republic, whatever the council was called: "Bray East, Bray
+    Town Council" and "Bray Urban District Council" are Bray."""
+    return re.sub(r' (Corporation|Borough Council|Urban District Council|Town Council|Town Commissioners)$', '', constituency.split(', ')[-1])
+
+
 class Places:
     """The counties a constituency, council or body lies in."""
 
     def __init__(self, repo=REPO):
         persons = os.path.join(repo, 'data', 'elections', 'persons')
-        self.words = {k: frozenset(v) for k, v in json.load(open(os.path.join(persons, 'join-rule-places.json'), encoding='utf-8'))['places'].items()}
+        with open(os.path.join(persons, 'join-rule-places.json'), encoding='utf-8') as fh:
+            listed = json.load(fh)
+        self.words = {k: frozenset(v) for k, v in listed['places'].items()}
+        self.towns, self.town_areas = listed['townCouncils'], listed['townAreas']
         self.order = sorted(self.words, key=len, reverse=True)
         counties = json.load(open(os.path.join(persons, 'ni-council-counties.json'), encoding='utf-8'))
         self.pre1973, self.districts = counties['pre1973Councils'], counties['districts1973']
@@ -80,6 +90,8 @@ class Places:
     def of(self, body, constituency, council='', local_body=''):
         if body in WIDE_BODIES:
             return set()
+        if body == 'ireland-local-towns' and town_of(constituency) in self.towns:
+            return {self.towns[town_of(constituency)]}
         if body == 'ireland-local':
             return self.of_name(council) or self.of_name(constituency)
         base = re.sub(r'-aldermen$', '', body)
@@ -92,6 +104,14 @@ class Places:
         if re.search(r'univer', constituency, re.I):
             return {'University: ' + plain(constituency)[:6]}
         return self.of_name(constituency)
+
+    def holds(self, constituency, council, year):
+        """The towns with a council of their own that a county council's electoral area holds: the area has the town's
+        name (Muinebeag is Muinebheag in some rounds), or townAreas has the town in it that year."""
+        def words(text):
+            return f" {re.sub(r'muinebhh?eag', 'muinebeag', plain(text))} "
+        area, counties, map_of = words(constituency), self.of('ireland-local', constituency, council), self.town_areas.get(str(year), {})
+        return frozenset(t for t, county in self.towns.items() if county in counties and (words(t) in area or map_of.get(t) == constituency))
 
     def side(self, body, area):
         """N, S, or '' where nothing says."""
@@ -124,7 +144,8 @@ def judge(a, b):
     gap = abs(a['year'] - b['year'])
     why = []
     same_seat = bool(a.get('seat')) and a['seat'] == b.get('seat') and gap <= SAME_SEAT_YEARS
-    if len(facts) < FACTS_NEEDED and not same_seat:
+    town_in_area = gap <= SAME_SEAT_YEARS and (a.get('town') in b.get('holds', ()) or b.get('town') in a.get('holds', ()))
+    if len(facts) < FACTS_NEEDED and not same_seat and not town_in_area:
         why.append(f'one fact: {facts[0]}' if facts else 'name only')
     if gap > MAX_GAP:
         why.append(f'gap over {MAX_GAP} years')
@@ -190,8 +211,12 @@ class Reader:
         area = self.places.of(body, constituency, council, str(result.get('localBody') or ''))
         return {'year': int(year) if year.isdigit() else 0, 'election': election, 'place': f'{election}|{constituency}',
                 'area': area, 'side': self.places.side(body, area),
+                'town': town_of(constituency) if body == 'ireland-local-towns' else None,
+                'holds': self.places.holds(constituency, council, year) if body == 'ireland-local' else frozenset(),
                 # A ward's aldermen and councillors sit for one ward. The council tells apart two wards of one name.
-                'seat': (re.sub(r'-aldermen$', '', body), str(result.get('localBody') or council), plain(constituency)) if constituency else None}
+                # A town council's seat is the town: Cashel Urban District Council is Cashel Town Council from 2002,
+                # and the areas a divided council votes in were drawn and named anew for 2009.
+                'seat': (re.sub(r'-aldermen$', '', body), str(result.get('localBody') or council), plain(town_of(constituency) if body == 'ireland-local-towns' else constituency)) if constituency else None}
 
     def candidacy(self, contest, c):
         ids = set(c.get('officialPersonIds') or [])

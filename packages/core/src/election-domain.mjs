@@ -70,6 +70,7 @@ export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, 
  *   officialStatus?: string,
  *   partyInferred?: boolean,
  *   partyBasis?: string,
+ *   workedOut?: string[],
  *   subPanel?: string,
  *   counts?: CandidateCount[] | undefined,
  *   decidedAt?: number,
@@ -554,10 +555,22 @@ function printedLabelEntry(row = {}) {
     const basis = fixText(row['Party_Basis'] || row['partyBasis'] || '');
     if (basis) out.partyBasis = basis;
   }
-  return out;
+  return Object.assign(out, workedOutEntry(row));
 }
 
-/** @typedef {{ partyAsPrinted?: string, ballotDescription?: string, partyInferred?: true, partyBasis?: string }} PrintedLabelEntry */
+/**
+ * What no source prints for this candidate (source-checked-fixes.json, `workedOut`): `votes` got from a party's total, or
+ * `elected` where the member's area is got from the one contest he stood in. The mark goes with the figure into every
+ * record made from it; nothing for a row without one.
+ * @param {SourceRow} row
+ * @returns {{ workedOut?: string[] }}
+ */
+function workedOutEntry(row) {
+  const figures = row['Worked_Out'] ?? row['workedOut'];
+  return Array.isArray(figures) && figures.length ? { workedOut: figures.map(String) } : {};
+}
+
+/** @typedef {{ partyAsPrinted?: string, ballotDescription?: string, partyInferred?: true, partyBasis?: string, workedOut?: string[] }} PrintedLabelEntry */
 
 /**
  * The cleaned name of a count row, where the manifest build has cleaned it (Name_Display, the
@@ -653,6 +666,7 @@ export function summarizeCandidateRows(rows = [], { quota = null } = {}) {
       // fix or the declaration sheets' file records it (Party_As_Printed: the wording of the results
       // sheet or the cited report; the ballot paper's own wording is ballotDescription). Printed labels are shown as printed beside the party.
       partyAsPrinted: fixText(row['Party_As_Printed'] || ''),
+      ...workedOutEntry(row),
       // The PERSON, where the source names one. `id` above is a candidacy key and on
       // older contests it is a row index -- id '1' sits on 2,260 candidacies under
       // unrelated names -- so it cannot carry identity. ElectionsIreland does name the
@@ -855,6 +869,7 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
       ...(candidate['Party_As_Printed'] || candidate['partyAsPrinted'] ? { Party_As_Printed: candidate['Party_As_Printed'] || candidate['partyAsPrinted'] } : {}),
       ...(candidate['partyInferred'] === true || candidate['Party_Inferred'] === true ? { Party_Inferred: true } : {}),
       ...(candidate['partyBasis'] || candidate['Party_Basis'] ? { Party_Basis: candidate['partyBasis'] || candidate['Party_Basis'] } : {}),
+      ...(Array.isArray(candidate['workedOut']) ? { Worked_Out: candidate['workedOut'] } : {}),
       Party_Abbreviation: candidate['partyAbbreviation'] || candidate['dailAbbreviation'] || '',
       Surname: surname,
       Occurred_On_Count: String(occurredOn),
@@ -1826,10 +1841,13 @@ export function summarizeResult(raw, fallbackConstituency) {
   const spoiled = parseNumber(info['Spoiled'] ?? raw?.['spoiled'] ?? raw?.meta?.['spoiled']);
   const electorate = parseNumber(info['Total_Electorate'] ?? raw?.['electorate'] ?? raw?.meta?.['electorate']);
   const totalVotes = validPoll || (votesMissing ? 0 : candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs), 0));
+  // Shares are of votes on record: a contest that names only its winners may have the poll's total from
+  // an official table and no candidate's votes (the Republic's town councils of 1974 and 1979).
+  const shareBase = isWinnersOnlyRecord({ countInfo: info }) && !candidates.some((candidate) => numberOrZero(candidate.firstPrefs) > 0) ? 0 : totalVotes;
   const turnoutPct = parseNumber(info['Turnout_Pct'] ?? raw?.['turnoutPct'] ?? raw?.['turnout_pct'] ?? raw?.meta?.['turnout_pct'] ?? raw?.meta?.['turnoutPct'])
     || (electorate && totalPoll ? round((totalPoll / electorate) * 100, 2) : null);
   const majority = leading && runnerUp ? numberOrZero(leading.firstPrefs) - numberOrZero(runnerUp.firstPrefs) : null;
-  const majorityPct = majority !== null && totalVotes ? round((majority / totalVotes) * 100, 2) : null;
+  const majorityPct = majority !== null && shareBase ? round((majority / shareBase) * 100, 2) : null;
   // The party with most seats: where parties are level, the one whose elected had most first
   // preferences (seatCountsByParty's order, the summaries' and the results maps'), never whichever
   // of the tied the file listed first (w53-display-fixes, owner 13 Dec 2026). A tie is drawn as one
@@ -1844,7 +1862,7 @@ export function summarizeResult(raw, fallbackConstituency) {
   const tiedParties = level.length > 1 ? level : null;
   const electedSeats = seatsWonByAll(elected);
   const winnerName = electedSeats === 1 ? /** @type {{ name: string }} */ (elected[0]).name : electedSeats ? `${electedSeats} elected` : leading?.name || null;
-  const leadingPct = leading && totalVotes ? round((numberOrZero(leading.firstPrefs) / totalVotes) * 100, 2) : null;
+  const leadingPct = leading && shareBase ? round((numberOrZero(leading.firstPrefs) / shareBase) * 100, 2) : null;
   const quota = parseNumber(info['Quota'] ?? raw?.meta?.['quota'] ?? raw?.['quota']);
   const countNumbers = unique(candidates.flatMap((candidate) => (candidate.counts || []).map((count) => count.count))).sort((a, b) => a - b);
 

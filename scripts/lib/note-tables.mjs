@@ -26,16 +26,17 @@ import { createHash } from 'node:crypto';
 /** @typedef {Partial<Record<NoteFigure, number>>} Figures */
 /**
  * One note as fields. `listed` is what it says its first source lists, `checkedOn` and `pages` the
- * check against the official book, `official` the figures it quotes from an official source, `from` the
+ * check against the official book (`book`, where the record itself does not cite it), `official` the figures it quotes from an official source, `from` the
  * sources of particular rows, `bookWrong` the figures the official book itself has wrong, which the table
  * shows as differing.
  * @typedef {{
  *   sourceFile: string,
  *   note: string,
- *   candidatesFrom: 'source' | 'official',
+ *   candidatesFrom: 'source' | 'official' | 'papers',
  *   listed?: Figures,
  *   checkedOn?: string,
  *   pages?: string,
+ *   book?: NonNullable<CitedSource['book']>,
  *   official?: Figures,
  *   corrected?: NoteCorrection[],
  *   from?: SourceLine[],
@@ -135,6 +136,20 @@ function reader(record) {
       table.official = { ...table.official, seats: number(b) };
       from('seats', [answer]);
     }],
+    // The results book alone (w68, 26 Dec 2026).
+    [new RegExp(`^The electorate was ${N}, not ${N}: the Department of Local Government's results book \\(1975\\) prints it\\.`), ([, a, b]) => electorate(number(a), number(b), [book()])],
+    [new RegExp(`^The quota of ${N} is from the Department of Local Government's results book \\(1975\\)\\.`), ([, a]) => { table.official = { ...table.official, quota: number(a) }; table.pages = String(book().book?.pages); }],
+    // The areas filled from newspapers alone.
+    [new RegExp(`^The (.+?) prints? the first count; the ${N} candidates' first preferences add up to the valid poll of ${N}\\.`), ([, papers = '', a, b]) => {
+      table.candidatesFrom = 'papers';
+      table.listed = { candidates: number(a), validPoll: number(b) };
+      // A paper's first list of the count: the Irish Press can have the start of one on one day and the rest the next.
+      from('votes', papers.split(/, the | and the /).map((paper) => {
+        const found = sources.find((s) => String(s.title).startsWith(`${paper}, `) && /^the (?:first )?count(?:;|$)/.test(String(s.gives)));
+        if (!found) throw new Error(`${table.sourceFile}: no citation is ${paper}'s count`);
+        return { title: String(found.title).replace(/ \([^()]*\)$/, '') };
+      }));
+    }],
     // The check against the Department's results book.
     [/^Checked on (\d+ \w+ \d{4}) against the Department's results book \((pp?\. \d+(?:-\d+)?)\), which gives (.+?)\.(?= Names as | The book prints |$)/, ([, on = '', pages, clauses = '']) => {
       Object.assign(table, { checkedOn: isoDate(on), pages });
@@ -190,7 +205,8 @@ export function readNote(record, hand) {
     read([...m]);
     text = text.slice(m[0].length).trim();
   }
-  if (!text || !hand || hand.sentence !== fingerprint(text)) return { table, left: text };
+  // An entry with no sentence adds what the official book gives for a note the patterns read whole.
+  if (!hand || (text ? hand.sentence !== fingerprint(text) : hand.sentence !== '')) return { table, left: text };
   const { sourceFile: _file, sentence: _sentence, official, corrected, from, ...rest } = hand;
   Object.assign(table, rest);
   if (official) table.official = { ...table.official, ...official };
@@ -251,7 +267,7 @@ export function officialCount(doc) {
  */
 export function noteCheckOf(table, record, count) {
   const cited = table.pages ? [record.source ?? {}, ...(record.additionalSources ?? [])].map(bookOf).find((b) => b !== null) : null;
-  const book = count?.book ?? cited?.book;
+  const book = count?.book ?? table.book ?? cited?.book;
   return {
     form: 'note',
     candidatesFrom: table.candidatesFrom,
@@ -276,7 +292,9 @@ export function noteProblems(table, contest, count) {
   /** @param {string} what @param {unknown} note @param {unknown} own */
   const same = (what, note, own) => { if (JSON.stringify(note) !== JSON.stringify(own)) out.push(`${table.sourceFile}: ${what}: the note has ${JSON.stringify(note)}, the contest ${JSON.stringify(own)}`); };
   const total = candidates.reduce((n, c) => n + (c.votes ?? 0), 0);
-  same('valid poll and the votes added up', figures.validPoll, total);
+  // Where the two differ, the table says so: its valid poll is the votes added up, beside the official one or over the paper that prints another.
+  const printed = table.official?.validPoll ?? (table.from ?? []).find((line) => line.of === 'validPoll')?.sources[0]?.says;
+  if (printed === undefined || printed === total || printed !== figures.validPoll) same('valid poll and the votes added up', figures.validPoll, total);
   const corrected = table.corrected ?? [];
   // What the source listed is what the contest shows, but for what the note says was corrected.
   for (const [figure, listed] of /** @type {Array<[NoteFigure, number]>} */ (Object.entries(table.listed ?? {}))) {

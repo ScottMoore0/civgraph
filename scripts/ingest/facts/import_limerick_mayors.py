@@ -254,6 +254,7 @@ def main():
                            else 'registered by this step: no person Civgraph holds is this man or woman on two facts besides the name'),
              'citations': [*r['cites'], {**citation(r['page']), **({'note': f"The book gives {' and '.join(r['book'])}"} if r['book'] else {})}]}
         t['id'] = tenure_id(t, taken)
+        t['citations'] += others.get(t['id'], [])
         tenures.append(t)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['end'], t['id']))
 

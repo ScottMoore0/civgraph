@@ -59,6 +59,14 @@ export const OFFICIAL_CHECK_TEXT = Object.freeze({
   candidateFrom: '{name}:',
   says: '{source} ({value})',
   readPartly: '{source} ({read} of the {count}, without {names})',
+  // What a source gives beside the figures shown (also-given.mjs).
+  alsoGiven: 'Also given',
+  sourceColumn: 'Source',
+  countOf: 'Count {n}: {name}',
+  countTransfer: 'Count {n}: {name}, transfer',
+  wholeCouncil: '{figure} (whole council)',
+  nonTransferable: 'Non-transferable',
+  calculated: 'Calculated by Civgraph',
 });
 
 /**
@@ -83,10 +91,11 @@ export const OFFICIAL_CHECK_TEXT = Object.freeze({
  * or adds something, `names` the candidates it is the source of, `read` how many candidates' figures
  * could be read in it, all but those `without`.
  * @typedef {{ title?: string, book?: OfficialCheck['book'], says?: string | number, names?: string[], read?: number, without?: string[] }} CitedSource
- * @typedef {{ of: 'electorate' | 'seats' | 'elected' | 'names' | 'votes' | { candidate: string }, sources: CitedSource[] }} SourceLine
+ * @typedef {{ of: 'electorate' | 'seats' | 'elected' | 'names' | 'votes' | 'validPoll' | { candidate: string }, sources: CitedSource[] }} SourceLine
+ * `papers`: the candidates are a newspaper's, named on the line "First preferences:".
  * @typedef {{
  *   form: 'note',
- *   candidatesFrom: 'source' | 'official',
+ *   candidatesFrom: 'source' | 'official' | 'papers',
  *   official: Partial<Record<NoteFigure, number>>,
  *   book?: OfficialCheck['book'],
  *   corrected?: NoteCorrection[],
@@ -219,7 +228,7 @@ export function noteCheckTable(check, candidates, { words = OFFICIAL_CHECK_TEXT,
     corrections,
     candidatesFrom: check.candidatesFrom === 'source' ? words.fromSource : '',
     officialFrom: check.book ? fill(words.book, check.book) : '',
-    more: (check.from || []).map(({ of, sources }) => ({ label: typeof of === 'string' ? words[NOTE_LINES[of]] : fill(words.candidateFrom, { name: of.candidate }), text: sources.map(cite).join('; ') })),
+    more: (check.from || []).map(({ of, sources }) => ({ label: of === 'validPoll' ? `${words.validPoll}:` : typeof of === 'string' ? words[NOTE_LINES[of]] : fill(words.candidateFrom, { name: of.candidate }), text: sources.map(cite).join('; ') })),
   };
 }
 

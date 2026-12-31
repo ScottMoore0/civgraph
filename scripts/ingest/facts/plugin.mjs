@@ -29,6 +29,7 @@ export default definePlugin({
     { id: 'dublin-calendar-ancient-records', title: 'Calendar of Ancient Records of Dublin, vols. 1-4, 6-13, 16 and 18 (J. T. Gilbert, R. M. Gilbert and J. F. Weldrick, eds., Dublin, 1889-1922)', rights: 'public-domain', note: 'Names, offices and years only, each cited to its volume and page; the volumes held are texts read by machine.' },
     { id: 'irish-municipal-council-books', title: 'The council books of Cork (1876) and Youghal (1878), ed. Richard Caulfield, and the Town Book of Belfast (1892), ed. Robert M. Young', rights: 'public-domain', note: 'Names, offices and years only, each cited to its page.' },
     { id: 'belfast-gazette', title: 'Belfast Gazette, 1922 to 2026: notices of appointment and election', publisher: 'The Stationery Office', url: 'https://www.thegazette.co.uk/Belfast', rights: 'OGL', licence: 'Open Government Licence v3.0', note: 'Names, offices and dates only, each cited to its issue, date and page; no address, no text and no scan is published.' },
+    { id: 'nealons-guides', title: "Nealon's Guide to the 28th Dáil & Seanad (Ted Nealon, 1997) and The Irish Times Nealon's Guides to the 29th (Geraldine Kennedy ed., 2002) and to the 31st Dáil & 24th Seanad (Stephen Collins ed., 2011), Gill & Macmillan", rights: 'facts-with-citation', note: 'Council service, offices, occupations, elected relatives and poll figures only, each cited to its book and page; no text is copied, and no address, birth date, education or family member who never stood is taken (owner, 23 Dec 2026).' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -78,6 +79,7 @@ export default definePlugin({
     dibBishops: { env: 'CIVGRAPH_DIB_BISHOPS', description: 'the bishops of the Dictionary of Irish Biography as w68-offices prepared them (w68-dib-bishops.json: offices, persons, tenures)' },
     whosWhoBirths: { env: 'CIVGRAPH_WHOS_WHO_BIRTHS', description: 'the dates of birth of office-holders and elected members in the 1973 Who\'s Who as w68-offices prepared them (w68-whos-who-births.json: people)' },
     officialsDates: { env: 'CIVGRAPH_OFFICIALS_DATES', description: 'dates of birth and death of office-holders from works published online, as w68-offices prepared them from the birth-dates stream (w68-officials-dates.json: sources, people, also)' },
+    nealonRows: { env: 'CIVGRAPH_NEALON_ROWS', description: "the rows of Nealon's Guides 1997, 2002 and 2011 as w65-nealon prepared them (nealon-import.json)" },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -244,6 +246,12 @@ export default definePlugin({
       title: 'Load the chairs and deputy chairs of Dáil Éireann and Seanad Éireann from the start (data/offices/tenures/oireachtas-chairs.json)',
       argv: ['python', 'scripts/ingest/facts/import_oireachtas_chairs.py', '--write'],
     },
+    // The owner's answer of 26 Dec 2026 ("Fill in the gaps", w68-gaps): the leaders of the Green Party in Northern Ireland from
+    // 2002 to 2007, on the one Green Party page. After elliott-flackes and journal-offices, which write that institution.
+    'green-ni-leaders': {
+      title: 'Load the leaders of the Green Party in Northern Ireland, 2002-07 (data/offices/tenures/green-ni-leaders.json, one office)',
+      argv: ['python', 'scripts/ingest/facts/import_green_ni_leaders.py', '--write'],
+    },
     // The mayors of Limerick (owner, 23 Dec 2026; w65-potter-boundary). After the steps above, whose offices and
     // persons it leaves alone.
     'limerick-mayors': {
@@ -347,6 +355,12 @@ export default definePlugin({
       title: "Load the resident magistrates and District Judges (Magistrates' Courts) of Northern Ireland 1922-2025 and the members of thirteen public boards 1931-2001 from the Belfast Gazette (data/offices/tenures/belfast-gazette-bodies.json, persons from 958001)",
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'belfast-gazette-bodies', '--rows', 'data/facts/belfast-gazette-bodies.json', '--write'],
     },
+    // The Commissioners on Municipal Corporations in Ireland, 1835 (w69-municipal-1835). After council-directories and old-mayors: it dates or
+    // cites four of their terms and uses their people. Its rows are in the repository.
+    'municipal-1835': {
+      title: 'Load the heads, officers, aldermen and burgesses of Irish boroughs from the Municipal Corporations report of 1835 (data/offices/tenures/municipal-corporations-1835.json, 34 new offices, persons from 955001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'municipal-1835', '--rows', 'data/facts/municipal-1835-offices.json', '--write'],
+    },
     // Dates of birth and death (owner, 26 Dec 2026; w68-offices). After every step that loads offices: a date of birth of a person who may be
     // living needs an office or an election (birth_date_rule.py).
     'dib-dates': {
@@ -361,6 +375,13 @@ export default definePlugin({
     'officials-dates': {
       title: 'Load the dates of birth and death of office-holders from works published online (data/elections/persons/reference-dates.json, each date with its own source)',
       argv: ['python', 'scripts/ingest/facts/import_reference_dates.py', '--set', 'officials', '--rows', '{input:officialsDates}', '--write'],
+    },
+    // The owner's words of 23 Dec 2026 (w65-nealon): front benches of 1997 and 2002, council heads and council seats, first
+    // occupations, elected relatives, and the polls of 49 contests. After journal-offices (it cites on that step's front bench of
+    // 1997), journal-person-facts and academic-ledger (the same reference files; an occupation only where they give none).
+    'nealon-guides': {
+      title: "Load the facts of Nealon's Guides 1997, 2002 and 2011 (data/offices/tenures/nealon-guides.json, offices, reference-offices, -occupations and -relations, data/elections/corrections/nealon-polls.json)",
+      argv: ['python', 'scripts/ingest/facts/import_nealon_guides.py', '--rows', '{input:nealonRows}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.

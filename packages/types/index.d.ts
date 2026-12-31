@@ -67,5 +67,6 @@ export type { AffiliationsDocument } from './generated/facts/affiliations.js';
 export type { HonoursDocument } from './generated/facts/honours.js';
 export type { PartyEventsDocument } from './generated/facts/party-events.js';
 export type { PartyStrengthDocument } from './generated/facts/party-strength.js';
+export type { BodyFactsDocument } from './generated/facts/body-facts.js';
 export type { NonCandidatePersonsDocument } from './generated/facts/non-candidate-persons.js';
 export type { CitationDocument } from './generated/facts/citation.js';

@@ -64,7 +64,7 @@ def load(page):
     return dict(words=words,h=hl,v=vl,dir=main,fn=page.number+1)
 ORD='First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eleventh Twelfth Thirteenth Fourteenth Fifteenth Sixteenth Seventeenth Eighteenth Nineteenth Twentieth Twenty-First Twenty-Second Twenty-Third Twenty-Fourth Twenty-Fifth Twenty-Sixth Twenty-Seventh'.split()
 OI={o.lower():i+1 for i,o in enumerate(ORD)}
-OI.update({'fourteeth':14,'twelvth':12,'eigth':8,'nineth':9,'thirteeth':13,'twelth':12,'fith':5,'fifthteenth':15})
+OI.update({'eight':8,'fourteeth':14,'twelvth':12,'eigth':8,'nineth':9,'thirteeth':13,'twelth':12,'fith':5,'fifthteenth':15})
 cx=lambda w:(w['b'][0]+w['b'][2])/2
 cy=lambda w:(w['b'][1]+w['b'][3])/2
 def lines(ws,tol=3.5):
@@ -82,7 +82,7 @@ def cluster(v,t=2.6):
     return [sum(c)/len(c) for c in out]
 def heads(ws):
     """count headings: ordinal word(s) with 'Count' just below"""
-    counts=[w for w in ws if re.fullmatch(r'count[ys]?',w['t'],re.I)]
+    counts=[w for w in ws if re.fullmatch(r'coun(?:t[ys]?)?',w['t'],re.I)]
     res=[]
     for w in ws:
         t=w['t'].lower().strip()
@@ -128,8 +128,9 @@ def cell(ws):
     if ls[0][0] not in '+-' : return a,b,'unsigned transfer:'+'|'.join(ls)
     if tot[0] in '+-' and len(tot)>1: return a,b,'signed total:'+'|'.join(ls)
     return a,b,None
-def parse(pdf, year):
-    """every count sheet of a results book, its cells as printed"""
+def parse(pdf, year, row_counts=None):
+    """every count sheet of a results book, its cells as printed; row_counts: the number of candidates on a page
+    whose heading misprints it or sets it apart"""
     doc=pymupdf.open(pdf); contests=[]; cur=None
     for pg in doc:
         L=load(pg)
@@ -137,6 +138,7 @@ def parse(pdf, year):
         ws=[w for w in L['words'] if not w['rot']]
         ls=lines(ws); T='\n'.join(txt(l) for _,l in ls)
         m=re.search(r'NAMES\s+OF\s+CANDIDATES\s*\(?\s*[`´]?\s*(\d+)\s*\(?\s*No',T)
+        if pg.number+1 in (row_counts or {}): m=[None,row_counts[pg.number+1]]
         hd=heads(ws)
         if not hd:
             if cur and re.search('TOTAL ELECTORATE',T,re.I) and not m:

@@ -52,7 +52,7 @@ test('types: every schema the types are generated from is one a check validates 
   const byRegistry = new Set(Object.values(REGISTRIES).flatMap((r) => [r.schema, ...(r.schemas || [])]));
   // scripts/lib/facts-model.mjs schemaErrors() validates every data/schemas file it names, and
   // scripts/build/build-election-texts.mjs (check:election-texts) the Context quotations.
-  const facts = new Set(['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours', 'party-strength', 'election-context-quotations']
+  const facts = new Set(['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours', 'party-strength', 'body-facts', 'election-context-quotations']
     .map((n) => `data/schemas/${n}.schema.json`));
   const unchecked = SCHEMA_SETS.flatMap(([dir]) => readdirSync(path.join(REPO_ROOT, dir))
     .filter((f) => f.endsWith('.schema.json')).map((f) => `${dir}/${f}`))

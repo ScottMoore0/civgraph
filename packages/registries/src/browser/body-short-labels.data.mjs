@@ -6,6 +6,7 @@ export default {
  "dail-eireann": "Dáil",
  "ireland-local": "Irish local",
  "udaras-na-gaeltachta": "Údarás na Gaeltachta",
+ "ireland-local-towns": "Irish town councils",
  "irish-house-of-commons": "Irish Commons",
  "house-of-commons-of-the-united-kingdom": "UK House of Commons",
  "northern-ireland-assembly": "NI Assembly",

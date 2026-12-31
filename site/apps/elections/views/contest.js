@@ -34,6 +34,7 @@ import { contestChangeFrame, mountContestChange } from './seat-change.js';
 import { votesWentHtml } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { alsoGivenHtml, alsoGivenRows } from '../../../pkg/core/src/also-given.mjs';
 import { OFFICIAL_CHECK_TEXT, contestCheckTable, officialCheckHtml } from '../../../pkg/core/src/official-check.mjs';
 import { icon } from '../lib/icons.js';
 import { chamberColour } from '../lib/chambers.js';
@@ -198,7 +199,7 @@ export async function render(root, route, ctx) {
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
     ${stvp ? votesWentHtml(stvp.events, sheet) : ''}
-    ${officialCheckSection(c, /** @type {Array<Record<string, unknown>>} */ (result.candidates || []))}
+    ${officialCheckSection(c, /** @type {Array<Record<string, unknown>>} */ (result.candidates || []))}${alsoGivenSection(c, /** @type {Array<Record<string, unknown>>} */ (result.candidates || []))}
     ${ballotPapers}
     ${contestChangeFrame()}
     ${areaContextSection()}
@@ -235,13 +236,7 @@ export async function render(root, route, ctx) {
 export function officialCheckSection(c, candidates) {
   const check = /** @type {import('../../../pkg/core/src/official-check.mjs').OfficialCheck | import('../../../pkg/core/src/official-check.mjs').NoteCheck | undefined} */ (c['officialCheck']);
   if (!check) return '';
-  const table = contestCheckTable(check, candidates.map((k) => ({
-    name: String(k['name'] || ''),
-    party: String(k['party'] || ''),
-    shownParty: String(k['partyName'] || k['party'] || ''),
-    firstPrefs: num(k['firstPrefs']),
-    elected: k['elected'] === 1 || k['elected'] === true,
-  })), { formatNumber: fmtInt, figures: { electorate: num(c['electorate']), seats: num(c['seatsTotal']), quota: num(c['quota']), spoiled: num(c['spoiled']), totalPoll: num(c['totalPoll']) } });
+  const table = contestCheckTable(check, comparedCandidates(candidates), { formatNumber: fmtInt, figures: { electorate: num(c['electorate']), seats: num(c['seatsTotal']), quota: num(c['quota']), spoiled: num(c['spoiled']), totalPoll: num(c['totalPoll']) } });
   const notes = Array.isArray(c['contestNotes']) ? /** @type {Array<{ label?: string, text?: string }>} */ (c['contestNotes']) : [];
   const left = notes.filter((n) => n.label === OFFICIAL_CHECK_TEXT.heading && n.text).map((n) => `<p>${esc(n.text)}</p>`).join('');
   return `<section aria-labelledby="el-corrected" class="el-official-check"><h2 id="el-corrected">${esc(OFFICIAL_CHECK_TEXT.heading)}</h2>${officialCheckHtml(table, esc)}${left}</section>`;
@@ -263,6 +258,27 @@ export function ballotsTableHtml(sheet) {
         table.facts.map((f) => `<tr class="cg-table__fact"><th scope="row">${esc(f.label)}</th>${party ? '<td></td>' : ''}${
         f.cells.map((v) => `<td class="num">${v === null ? esc(BALLOT_TEXT.notRecorded) : typeof v === 'number' ? fmtInt(v) : esc(v)}</td>`).join('')}<td></td></tr>`).join('')}</tbody>
     </table></div><p class="el-muted" data-ballots-key>– ${esc(BALLOT_TEXT.absent)}</p>`;
+}
+
+/** The contest's candidates, as its tables compare them. @param {Array<Record<string, unknown>>} candidates */
+const comparedCandidates = (candidates) => candidates.map((k) => ({
+  name: String(k['name'] || ''),
+  party: String(k['party'] || ''),
+  shownParty: String(k['partyName'] || k['party'] || ''),
+  firstPrefs: num(k['firstPrefs']),
+  elected: k['elected'] === 1 || k['elected'] === true,
+}));
+
+/**
+ * What a contest's sources give beside its figures (packages/core/src/also-given.mjs), as a table.
+ * @param {Record<string, unknown>} c the contest
+ * @param {Array<Record<string, unknown>>} candidates
+ */
+export function alsoGivenSection(c, candidates) {
+  const given = /** @type {import('../../../pkg/core/src/also-given.mjs').AlsoGiven[] | undefined} */ (c['alsoGiven']);
+  if (!given?.length) return '';
+  const rows = alsoGivenRows(given, comparedCandidates(candidates), { formatNumber: fmtInt, figures: { electorate: num(c['electorate']), validPoll: num(c['validPoll']), spoiled: num(c['spoiled']) } });
+  return `<section aria-labelledby="el-also-given" class="el-official-check"><h2 id="el-also-given">${esc(OFFICIAL_CHECK_TEXT.alsoGiven)}</h2>${alsoGivenHtml(rows, esc)}</section>`;
 }
 
 /** How many counts fit across a printed page (portrait A4). */

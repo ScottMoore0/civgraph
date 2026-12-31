@@ -262,6 +262,9 @@ export function resultsOnlyElection(bundle) {
  */
 export function formatElectionSubtitle(entry, results, unmatchedCount, hasMap = true) {
   const total = results.length || entry.constituencies.length;
+  const noun = electionBody(ELECTION_BODIES, entry.bodySlug)?.contestNoun;
+  // An area of a divided council ("Bray East, Bray Town Council") names its council last: 80 councils, not 88 contests.
+  if (noun && !hasMap) return countNoun(entry.constituencies.length === total ? new Set(entry.constituencies.map((name) => name.split(', ').pop())).size : total, noun);
   const prefix = entry.bodySlug === 'ireland-local'
     // Coverage is stated, because ElectionsIreland holds results for only some areas of
     // some years: 2024 has 63 of 166.

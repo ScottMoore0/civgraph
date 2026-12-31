@@ -24,6 +24,7 @@ export default {
    "dail-eireann",
    "seanad-eireann",
    "ireland-local",
+   "ireland-local-towns",
    "ireland-european",
    "ireland-president",
    "limerick-mayor",

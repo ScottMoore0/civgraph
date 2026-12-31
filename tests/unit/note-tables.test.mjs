@@ -1,4 +1,4 @@
-// The 498 older notes on Irish council contests as tables (owner, 26 Dec 2026): every note read whole,
+// The older notes on Irish council contests as tables (owner, 26 Dec 2026; 498, and the 38 of the councils filled on 24 December): every note read whole,
 // every number the contest's own, and no prose left for readers.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -34,15 +34,15 @@ function shown(sourceFile) {
 }
 const rows = (/** @type {any} */ table) => table.rows.map((/** @type {any} */ r) => [r.label, r.civgraph, r.official, r.differs]);
 
-test('498 notes before, 498 tables after; the file is what the notes give, and every figure agrees', () => {
+test('536 notes, 536 tables; the file is what the notes give, and every figure agrees', () => {
   const built = builtNoteTables();
   assert.deepEqual(built.problems, []);
-  assert.deepEqual([older.length, built.count, built.tables, file.records.length], [498, 498, 498, 498]);
+  assert.deepEqual([older.length, built.count, built.tables, file.records.length], [536, 536, 536, 536]);
   assert.equal(readFileSync('data/elections/corrections/note-tables.json', 'utf8').replace(/\r\n/g, '\n'), built.text, 'run node scripts/build/build-note-tables.mjs');
   for (const name of ['Civgraph held', 'the IrelandElection.com page lists', 'agree.', 'which gives']) assert.equal(built.text.split('"byHand"')[1]?.includes(name), false, `no prose: ${name}`);
 });
 
-test('no page is left with a note; every table carries the contest\'s own figures, and only one differs from its official book', () => {
+test('no page is left with a note; every table carries the contest\'s own figures, and only five differ from their official books', () => {
   /** @type {string[]} */
   const bad = [];
   /** @type {string[]} */
@@ -60,7 +60,8 @@ test('no page is left with a note; every table carries the contest\'s own figure
     if (/held no candidates|page lists|Checked on|undefined|null|\{\w+\}/.test(html)) bad.push(`${sourceFile}: ${html}`);
   }
   assert.deepEqual(bad, []);
-  assert.deepEqual(differs, ['ireland-local/2024-06-07/ballyfermot-drimnagh.json Seats 5 6']);
+  // Four printed lists miss the official valid poll by a few votes: the table shows both figures (w65-council-gaps).
+  assert.deepEqual(differs, ['ireland-local/2024-06-07/ballyfermot-drimnagh.json Seats 5 6', 'ireland-local/1967-06-28/cashel.json Valid poll 6,222 6,225', 'ireland-local/1967-06-28/carrickmacross.json Valid poll 5,792 5,784', 'ireland-local/1974-06-18/galway-borough.json Valid poll 11,129 11,131', 'ireland-local/1974-06-18/sligo-borough.json Valid poll 6,366 6,368']);
 });
 
 test('Ardee 1974, the sample the owner saw', () => {
@@ -81,7 +82,7 @@ test('what only one note says is kept: a source that differs, a misprint, a memb
   assert.deepEqual(rows(at('2024-06-07/ballyfermot-drimnagh')).slice(-2), [['Seats', '5', '6', true], ['Quota', '2,048', '2,048', false]]);
   assert.deepEqual(at('1979-06-07/ardee').corrections, [{ label: 'Members elected', source: 'Patrick Roddy', civgraph: 'James Malone' }]);
   assert.deepEqual(at('1974-06-18/ballyjamesduff').corrections, [{ label: 'Name', source: "Patrick O'Reilly (former T.D. for Cavan)", civgraph: 'Patrick Reilly (of Kilnaleck)' }]);
-  assert.deepEqual(at('1974-06-18/buncrana').corrections, [{ label: 'Quota', source: '1,650', civgraph: 'Missing' }]);
+  assert.deepEqual(at('1974-06-18/buncrana').corrections, [{ label: 'Quota', source: '1,650', civgraph: 'Missing' }, { label: 'Patrick McLaughlin’s party', source: 'Fine Gael', civgraph: 'Fianna Fáil' }]);
   // Civgraph shows no quota there: the note's own 1,713 (from the valid poll and six seats) is in the file only.
   assert.equal(file.records.find((/** @type {any} */ r) => r.sourceFile.endsWith('1974-06-18/buncrana.json')).corrected[0].to, 1713);
   assert.deepEqual(at('1979-06-07/enniscorthy').more?.at(-1), { label: 'Patrick Codd:', text: 'Department of the Environment, 1979, p. 160; Irish Independent, 11 June 1979, p. 6; ElectionsIreland.org (Wexford)' });

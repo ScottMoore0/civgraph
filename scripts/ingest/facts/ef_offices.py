@@ -175,6 +175,8 @@ PARTY_JURISDICTION_PERIODS = {
     # 'party-green-ie' is an institution of import_journal_offices.py, which takes these periods from here
     'green-ie': [
         {'jurisdiction': IE, 'from': '1981-12', 'note': 'founded December 1981, as the Ecology Party of Ireland', 'citations': [coakley('531', '07907184.2010.518695#54')]},
+        {'jurisdiction': NI, 'from': '1990-02-12', 'until': '2006', 'note': 'the Green Party in Northern Ireland a party of its own, whose leaders are listed on the one Green Party page',
+         'citations': [ef_book('269', 'dB-0294')]},
         {'jurisdiction': NI, 'from': '2006', 'note': 'the Green Party in Northern Ireland a region of the party from 2006; it keeps its own record, green-party-ni (owner, 15 Dec 2026)',
          'citations': GREENS_2006},
     ],

@@ -4,6 +4,7 @@ import {
 } from '../../core/src/election-domain.mjs';
 import { escapeHtml } from '../../core/src/html.js';
 import { siteNumber } from '../../core/src/format.js';
+import { alsoGivenHtml, alsoGivenRows } from '../../core/src/also-given.mjs';
 import { OFFICIAL_CHECK_TEXT, contestCheckTable, officialCheckHtml } from '../../core/src/official-check.mjs';
 import { citationLinkOrder } from '../../core/src/link-health.mjs';
 import { BESIDE_VIEWS, contestAsideHtml, contestNoteLabels, paneLayoutHtml } from './election/contest-aside.mjs';
@@ -185,9 +186,10 @@ export class MainElectionPaneContract {
    */
   renderContestLayout(result, view = 'party') {
     const check = view === 'trends' ? null : officialCheckOf(result);
-    const notes = view === 'trends' ? [] : withCorrectedNote(contestNotesOf(result), check);
+    const given = view === 'trends' ? null : alsoGivenOf(result);
+    const notes = view === 'trends' ? [] : withTables(contestNotesOf(result), check, given);
     const aside = contestAsideHtml({
-      notesHtml: contestNotesListHtml(notes, check),
+      notesHtml: contestNotesListHtml(notes, check, given),
       sourceNoteHtml: this.renderSourceNote(result),
       noteLabels: contestNoteLabels(notes),
       slotHtml: '<div data-election-sources="contest"></div>'
@@ -359,24 +361,49 @@ function contestNotesOf(result = {}) {
  * The notes as a list, inside the pane's closed sources line (contest-aside.mjs).
  * @param {Array<{ label?: string, text?: string }>} notes
  * @param {string | null} [check] the contest's official-results table (officialCheckOf)
+ * @param {string | null} [given] the table of what its sources also give (alsoGivenOf)
  */
-function contestNotesListHtml(notes, check = null) {
+function contestNotesListHtml(notes, check = null, given = null) {
   // A contest checked against its official results shows the table under "Corrected", above what
   // is left of the note (packages/core/src/official-check.mjs; owner, 24 Dec 2026).
   const corrected = OFFICIAL_CHECK_TEXT.heading;
   if (!notes.length) return '';
   return `<dl class="election-contest-notes__list">${notes
-    .map((note) => `<div><dt>${escapeHtml(note.label || 'Note')}</dt><dd>${check && note.label === corrected ? check : ''}${note.text ? (check && note.label === corrected ? `<p>${escapeHtml(note.text)}</p>` : escapeHtml(note.text)) : ''}</dd></div>`)
+    .map((note) => `<div><dt>${escapeHtml(note.label || 'Note')}</dt><dd>${check && note.label === corrected ? check : ''}${given && note.label === OFFICIAL_CHECK_TEXT.alsoGiven ? given : ''}${note.text ? (check && note.label === corrected ? `<p>${escapeHtml(note.text)}</p>` : escapeHtml(note.text)) : ''}</dd></div>`)
     .join('')}</dl>`;
 }
 
 /**
- * The notes with a "Corrected" one for the official-results table to stand under, where the contest has the table and no such note.
+ * The notes with a label for each of the contest's tables to stand under: "Corrected" for the official results, where no note has it, and "Also given".
  * @param {Array<{ label?: string, text?: string }>} notes
  * @param {string | null} check
+ * @param {string | null} given
  */
-function withCorrectedNote(notes, check) {
-  return check && !notes.some((note) => note.label === OFFICIAL_CHECK_TEXT.heading) ? [...notes, { label: OFFICIAL_CHECK_TEXT.heading, text: '' }] : notes;
+function withTables(notes, check, given) {
+  const corrected = check && !notes.some((note) => note.label === OFFICIAL_CHECK_TEXT.heading);
+  return [...notes, ...(corrected ? [{ label: OFFICIAL_CHECK_TEXT.heading, text: '' }] : []), ...(given ? [{ label: OFFICIAL_CHECK_TEXT.alsoGiven, text: '' }] : [])];
+}
+
+/** A result's figure, or null. @param {ElectionResult} result @param {string} field */
+const figureOf = (result, field) => (typeof result[field] === 'number' ? /** @type {number} */ (result[field]) : null);
+/** A result's candidates, as the tables compare them. @param {ElectionResult} result */
+const comparedCandidates = (result) => (Array.isArray(result['candidates']) ? /** @type {Array<Record<string, unknown>>} */ (result['candidates']) : []).map((c) => ({
+  name: String(c['name'] || ''),
+  party: String(c['party'] || ''),
+  firstPrefs: Number.isFinite(Number(c['firstPrefs'])) && c['firstPrefs'] !== null ? Number(c['firstPrefs']) : null,
+  elected: c['elected'] === true || String(c['status'] || '').toLowerCase().startsWith('elected'),
+}));
+
+/**
+ * What a contest's sources also give, as a table (packages/core/src/also-given.mjs); null when it has none.
+ * @param {ElectionResult} [result]
+ * @returns {string | null}
+ */
+function alsoGivenOf(result = {}) {
+  const given = /** @type {import('../../core/src/also-given.mjs').AlsoGiven[] | undefined} */ (result['alsoGiven']);
+  if (!given?.length) return null;
+  const figures = { electorate: figureOf(result, 'electorate'), validPoll: figureOf(result, 'validPoll'), spoiled: figureOf(result, 'spoiled') };
+  return alsoGivenHtml(alsoGivenRows(given, comparedCandidates(result), { figures, formatNumber: (n) => siteNumber(n) }), escapeHtml);
 }
 
 /**
@@ -387,24 +414,19 @@ function withCorrectedNote(notes, check) {
 function officialCheckOf(result = {}) {
   const check = /** @type {import('../../core/src/official-check.mjs').OfficialCheck | import('../../core/src/official-check.mjs').NoteCheck | undefined} */ (result['officialCheck']);
   if (!check) return null;
-  const candidates = Array.isArray(result['candidates']) ? /** @type {Array<Record<string, unknown>>} */ (result['candidates']) : [];
-  const figure = (/** @type {string} */ field) => (typeof result[field] === 'number' ? result[field] : null);
-  return officialCheckHtml(contestCheckTable(check, candidates.map((c) => ({
-    name: String(c['name'] || ''),
-    party: String(c['party'] || ''),
-    firstPrefs: Number.isFinite(Number(c['firstPrefs'])) && c['firstPrefs'] !== null ? Number(c['firstPrefs']) : null,
-    elected: c['elected'] === true || String(c['status'] || '').toLowerCase().startsWith('elected'),
-  })), { formatNumber: (n) => siteNumber(n), figures: { electorate: figure('electorate'), seats: figure('seatsTotal'), quota: figure('quota'), spoiled: figure('spoiled'), totalPoll: figure('totalPoll') } }), escapeHtml);
+  const figure = (/** @type {string} */ field) => figureOf(result, field);
+  return officialCheckHtml(contestCheckTable(check, comparedCandidates(result), { formatNumber: (n) => siteNumber(n), figures: { electorate: figure('electorate'), seats: figure('seatsTotal'), quota: figure('quota'), spoiled: figure('spoiled'), totalPoll: figure('totalPoll') } }), escapeHtml);
 }
 
 /** @param {ElectionResult} [result] */
 function renderContestNotes(result = {}) {
   const check = officialCheckOf(result);
-  const notes = withCorrectedNote(contestNotesOf(result), check);
+  const given = alsoGivenOf(result);
+  const notes = withTables(contestNotesOf(result), check, given);
   if (!notes.length) return '';
   const labels = [...new Set(notes.map((note) => note.label).filter(Boolean))].join(', ') || 'Note';
   return `<details class="election-contest-notes">
     <summary><span class="election-contest-notes__label">${escapeHtml(labels)}</span><span class="election-contest-notes__preview">${escapeHtml(/** @type {(typeof notes)[number]} */ (notes[0]).text)}</span></summary>
-    ${contestNotesListHtml(notes, check)}
+    ${contestNotesListHtml(notes, check, given)}
   </details>`;
 }

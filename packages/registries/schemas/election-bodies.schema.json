@@ -236,6 +236,7 @@
         "searchTerms": { "type": "string", "minLength": 1, "description": "Words the catalogue search matches the body's elections by." },
         "title": { "type": "string", "pattern": "\\{year\\}", "description": "An election's title; {year} is its year." },
         "wikipediaTitle": { "type": "string", "pattern": "\\{year\\}", "description": "The English Wikipedia article on an election, where no resolved article is on file; {year} is its year." },
+        "contestNoun": { "type": "string", "minLength": 1, "description": "What one contest of the body is, for the line that counts them (\"4 councils\"); without it, a constituency. For a body drawn on no map." },
         "wholeArea": { "type": "boolean", "description": "Every election of the body is held over its whole area, so none is a by-election." },
         "byElectionMaxContests": { "type": "integer", "minimum": 1, "description": "A day of the body's elections with at most this many contests is a by-election (otherwise 2): the Seanad has held by-elections in four panels on one day, and its general elections fill all seven contests." },
         "byElectionTitle": { "type": "string", "pattern": "\\{year\\}", "description": "The title of a by-election of the body, where `title` names its general elections; {year} is its year and {contest} the contest's name." },

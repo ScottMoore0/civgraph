@@ -34,8 +34,11 @@ test('a directory shows who was in post, never when he took the office or left i
   const dated = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => /@(w68-gazette|w75-drogheda)$/.test(c.fact || '')));
   assert.deepEqual(dated.map((t) => t.id), ['commissioner-newry-board-of-guardians:918585:by-1924', 'commissioner-newry-no-1-rural-district-council:918585:by-1924',
     'commissioner-newry-no-2-rural-district-council:918585:by-1924', 'commissioner-warrenpoint-urban-district-council:918581:by-1923', 'high-sheriff-drogheda-town:918671:by-1883']);
+  // the Commissioners' report of 1835 prints the years of three terms (municipal-1835-offices.test.mjs)
+  const byReport = directoryOnly.filter((t) => t.citations.some((/** @type {any} */ c) => (c.fact || '').endsWith('@w69-municipal-1835')));
+  assert.deepEqual(byReport.map((t) => t.id).sort(), ['alderman-dublin-corporation:919649:by-1820', 'alderman-dublin-corporation:931847:by-1820', 'sovereign-athlone:919654:by-1820']);
   for (const t of directoryOnly) {
-    if (dated.includes(t)) continue;
+    if (dated.includes(t) || byReport.includes(t)) continue;
     assert.ok(t.start === null && t.end === null && t.startBy, t.id);
     assert.ok(YEARS.includes(t.startBy), t.id);
     if (t.stillInPostOn) assert.ok(YEARS.includes(t.stillInPostOn) && t.stillInPostOn > t.startBy, t.id);
@@ -65,7 +68,7 @@ test('an alderman and a councillor of one list are two people, however alike the
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 918001', () => {
-  assert.equal(persons.length + Object.keys(candidates).length, 4975);
+  assert.equal(persons.length + Object.keys(candidates).length, 4974);
   assert.ok([0, 17].includes(Object.keys(candidates).length));
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
@@ -76,7 +79,7 @@ test('people: joined on two facts besides the name, with the evidence; the rest 
     else if (nameOf.has(t.personId)) assert.match(t.matchedBy, /^registered by this step/, t.id);
     else { joined.add(t.personId); assert.match(t.matchedBy, /^the person Civgraph holds: \S/, t.id); }
   }
-  assert.equal(joined.size - new Set(Object.values(candidates)).size, 178);
+  assert.equal(joined.size - new Set(Object.values(candidates)).size, 179);
   // the letters T.D. beside the name: Peter Hughes, chairman of Dundalk Urban District Council and Teachta Dála
   assert.ok(tenures.some((t) => t.personId === '100501' && t.officeId === 'chair-dundalk-urban-district-council'));
 });

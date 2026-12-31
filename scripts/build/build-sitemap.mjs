@@ -135,6 +135,10 @@ export const TOP_LEVEL_PAGES = [
   // Two sections of the Ulster Year Book in full (owner, 23 Dec 2026).
   '/pages/ulster-year-book-1962',
   '/pages/ulster-year-book-1973',
+  // One work's facts as tables (owner, 23 Dec 2026).
+  '/pages/town-councils',
+  '/pages/boundary-commission-1925',
+  '/pages/boroughs-1835',
   // The information pages the owner has made public (none now: Licence and How to cite are sections of About).
   ...livePages().map((p) => p.path),
 ];

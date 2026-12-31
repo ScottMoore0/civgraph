@@ -538,3 +538,111 @@ Answer ¦ ¦
 @pages.downloads.n_more {n} more ¦ ¦
 @pages.downloads.licence_records CC BY 4.0; material from other bodies keeps its own licence ¦ ¦
 @pages.downloads.licence_qub QUB’s metadata reuse policy: not-for-profit, with a link back to each record ¦ ¦
+
+# The pages that give one work's facts as tables (scripts/build/build-table-pages.mjs, 23 Dec 2026).
+# The 1926 census answers of a person (owner, 28 Dec 2026): approved for the people pages, which are not built.
+@pages.census_1926.living_children Living children under 16 ¦ ¦
+@pages.census_1926.no_irish No Irish recorded ¦ ¦
+@pages.town_councils.title Town councils of Ireland since 1700 ¦ ¦
+@pages.town_councils.description Town councils of Ireland since 1700: {n} cities and towns, with county, years and kind of council. ¦ ¦
+@pages.town_councils.key_towns Cities and towns ¦ ¦
+@pages.town_councils.key_source Source ¦ ¦
+@pages.town_councils.page_of Table 2 ¦ ¦
+@pages.town_councils.key_ni Kind of council: Northern Ireland councils closed by 1973 ¦ ¦
+@pages.town_councils.ni_source Civgraph’s list of councils ¦ ¦
+@pages.town_councils.col_town Town ¦ ¦
+@pages.town_councils.col_county County ¦ ¦
+@pages.town_councils.col_from From ¦ ¦
+@pages.town_councils.col_to To ¦ ¦
+@pages.town_councils.col_kind Kind of council ¦ ¦
+@pages.town_councils.col_earlier Earlier kind ¦ ¦
+@pages.town_councils.col_page Page ¦ ¦
+@pages.town_councils.not_given Not given ¦ ¦
+@pages.town_councils.not_known Not known ¦ ¦
+@pages.town_councils.or_later {year} or later ¦ ¦
+@pages.town_councils.did_not_last Did not last ¦ ¦
+@pages.town_councils.also_given Also given ¦ ¦
+@pages.boroughs_1835.title Boroughs of Ireland, 1833 ¦ ¦
+@pages.boroughs_1835.description The members, freemen, revenue, debt and patrons of the boroughs of Ireland, from the Commissioners’ reports of 1835. ¦ ¦
+@pages.boroughs_1835.source Reports of the Commissioners on Municipal Corporations in Ireland, 1835 and 1836 ¦ ¦
+@pages.boroughs_1835.corporators Members of the corporation, burgesses and freemen included ¦ ¦
+@pages.boroughs_1835.when_inquiry At the inquiry ¦ ¦
+@pages.boroughs_1835.inquiry_meaning No date in the report ¦ ¦
+@pages.boroughs_1835.when_earlier Earlier ¦ ¦
+@pages.boroughs_1835.earlier_meaning Before the inquiry ¦ ¦
+@pages.boroughs_1835.key_blank Blank ¦ ¦
+@pages.boroughs_1835.blank No figure in the report, or not readable in the scan ¦ ¦
+@pages.boroughs_1835.col_borough Borough ¦ ¦
+@pages.boroughs_1835.col_county County ¦ ¦
+@pages.boroughs_1835.col_what Subject ¦ ¦
+@pages.boroughs_1835.col_when Date ¦ ¦
+@pages.boroughs_1835.col_figure As printed ¦ ¦
+@pages.boroughs_1835.col_source Source ¦ ¦
+@pages.boroughs_1835.kind_corporators Corporators ¦ ¦
+@pages.boroughs_1835.kind_burgesses Burgesses ¦ ¦
+@pages.boroughs_1835.kind_freemen Freemen ¦ ¦
+@pages.boroughs_1835.kind_electors Electors ¦ ¦
+@pages.boroughs_1835.kind_revenue Revenue ¦ ¦
+@pages.boroughs_1835.kind_average_revenue Average revenue ¦ ¦
+@pages.boroughs_1835.kind_expenditure Expenditure ¦ ¦
+@pages.boroughs_1835.kind_average_expenditure Average expenditure ¦ ¦
+@pages.boroughs_1835.kind_debt Debt ¦ ¦
+@pages.boroughs_1835.kind_patron Patron ¦ ¦
+@pages.boroughs_1835.fixed_number {n} with a fixed number ¦ ¦
+@pages.boroughs_1835.no_fixed_number {n} with no fixed number ¦ ¦
+@pages.boroughs_1835.total {n} in all ¦ ¦
+@pages.boroughs_1835.measure_about about {n} ¦ ¦
+@pages.boroughs_1835.measure_at_most {n} at most ¦ ¦
+@pages.boroughs_1835.measure_more_than more than {n} ¦ ¦
+@pages.boroughs_1835.measure_limit {n}, the most allowed ¦ ¦
+@pages.boroughs_1835.irish Irish currency ¦ ¦
+@pages.boroughs_1835.when_1835 January 1835 ¦ ¦
+@pages.boroughs_1835.source_page {source}, p. {page} ¦ ¦
+@pages.boroughs_1835.source_quotation {source} (quotation) ¦ ¦
+@pages.boroughs_1835.source_mc1835_report First Report ¦ ¦
+@pages.boroughs_1835.source_mc1835_appendix_1 Appendix, Part I ¦ ¦
+@pages.boroughs_1835.source_mc1835_appendix_2 Appendix, Part II ¦ ¦
+@pages.boroughs_1835.source_mc1835_appendix_3 Appendix, Part III ¦ ¦
+@pages.boroughs_1835.source_mc1835_dublin_1 City of Dublin, Part I ¦ ¦
+@pages.boroughs_1835.source_mc1835_dublin_2 City of Dublin, Part II ¦ ¦
+@pages.boroughs_1835.source_return Return 227 of 1836 ¦ ¦
+@pages.boundary_commission.title The Irish Boundary Commission, 1925 ¦ ¦
+@pages.boundary_commission.description The Irish Boundary Commission, 1925: proposed changes to the border, by division, with acres, people and townlands. ¦ ¦
+@pages.boundary_commission.key_changed Border changed ¦ ¦
+@pages.boundary_commission.changed No ¦ ¦
+@pages.boundary_commission.key_source Source ¦ ¦
+@pages.boundary_commission.people_year 1911 census ¦ ¦
+@pages.boundary_commission.col_area Area ¦ ¦
+@pages.boundary_commission.col_proposed Proposed ¦ ¦
+@pages.boundary_commission.col_reason From the report ¦ ¦
+@pages.boundary_commission.decision_free To the Irish Free State ¦ ¦
+@pages.boundary_commission.decision_part_free Part to the Irish Free State ¦ ¦
+@pages.boundary_commission.decision_north To Northern Ireland ¦ ¦
+@pages.boundary_commission.decision_part_north Part to Northern Ireland ¦ ¦
+@pages.boundary_commission.decision_none No change ¦ ¦
+@pages.boundary_commission.proposed_way Proposed: {way} ¦ ¦
+@pages.boundary_commission.named Named ¦ ¦
+@pages.boundary_commission.means_named In the report ¦ ¦
+@pages.boundary_commission.worked_out Worked out ¦ ¦
+@pages.boundary_commission.means_worked_out From the report’s acres and people and the 1911 census ¦ ¦
+@pages.boundary_commission.divided Divided ¦ ¦
+@pages.boundary_commission.means_divided By the proposed line ¦ ¦
+@pages.boundary_commission.means_nearly Sums differ from the report’s ¦ ¦
+@pages.boundary_commission.whole_division Whole division ¦ ¦
+@pages.boundary_commission.not_settled Not settled ¦ ¦
+@pages.boundary_commission.listed_above Listed above ¦ ¦
+@pages.boundary_commission.places People by place, 1911 ¦ ¦
+@pages.boundary_commission.places_claim Claimed for the Irish Free State ¦ ¦
+@pages.boundary_commission.also_given Also given ¦ ¦
+@pages.boundary_commission.calculated Calculated by Civgraph ¦ ¦
+@pages.boundary_commission.share Catholics (%) ¦ ¦
+@pages.boundary_commission.col_division Division ¦ ¦
+@pages.boundary_commission.col_county County ¦ ¦
+@pages.boundary_commission.col_acres Acres ¦ ¦
+@pages.boundary_commission.col_people People ¦ ¦
+@pages.boundary_commission.col_catholics Catholics ¦ ¦
+@pages.boundary_commission.col_others Others ¦ ¦
+@pages.boundary_commission.col_townlands Townlands ¦ ¦
+@pages.boundary_commission.col_place Place ¦ ¦
+@pages.boundary_commission.col_page Page ¦ ¦
+@pages.boundary_commission.total Total ¦ ¦

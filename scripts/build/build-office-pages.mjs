@@ -105,6 +105,7 @@ function main() {
         inPostBy: t.start ? undefined : formatSpan(null, null, { startBy: t.startBy }), stillInPost: t.end ? undefined : formatSpan(null, null, { stillInPostOn: t.stillInPostOn }), held: formatSpan(t.start, t.end, { startBy: t.startBy, stillInPostOn: t.stillInPostOn }),
         // a null began or ended reads BEGAN['null'] or ENDED['null'], which is undefined, and compact() drops it
         began: BEGAN[/** @type {string} */ (t.began)], ended: ENDED[/** @type {string} */ (t.ended)], contestKey: t.contest, note: t.note,
+        sharedWith: t.sharedWith?.map((id) => ({ personSlug: persons.get(id)?.slug, name: persons.get(id)?.title || persons.get(id)?.name || `person ${id}` })),
         citations: (t.citations || []).map((c) => compact({ title: c.title, url: c.url, note: c.readerNote })),
       });
     });

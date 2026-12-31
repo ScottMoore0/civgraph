@@ -4,7 +4,7 @@
  * Civgraph's loaded sources record (each linked to their person page and cited), its other names
  * and its sources, numbered at the foot. Facts only: label: value rows and tables.
  */
-import { html } from '@civgraph/core/html.js';
+import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, yearSpan } from '@civgraph/core/format.js';
 import {
   backlinks, createRefs, dataTable, infobox, link, recordHeader, recordLayout, recordSection, refList, refMarks, statements,
@@ -17,7 +17,7 @@ import { backlinkGroups } from './links.js';
  * @typedef {{ title?: string, url?: string, page?: string, note?: string }} OfficeCitation
  * @typedef {{ relation?: 'from' | 'to', name?: string, officeSlug?: string, date?: string, citations?: OfficeCitation[] }} OfficeRename
  * @typedef {{ personSlug?: string, name?: string, role?: string, start?: string, startBy?: string, end?: string, held?: string,
- *   inPostBy?: string, stillInPost?: string, note?: string, began?: string, ended?: string, contestKey?: string, citations?: OfficeCitation[] }} OfficeHolder
+ *   inPostBy?: string, stillInPost?: string, note?: string, sharedWith?: { personSlug?: string, name?: string }[], began?: string, ended?: string, contestKey?: string, citations?: OfficeCitation[] }} OfficeHolder
  * @typedef {{ dissolved?: string, until?: string, abolished?: boolean, replacedBy?: string, commissioners?: { name?: string, personSlug?: string }[], citations?: OfficeCitation[] }} OfficeDissolution
  * @typedef {object} OfficeRecord
  * @property {string} [slug]
@@ -104,7 +104,7 @@ export function officeBody(record, { canonical, links } = {}) {
     cards: true,
     columns: [{ label: 'Holder', rowHeader: true }, { label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Began / ended' }, { label: 'Source' }],
     rows: holders.map((h, i) => [
-      html`${person(h)}${h.role ? html` <span class="cg-muted">(${h.role.toLowerCase()})</span>` : ''}`,
+      html`${person(h)}${h.role ? html` <span class="cg-muted">(${h.role.toLowerCase()})</span>` : ''}${h.sharedWith?.length ? html`<br><span class="cg-muted">Shared with: ${join(h.sharedWith.map(person), ', ')}</span>` : ''}`,
       // A source that shows only who was in post gives no start or end: "in post by 2002", "Still in post in 2007".
       h.start ? dateText(h.start) : h.inPostBy || '',
       html`${h.end ? dateText(h.end) : h.stillInPost || ''}${h.note ? html`<br><span class="cg-muted">${h.note}</span>` : ''}`,

@@ -81,9 +81,13 @@ test('each area has the results book\'s seats, valid poll, quota, candidates and
 
 test('the day lists all 144 county and city areas once, each with its file', () => {
   const day = json('data/elections-source/data/elections_index.json').bodies.flatMap((/** @type {any} */ b) => b.dates).find((/** @type {any} */ d) => d.date === '1974-06-18' && d.constituencies.includes('Borris'));
-  assert.equal(day.constituencies.length, 144);
-  assert.equal(new Set(day.constituencies).size, 144);
-  assert.equal(day.totalAreas, 144);
+  // The day also lists five areas of three borough councils (stream w65-council-gaps), which are not county or city areas.
+  const boroughs = ['Dun Laoghaire No 1', 'Dun Laoghaire No 2', 'Dun Laoghaire No 3', 'Galway Borough', 'Sligo Borough'];
+  const countyAndCity = day.constituencies.filter((/** @type {string} */ c) => !boroughs.includes(c));
+  assert.equal(countyAndCity.length, 144);
+  assert.equal(new Set(countyAndCity).size, 144);
+  assert.equal(day.constituencies.length, 144 + boroughs.length);
+  assert.equal(day.totalAreas, 144 + boroughs.length);
 });
 
 test('no home address of the results book is in the files', () => {

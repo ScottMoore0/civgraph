@@ -1,0 +1,15 @@
+/*
+ * The pages that give one work's facts as tables (scripts/build/build-table-pages.mjs), on the plain
+ * page layout (plain.css). Layout only: every value is a token.
+ */
+.plain .cg-table-wrap { margin: var(--space-4) 0 var(--space-6); }
+.plain .cg-table-wrap table { margin: 0; }
+.plain thead th { white-space: normal; vertical-align: bottom; }
+.plain tbody th,
+.plain tbody td { vertical-align: top; white-space: normal; }
+.plain tbody th { max-width: 11rem; }
+.plain h2 { margin: var(--space-8) 0 var(--space-3); scroll-margin-top: 6rem; }
+.plain h3 { margin: var(--space-6) 0 var(--space-2); }
+
+.table-page__names { min-width: 18rem; }
+.table-page__total > * { font-weight: var(--font-bold); }

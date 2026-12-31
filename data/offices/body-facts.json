@@ -1,0 +1,7923 @@
+{
+ "schemaVersion": 1,
+ "description": "Dated figures and facts about councils, as a cited source prints them: how many members, burgesses and freemen, electors, revenue, expenditure, debt, and who a source says controlled it. body is an institution of data/offices/offices.json, or the Irish House of Commons seat of a borough that had no corporation. Money is as printed. A quotation is the source's own words. From the Commissioners on Municipal Corporations in Ireland, 1835 (w69-municipal-1835).",
+ "sources": {
+  "mc1835-report": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): First Report of the Commissioners (1835)",
+   "url": "https://archive.org/details/op1245186-1001"
+  },
+  "mc1835-appendix-1": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part I (1835)",
+   "url": "https://archive.org/details/op1245186-1001"
+  },
+  "mc1835-appendix-2": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part II (1835)",
+   "url": "https://archive.org/details/op1245190-1001"
+  },
+  "mc1835-appendix-3": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Appendix to the First Report of the Commissioners, Part III (1836)",
+   "url": "https://archive.org/details/reportsfromcommi0024grea_g3r4"
+  },
+  "mc1835-dublin-1": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Report on the City of Dublin, Part I (1835)",
+   "url": "https://archive.org/details/op1245186-1001"
+  },
+  "mc1835-dublin-2": {
+   "kind": "official",
+   "title": "Municipal Corporations (Ireland): Report on the City of Dublin, Part II (1836)",
+   "url": "https://archive.org/details/op1245304-1001"
+  }
+ },
+ "facts": [
+  {
+   "id": "ardee-corporation:corporators:1833",
+   "body": "ardee-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 24,
+   "indefinite": 29,
+   "total": 53,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "ardee-corporation:burgesses:undated",
+   "body": "ardee-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Portreeve, Twenty-three other Burgesses",
+   "source": "mc1835-appendix-1",
+   "page": "654"
+  },
+  {
+   "id": "ardee-corporation:freemen:undated",
+   "body": "ardee-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 29,
+   "measure": "at-most",
+   "source": "mc1835-appendix-1",
+   "page": "656"
+  },
+  {
+   "id": "ardee-corporation:revenue:1833",
+   "body": "ardee-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£125 10s.",
+    "pounds": 125,
+    "shillings": 10
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "ardee-corporation:revenue:1833-09",
+   "body": "ardee-corporation",
+   "kind": "revenue",
+   "date": "1833-09",
+   "precision": "month",
+   "period": "a year",
+   "money": {
+    "printed": "£135 2s. 9d.",
+    "pounds": 135,
+    "shillings": 2,
+    "pence": "9"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "666"
+  },
+  {
+   "id": "ardee-corporation:expenditure:1833",
+   "body": "ardee-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£100 (exclusive of law costs)"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "ardee-corporation:expenditure:1833-09",
+   "body": "ardee-corporation",
+   "kind": "expenditure",
+   "date": "1833-09",
+   "precision": "month",
+   "period": "a year",
+   "money": {
+    "printed": "£84 14s. 4d.",
+    "pounds": 84,
+    "shillings": 14,
+    "pence": "4"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "666"
+  },
+  {
+   "id": "ardee-corporation:debt:1833",
+   "body": "ardee-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "ardee-corporation:patron:undated",
+   "body": "ardee-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Mr. William Parkinson Ruxton, in whom the whole corporate power virtually rests",
+   "source": "mc1835-appendix-1",
+   "page": "656"
+  },
+  {
+   "id": "ardee-corporation:patron:1800-09",
+   "body": "ardee-corporation",
+   "kind": "patron",
+   "date": "1800-09",
+   "precision": "month",
+   "quote": "That the patronage of this borough is and has long been in the families of Messrs. William and Charles Ruxton",
+   "source": "mc1835-appendix-1",
+   "page": "658"
+  },
+  {
+   "id": "ardee-corporation:patron:1833",
+   "body": "ardee-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "William Parkinson Ruxton, Esq.",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "ardfert-corporation:revenue:1833",
+   "body": "ardfert-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "ardfert-corporation:expenditure:1833",
+   "body": "ardfert-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "ardfert-corporation:debt:1833",
+   "body": "ardfert-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "ardfert-corporation:patron:undated",
+   "body": "ardfert-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the Crosbie family, who have long been the patrons of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "277"
+  },
+  {
+   "id": "armagh-corporation:corporators:1833",
+   "body": "armagh-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 3,
+   "total": 16,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "armagh-corporation:burgesses:undated",
+   "body": "armagh-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "671"
+  },
+  {
+   "id": "armagh-corporation:freemen:undated",
+   "body": "armagh-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 3,
+   "quote": "The present number of freemen is but three",
+   "source": "mc1835-appendix-1",
+   "page": "671"
+  },
+  {
+   "id": "armagh-corporation:electors:1833",
+   "body": "armagh-corporation",
+   "kind": "electors",
+   "date": "1833",
+   "precision": "year",
+   "number": 520,
+   "source": "mc1835-appendix-1",
+   "page": "686"
+  },
+  {
+   "id": "armagh-corporation:revenue:undated",
+   "body": "armagh-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Corporation of Armagh are not now possessed of any Property, save the waste",
+   "source": "mc1835-appendix-1",
+   "page": "683"
+  },
+  {
+   "id": "armagh-corporation:revenue:1833",
+   "body": "armagh-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "armagh-corporation:expenditure:1833",
+   "body": "armagh-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "armagh-corporation:debt:1833",
+   "body": "armagh-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "armagh-corporation:patron:undated",
+   "body": "armagh-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the appointment considered to be in the primate, as “patron,” (and he is not himself a member of the corporation, or at all legitimately connected with it,)",
+   "source": "mc1835-appendix-1",
+   "page": "673"
+  },
+  {
+   "id": "armagh-corporation:patron:1833",
+   "body": "armagh-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Lord Primate",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "askeaton-corporation:patron:undated",
+   "body": "askeaton-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Lords Carrick and Massey were the patrons of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "283"
+  },
+  {
+   "id": "athboy-corporation:patron:undated",
+   "body": "athboy-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "The Earls of Darnley were the “patrons”",
+   "source": "mc1835-appendix-1",
+   "page": "120"
+  },
+  {
+   "id": "athenry-corporation:corporators:1833",
+   "body": "athenry-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 23,
+   "total": 23,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "athenry-corporation:burgesses:undated",
+   "body": "athenry-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 20,
+   "quote": "supposed to be, 20 burgesses now living",
+   "source": "mc1835-appendix-1",
+   "page": "288"
+  },
+  {
+   "id": "athenry-corporation:freemen:undated",
+   "body": "athenry-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 3,
+   "quote": "there are but three now living",
+   "source": "mc1835-appendix-1",
+   "page": "289"
+  },
+  {
+   "id": "athenry-corporation:revenue:1833",
+   "body": "athenry-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "including tolls and court-fees, about £90 a-year"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "athenry-corporation:expenditure:1833",
+   "body": "athenry-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "entire revenue applied to use of portreeve"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "athenry-corporation:debt:1833",
+   "body": "athenry-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "athenry-corporation:patron:undated",
+   "body": "athenry-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "in reality nominated by Theophilus Blakeney, Esq.",
+   "source": "mc1835-appendix-1",
+   "page": "288"
+  },
+  {
+   "id": "athlone-corporation:corporators:1833",
+   "body": "athlone-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "indefinite": 227,
+   "total": 243,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athlone-corporation:burgesses:1833",
+   "body": "athlone-corporation",
+   "kind": "burgesses",
+   "date": "1833",
+   "precision": "year",
+   "number": 13,
+   "source": "mc1835-appendix-1",
+   "page": "126"
+  },
+  {
+   "id": "athlone-corporation:freemen:1833",
+   "body": "athlone-corporation",
+   "kind": "freemen",
+   "date": "1833",
+   "precision": "year",
+   "number": 227,
+   "source": "mc1835-appendix-1",
+   "page": "127"
+  },
+  {
+   "id": "athlone-corporation:electors:1833",
+   "body": "athlone-corporation",
+   "kind": "electors",
+   "date": "1833",
+   "precision": "year",
+   "number": 243,
+   "source": "mc1835-appendix-1",
+   "page": "137"
+  },
+  {
+   "id": "athlone-corporation:revenue:1833",
+   "body": "athlone-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£220",
+    "pounds": 220
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athlone-corporation:expenditure:1833",
+   "body": "athlone-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "About £220",
+    "pounds": 220
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athlone-corporation:debt:1833",
+   "body": "athlone-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£73 2s. 9d.",
+    "pounds": 73,
+    "shillings": 2,
+    "pence": "9"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athlone-corporation:patron:1833",
+   "body": "athlone-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "in reality the entire control of the corporation is exercised by Lord Viscount Castlemain",
+   "source": "mc1835-appendix-1",
+   "page": "128"
+  },
+  {
+   "id": "athy-corporation:corporators:1833",
+   "body": "athy-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 14,
+   "indefinite": 13,
+   "total": 27,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athy-corporation:burgesses:undated",
+   "body": "athy-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "141"
+  },
+  {
+   "id": "athy-corporation:freemen:undated",
+   "body": "athy-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 15,
+   "source": "mc1835-appendix-1",
+   "page": "143"
+  },
+  {
+   "id": "athy-corporation:revenue:undated",
+   "body": "athy-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "year ending 29 September 1833",
+   "money": {
+    "printed": "£144 9s. 1d.",
+    "pounds": 144,
+    "shillings": 9,
+    "pence": "1"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "145"
+  },
+  {
+   "id": "athy-corporation:revenue:1833",
+   "body": "athy-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£154",
+    "pounds": 154
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athy-corporation:expenditure:undated",
+   "body": "athy-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "year ending 29 September 1833",
+   "money": {
+    "printed": "£131 5s. 5½d.",
+    "pounds": 131,
+    "shillings": 5,
+    "pence": "5½"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "145"
+  },
+  {
+   "id": "athy-corporation:expenditure:1833",
+   "body": "athy-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£138",
+    "pounds": 138
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athy-corporation:debt:1833",
+   "body": "athy-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none, except that the salaries of the officers are something in arrear"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "athy-corporation:patron:undated",
+   "body": "athy-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The sovereign and bailiffs are, in fact, nominated by the Duke of Leinster",
+   "source": "mc1835-appendix-1",
+   "page": "142"
+  },
+  {
+   "id": "augher-corporation:corporators:1833",
+   "body": "augher-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 3,
+   "indefinite": 6,
+   "total": 9,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "augher-corporation:burgesses:undated",
+   "body": "augher-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 3,
+   "quote": "said to be the only members of the corporation now in existence",
+   "source": "mc1835-appendix-2",
+   "page": "975"
+  },
+  {
+   "id": "augher-corporation:revenue:1833",
+   "body": "augher-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "augher-corporation:expenditure:1833",
+   "body": "augher-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "augher-corporation:debt:1833",
+   "body": "augher-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "augher-corporation:patron:undated",
+   "body": "augher-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the patronage of the borough was jointly vested in the families of Moutray and Bunbury",
+   "source": "mc1835-appendix-2",
+   "page": "975"
+  },
+  {
+   "id": "ballynakill-corporation:patron:undated",
+   "body": "ballynakill-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Charles Marquis of Drogheda, who was the patron of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "149"
+  },
+  {
+   "id": "ballyshannon-corporation:burgesses:undated",
+   "body": "ballyshannon-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "number": 12,
+   "source": "mc1835-appendix-3",
+   "page": "1005"
+  },
+  {
+   "id": "ballyshannon-corporation:patron:undated",
+   "body": "ballyshannon-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "It passed from the Connolly family to the Earl of Belmore",
+   "source": "mc1835-appendix-3",
+   "page": "1005"
+  },
+  {
+   "id": "baltinglass-corporation:corporators:1833",
+   "body": "baltinglass-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 12,
+   "indefinite": 0,
+   "total": 12,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "baltinglass-corporation:freemen:undated",
+   "body": "baltinglass-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "There are no Freemen",
+   "source": "mc1835-appendix-1",
+   "page": "153"
+  },
+  {
+   "id": "baltinglass-corporation:revenue:undated",
+   "body": "baltinglass-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "They have no income at present",
+   "source": "mc1835-appendix-1",
+   "page": "154"
+  },
+  {
+   "id": "baltinglass-corporation:revenue:1833",
+   "body": "baltinglass-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "baltinglass-corporation:expenditure:1833",
+   "body": "baltinglass-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "baltinglass-corporation:debt:1833",
+   "body": "baltinglass-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "baltinglass-corporation:patron:undated",
+   "body": "baltinglass-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Lord Aldborough is the patron of this borough",
+   "source": "mc1835-appendix-1",
+   "page": "153"
+  },
+  {
+   "id": "banagher-corporation:patron:undated",
+   "body": "banagher-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the patron, the Right Honourable William Brabazon Ponsonby",
+   "source": "mc1835-appendix-1",
+   "page": "157"
+  },
+  {
+   "id": "bandon-corporation:corporators:1833",
+   "body": "bandon-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 204,
+   "total": 217,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "bandon-corporation:burgesses:undated",
+   "body": "bandon-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "8"
+  },
+  {
+   "id": "bandon-corporation:freemen:undated",
+   "body": "bandon-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 204,
+   "source": "mc1835-appendix-1",
+   "page": "7"
+  },
+  {
+   "id": "bandon-corporation:revenue:undated",
+   "body": "bandon-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "no income or property of any kind",
+   "source": "mc1835-appendix-1",
+   "page": "9"
+  },
+  {
+   "id": "bandon-corporation:revenue:1833",
+   "body": "bandon-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "bandon-corporation:expenditure:1833",
+   "body": "bandon-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "bandon-corporation:debt:1833",
+   "body": "bandon-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "bandon-corporation:patron:undated",
+   "body": "bandon-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Lord Bandon, who for many years has had the exclusive management and control of the affairs of the corporation",
+   "source": "mc1835-appendix-1",
+   "page": "7"
+  },
+  {
+   "id": "bangor-corporation:corporators:1833",
+   "body": "bangor-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 0,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "bangor-corporation:burgesses:undated",
+   "body": "bangor-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "quote": "Twelve (other) Free Burgesses",
+   "source": "mc1835-appendix-1",
+   "page": "689"
+  },
+  {
+   "id": "bangor-corporation:freemen:undated",
+   "body": "bangor-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "no freemen, as a separate class, existed at the time of our Inquiry",
+   "source": "mc1835-appendix-1",
+   "page": "689"
+  },
+  {
+   "id": "bangor-corporation:revenue:undated",
+   "body": "bangor-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£52 13s. 2d.",
+    "pounds": 52,
+    "shillings": 13,
+    "pence": "2"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "691"
+  },
+  {
+   "id": "bangor-corporation:revenue:1833",
+   "body": "bangor-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£60",
+    "pounds": 60
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "bangor-corporation:expenditure:1833",
+   "body": "bangor-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£57",
+    "pounds": 57
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "bangor-corporation:debt:1833",
+   "body": "bangor-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "bangor-corporation:patron:undated",
+   "body": "bangor-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The entire corporation is, as it has been for many years, composed of members of the Ward family, their friends and dependents",
+   "source": "mc1835-appendix-1",
+   "page": "690"
+  },
+  {
+   "id": "bangor-corporation:patron:1833",
+   "body": "bangor-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The “Ward Family”",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "belfast-corporation:corporators:1833",
+   "body": "belfast-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 15,
+   "indefinite": 6,
+   "total": 21,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "belfast-corporation:burgesses:undated",
+   "body": "belfast-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "quote": "Twelve other Free Burgesses",
+   "source": "mc1835-appendix-1",
+   "page": "698"
+  },
+  {
+   "id": "belfast-corporation:freemen:undated",
+   "body": "belfast-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 6,
+   "quote": "Six freemen only are now known to exist",
+   "source": "mc1835-appendix-1",
+   "page": "698"
+  },
+  {
+   "id": "belfast-corporation:electors:1834-10",
+   "body": "belfast-corporation",
+   "kind": "electors",
+   "date": "1834-10",
+   "precision": "month",
+   "number": 2077,
+   "source": "mc1835-appendix-1",
+   "page": "732"
+  },
+  {
+   "id": "belfast-corporation:revenue:1833",
+   "body": "belfast-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none (save tolls taken by sovereign worth £500 a-year)"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "belfast-corporation:expenditure:1833",
+   "body": "belfast-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "belfast-corporation:debt:1833",
+   "body": "belfast-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "amount of charitable funds lost"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "belfast-corporation:patron:undated",
+   "body": "belfast-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the same person is constantly re-elected, or holds over, for a long series of years, until the “patron,” the Marquis of Donegall, expresses his desire that another person should succeed to the office",
+   "source": "mc1835-appendix-1",
+   "page": "698"
+  },
+  {
+   "id": "belfast-corporation:patron:1833",
+   "body": "belfast-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Marquis of Donegall",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "belturbet-corporation:corporators:1833",
+   "body": "belturbet-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 9,
+   "indefinite": 0,
+   "total": 9,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "belturbet-corporation:burgesses:undated",
+   "body": "belturbet-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "source": "mc1835-appendix-2",
+   "page": "981"
+  },
+  {
+   "id": "belturbet-corporation:freemen:undated",
+   "body": "belturbet-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "The last freeman died about 1819",
+   "source": "mc1835-appendix-2",
+   "page": "984"
+  },
+  {
+   "id": "belturbet-corporation:revenue:undated",
+   "body": "belturbet-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "at-most",
+   "money": {
+    "printed": "£4",
+    "pounds": 4
+   },
+   "source": "mc1835-appendix-2",
+   "page": "986"
+  },
+  {
+   "id": "belturbet-corporation:revenue:1833",
+   "body": "belturbet-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £9",
+    "pounds": 9
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "belturbet-corporation:expenditure:1833",
+   "body": "belturbet-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£4",
+    "pounds": 4
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "belturbet-corporation:debt:1833",
+   "body": "belturbet-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£100",
+    "pounds": 100
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "belturbet-corporation:patron:undated",
+   "body": "belturbet-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Lord Belmore, the patron of the corporation",
+   "source": "mc1835-appendix-2",
+   "page": "981"
+  },
+  {
+   "id": "boyle-corporation:corporators:1833",
+   "body": "boyle-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 0,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "boyle-corporation:burgesses:undated",
+   "body": "boyle-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-3",
+   "page": "1012"
+  },
+  {
+   "id": "boyle-corporation:freemen:undated",
+   "body": "boyle-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "There appear to be no freemen, except those who are made so by the borough master and free burgesses, preparatory to their being made free burgesses",
+   "source": "mc1835-appendix-3",
+   "page": "1009"
+  },
+  {
+   "id": "boyle-corporation:revenue:undated",
+   "body": "boyle-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation has no Property",
+   "source": "mc1835-appendix-3",
+   "page": "1012"
+  },
+  {
+   "id": "boyle-corporation:revenue:1833",
+   "body": "boyle-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "boyle-corporation:expenditure:1833",
+   "body": "boyle-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "boyle-corporation:debt:1833",
+   "body": "boyle-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "boyle-corporation:patron:undated",
+   "body": "boyle-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Patron is Lord Lorton. All the members are, in effect, his nominees",
+   "source": "mc1835-appendix-3",
+   "page": "1012"
+  },
+  {
+   "id": "boyle-corporation:patron:1833",
+   "body": "boyle-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Earl of Lorton is the patron",
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "callan-corporation:corporators:1833",
+   "body": "callan-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 20,
+   "total": 20,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "callan-corporation:burgesses:undated",
+   "body": "callan-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 20,
+   "measure": "about",
+   "quote": "There seems to be no difference in this corporation between Burgesses and Freemen",
+   "source": "mc1835-appendix-1",
+   "page": "451"
+  },
+  {
+   "id": "callan-corporation:revenue:undated",
+   "body": "callan-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "average",
+   "measure": "about",
+   "money": {
+    "printed": "£50",
+    "pounds": 50
+   },
+   "source": "mc1835-appendix-1",
+   "page": "452"
+  },
+  {
+   "id": "callan-corporation:revenue:1833",
+   "body": "callan-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £50 a-year",
+    "pounds": 50
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "callan-corporation:expenditure:undated",
+   "body": "callan-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£39 16s.",
+    "pounds": 39,
+    "shillings": 16
+   },
+   "quote": "The Expenditure of the corporation last year amounted to the sum of £39 16s., independently of the sovereign’s salary",
+   "source": "mc1835-appendix-1",
+   "page": "452"
+  },
+  {
+   "id": "callan-corporation:expenditure:1833",
+   "body": "callan-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "amounts to the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "callan-corporation:debt:1833",
+   "body": "callan-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "some arrear of salary to the sovereign"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "callan-corporation:patron:undated",
+   "body": "callan-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Lord Clifden, who is considered “the patron” of the corporation",
+   "source": "mc1835-appendix-1",
+   "page": "451"
+  },
+  {
+   "id": "callan-corporation:patron:1833",
+   "body": "callan-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The patron and sovereign seem to have the entire power of government here",
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "carlingford-corporation:corporators:1833",
+   "body": "carlingford-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 0,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carlingford-corporation:burgesses:undated",
+   "body": "carlingford-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The last election of burgesses took place in 1828, when there were only five in existence. Seven were then elected",
+   "source": "mc1835-appendix-1",
+   "page": "738"
+  },
+  {
+   "id": "carlingford-corporation:freemen:undated",
+   "body": "carlingford-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "The last admission of Freemen took place in 1754, and none are now living",
+   "source": "mc1835-appendix-1",
+   "page": "738"
+  },
+  {
+   "id": "carlingford-corporation:revenue:1833",
+   "body": "carlingford-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carlingford-corporation:expenditure:1833",
+   "body": "carlingford-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carlingford-corporation:debt:1833",
+   "body": "carlingford-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carlingford-corporation:patron:undated",
+   "body": "carlingford-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the patronage, in process of time, became vested in Colonel Ross and Mr. Moore, as joint “patrons”",
+   "source": "mc1835-appendix-1",
+   "page": "739"
+  },
+  {
+   "id": "carlingford-corporation:patron:1833",
+   "body": "carlingford-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "—— Moore, Esq.",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carlow-corporation:corporators:1833",
+   "body": "carlow-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 20,
+   "total": 33,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "carlow-corporation:burgesses:undated",
+   "body": "carlow-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "166"
+  },
+  {
+   "id": "carlow-corporation:freemen:undated",
+   "body": "carlow-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 20,
+   "measure": "about",
+   "source": "mc1835-appendix-1",
+   "page": "167"
+  },
+  {
+   "id": "carlow-corporation:electors:undated",
+   "body": "carlow-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 275,
+   "source": "mc1835-appendix-1",
+   "page": "170"
+  },
+  {
+   "id": "carlow-corporation:revenue:undated",
+   "body": "carlow-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "average of the last seven years",
+   "measure": "about",
+   "money": {
+    "printed": "£170",
+    "pounds": 170
+   },
+   "source": "mc1835-appendix-1",
+   "page": "169"
+  },
+  {
+   "id": "carlow-corporation:revenue:1833",
+   "body": "carlow-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "for seven years, £170 a-year"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "carlow-corporation:expenditure:1833",
+   "body": "carlow-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£170 a-year",
+    "pounds": 170
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "carlow-corporation:debt:1833",
+   "body": "carlow-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "carlow-corporation:patron:undated",
+   "body": "carlow-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the Earl of Charleville, who is the patron of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "166"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:corporators:1833",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 0,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:burgesses:undated",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "number": 12,
+   "quote": "exclusive of the provost",
+   "source": "mc1835-appendix-3",
+   "page": "1015"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:freemen:undated",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "there were formerly freemen. None such could be traced at the time of holding our Inquiry",
+   "source": "mc1835-appendix-3",
+   "page": "1015"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:revenue:1833",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:expenditure:1833",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:debt:1833",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:patron:undated",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the Earl of Leitrim, the patron, on the disfranchisement of the borough at the Union",
+   "source": "mc1835-appendix-3",
+   "page": "1015"
+  },
+  {
+   "id": "carrick-on-shannon-corporation:patron:1833",
+   "body": "carrick-on-shannon-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The patron is Lord Leitrim",
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "carrickfergus-corporation:corporators:1833",
+   "body": "carrickfergus-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 41,
+   "indefinite": 919,
+   "total": 960,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carrickfergus-corporation:burgesses:undated",
+   "body": "carrickfergus-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Two Sheriffs, who are burgesses, Twenty-two other Burgesses",
+   "source": "mc1835-appendix-1",
+   "page": "748"
+  },
+  {
+   "id": "carrickfergus-corporation:freemen:1833-01",
+   "body": "carrickfergus-corporation",
+   "kind": "freemen",
+   "date": "1833-01",
+   "precision": "month",
+   "number": 919,
+   "quote": "who registered under the Reform Act",
+   "source": "mc1835-appendix-1",
+   "page": "753"
+  },
+  {
+   "id": "carrickfergus-corporation:electors:undated",
+   "body": "carrickfergus-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 1070,
+   "source": "mc1835-appendix-1",
+   "page": "784"
+  },
+  {
+   "id": "carrickfergus-corporation:revenue:undated",
+   "body": "carrickfergus-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£358 18s. 6½d.",
+    "pounds": 358,
+    "shillings": 18,
+    "pence": "6½"
+   },
+   "quote": "late currency",
+   "source": "mc1835-appendix-1",
+   "page": "782"
+  },
+  {
+   "id": "carrickfergus-corporation:revenue:undated:2",
+   "body": "carrickfergus-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£328 1s. 1½d.",
+    "pounds": 328,
+    "shillings": 1,
+    "pence": "1½"
+   },
+   "quote": "The rental returned by the treasurer, as corrected by him in his evidence",
+   "source": "mc1835-appendix-1",
+   "page": "783"
+  },
+  {
+   "id": "carrickfergus-corporation:revenue:1833",
+   "body": "carrickfergus-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£358",
+    "pounds": 358
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carrickfergus-corporation:expenditure:undated",
+   "body": "carrickfergus-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£253 3s. 3d.",
+    "pounds": 253,
+    "shillings": 3,
+    "pence": "3"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "783"
+  },
+  {
+   "id": "carrickfergus-corporation:expenditure:1833",
+   "body": "carrickfergus-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£264",
+    "pounds": 264
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carrickfergus-corporation:debt:1833",
+   "body": "carrickfergus-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "carrickfergus-corporation:patron:undated",
+   "body": "carrickfergus-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Chichester family, and the Marquis of Donegall, as their head, have long exercised the ascendency",
+   "source": "mc1835-appendix-1",
+   "page": "760"
+  },
+  {
+   "id": "carrickfergus-corporation:patron:1833",
+   "body": "carrickfergus-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Marquis of Donegall",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "cashel-corporation:corporators:1833",
+   "body": "cashel-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 16,
+   "indefinite": 22,
+   "total": 38,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "cashel-corporation:freemen:undated",
+   "body": "cashel-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "There are six resident and 16 non-resident freemen",
+   "source": "mc1835-appendix-1",
+   "page": "464"
+  },
+  {
+   "id": "cashel-corporation:revenue:undated",
+   "body": "cashel-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£219 18s. 10½d.",
+    "pounds": 219,
+    "shillings": 18,
+    "pence": "10½"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "469"
+  },
+  {
+   "id": "cashel-corporation:revenue:1832-09",
+   "body": "cashel-corporation",
+   "kind": "revenue",
+   "date": "1832-09",
+   "precision": "month",
+   "money": {
+    "printed": "£219 16s. 11d.",
+    "pounds": 219,
+    "shillings": 16,
+    "pence": "11"
+   },
+   "quote": "By Cash received for one year’s rent of corporation estate to Sept. 1832",
+   "source": "mc1835-appendix-1",
+   "page": "471"
+  },
+  {
+   "id": "cashel-corporation:revenue:1833",
+   "body": "cashel-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£219 16s. 11d. per annum",
+    "pounds": 219,
+    "shillings": 16,
+    "pence": "11"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "cashel-corporation:expenditure:1833",
+   "body": "cashel-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about equal to the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "cashel-corporation:debt:1833",
+   "body": "cashel-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "cashel-corporation:patron:undated",
+   "body": "cashel-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Since the year 1777, the Patron of the corporation seems exclusively to have enjoyed the power of procuring the election of the aldermen and of the several officers of the corporation",
+   "source": "mc1835-appendix-1",
+   "page": "464"
+  },
+  {
+   "id": "castlebar-corporation:corporators:1833",
+   "body": "castlebar-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 6,
+   "indefinite": 0,
+   "total": 6,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "castlebar-corporation:burgesses:undated",
+   "body": "castlebar-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 6,
+   "measure": "at-most",
+   "source": "mc1835-appendix-1",
+   "page": "295"
+  },
+  {
+   "id": "castlebar-corporation:patron:undated",
+   "body": "castlebar-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Richard Earl of Lucan, the patron of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "295"
+  },
+  {
+   "id": "castlemartyr-corporation:corporators:1833",
+   "body": "castlemartyr-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 15,
+   "indefinite": 0,
+   "total": 15,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "castlemartyr-corporation:freemen:undated",
+   "body": "castlemartyr-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "no freemen having been ever admitted, so far as we could discover",
+   "source": "mc1835-appendix-1",
+   "page": "13"
+  },
+  {
+   "id": "castlemartyr-corporation:revenue:undated",
+   "body": "castlemartyr-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation have no Property or patronage whatsoever",
+   "source": "mc1835-appendix-1",
+   "page": "13"
+  },
+  {
+   "id": "castlemartyr-corporation:revenue:1833",
+   "body": "castlemartyr-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "castlemartyr-corporation:expenditure:1833",
+   "body": "castlemartyr-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "castlemartyr-corporation:debt:1833",
+   "body": "castlemartyr-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "castlemartyr-corporation:patron:undated",
+   "body": "castlemartyr-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "previously nominated by Lord Shannon",
+   "source": "mc1835-appendix-1",
+   "page": "13"
+  },
+  {
+   "id": "cavan-corporation:corporators:1833",
+   "body": "cavan-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "indefinite": 0,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "cavan-corporation:burgesses:undated",
+   "body": "cavan-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 6,
+   "source": "mc1835-appendix-2",
+   "page": "990"
+  },
+  {
+   "id": "cavan-corporation:freemen:undated",
+   "body": "cavan-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "No freemen are now living",
+   "source": "mc1835-appendix-2",
+   "page": "990"
+  },
+  {
+   "id": "cavan-corporation:revenue:1833",
+   "body": "cavan-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "cavan-corporation:expenditure:1833",
+   "body": "cavan-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "cavan-corporation:debt:1833",
+   "body": "cavan-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "cavan-corporation:patron:undated",
+   "body": "cavan-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "two families of the names of Clements and Nesbitt obtained paramount influence in the corporation",
+   "source": "mc1835-appendix-2",
+   "page": "990"
+  },
+  {
+   "id": "charlemont-corporation:corporators:1833",
+   "body": "charlemont-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 2,
+   "indefinite": 0,
+   "total": 2,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "charlemont-corporation:burgesses:undated",
+   "body": "charlemont-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 4,
+   "quote": "by resignation and death, the number is now reduced to four",
+   "source": "mc1835-appendix-1",
+   "page": "792"
+  },
+  {
+   "id": "charlemont-corporation:freemen:undated",
+   "body": "charlemont-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "There is no trace of any admission of freemen in this book",
+   "source": "mc1835-appendix-1",
+   "page": "792"
+  },
+  {
+   "id": "charlemont-corporation:revenue:1830-09",
+   "body": "charlemont-corporation",
+   "kind": "revenue",
+   "date": "1830-09",
+   "precision": "month",
+   "money": {
+    "printed": "£9 11s. 3d.",
+    "pounds": 9,
+    "shillings": 11,
+    "pence": "3"
+   },
+   "quote": "for three years, ended September 1830, returned £9 11s. 3d. as the entire receipts, and £8 16s. 2d. as the entire disbursements, during that period",
+   "source": "mc1835-appendix-1",
+   "page": "793"
+  },
+  {
+   "id": "charlemont-corporation:revenue:1833",
+   "body": "charlemont-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£3",
+    "pounds": 3
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "charlemont-corporation:expenditure:1830-09",
+   "body": "charlemont-corporation",
+   "kind": "expenditure",
+   "date": "1830-09",
+   "precision": "month",
+   "money": {
+    "printed": "£8 16s. 2d.",
+    "pounds": 8,
+    "shillings": 16,
+    "pence": "2"
+   },
+   "quote": "for three years, ended September 1830, returned £9 11s. 3d. as the entire receipts, and £8 16s. 2d. as the entire disbursements, during that period",
+   "source": "mc1835-appendix-1",
+   "page": "793"
+  },
+  {
+   "id": "charlemont-corporation:expenditure:1833",
+   "body": "charlemont-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£2 10s.",
+    "pounds": 2,
+    "shillings": 10
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "charlemont-corporation:debt:1833",
+   "body": "charlemont-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "charlemont-corporation:patron:undated",
+   "body": "charlemont-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "The Earls of Charlemont (as heads of the Caulfield family) are said to have been considered the “patrons” of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "791"
+  },
+  {
+   "id": "charleville-corporation:corporators:1833",
+   "body": "charleville-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 15,
+   "indefinite": 1,
+   "total": 16,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "charleville-corporation:burgesses:undated",
+   "body": "charleville-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "measure": "limit",
+   "source": "mc1835-appendix-1",
+   "page": "17"
+  },
+  {
+   "id": "charleville-corporation:freemen:undated",
+   "body": "charleville-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 1,
+   "quote": "but one person now living, who was admitted to the freedom, and not elected a burgess",
+   "source": "mc1835-appendix-1",
+   "page": "17"
+  },
+  {
+   "id": "charleville-corporation:revenue:undated",
+   "body": "charleville-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation have not, and never had, any Property vested in them",
+   "source": "mc1835-appendix-1",
+   "page": "17"
+  },
+  {
+   "id": "charleville-corporation:revenue:1833",
+   "body": "charleville-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "charleville-corporation:expenditure:1833",
+   "body": "charleville-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "charleville-corporation:debt:1833",
+   "body": "charleville-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "clonakilty-corporation:corporators:1833",
+   "body": "clonakilty-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 18,
+   "indefinite": 0,
+   "total": 18,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "clonakilty-corporation:burgesses:undated",
+   "body": "clonakilty-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 18,
+   "source": "mc1835-appendix-1",
+   "page": "21"
+  },
+  {
+   "id": "clonakilty-corporation:revenue:1833",
+   "body": "clonakilty-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£132 10s.",
+    "pounds": 132,
+    "shillings": 10
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "clonakilty-corporation:expenditure:1833",
+   "body": "clonakilty-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£132 10s.",
+    "pounds": 132,
+    "shillings": 10
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "clonakilty-corporation:debt:undated",
+   "body": "clonakilty-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "to 14 October 1833",
+   "money": {
+    "printed": "£200 16s. 3d.",
+    "pounds": 200,
+    "shillings": 16,
+    "pence": "3"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "23"
+  },
+  {
+   "id": "clonakilty-corporation:debt:1833",
+   "body": "clonakilty-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£200 16s. 3d.",
+    "pounds": 200,
+    "shillings": 16,
+    "pence": "3"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "clonakilty-corporation:patron:undated",
+   "body": "clonakilty-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "under the patronage of the Earl of Shannon",
+   "source": "mc1835-appendix-1",
+   "page": "21"
+  },
+  {
+   "id": "clonmel-corporation:corporators:1833",
+   "body": "clonmel-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 20,
+   "indefinite": 158,
+   "total": 178,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "clonmel-corporation:burgesses:undated",
+   "body": "clonmel-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 20,
+   "quote": "including the mayor and bailiffs",
+   "source": "mc1835-appendix-1",
+   "page": "480"
+  },
+  {
+   "id": "clonmel-corporation:freemen:undated",
+   "body": "clonmel-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 158,
+   "source": "mc1835-appendix-1",
+   "page": "482"
+  },
+  {
+   "id": "clonmel-corporation:freemen:undated:2",
+   "body": "clonmel-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 107,
+   "who": "resident",
+   "source": "mc1835-appendix-1",
+   "page": "482"
+  },
+  {
+   "id": "clonmel-corporation:revenue:1833",
+   "body": "clonmel-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £650 per annum",
+    "pounds": 650
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "clonmel-corporation:revenue:1833-09",
+   "body": "clonmel-corporation",
+   "kind": "revenue",
+   "date": "1833-09",
+   "precision": "month",
+   "period": "year ending 29 September 1833",
+   "money": {
+    "printed": "£650 14s. 11d.",
+    "pounds": 650,
+    "shillings": 14,
+    "pence": "11"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "487"
+  },
+  {
+   "id": "clonmel-corporation:expenditure:1833",
+   "body": "clonmel-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about equal to the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "clonmel-corporation:expenditure:1833-09",
+   "body": "clonmel-corporation",
+   "kind": "expenditure",
+   "date": "1833-09",
+   "precision": "month",
+   "period": "year ending 29 September 1833",
+   "money": {
+    "printed": "£682 0s. 8d.",
+    "pounds": 682,
+    "shillings": 0,
+    "pence": "8"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "487"
+  },
+  {
+   "id": "clonmel-corporation:debt:undated",
+   "body": "clonmel-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£730",
+    "pounds": 730
+   },
+   "quote": "Interest payable on assignments of mortgages on £730",
+   "source": "mc1835-appendix-1",
+   "page": "487"
+  },
+  {
+   "id": "clonmel-corporation:debt:1833",
+   "body": "clonmel-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£730 on mortgage",
+    "pounds": 730
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "clonmel-corporation:patron:undated",
+   "body": "clonmel-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "John Bagwell, Esq. of Marlfield, during his life, and his son and grandson successively afterwards, were considered as the heads of this corporation",
+   "source": "mc1835-appendix-1",
+   "page": "484"
+  },
+  {
+   "id": "coleraine-corporation:corporators:1833",
+   "body": "coleraine-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 36,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "coleraine-corporation:burgesses:undated",
+   "body": "coleraine-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 24,
+   "source": "mc1835-appendix-3",
+   "page": "1021"
+  },
+  {
+   "id": "coleraine-corporation:revenue:1831-09",
+   "body": "coleraine-corporation",
+   "kind": "revenue",
+   "date": "1831-09",
+   "precision": "month",
+   "money": {
+    "printed": "£418 18s. 6d.",
+    "pounds": 418,
+    "shillings": 18,
+    "pence": "6"
+   },
+   "quote": "Rental of the Estate of the Worshipful Corporation of Coleraine for One Year, ending 29th Sept. 1831",
+   "source": "mc1835-appendix-3",
+   "page": "1042"
+  },
+  {
+   "id": "coleraine-corporation:revenue:1832-09",
+   "body": "coleraine-corporation",
+   "kind": "revenue",
+   "date": "1832-09",
+   "precision": "month",
+   "money": {
+    "printed": "£423 14s. 6½d.",
+    "pounds": 423,
+    "shillings": 14,
+    "pence": "6½"
+   },
+   "quote": "By amount of tolls and customs for one year, ending 27th September, 1832",
+   "source": "mc1835-appendix-3",
+   "page": "1042"
+  },
+  {
+   "id": "coleraine-corporation:revenue:1833",
+   "body": "coleraine-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "total £732 18s. 10½d.",
+    "pounds": 732,
+    "shillings": 18,
+    "pence": "10½"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "coleraine-corporation:expenditure:1833",
+   "body": "coleraine-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none save interest on the debt"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "coleraine-corporation:debt:undated",
+   "body": "coleraine-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£1,500",
+    "pounds": 1500
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1035"
+  },
+  {
+   "id": "coleraine-corporation:debt:1833",
+   "body": "coleraine-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£1,500",
+    "pounds": 1500
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "coleraine-corporation:patron:undated",
+   "body": "coleraine-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "an appendage of the property of the Marquis of Waterford",
+   "source": "mc1835-appendix-3",
+   "page": "1030"
+  },
+  {
+   "id": "coleraine-corporation:patron:1833",
+   "body": "coleraine-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The patron is the Marquis of Waterford",
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "cork-corporation:corporators:1833",
+   "body": "cork-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 2665,
+   "total": 2665,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "cork-corporation:burgesses:undated",
+   "body": "cork-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "unlimited in number",
+   "source": "mc1835-appendix-1",
+   "page": "31"
+  },
+  {
+   "id": "cork-corporation:freemen:undated",
+   "body": "cork-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 2665,
+   "source": "mc1835-appendix-1",
+   "page": "32"
+  },
+  {
+   "id": "cork-corporation:electors:undated",
+   "body": "cork-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 4422,
+   "source": "mc1835-appendix-1",
+   "page": "33"
+  },
+  {
+   "id": "cork-corporation:revenue:undated",
+   "body": "cork-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£6,237 10s.",
+    "pounds": 6237,
+    "shillings": 10
+   },
+   "source": "mc1835-appendix-1",
+   "page": "45"
+  },
+  {
+   "id": "cork-corporation:revenue:1833",
+   "body": "cork-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£6,237",
+    "pounds": 6237
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "cork-corporation:expenditure:undated",
+   "body": "cork-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "average of five years",
+   "money": {
+    "printed": "£6,153 13s. 1d.",
+    "pounds": 6153,
+    "shillings": 13,
+    "pence": "1"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "46"
+  },
+  {
+   "id": "cork-corporation:expenditure:1833",
+   "body": "cork-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£6,153 13s. 1d.",
+    "pounds": 6153,
+    "shillings": 13,
+    "pence": "1"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "cork-corporation:debt:undated",
+   "body": "cork-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£7,247 17s. 9d.",
+    "pounds": 7247,
+    "shillings": 17,
+    "pence": "9"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "45"
+  },
+  {
+   "id": "cork-corporation:debt:1833",
+   "body": "cork-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£7,247 17s. 9d.",
+    "pounds": 7247,
+    "shillings": 17,
+    "pence": "9"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "dingle-corporation:corporators:1833",
+   "body": "dingle-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 9,
+   "indefinite": 4,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "dingle-corporation:burgesses:undated",
+   "body": "dingle-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "measure": "limit",
+   "source": "mc1835-appendix-1",
+   "page": "299"
+  },
+  {
+   "id": "dingle-corporation:revenue:1833",
+   "body": "dingle-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £12 a-year from the customs, besides commons"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "dingle-corporation:expenditure:1833",
+   "body": "dingle-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "entire revenue to sovereign"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "dingle-corporation:debt:1833",
+   "body": "dingle-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "dingle-corporation:patron:undated",
+   "body": "dingle-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "John Townshend, Esq., who is the patron of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "299"
+  },
+  {
+   "id": "donegal-corporation:revenue:undated",
+   "body": "donegal-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "No revenues were attached to it",
+   "source": "mc1835-appendix-3",
+   "page": "1057"
+  },
+  {
+   "id": "donegal-corporation:revenue:1833",
+   "body": "donegal-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "donegal-corporation:expenditure:1833",
+   "body": "donegal-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "donegal-corporation:debt:1833",
+   "body": "donegal-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "donegal-corporation:patron:undated",
+   "body": "donegal-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Lord Arran, who was the patron, and of whom the borough representatives, and the members of the corporation, were the nominees",
+   "source": "mc1835-appendix-3",
+   "page": "1057"
+  },
+  {
+   "id": "drogheda-corporation:corporators:1833",
+   "body": "drogheda-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 26,
+   "indefinite": 400,
+   "total": 426,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "drogheda-corporation:freemen:undated",
+   "body": "drogheda-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 400,
+   "measure": "about",
+   "source": "mc1835-appendix-2",
+   "page": "813"
+  },
+  {
+   "id": "drogheda-corporation:revenue:undated",
+   "body": "drogheda-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "average",
+   "measure": "more-than",
+   "money": {
+    "printed": "£4,500",
+    "pounds": 4500
+   },
+   "source": "mc1835-appendix-2",
+   "page": "875"
+  },
+  {
+   "id": "drogheda-corporation:revenue:undated:2",
+   "body": "drogheda-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "year ended Easter 1833",
+   "money": {
+    "printed": "£3,344 0s. 5¾d.",
+    "pounds": 3344,
+    "shillings": 0,
+    "pence": "5¾"
+   },
+   "source": "mc1835-appendix-2",
+   "page": "875"
+  },
+  {
+   "id": "drogheda-corporation:revenue:1833",
+   "body": "drogheda-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£4,500",
+    "pounds": 4500
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "drogheda-corporation:expenditure:1833",
+   "body": "drogheda-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£3,700",
+    "pounds": 3700
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "drogheda-corporation:debt:undated",
+   "body": "drogheda-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£14,008 18s. 5½d.",
+    "pounds": 14008,
+    "shillings": 18,
+    "pence": "5½"
+   },
+   "source": "mc1835-appendix-2",
+   "page": "876"
+  },
+  {
+   "id": "drogheda-corporation:debt:1833",
+   "body": "drogheda-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£14,008 18s. 5½d.",
+    "pounds": 14008,
+    "shillings": 18,
+    "pence": "5½"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "drogheda-corporation:patron:undated",
+   "body": "drogheda-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "It does not appear that any individual has at any time been able to engross the whole power as “patron”",
+   "source": "mc1835-appendix-2",
+   "page": "823"
+  },
+  {
+   "id": "dublin-corporation:freemen:undated",
+   "body": "dublin-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 4000,
+   "measure": "about",
+   "source": "mc1835-dublin-1",
+   "page": "8"
+  },
+  {
+   "id": "dublin-corporation:revenue:1834-09",
+   "body": "dublin-corporation",
+   "kind": "revenue",
+   "date": "1834-09",
+   "precision": "month",
+   "period": "rents of four estates, year ending September 1834",
+   "money": {
+    "printed": "£14,934 0s. 9½d.",
+    "pounds": 14934,
+    "shillings": 0,
+    "pence": "9½"
+   },
+   "source": "mc1835-dublin-2",
+   "page": "228"
+  },
+  {
+   "id": "duleek-corporation:patron:undated",
+   "body": "duleek-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Henry Bruen, Esq. who had purchased the borough from Mr. Ram, its former patron",
+   "source": "mc1835-appendix-1",
+   "page": "173"
+  },
+  {
+   "id": "dundalk-corporation:corporators:1833",
+   "body": "dundalk-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 17,
+   "indefinite": 23,
+   "total": 40,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dundalk-corporation:burgesses:undated",
+   "body": "dundalk-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 16,
+   "source": "mc1835-appendix-2",
+   "page": "892"
+  },
+  {
+   "id": "dundalk-corporation:freemen:undated",
+   "body": "dundalk-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 23,
+   "quote": "computed to be 23",
+   "source": "mc1835-appendix-2",
+   "page": "893"
+  },
+  {
+   "id": "dundalk-corporation:expenditure:1833",
+   "body": "dundalk-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£150",
+    "pounds": 150
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dundalk-corporation:debt:undated",
+   "body": "dundalk-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "to 30 September 1833",
+   "money": {
+    "printed": "£1,126 10s.",
+    "pounds": 1126,
+    "shillings": 10
+   },
+   "source": "mc1835-appendix-2",
+   "page": "906"
+  },
+  {
+   "id": "dundalk-corporation:debt:1833",
+   "body": "dundalk-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£1,126 10s.",
+    "pounds": 1126,
+    "shillings": 10
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dundalk-corporation:patron:undated",
+   "body": "dundalk-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the Earls of Roden, and those from whom they have derived, as will appear hereinafter, have from a remote period attained a complete ascendancy in the corporation",
+   "source": "mc1835-appendix-2",
+   "page": "894"
+  },
+  {
+   "id": "dundalk-corporation:patron:1833",
+   "body": "dundalk-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Earl of Roden",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dungannon-corporation:corporators:1833",
+   "body": "dungannon-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 3,
+   "total": 16,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dungannon-corporation:burgesses:undated",
+   "body": "dungannon-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "measure": "limit",
+   "source": "mc1835-appendix-2",
+   "page": "911"
+  },
+  {
+   "id": "dungannon-corporation:freemen:undated",
+   "body": "dungannon-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 3,
+   "quote": "now known to be in existence",
+   "source": "mc1835-appendix-2",
+   "page": "911"
+  },
+  {
+   "id": "dungannon-corporation:electors:undated",
+   "body": "dungannon-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 176,
+   "source": "mc1835-appendix-2",
+   "page": "914"
+  },
+  {
+   "id": "dungannon-corporation:revenue:undated",
+   "body": "dungannon-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "have not, nor ever had, any Property",
+   "source": "mc1835-appendix-2",
+   "page": "914"
+  },
+  {
+   "id": "dungannon-corporation:revenue:1833",
+   "body": "dungannon-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dungannon-corporation:expenditure:1833",
+   "body": "dungannon-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dungannon-corporation:debt:1833",
+   "body": "dungannon-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dungannon-corporation:patron:undated",
+   "body": "dungannon-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "were all the nominees of the Knox family, or its head, Lord Viscount Northland",
+   "source": "mc1835-appendix-2",
+   "page": "912"
+  },
+  {
+   "id": "dungannon-corporation:patron:1833",
+   "body": "dungannon-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Earl of Ranfurlie",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dunleer-corporation:corporators:1833",
+   "body": "dunleer-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 2,
+   "indefinite": 8,
+   "total": 10,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dunleer-corporation:burgesses:undated",
+   "body": "dunleer-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 6,
+   "source": "mc1835-appendix-2",
+   "page": "917"
+  },
+  {
+   "id": "dunleer-corporation:revenue:1833",
+   "body": "dunleer-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dunleer-corporation:expenditure:1833",
+   "body": "dunleer-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dunleer-corporation:debt:1833",
+   "body": "dunleer-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "dunleer-corporation:patron:1833",
+   "body": "dunleer-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "Disputed between Mr. Coddington and Mr. Rodolph De Salis",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "ennis-corporation:corporators:1833",
+   "body": "ennis-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 0,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "ennis-corporation:burgesses:undated",
+   "body": "ennis-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 13,
+   "source": "mc1835-appendix-1",
+   "page": "310"
+  },
+  {
+   "id": "ennis-corporation:freemen:undated",
+   "body": "ennis-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "There do not appear to be now any Freemen",
+   "source": "mc1835-appendix-1",
+   "page": "309"
+  },
+  {
+   "id": "ennis-corporation:electors:1833-09",
+   "body": "ennis-corporation",
+   "kind": "electors",
+   "date": "1833-09",
+   "precision": "month",
+   "number": 239,
+   "who": "£10 householders",
+   "source": "mc1835-appendix-1",
+   "page": "311"
+  },
+  {
+   "id": "ennis-corporation:electors:1833-09:2",
+   "body": "ennis-corporation",
+   "kind": "electors",
+   "date": "1833-09",
+   "precision": "month",
+   "number": 6,
+   "who": "free burgesses",
+   "source": "mc1835-appendix-1",
+   "page": "311"
+  },
+  {
+   "id": "ennis-corporation:revenue:undated",
+   "body": "ennis-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "We have not discovered that the corporation ever had any Property",
+   "source": "mc1835-appendix-1",
+   "page": "313"
+  },
+  {
+   "id": "ennis-corporation:revenue:1833",
+   "body": "ennis-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "ennis-corporation:expenditure:1833",
+   "body": "ennis-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "ennis-corporation:debt:1833",
+   "body": "ennis-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "ennis-corporation:patron:undated",
+   "body": "ennis-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Lord Fitzgerald and Vesey and Sir Edward O’Brien are considered to be the present patrons",
+   "source": "mc1835-appendix-1",
+   "page": "310"
+  },
+  {
+   "id": "enniscorthy-corporation:corporators:1833",
+   "body": "enniscorthy-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 11,
+   "indefinite": 13,
+   "total": 24,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "enniscorthy-corporation:burgesses:undated",
+   "body": "enniscorthy-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "measure": "limit",
+   "quote": "at the time of our Inquiry there were two vacancies",
+   "source": "mc1835-appendix-1",
+   "page": "495"
+  },
+  {
+   "id": "enniscorthy-corporation:freemen:undated",
+   "body": "enniscorthy-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "There are some Freemen, but we could not ascertain how many",
+   "source": "mc1835-appendix-1",
+   "page": "495"
+  },
+  {
+   "id": "enniscorthy-corporation:revenue:undated",
+   "body": "enniscorthy-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation has not now any landed or other Property",
+   "source": "mc1835-appendix-1",
+   "page": "496"
+  },
+  {
+   "id": "enniscorthy-corporation:revenue:1833",
+   "body": "enniscorthy-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "enniscorthy-corporation:expenditure:1833",
+   "body": "enniscorthy-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "enniscorthy-corporation:debt:1833",
+   "body": "enniscorthy-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "enniscorthy-corporation:patron:undated",
+   "body": "enniscorthy-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Mr. Colclough is the senior burgess, and is said to be now the “Patron” of the corporation",
+   "source": "mc1835-appendix-1",
+   "page": "495"
+  },
+  {
+   "id": "enniskillen-corporation:corporators:1833",
+   "body": "enniskillen-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 15,
+   "indefinite": 15,
+   "total": 30,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "enniskillen-corporation:burgesses:undated",
+   "body": "enniskillen-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 14,
+   "quote": "exclusive of the provost",
+   "source": "mc1835-appendix-3",
+   "page": "1064"
+  },
+  {
+   "id": "enniskillen-corporation:freemen:undated",
+   "body": "enniskillen-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 15,
+   "quote": "besides the provost and free burgesses",
+   "source": "mc1835-appendix-3",
+   "page": "1066"
+  },
+  {
+   "id": "enniskillen-corporation:revenue:1832-09",
+   "body": "enniskillen-corporation",
+   "kind": "revenue",
+   "date": "1832-09",
+   "precision": "month",
+   "period": "year ending 29 September 1832",
+   "money": {
+    "printed": "£555 14s. 5d.",
+    "pounds": 555,
+    "shillings": 14,
+    "pence": "5"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1084"
+  },
+  {
+   "id": "enniskillen-corporation:revenue:1833",
+   "body": "enniskillen-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£596 10s. 9d. including tolls"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "enniskillen-corporation:expenditure:1832-09",
+   "body": "enniskillen-corporation",
+   "kind": "expenditure",
+   "date": "1832-09",
+   "precision": "month",
+   "period": "year ending 29 September 1832",
+   "money": {
+    "printed": "£543 8s. 7d.",
+    "pounds": 543,
+    "shillings": 8,
+    "pence": "7"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1084"
+  },
+  {
+   "id": "enniskillen-corporation:expenditure:1833",
+   "body": "enniskillen-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£595 2s.",
+    "pounds": 595,
+    "shillings": 2
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "enniskillen-corporation:debt:undated",
+   "body": "enniskillen-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£1,360",
+    "pounds": 1360
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1085"
+  },
+  {
+   "id": "enniskillen-corporation:debt:1833",
+   "body": "enniskillen-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£300 Irish",
+    "pounds": 300,
+    "currency": "irish"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "enniskillen-corporation:patron:undated",
+   "body": "enniskillen-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "under the Patronage of the Earl of Enniskillen, whose influence in it is paramount",
+   "source": "mc1835-appendix-3",
+   "page": "1085"
+  },
+  {
+   "id": "enniskillen-corporation:patron:1833",
+   "body": "enniskillen-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The patron is the Earl of Enniskillen",
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "fethard-tipperary-corporation:corporators:1833",
+   "body": "fethard-tipperary-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 9,
+   "indefinite": 13,
+   "total": 22,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "fethard-tipperary-corporation:burgesses:undated",
+   "body": "fethard-tipperary-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "quote": "of whom Lord Lismore and Mr. Barton are considered the principal",
+   "source": "mc1835-appendix-1",
+   "page": "501"
+  },
+  {
+   "id": "fethard-tipperary-corporation:freemen:undated",
+   "body": "fethard-tipperary-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "numberPrinted": "13 or 14",
+   "quote": "There are about 13 or 14 freemen. Ten are resident, the remainder non-resident",
+   "source": "mc1835-appendix-1",
+   "page": "502"
+  },
+  {
+   "id": "fethard-tipperary-corporation:revenue:undated",
+   "body": "fethard-tipperary-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£34 14s. 6d.",
+    "pounds": 34,
+    "shillings": 14,
+    "pence": "6"
+   },
+   "quote": "an old Rental of the corporate property",
+   "source": "mc1835-appendix-1",
+   "page": "503"
+  },
+  {
+   "id": "fethard-tipperary-corporation:revenue:1833",
+   "body": "fethard-tipperary-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "rental is £34 14s. 6d., but is not duly collected"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "fethard-tipperary-corporation:expenditure:1833",
+   "body": "fethard-tipperary-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "scarcely any"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "fethard-tipperary-corporation:debt:1833",
+   "body": "fethard-tipperary-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "fethard-tipperary-corporation:patron:undated",
+   "body": "fethard-tipperary-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Lord Lismore and Mr. Barton are the “Patrons” of the corporation",
+   "source": "mc1835-appendix-1",
+   "page": "502"
+  },
+  {
+   "id": "fore-corporation:patron:undated",
+   "body": "fore-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "It belonged to the Marquis of Downshire",
+   "source": "mc1835-appendix-1",
+   "page": "176"
+  },
+  {
+   "id": "galway-corporation:corporators:1833",
+   "body": "galway-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 1770,
+   "total": 1770,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "galway-corporation:burgesses:undated",
+   "body": "galway-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "unlimited; the present council consists of 41",
+   "source": "mc1835-appendix-1",
+   "page": "320"
+  },
+  {
+   "id": "galway-corporation:electors:1833-12",
+   "body": "galway-corporation",
+   "kind": "electors",
+   "date": "1833-12",
+   "precision": "month",
+   "number": 2062,
+   "source": "mc1835-appendix-1",
+   "page": "323"
+  },
+  {
+   "id": "galway-corporation:revenue:undated",
+   "body": "galway-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£1,260",
+    "pounds": 1260
+   },
+   "source": "mc1835-appendix-1",
+   "page": "329"
+  },
+  {
+   "id": "galway-corporation:revenue:1833",
+   "body": "galway-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£1,260 from tolls",
+    "pounds": 1260
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "galway-corporation:expenditure:undated",
+   "body": "galway-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "about",
+   "money": {
+    "printed": "£271",
+    "pounds": 271
+   },
+   "source": "mc1835-appendix-1",
+   "page": "331"
+  },
+  {
+   "id": "galway-corporation:expenditure:1833",
+   "body": "galway-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "galway-corporation:debt:1833",
+   "body": "galway-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "galway-corporation:patron:undated",
+   "body": "galway-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "for many years under the patronage and influence of James Daly, Esq., of Dunsandle, and his family",
+   "source": "mc1835-appendix-1",
+   "page": "323"
+  },
+  {
+   "id": "gorey-corporation:corporators:1833",
+   "body": "gorey-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 9,
+   "indefinite": 3,
+   "total": 12,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "gorey-corporation:burgesses:undated",
+   "body": "gorey-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "quote": "none of them reside within the town or its franchises",
+   "source": "mc1835-appendix-1",
+   "page": "511"
+  },
+  {
+   "id": "gorey-corporation:freemen:undated",
+   "body": "gorey-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 3,
+   "quote": "The sovereign stated that he knew but of three free commoners",
+   "source": "mc1835-appendix-1",
+   "page": "512"
+  },
+  {
+   "id": "gorey-corporation:revenue:undated",
+   "body": "gorey-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "in point of fact now receives no revenue whatever",
+   "source": "mc1835-appendix-1",
+   "page": "513"
+  },
+  {
+   "id": "gorey-corporation:revenue:1833",
+   "body": "gorey-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "gorey-corporation:expenditure:1833",
+   "body": "gorey-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "gorey-corporation:debt:undated",
+   "body": "gorey-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "It is not in debt",
+   "source": "mc1835-appendix-1",
+   "page": "513"
+  },
+  {
+   "id": "gorey-corporation:debt:1833",
+   "body": "gorey-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "gorey-corporation:patron:undated",
+   "body": "gorey-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Mr. Ram is considered the “Patron” of the corporation",
+   "source": "mc1835-appendix-1",
+   "page": "512"
+  },
+  {
+   "id": "gowran-corporation:revenue:undated",
+   "body": "gowran-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "There is not any Property belonging to this corporation",
+   "source": "mc1835-appendix-1",
+   "page": "518"
+  },
+  {
+   "id": "gowran-corporation:expenditure:1833",
+   "body": "gowran-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "gowran-corporation:debt:1833",
+   "body": "gowran-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "harristown-corporation:patron:undated",
+   "body": "harristown-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "The borough was the property of the Latouche family",
+   "source": "mc1835-appendix-1",
+   "page": "178"
+  },
+  {
+   "id": "hillsborough-corporation:corporators:1833",
+   "body": "hillsborough-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 3,
+   "total": 16,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "hillsborough-corporation:burgesses:undated",
+   "body": "hillsborough-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-2",
+   "page": "921"
+  },
+  {
+   "id": "hillsborough-corporation:freemen:undated",
+   "body": "hillsborough-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "there are not at present any freemen, except Lord Talbot, and one or two of his friends",
+   "source": "mc1835-appendix-2",
+   "page": "921"
+  },
+  {
+   "id": "hillsborough-corporation:revenue:1833",
+   "body": "hillsborough-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "hillsborough-corporation:expenditure:1833",
+   "body": "hillsborough-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "hillsborough-corporation:debt:1833",
+   "body": "hillsborough-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "hillsborough-corporation:patron:undated",
+   "body": "hillsborough-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Marquis of Downshire is the “patron” of the corporation",
+   "source": "mc1835-appendix-2",
+   "page": "921"
+  },
+  {
+   "id": "hillsborough-corporation:patron:1833",
+   "body": "hillsborough-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Marquis of Downshire",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "inistioge-corporation:corporators:1833",
+   "body": "inistioge-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 9,
+   "indefinite": 4,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "inistioge-corporation:burgesses:undated",
+   "body": "inistioge-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "source": "mc1835-appendix-1",
+   "page": "522"
+  },
+  {
+   "id": "inistioge-corporation:freemen:undated",
+   "body": "inistioge-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 4,
+   "source": "mc1835-appendix-1",
+   "page": "522"
+  },
+  {
+   "id": "inistioge-corporation:revenue:undated",
+   "body": "inistioge-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "This corporation has no Property whatsoever",
+   "source": "mc1835-appendix-1",
+   "page": "522"
+  },
+  {
+   "id": "inistioge-corporation:revenue:1833",
+   "body": "inistioge-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "inistioge-corporation:expenditure:1833",
+   "body": "inistioge-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "nothing but the bailiff’s salary"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "inistioge-corporation:debt:1833",
+   "body": "inistioge-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "irish-commons-antrim:patron:undated",
+   "body": "irish-commons-antrim",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the Skeffington (Lord Massareene’s) family uniformly succeeded at the elections",
+   "source": "mc1835-appendix-1",
+   "page": "645"
+  },
+  {
+   "id": "irish-commons-baltimore:patron:undated",
+   "body": "irish-commons-baltimore",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The borough is the property of Lord Carberry",
+   "source": "mc1835-appendix-1",
+   "page": "4"
+  },
+  {
+   "id": "irish-commons-bannow:burgesses:undated",
+   "body": "irish-commons-bannow",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 1,
+   "quote": "we did not discover any member of it remaining except one burgess, who was admitted about 30 years ago",
+   "source": "mc1835-appendix-1",
+   "page": "448"
+  },
+  {
+   "id": "irish-commons-carysfort:burgesses:undated",
+   "body": "irish-commons-carysfort",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "At present there is not the slightest trace of a corporation remaining",
+   "source": "mc1835-appendix-1",
+   "page": "457"
+  },
+  {
+   "id": "irish-commons-clonmines:burgesses:undated",
+   "body": "irish-commons-clonmines",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Mr. Sutton said there was no corporation, nor had he ever heard of one in the borough",
+   "source": "mc1835-appendix-1",
+   "page": "492"
+  },
+  {
+   "id": "irish-commons-downpatrick:electors:1834",
+   "body": "irish-commons-downpatrick",
+   "kind": "electors",
+   "date": "1834",
+   "precision": "year",
+   "number": 531,
+   "quote": "in 1832, 517; in 1833, 4; and in 1834, 10: total 531",
+   "source": "mc1835-appendix-1",
+   "page": "797"
+  },
+  {
+   "id": "irish-commons-fethard-county-wexford:burgesses:undated",
+   "body": "irish-commons-fethard-county-wexford",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "There is no corporate officer in the town; neither portreeve nor burgess",
+   "source": "mc1835-appendix-1",
+   "page": "508"
+  },
+  {
+   "id": "irish-commons-fethard-county-wexford:patron:undated",
+   "body": "irish-commons-fethard-county-wexford",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "The late Marquis of Ely used to come and assist in the return of Members to Parliament before the Union",
+   "source": "mc1835-appendix-1",
+   "page": "508"
+  },
+  {
+   "id": "irish-commons-granard:patron:undated",
+   "body": "irish-commons-granard",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "became vested in the families of Greville and Lyttleton",
+   "source": "mc1835-appendix-3",
+   "page": "1090"
+  },
+  {
+   "id": "irish-commons-knocktopher:revenue:undated",
+   "body": "irish-commons-knocktopher",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "There is not any Property whatever belonging to this borough or corporation",
+   "source": "mc1835-appendix-1",
+   "page": "554"
+  },
+  {
+   "id": "irish-commons-lisburn:electors:1834-12",
+   "body": "irish-commons-lisburn",
+   "kind": "electors",
+   "date": "1834-12",
+   "precision": "month",
+   "number": 91,
+   "source": "mc1835-appendix-2",
+   "page": "933"
+  },
+  {
+   "id": "irish-commons-mullingar:patron:undated",
+   "body": "irish-commons-mullingar",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Members to the Irish House of Commons, who were, in effect, nominated by the descendants of Sir Arthur Forbes",
+   "source": "mc1835-appendix-3",
+   "page": "1258"
+  },
+  {
+   "id": "irish-commons-newry:electors:1834",
+   "body": "irish-commons-newry",
+   "kind": "electors",
+   "date": "1834",
+   "precision": "year",
+   "period": "1832 to 1834",
+   "number": 1156,
+   "source": "mc1835-appendix-2",
+   "page": "963"
+  },
+  {
+   "id": "irish-commons-randalstown:patron:undated",
+   "body": "irish-commons-randalstown",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "completely in the hands of the O’Neill family",
+   "source": "mc1835-appendix-2",
+   "page": "969"
+  },
+  {
+   "id": "irish-commons-ratoath:patron:undated",
+   "body": "irish-commons-ratoath",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "George Lowther, Esq., the patron",
+   "source": "mc1835-appendix-1",
+   "page": "256"
+  },
+  {
+   "id": "irish-commons-taghmon:burgesses:undated",
+   "body": "irish-commons-taghmon",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "there is no trace of any remaining at present, neither sovereign, portreeve, burgess, nor any thing connected with a corporate system",
+   "source": "mc1835-appendix-1",
+   "page": "570"
+  },
+  {
+   "id": "irish-commons-thomastown:burgesses:undated",
+   "body": "irish-commons-thomastown",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "source": "mc1835-appendix-1",
+   "page": "574"
+  },
+  {
+   "id": "irish-commons-thomastown:revenue:undated",
+   "body": "irish-commons-thomastown",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "We had no evidence that the corporation ever had any Property in lands",
+   "source": "mc1835-appendix-1",
+   "page": "574"
+  },
+  {
+   "id": "irishtown-corporation:corporators:1833",
+   "body": "irishtown-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 14,
+   "indefinite": 3,
+   "total": 17,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "irishtown-corporation:freemen:undated",
+   "body": "irishtown-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "None of the present freemen are resident",
+   "source": "mc1835-appendix-1",
+   "page": "528"
+  },
+  {
+   "id": "irishtown-corporation:revenue:undated",
+   "body": "irishtown-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£10 2s. 11¼d.",
+    "pounds": 10,
+    "shillings": 2,
+    "pence": "11¼"
+   },
+   "quote": "but the portreeve’s annual receipts in respect thereof do not average above £7",
+   "source": "mc1835-appendix-1",
+   "page": "529"
+  },
+  {
+   "id": "irishtown-corporation:revenue:1833",
+   "body": "irishtown-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "fluctuating and rather decreasing, about £15 per annum"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "irishtown-corporation:expenditure:1833",
+   "body": "irishtown-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about equal to the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "irishtown-corporation:debt:1833",
+   "body": "irishtown-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "the portreeve seems to be in advance for the corporation nearly £200"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "irishtown-corporation:patron:undated",
+   "body": "irishtown-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the Bishop of Ossory, who is considered the head of the corporation, appoints to the office",
+   "source": "mc1835-appendix-1",
+   "page": "528"
+  },
+  {
+   "id": "jamestown-corporation:revenue:1833",
+   "body": "jamestown-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "jamestown-corporation:expenditure:1833",
+   "body": "jamestown-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "jamestown-corporation:patron:undated",
+   "body": "jamestown-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "two members of the King family, in two branches of which the patronage of the borough had become vested",
+   "source": "mc1835-appendix-3",
+   "page": "1094"
+  },
+  {
+   "id": "kells-corporation:corporators:1833",
+   "body": "kells-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 33,
+   "total": 58,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kells-corporation:burgesses:undated",
+   "body": "kells-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 24,
+   "source": "mc1835-appendix-1",
+   "page": "182"
+  },
+  {
+   "id": "kells-corporation:freemen:undated",
+   "body": "kells-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "numberPrinted": "33 or 34",
+   "source": "mc1835-appendix-1",
+   "page": "183"
+  },
+  {
+   "id": "kells-corporation:revenue:1829",
+   "body": "kells-corporation",
+   "kind": "revenue",
+   "date": "1829",
+   "precision": "year",
+   "period": "1828 to 1829",
+   "money": {
+    "printed": "£127 10s. 0d.",
+    "pounds": 127,
+    "shillings": 10,
+    "pence": "0"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "186"
+  },
+  {
+   "id": "kells-corporation:revenue:1833",
+   "body": "kells-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£157 a-year",
+    "pounds": 157
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kells-corporation:expenditure:1829",
+   "body": "kells-corporation",
+   "kind": "expenditure",
+   "date": "1829",
+   "precision": "year",
+   "period": "1828 to 1829",
+   "money": {
+    "printed": "£155 5s. 1½d.",
+    "pounds": 155,
+    "shillings": 5,
+    "pence": "1½"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "186"
+  },
+  {
+   "id": "kells-corporation:expenditure:1833",
+   "body": "kells-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£157 a-year prior to 1828"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kells-corporation:debt:undated",
+   "body": "kells-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "a considerable balance against the corporation, and there are some debts due by the body",
+   "source": "mc1835-appendix-1",
+   "page": "186"
+  },
+  {
+   "id": "kells-corporation:debt:1833",
+   "body": "kells-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "some debts are due by the corporation to an inconsiderable amount in the whole"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kells-corporation:patron:undated",
+   "body": "kells-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "in the hands of its patron, Lord Headfort",
+   "source": "mc1835-appendix-1",
+   "page": "183"
+  },
+  {
+   "id": "kilbeggan-corporation:corporators:1833",
+   "body": "kilbeggan-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 12,
+   "indefinite": 35,
+   "total": 47,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kilbeggan-corporation:burgesses:undated",
+   "body": "kilbeggan-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "192"
+  },
+  {
+   "id": "kilbeggan-corporation:freemen:undated",
+   "body": "kilbeggan-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 35,
+   "measure": "about",
+   "source": "mc1835-appendix-1",
+   "page": "192"
+  },
+  {
+   "id": "kilbeggan-corporation:revenue:undated",
+   "body": "kilbeggan-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation have no income at present",
+   "source": "mc1835-appendix-1",
+   "page": "193"
+  },
+  {
+   "id": "kilbeggan-corporation:revenue:1833",
+   "body": "kilbeggan-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "the only revenue is a rent of £50 a-year paid to the portreeve from the public crane"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kilbeggan-corporation:expenditure:1833",
+   "body": "kilbeggan-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kilbeggan-corporation:debt:1833",
+   "body": "kilbeggan-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kilbeggan-corporation:patron:undated",
+   "body": "kilbeggan-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Mr. Lambart, of Beaupark, the “patron”",
+   "source": "mc1835-appendix-1",
+   "page": "191"
+  },
+  {
+   "id": "kildare-corporation:corporators:1833",
+   "body": "kildare-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 9,
+   "indefinite": 4,
+   "total": 13,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kildare-corporation:burgesses:undated",
+   "body": "kildare-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "source": "mc1835-appendix-1",
+   "page": "198"
+  },
+  {
+   "id": "kildare-corporation:freemen:undated",
+   "body": "kildare-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 4,
+   "source": "mc1835-appendix-1",
+   "page": "198"
+  },
+  {
+   "id": "kildare-corporation:revenue:undated",
+   "body": "kildare-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation are not now in receipt of any income",
+   "source": "mc1835-appendix-1",
+   "page": "199"
+  },
+  {
+   "id": "kildare-corporation:expenditure:1833",
+   "body": "kildare-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "kildare-corporation:patron:undated",
+   "body": "kildare-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the Duke of Leinster (who is the patron of the corporation)",
+   "source": "mc1835-appendix-1",
+   "page": "198"
+  },
+  {
+   "id": "kilkenny-corporation:corporators:1833",
+   "body": "kilkenny-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 19,
+   "indefinite": 450,
+   "total": 469,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "kilkenny-corporation:freemen:undated",
+   "body": "kilkenny-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The number of freemen or citizens, including non-resident as well as resident, is estimated at between 400 and 500",
+   "source": "mc1835-appendix-1",
+   "page": "543"
+  },
+  {
+   "id": "kilkenny-corporation:electors:1833-03",
+   "body": "kilkenny-corporation",
+   "kind": "electors",
+   "date": "1833-03",
+   "precision": "month",
+   "number": 568,
+   "source": "mc1835-appendix-1",
+   "page": "543"
+  },
+  {
+   "id": "kilkenny-corporation:revenue:undated",
+   "body": "kilkenny-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "about",
+   "money": {
+    "printed": "£2,000",
+    "pounds": 2000
+   },
+   "quote": "The gross amount of these sums, if realized, would form an income of about £2,000 a-year",
+   "source": "mc1835-appendix-1",
+   "page": "549"
+  },
+  {
+   "id": "kilkenny-corporation:revenue:1833",
+   "body": "kilkenny-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "the rental of tithes is £987 13s. 9¾d.; lands &c. £830 17s. 9½d.; customs nearly £200 per annum"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "kilkenny-corporation:expenditure:undated",
+   "body": "kilkenny-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£1,332 5s. 2¾d.",
+    "pounds": 1332,
+    "shillings": 5,
+    "pence": "2¾"
+   },
+   "quote": "The amount of the Expenditure of the corporation for last year",
+   "source": "mc1835-appendix-1",
+   "page": "549"
+  },
+  {
+   "id": "kilkenny-corporation:expenditure:1833",
+   "body": "kilkenny-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £1,350",
+    "pounds": 1350
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "kilkenny-corporation:debt:undated",
+   "body": "kilkenny-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "measure": "more-than",
+   "money": {
+    "printed": "£1,000",
+    "pounds": 1000
+   },
+   "source": "mc1835-appendix-1",
+   "page": "549"
+  },
+  {
+   "id": "kilkenny-corporation:debt:1833",
+   "body": "kilkenny-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "rather more than £1,000"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "killybegs-corporation:burgesses:undated",
+   "body": "killybegs-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "number": 12,
+   "quote": "exclusive of the provost",
+   "source": "mc1835-appendix-3",
+   "page": "1100"
+  },
+  {
+   "id": "killybegs-corporation:expenditure:1833",
+   "body": "killybegs-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "killybegs-corporation:debt:1833",
+   "body": "killybegs-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "killybegs-corporation:patron:undated",
+   "body": "killybegs-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the Earl of Cunningham, (the ancestor of the present Marquis of Cunningham,) whose property the borough was",
+   "source": "mc1835-appendix-3",
+   "page": "1100"
+  },
+  {
+   "id": "killyleagh-corporation:corporators:1833",
+   "body": "killyleagh-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 12,
+   "total": 25,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "killyleagh-corporation:burgesses:undated",
+   "body": "killyleagh-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "measure": "limit",
+   "source": "mc1835-appendix-2",
+   "page": "927"
+  },
+  {
+   "id": "killyleagh-corporation:freemen:undated",
+   "body": "killyleagh-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "measure": "at-most",
+   "source": "mc1835-appendix-2",
+   "page": "927"
+  },
+  {
+   "id": "killyleagh-corporation:revenue:1833",
+   "body": "killyleagh-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "killyleagh-corporation:expenditure:1833",
+   "body": "killyleagh-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "killyleagh-corporation:debt:1833",
+   "body": "killyleagh-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "killyleagh-corporation:patron:undated",
+   "body": "killyleagh-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "He continues to exercise a predominant control over all the acts of the corporation",
+   "source": "mc1835-appendix-2",
+   "page": "927"
+  },
+  {
+   "id": "killyleagh-corporation:patron:1833",
+   "body": "killyleagh-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "Lord Dufferin",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "kilmallock-corporation:corporators:1833",
+   "body": "kilmallock-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 16,
+   "total": 16,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kilmallock-corporation:burgesses:undated",
+   "body": "kilmallock-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 16,
+   "source": "mc1835-appendix-1",
+   "page": "70"
+  },
+  {
+   "id": "kilmallock-corporation:revenue:1833",
+   "body": "kilmallock-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kilmallock-corporation:expenditure:1833",
+   "body": "kilmallock-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kilmallock-corporation:debt:1833",
+   "body": "kilmallock-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kinsale-corporation:corporators:1833",
+   "body": "kinsale-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 63,
+   "total": 63,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kinsale-corporation:burgesses:undated",
+   "body": "kinsale-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 29,
+   "source": "mc1835-appendix-1",
+   "page": "78"
+  },
+  {
+   "id": "kinsale-corporation:freemen:undated",
+   "body": "kinsale-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 34,
+   "source": "mc1835-appendix-1",
+   "page": "78"
+  },
+  {
+   "id": "kinsale-corporation:electors:undated",
+   "body": "kinsale-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 203,
+   "source": "mc1835-appendix-1",
+   "page": "83"
+  },
+  {
+   "id": "kinsale-corporation:revenue:undated",
+   "body": "kinsale-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year, for the last few years",
+   "money": {
+    "printed": "between £500 and £600"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "83"
+  },
+  {
+   "id": "kinsale-corporation:revenue:1833",
+   "body": "kinsale-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£550",
+    "pounds": 550
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kinsale-corporation:expenditure:undated",
+   "body": "kinsale-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "about",
+   "money": {
+    "printed": "£360",
+    "pounds": 360
+   },
+   "source": "mc1835-appendix-1",
+   "page": "83"
+  },
+  {
+   "id": "kinsale-corporation:expenditure:1833",
+   "body": "kinsale-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£360",
+    "pounds": 360
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kinsale-corporation:debt:undated",
+   "body": "kinsale-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£1,933 1s. 6d.",
+    "pounds": 1933,
+    "shillings": 1,
+    "pence": "6"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "83"
+  },
+  {
+   "id": "kinsale-corporation:debt:1833",
+   "body": "kinsale-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£1,933 1s. 6d.",
+    "pounds": 1933,
+    "shillings": 1,
+    "pence": "6"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "kinsale-corporation:patron:undated",
+   "body": "kinsale-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "The Patron of the borough was the late Lord De Clifford",
+   "source": "mc1835-appendix-1",
+   "page": "77"
+  },
+  {
+   "id": "lanesborough-corporation:patron:undated",
+   "body": "lanesborough-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Luke Lord Clonbrock, the patron of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "337"
+  },
+  {
+   "id": "lifford-corporation:patron:undated",
+   "body": "lifford-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "long before the Union, the property of the Creighton family, of whom Lord Erne was the head",
+   "source": "mc1835-appendix-3",
+   "page": "1108"
+  },
+  {
+   "id": "lifford-corporation:patron:1833",
+   "body": "lifford-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "Lord Erne was the patron",
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "limavady-corporation:burgesses:undated",
+   "body": "limavady-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "There are not any burgesses now supposed to be in existence",
+   "source": "mc1835-appendix-2",
+   "page": "1001"
+  },
+  {
+   "id": "limavady-corporation:revenue:undated",
+   "body": "limavady-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation never were possessed of any Property or patronage",
+   "source": "mc1835-appendix-2",
+   "page": "1002"
+  },
+  {
+   "id": "limavady-corporation:patron:undated",
+   "body": "limavady-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the borough belonged to the Earl of Londonderry",
+   "source": "mc1835-appendix-2",
+   "page": "1001"
+  },
+  {
+   "id": "limerick-corporation:corporators:1833",
+   "body": "limerick-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 271,
+   "total": 271,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "limerick-corporation:burgesses:undated",
+   "body": "limerick-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 69,
+   "source": "mc1835-appendix-1",
+   "page": "349"
+  },
+  {
+   "id": "limerick-corporation:freemen:undated",
+   "body": "limerick-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 271,
+   "who": "resident",
+   "source": "mc1835-appendix-1",
+   "page": "349"
+  },
+  {
+   "id": "limerick-corporation:electors:undated",
+   "body": "limerick-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 271,
+   "who": "freemen",
+   "source": "mc1835-appendix-1",
+   "page": "367"
+  },
+  {
+   "id": "limerick-corporation:electors:undated:2",
+   "body": "limerick-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 2649,
+   "who": "freeholders, leaseholders, and householders",
+   "source": "mc1835-appendix-1",
+   "page": "367"
+  },
+  {
+   "id": "limerick-corporation:revenue:1833",
+   "body": "limerick-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£4,418 16s. 8d. in 1833",
+    "pounds": 4418,
+    "shillings": 16,
+    "pence": "8"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "limerick-corporation:expenditure:undated",
+   "body": "limerick-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year, the chamberlain’s estimate",
+   "money": {
+    "printed": "£3,004 6s. 11d.",
+    "pounds": 3004,
+    "shillings": 6,
+    "pence": "11"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "407"
+  },
+  {
+   "id": "limerick-corporation:expenditure:1833",
+   "body": "limerick-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £3,000",
+    "pounds": 3000
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "limerick-corporation:debt:1833",
+   "body": "limerick-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "claims unascertained, but about £3,000; no acknowledged debt"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "londonderry-corporation:corporators:1833",
+   "body": "londonderry-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 38,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "londonderry-corporation:burgesses:undated",
+   "body": "londonderry-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 24,
+   "source": "mc1835-appendix-3",
+   "page": "1119"
+  },
+  {
+   "id": "londonderry-corporation:freemen:1829-11",
+   "body": "londonderry-corporation",
+   "kind": "freemen",
+   "date": "1829-11",
+   "precision": "month",
+   "number": 650,
+   "measure": "about",
+   "source": "mc1835-appendix-3",
+   "page": "1129"
+  },
+  {
+   "id": "londonderry-corporation:freemen:1829-11:2",
+   "body": "londonderry-corporation",
+   "kind": "freemen",
+   "date": "1829-11",
+   "precision": "month",
+   "number": 380,
+   "who": "resident",
+   "source": "mc1835-appendix-3",
+   "page": "1129"
+  },
+  {
+   "id": "londonderry-corporation:revenue:1831",
+   "body": "londonderry-corporation",
+   "kind": "revenue",
+   "date": "1831",
+   "precision": "year",
+   "money": {
+    "printed": "£1,740 17s. 4d.",
+    "pounds": 1740,
+    "shillings": 17,
+    "pence": "4"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1144"
+  },
+  {
+   "id": "londonderry-corporation:revenue:1832",
+   "body": "londonderry-corporation",
+   "kind": "revenue",
+   "date": "1832",
+   "precision": "year",
+   "money": {
+    "printed": "£508",
+    "pounds": 508
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1144"
+  },
+  {
+   "id": "londonderry-corporation:revenue:1833:2",
+   "body": "londonderry-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£150",
+    "pounds": 150
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1144"
+  },
+  {
+   "id": "londonderry-corporation:revenue:1833",
+   "body": "londonderry-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "the rent paid upon a lease of the market tolls, which amounts to £170 yearly"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "londonderry-corporation:expenditure:1833",
+   "body": "londonderry-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "londonderry-corporation:debt:1831-10",
+   "body": "londonderry-corporation",
+   "kind": "debt",
+   "date": "1831-10",
+   "precision": "month",
+   "money": {
+    "printed": "£67,099 9s. 9d.",
+    "pounds": 67099,
+    "shillings": 9,
+    "pence": "9"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1167"
+  },
+  {
+   "id": "londonderry-corporation:debt:1833:2",
+   "body": "londonderry-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£32,972 7s. 6½d.",
+    "pounds": 32972,
+    "shillings": 7,
+    "pence": "6½"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1167"
+  },
+  {
+   "id": "londonderry-corporation:debt:1833",
+   "body": "londonderry-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£66,444 17s. 6d.",
+    "pounds": 66444,
+    "shillings": 17,
+    "pence": "6"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "longford-corporation:corporators:1833",
+   "body": "longford-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 15,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "longford-corporation:burgesses:undated",
+   "body": "longford-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The present deputy sovereign knew of only three burgesses besides himself and the sovereign",
+   "source": "mc1835-appendix-3",
+   "page": "1252"
+  },
+  {
+   "id": "longford-corporation:freemen:undated",
+   "body": "longford-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "We were unable to ascertain that any other members of this corporation existed at the time of our Inquiry other than such burgesses as were then in office",
+   "source": "mc1835-appendix-3",
+   "page": "1248"
+  },
+  {
+   "id": "longford-corporation:revenue:undated",
+   "body": "longford-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation have not, and do not appear ever to have had, any Property",
+   "source": "mc1835-appendix-3",
+   "page": "1249"
+  },
+  {
+   "id": "longford-corporation:revenue:1833",
+   "body": "longford-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "longford-corporation:expenditure:1833",
+   "body": "longford-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "longford-corporation:debt:1833",
+   "body": "longford-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "longford-corporation:patron:undated",
+   "body": "longford-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Lord Longford is the patron of the borough",
+   "source": "mc1835-appendix-3",
+   "page": "1252"
+  },
+  {
+   "id": "maryborough-corporation:corporators:1833",
+   "body": "maryborough-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 9,
+   "total": 9,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "maryborough-corporation:burgesses:undated",
+   "body": "maryborough-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 3,
+   "source": "mc1835-appendix-1",
+   "page": "204"
+  },
+  {
+   "id": "maryborough-corporation:revenue:1833",
+   "body": "maryborough-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none at present, except some trifling emolument from the public crane"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "maryborough-corporation:expenditure:1833",
+   "body": "maryborough-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "maryborough-corporation:patron:undated",
+   "body": "maryborough-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the Parnell and Coote families were joint patrons of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "205"
+  },
+  {
+   "id": "midleton-corporation:corporators:1833",
+   "body": "midleton-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 15,
+   "indefinite": 0,
+   "total": 15,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "midleton-corporation:freemen:undated",
+   "body": "midleton-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "There are no Freemen",
+   "source": "mc1835-appendix-1",
+   "page": "95"
+  },
+  {
+   "id": "midleton-corporation:revenue:undated",
+   "body": "midleton-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "none"
+   },
+   "quote": "The corporation has no property of any kind",
+   "source": "mc1835-appendix-1",
+   "page": "95"
+  },
+  {
+   "id": "midleton-corporation:revenue:1833",
+   "body": "midleton-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "midleton-corporation:expenditure:1833",
+   "body": "midleton-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "midleton-corporation:debt:1833",
+   "body": "midleton-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "midleton-corporation:patron:undated",
+   "body": "midleton-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "all the offices of the corporation are considered as taken in trust for his lordship",
+   "source": "mc1835-appendix-1",
+   "page": "95"
+  },
+  {
+   "id": "monaghan-corporation:corporators:1833",
+   "body": "monaghan-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 6,
+   "total": 19,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "monaghan-corporation:burgesses:undated",
+   "body": "monaghan-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-2",
+   "page": "941"
+  },
+  {
+   "id": "monaghan-corporation:freemen:undated",
+   "body": "monaghan-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 6,
+   "source": "mc1835-appendix-2",
+   "page": "942"
+  },
+  {
+   "id": "monaghan-corporation:revenue:1833",
+   "body": "monaghan-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£194 9s. 11d.",
+    "pounds": 194,
+    "shillings": 9,
+    "pence": "11"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "monaghan-corporation:expenditure:1833",
+   "body": "monaghan-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£194 9s. 11d.",
+    "pounds": 194,
+    "shillings": 9,
+    "pence": "11"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "monaghan-corporation:patron:undated",
+   "body": "monaghan-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the patronage of the corporation has continued in his descendants (proprietors of the Monaghan estate) down to the present period",
+   "source": "mc1835-appendix-2",
+   "page": "942"
+  },
+  {
+   "id": "monaghan-corporation:patron:1833",
+   "body": "monaghan-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Earl of Rossmore",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "naas-corporation:corporators:1833",
+   "body": "naas-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 16,
+   "total": 16,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "naas-corporation:burgesses:undated",
+   "body": "naas-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 8,
+   "source": "mc1835-appendix-1",
+   "page": "214"
+  },
+  {
+   "id": "naas-corporation:freemen:undated",
+   "body": "naas-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 7,
+   "source": "mc1835-appendix-1",
+   "page": "214"
+  },
+  {
+   "id": "naas-corporation:revenue:1833",
+   "body": "naas-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£322 credited to the corporation"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "naas-corporation:expenditure:1833",
+   "body": "naas-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "not ascertained"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "naas-corporation:debt:1833",
+   "body": "naas-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "naas-corporation:patron:undated",
+   "body": "naas-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Earl of Mayo rules and governs as he pleases",
+   "source": "mc1835-appendix-1",
+   "page": "215"
+  },
+  {
+   "id": "navan-corporation:corporators:1833",
+   "body": "navan-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 9,
+   "indefinite": 9,
+   "total": 18,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "navan-corporation:burgesses:undated",
+   "body": "navan-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "source": "mc1835-appendix-1",
+   "page": "228"
+  },
+  {
+   "id": "navan-corporation:freemen:undated",
+   "body": "navan-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 9,
+   "source": "mc1835-appendix-1",
+   "page": "228"
+  },
+  {
+   "id": "navan-corporation:revenue:undated",
+   "body": "navan-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "about",
+   "money": {
+    "printed": "£5",
+    "pounds": 5
+   },
+   "source": "mc1835-appendix-1",
+   "page": "229"
+  },
+  {
+   "id": "navan-corporation:revenue:1833",
+   "body": "navan-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "at present none but a very few pounds from the crane"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "navan-corporation:expenditure:1833",
+   "body": "navan-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none but salaries to inferior officers"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "navan-corporation:debt:1833",
+   "body": "navan-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "salaries are due to inferior officers"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "navan-corporation:patron:undated",
+   "body": "navan-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the family of Lord Tara or of the Earl of Ludlow, who are the joint “patrons of the borough”",
+   "source": "mc1835-appendix-1",
+   "page": "227"
+  },
+  {
+   "id": "new-ross-corporation:burgesses:undated",
+   "body": "new-ross-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 26,
+   "measure": "about",
+   "quote": "and 17 admitted, but not sworn",
+   "source": "mc1835-appendix-1",
+   "page": "561"
+  },
+  {
+   "id": "new-ross-corporation:freemen:undated",
+   "body": "new-ross-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 7,
+   "quote": "There are, it is said, but seven freemen, and only two of them sworn",
+   "source": "mc1835-appendix-1",
+   "page": "561"
+  },
+  {
+   "id": "new-ross-corporation:revenue:undated",
+   "body": "new-ross-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£181 9s. 7½d.",
+    "pounds": 181,
+    "shillings": 9,
+    "pence": "7½"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "564"
+  },
+  {
+   "id": "new-ross-corporation:revenue:1833",
+   "body": "new-ross-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "the rental amounts to £181 9s. 7½d. a-year"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "new-ross-corporation:expenditure:1833",
+   "body": "new-ross-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "seems latterly to have rather exceeded the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "new-ross-corporation:debt:1833",
+   "body": "new-ross-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "a debt of £4,306 5s. 6d. was some years ago admitted to be due by the corporation but no claim is now made for it"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "new-ross-corporation:patron:undated",
+   "body": "new-ross-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Charles Tottenham, of Ballycurry, Esq., and Francis Leigh, Esq., both of whom are free burgesses, are now considered the “patrons”",
+   "source": "mc1835-appendix-1",
+   "page": "561"
+  },
+  {
+   "id": "newcastle-corporation:patron:undated",
+   "body": "newcastle-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "The patron, the Right Honourable David Latouche",
+   "source": "mc1835-appendix-1",
+   "page": "234"
+  },
+  {
+   "id": "newtownards-corporation:corporators:1833",
+   "body": "newtownards-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 8,
+   "indefinite": 0,
+   "total": 8,
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "newtownards-corporation:burgesses:undated",
+   "body": "newtownards-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 7,
+   "source": "mc1835-appendix-2",
+   "page": "958"
+  },
+  {
+   "id": "newtownards-corporation:freemen:undated",
+   "body": "newtownards-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "There are not now any persons admitted as freemen",
+   "source": "mc1835-appendix-2",
+   "page": "957"
+  },
+  {
+   "id": "newtownards-corporation:revenue:1833",
+   "body": "newtownards-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "newtownards-corporation:expenditure:1833",
+   "body": "newtownards-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "newtownards-corporation:debt:1833",
+   "body": "newtownards-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "newtownards-corporation:patron:undated",
+   "body": "newtownards-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "compensation to the amount of £15,000 was awarded to James Earl of Caledon, as the “patron”",
+   "source": "mc1835-appendix-2",
+   "page": "958"
+  },
+  {
+   "id": "newtownards-corporation:patron:1833",
+   "body": "newtownards-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "The Marquis of Londonderry",
+   "source": "mc1835-report",
+   "page": "54"
+  },
+  {
+   "id": "philipstown-corporation:patron:undated",
+   "body": "philipstown-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "the control of Lord Belvidere being unlimited",
+   "source": "mc1835-appendix-1",
+   "page": "240"
+  },
+  {
+   "id": "portarlington-corporation:corporators:1833",
+   "body": "portarlington-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 15,
+   "indefinite": 1,
+   "total": 16,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "portarlington-corporation:burgesses:undated",
+   "body": "portarlington-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "247"
+  },
+  {
+   "id": "portarlington-corporation:freemen:undated",
+   "body": "portarlington-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 1,
+   "source": "mc1835-appendix-1",
+   "page": "247"
+  },
+  {
+   "id": "portarlington-corporation:electors:undated",
+   "body": "portarlington-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 137,
+   "source": "mc1835-appendix-1",
+   "page": "254"
+  },
+  {
+   "id": "portarlington-corporation:revenue:undated",
+   "body": "portarlington-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£60",
+    "pounds": 60,
+    "currency": "irish"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "253"
+  },
+  {
+   "id": "portarlington-corporation:revenue:1833",
+   "body": "portarlington-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£55 7s. 8½d. a-year",
+    "pounds": 55,
+    "shillings": 7,
+    "pence": "8½"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "portarlington-corporation:expenditure:1833",
+   "body": "portarlington-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£55 7s. 8½d. a-year",
+    "pounds": 55,
+    "shillings": 7,
+    "pence": "8½"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "portarlington-corporation:debt:1833",
+   "body": "portarlington-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "portarlington-corporation:patron:undated",
+   "body": "portarlington-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "is filled at the nomination of “the Patron,” the Earl of Portarlington",
+   "source": "mc1835-appendix-1",
+   "page": "246"
+  },
+  {
+   "id": "roscommon-corporation:electors:undated",
+   "body": "roscommon-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 50,
+   "measure": "about",
+   "source": "mc1835-appendix-1",
+   "page": "417"
+  },
+  {
+   "id": "roscommon-corporation:patron:undated",
+   "body": "roscommon-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the present Lord Mount Sandford, was considered to be still the patron",
+   "source": "mc1835-appendix-1",
+   "page": "415"
+  },
+  {
+   "id": "sligo-corporation:corporators:1833",
+   "body": "sligo-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 15,
+   "total": 28,
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "sligo-corporation:burgesses:undated",
+   "body": "sligo-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-3",
+   "page": "1263"
+  },
+  {
+   "id": "sligo-corporation:freemen:undated",
+   "body": "sligo-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 15,
+   "measure": "about",
+   "source": "mc1835-appendix-3",
+   "page": "1264"
+  },
+  {
+   "id": "sligo-corporation:revenue:undated",
+   "body": "sligo-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£136 3s. 4d.",
+    "pounds": 136,
+    "shillings": 3,
+    "pence": "4"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1263"
+  },
+  {
+   "id": "sligo-corporation:revenue:1833",
+   "body": "sligo-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£93",
+    "pounds": 93
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "sligo-corporation:expenditure:1833",
+   "body": "sligo-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£93",
+    "pounds": 93
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "sligo-corporation:debt:1833",
+   "body": "sligo-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "sligo-corporation:patron:undated",
+   "body": "sligo-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Members of the Corporation are either members of Mr. Wynn’s family or his private friends",
+   "source": "mc1835-appendix-3",
+   "page": "1267"
+  },
+  {
+   "id": "sligo-corporation:patron:1833",
+   "body": "sligo-corporation",
+   "kind": "patron",
+   "date": "1833",
+   "precision": "year",
+   "quote": "Owen Wynn, Esq. is patron",
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "st-johnstown-county-donegal-corporation:burgesses:undated",
+   "body": "st-johnstown-county-donegal-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "number": 12,
+   "source": "mc1835-appendix-3",
+   "page": "1286"
+  },
+  {
+   "id": "st-johnstown-county-donegal-corporation:patron:undated",
+   "body": "st-johnstown-county-donegal-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "long before the Union, the ancestor of the present Marquis of Abercorn was the patron of the borough",
+   "source": "mc1835-appendix-3",
+   "page": "1285"
+  },
+  {
+   "id": "st-johnstown-county-longford-corporation:burgesses:undated",
+   "body": "st-johnstown-county-longford-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 3,
+   "quote": "There are now but three burgesses living, and the corporation is virtually extinct",
+   "source": "mc1835-appendix-3",
+   "page": "1292"
+  },
+  {
+   "id": "st-johnstown-county-longford-corporation:revenue:1833",
+   "body": "st-johnstown-county-longford-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "st-johnstown-county-longford-corporation:expenditure:1833",
+   "body": "st-johnstown-county-longford-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "st-johnstown-county-longford-corporation:debt:1833",
+   "body": "st-johnstown-county-longford-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "56"
+  },
+  {
+   "id": "st-johnstown-county-longford-corporation:patron:undated",
+   "body": "st-johnstown-county-longford-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The corporation was under the Patronage of the Earl of Granard, who received, on its disfranchisement at the Union, the compensation of £15,000",
+   "source": "mc1835-appendix-3",
+   "page": "1292"
+  },
+  {
+   "id": "strabane-corporation:freemen:undated",
+   "body": "strabane-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The freemen, who are few, but whose exact number we did not learn",
+   "source": "mc1835-appendix-3",
+   "page": "1281"
+  },
+  {
+   "id": "strabane-corporation:revenue:1831-09",
+   "body": "strabane-corporation",
+   "kind": "revenue",
+   "date": "1831-09",
+   "precision": "month",
+   "period": "year ending 25 September 1831",
+   "money": {
+    "printed": "£665 4s. 10d.",
+    "pounds": 665,
+    "shillings": 4,
+    "pence": "10"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1280"
+  },
+  {
+   "id": "strabane-corporation:expenditure:1831-09",
+   "body": "strabane-corporation",
+   "kind": "expenditure",
+   "date": "1831-09",
+   "precision": "month",
+   "period": "year ending 25 September 1831",
+   "money": {
+    "printed": "£764 3s. 9½d.",
+    "pounds": 764,
+    "shillings": 3,
+    "pence": "9½"
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1280"
+  },
+  {
+   "id": "strabane-corporation:debt:undated",
+   "body": "strabane-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£581 3s.",
+    "pounds": 581,
+    "shillings": 3
+   },
+   "source": "mc1835-appendix-3",
+   "page": "1280"
+  },
+  {
+   "id": "strabane-corporation:patron:undated",
+   "body": "strabane-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Patron is the Marquis of Abercorn. The provost and free burgesses are, in effect, nominated by him or his agent",
+   "source": "mc1835-appendix-3",
+   "page": "1281"
+  },
+  {
+   "id": "tralee-corporation:corporators:1833",
+   "body": "tralee-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 12,
+   "indefinite": 2,
+   "total": 14,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tralee-corporation:burgesses:undated",
+   "body": "tralee-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "422"
+  },
+  {
+   "id": "tralee-corporation:freemen:undated",
+   "body": "tralee-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "There are very few Freemen",
+   "source": "mc1835-appendix-1",
+   "page": "421"
+  },
+  {
+   "id": "tralee-corporation:electors:undated",
+   "body": "tralee-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 210,
+   "source": "mc1835-appendix-1",
+   "page": "423"
+  },
+  {
+   "id": "tralee-corporation:revenue:undated",
+   "body": "tralee-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "about",
+   "money": {
+    "printed": "£16 or £17"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "422"
+  },
+  {
+   "id": "tralee-corporation:revenue:1833",
+   "body": "tralee-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tralee-corporation:expenditure:1833",
+   "body": "tralee-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tralee-corporation:debt:1833",
+   "body": "tralee-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tralee-corporation:patron:undated",
+   "body": "tralee-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Sir Edward Denny, the patron of the borough",
+   "source": "mc1835-appendix-1",
+   "page": "422"
+  },
+  {
+   "id": "trim-corporation:corporators:1833",
+   "body": "trim-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 110,
+   "total": 110,
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "trim-corporation:burgesses:undated",
+   "body": "trim-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 55,
+   "source": "mc1835-appendix-1",
+   "page": "266"
+  },
+  {
+   "id": "trim-corporation:revenue:undated",
+   "body": "trim-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "at-most",
+   "money": {
+    "printed": "£30",
+    "pounds": 30
+   },
+   "source": "mc1835-appendix-1",
+   "page": "266"
+  },
+  {
+   "id": "trim-corporation:revenue:1833",
+   "body": "trim-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£15 17s. 8d. a-year",
+    "pounds": 15,
+    "shillings": 17,
+    "pence": "8"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "trim-corporation:expenditure:1833",
+   "body": "trim-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£15 17s. 8d. a-year",
+    "pounds": 15,
+    "shillings": 17,
+    "pence": "8"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "trim-corporation:debt:undated",
+   "body": "trim-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "now in debt to its officers on account of their salaries",
+   "source": "mc1835-appendix-1",
+   "page": "270"
+  },
+  {
+   "id": "trim-corporation:debt:1833",
+   "body": "trim-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "none"
+   },
+   "source": "mc1835-report",
+   "page": "48"
+  },
+  {
+   "id": "tuam-corporation:corporators:1833",
+   "body": "tuam-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 1,
+   "total": 14,
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tuam-corporation:burgesses:undated",
+   "body": "tuam-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 13,
+   "source": "mc1835-appendix-1",
+   "page": "432"
+  },
+  {
+   "id": "tuam-corporation:freemen:undated",
+   "body": "tuam-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 0,
+   "quote": "There are not at present any Freemen regularly admitted as such",
+   "source": "mc1835-appendix-1",
+   "page": "431"
+  },
+  {
+   "id": "tuam-corporation:revenue:undated",
+   "body": "tuam-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "rent of the tolls, by the lease of 1827",
+   "money": {
+    "printed": "£250",
+    "pounds": 250
+   },
+   "source": "mc1835-appendix-1",
+   "page": "437"
+  },
+  {
+   "id": "tuam-corporation:revenue:1833",
+   "body": "tuam-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£250 from tolls",
+    "pounds": 250
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tuam-corporation:expenditure:1833",
+   "body": "tuam-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £100",
+    "pounds": 100
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tuam-corporation:debt:1833",
+   "body": "tuam-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "about £120 to Mr. Blake, about £50 claimed by Mr. Burke, and about £150 by the sovereign"
+   },
+   "source": "mc1835-report",
+   "page": "50"
+  },
+  {
+   "id": "tuam-corporation:patron:undated",
+   "body": "tuam-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "No particular individual can be pointed out as exercising paramount influence in the corporation",
+   "source": "mc1835-appendix-1",
+   "page": "441"
+  },
+  {
+   "id": "waterford-corporation:corporators:1833",
+   "body": "waterford-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 19,
+   "indefinite": 850,
+   "total": 869,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "waterford-corporation:freemen:undated",
+   "body": "waterford-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "The Resident Freemen may amount to between 600 and 700",
+   "source": "mc1835-appendix-1",
+   "page": "592"
+  },
+  {
+   "id": "waterford-corporation:freemen:undated:2",
+   "body": "waterford-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 586,
+   "quote": "There are 586, or thereabouts, of registered freemen",
+   "source": "mc1835-appendix-1",
+   "page": "592"
+  },
+  {
+   "id": "waterford-corporation:freemen:undated:3",
+   "body": "waterford-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "There are not 200 Non-resident Freemen",
+   "source": "mc1835-appendix-1",
+   "page": "592"
+  },
+  {
+   "id": "waterford-corporation:revenue:undated",
+   "body": "waterford-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "measure": "about",
+   "money": {
+    "printed": "£7,426 11s. 3d.",
+    "pounds": 7426,
+    "shillings": 11,
+    "pence": "3"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "612"
+  },
+  {
+   "id": "waterford-corporation:revenue:1833",
+   "body": "waterford-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£7,426 11s. 3d. or thereabouts"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "waterford-corporation:revenue:1833-09",
+   "body": "waterford-corporation",
+   "kind": "revenue",
+   "date": "1833-09",
+   "precision": "month",
+   "period": "year ending 29 September 1833",
+   "money": {
+    "printed": "£6,896 17s.",
+    "pounds": 6896,
+    "shillings": 17
+   },
+   "source": "mc1835-appendix-1",
+   "page": "613"
+  },
+  {
+   "id": "waterford-corporation:expenditure:1833",
+   "body": "waterford-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "rather less than the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "waterford-corporation:expenditure:1833-09",
+   "body": "waterford-corporation",
+   "kind": "expenditure",
+   "date": "1833-09",
+   "precision": "month",
+   "period": "year ending 29 September 1833",
+   "money": {
+    "printed": "£6,181 4s. 11d.",
+    "pounds": 6181,
+    "shillings": 4,
+    "pence": "11"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "613"
+  },
+  {
+   "id": "waterford-corporation:debt:undated",
+   "body": "waterford-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£68,532 4s. 8d.",
+    "pounds": 68532,
+    "shillings": 4,
+    "pence": "8"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "615"
+  },
+  {
+   "id": "waterford-corporation:debt:1833",
+   "body": "waterford-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£68,532 4s. 8d.",
+    "pounds": 68532,
+    "shillings": 4,
+    "pence": "8"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "waterford-corporation:patron:undated",
+   "body": "waterford-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "Some years ago the power of the corporation was placed altogether in the hands of the leaders",
+   "source": "mc1835-appendix-1",
+   "page": "593"
+  },
+  {
+   "id": "wexford-corporation:corporators:1833",
+   "body": "wexford-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 24,
+   "indefinite": 500,
+   "total": 524,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wexford-corporation:burgesses:undated",
+   "body": "wexford-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 24,
+   "quote": "including the mayor and two bailiffs",
+   "source": "mc1835-appendix-1",
+   "page": "623"
+  },
+  {
+   "id": "wexford-corporation:freemen:undated",
+   "body": "wexford-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 500,
+   "measure": "about",
+   "source": "mc1835-appendix-1",
+   "page": "624"
+  },
+  {
+   "id": "wexford-corporation:revenue:undated",
+   "body": "wexford-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£147 12s. 0½d.",
+    "pounds": 147,
+    "shillings": 12,
+    "pence": "0½"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "628"
+  },
+  {
+   "id": "wexford-corporation:revenue:1833",
+   "body": "wexford-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £176 12s. 0½d.",
+    "pounds": 176,
+    "shillings": 12,
+    "pence": "0½"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wexford-corporation:expenditure:1833",
+   "body": "wexford-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "less than the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wexford-corporation:debt:undated",
+   "body": "wexford-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£600",
+    "pounds": 600
+   },
+   "source": "mc1835-appendix-1",
+   "page": "628"
+  },
+  {
+   "id": "wexford-corporation:debt:1833",
+   "body": "wexford-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "something over £600"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wexford-corporation:patron:undated",
+   "body": "wexford-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "earlier",
+   "quote": "The late Mr. Neville and the Marquis of Ely had formerly the Patronage of this borough",
+   "source": "mc1835-appendix-1",
+   "page": "624"
+  },
+  {
+   "id": "wicklow-corporation:corporators:1833",
+   "body": "wicklow-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 13,
+   "indefinite": 44,
+   "total": 57,
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wicklow-corporation:burgesses:undated",
+   "body": "wicklow-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 12,
+   "source": "mc1835-appendix-1",
+   "page": "635"
+  },
+  {
+   "id": "wicklow-corporation:freemen:undated",
+   "body": "wicklow-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 44,
+   "measure": "about",
+   "source": "mc1835-appendix-1",
+   "page": "635"
+  },
+  {
+   "id": "wicklow-corporation:revenue:1829",
+   "body": "wicklow-corporation",
+   "kind": "revenue",
+   "date": "1829",
+   "precision": "year",
+   "money": {
+    "printed": "£65 6s. 9¾d.",
+    "pounds": 65,
+    "shillings": 6,
+    "pence": "9¾"
+   },
+   "quote": "since which, there has been an increase of about £50 per annum",
+   "source": "mc1835-appendix-1",
+   "page": "637"
+  },
+  {
+   "id": "wicklow-corporation:revenue:1833",
+   "body": "wicklow-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about £115 per annum",
+    "pounds": 115
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wicklow-corporation:expenditure:1833",
+   "body": "wicklow-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "about equal to the revenue"
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wicklow-corporation:debt:undated",
+   "body": "wicklow-corporation",
+   "kind": "debt",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "money": {
+    "printed": "£200",
+    "pounds": 200
+   },
+   "quote": "late currency, due by the corporation, and secured by bond",
+   "source": "mc1835-appendix-1",
+   "page": "637"
+  },
+  {
+   "id": "wicklow-corporation:debt:1833",
+   "body": "wicklow-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£200 late currency",
+    "pounds": 200
+   },
+   "source": "mc1835-report",
+   "page": "52"
+  },
+  {
+   "id": "wicklow-corporation:patron:undated",
+   "body": "wicklow-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "Mr. Tighe is supposed to be the Patron of the corporation, and he is consulted on all its important matters",
+   "source": "mc1835-appendix-1",
+   "page": "636"
+  },
+  {
+   "id": "youghal-corporation:corporators:1833",
+   "body": "youghal-corporation",
+   "kind": "corporators",
+   "date": "1833",
+   "precision": "year",
+   "definite": 0,
+   "indefinite": 221,
+   "total": 221,
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "youghal-corporation:burgesses:undated",
+   "body": "youghal-corporation",
+   "kind": "burgesses",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 20,
+   "source": "mc1835-appendix-1",
+   "page": "107"
+  },
+  {
+   "id": "youghal-corporation:freemen:undated",
+   "body": "youghal-corporation",
+   "kind": "freemen",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 198,
+   "measure": "about",
+   "source": "mc1835-appendix-1",
+   "page": "108"
+  },
+  {
+   "id": "youghal-corporation:electors:undated",
+   "body": "youghal-corporation",
+   "kind": "electors",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "number": 362,
+   "source": "mc1835-appendix-1",
+   "page": "114"
+  },
+  {
+   "id": "youghal-corporation:revenue:undated",
+   "body": "youghal-corporation",
+   "kind": "revenue",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£914 8s. 1d.",
+    "pounds": 914,
+    "shillings": 8,
+    "pence": "1"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "112"
+  },
+  {
+   "id": "youghal-corporation:revenue:1833",
+   "body": "youghal-corporation",
+   "kind": "revenue",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£914 8s. 1d.",
+    "pounds": 914,
+    "shillings": 8,
+    "pence": "1"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "youghal-corporation:expenditure:undated",
+   "body": "youghal-corporation",
+   "kind": "expenditure",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "period": "a year",
+   "money": {
+    "printed": "£696 2s. 8d.",
+    "pounds": 696,
+    "shillings": 2,
+    "pence": "8"
+   },
+   "source": "mc1835-appendix-1",
+   "page": "112"
+  },
+  {
+   "id": "youghal-corporation:expenditure:1833",
+   "body": "youghal-corporation",
+   "kind": "expenditure",
+   "date": "1833",
+   "precision": "year",
+   "period": "average",
+   "money": {
+    "printed": "£696 2s. 8d.",
+    "pounds": 696,
+    "shillings": 2,
+    "pence": "8"
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "youghal-corporation:debt:1833",
+   "body": "youghal-corporation",
+   "kind": "debt",
+   "date": "1833",
+   "precision": "year",
+   "money": {
+    "printed": "£1,067",
+    "pounds": 1067
+   },
+   "source": "mc1835-report",
+   "page": "46"
+  },
+  {
+   "id": "youghal-corporation:patron:undated",
+   "body": "youghal-corporation",
+   "kind": "patron",
+   "date": null,
+   "precision": null,
+   "when": "inquiry",
+   "quote": "the power of admitting persons to the freedom of the corporation of Youghal is practically vested in the Duke of Devonshire",
+   "source": "mc1835-appendix-1",
+   "page": "108"
+  }
+ ]
+}

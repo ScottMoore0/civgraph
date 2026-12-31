@@ -21,6 +21,7 @@ import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
 import { NO_MAP_SENTENCE } from '../../lib/listed-sources.mjs';
 import { sourceTextHtml } from '../../lib/source-text-html.mjs';
+import { wordingPlaces } from '../../lib/wording-places.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const REGISTER = 'data/owner-wording.json';
@@ -28,10 +29,12 @@ const register = /** @type {import('@civgraph/core/owner-wording.mjs').WordingRe
 
 /** @type {Map<string, string>} every keyed line's English, across the string files */
 const keyed = new Map();
+/** @type {Set<string>} the English of every other line */
+const unkeyed = new Set();
 const stringsDir = path.join(ROOT, 'data/i18n/strings');
 for (const file of readdirSync(stringsDir).filter((f) => f.endsWith('.txt'))) {
   const { rows } = parseStringFile(readFileSync(path.join(stringsDir, file), 'utf8'), { where: file, languages: ['en', 'ga', 'sco'], source: 'en' });
-  for (const row of rows) if (row.key) keyed.set(row.key, row.text['en'] || '');
+  for (const row of rows) if (row.key) keyed.set(row.key, row.text['en'] || ''); else if (row.text['en']) unkeyed.add(row.text['en']);
 }
 /** @type {Map<string, Record<string, unknown>>} every statistic by id */
 const entries = new Map();
@@ -68,10 +71,14 @@ for (const record of /** @type {{ records: { sourceFile: string, reason?: string
 /** @type {Record<string, { label: string }>} the classes of source in the election downloads' terms */
 const electionTerms = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/open-data-terms.json'), 'utf8')).classes;
 
+/** Words that are neither keyed nor in the places below: tables, page descriptions, offices, notes on contests. */
+const morePlaces = wordingPlaces(ROOT);
+
 /** @param {string} place */
 function textAt(place) {
   const [kind, ...rest] = place.split(':');
   if (kind === 'i18n') return keyed.get(rest.join(':')) ?? null;
+  if (kind === 'i18n-line') return unkeyed.has(rest.join(':')) ? rest.join(':') : null;
   if (kind === 'row-facts') return rowFactsText(rowFacts[rest.join(':')]);
   if (kind === 'electorate-note') {
     const value = electorateNotes.get(String(rest[0]))?.[String(rest[1])];
@@ -141,7 +148,7 @@ function textAt(place) {
     const text = readFileSync(path.join(ROOT, 'data/texts', `${file}.md`), 'utf8');
     return sourceTextHtml(text).notes.find((n) => n.startsWith(start.join(':'))) ?? null;
   }
-  return null;
+  return morePlaces(place) ?? null;
 }
 
 if (process.argv.includes('--list')) {

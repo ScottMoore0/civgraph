@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Validate the facts model (docs/facts-model.md): offices, tenures, party events, affiliations,
- * registered non-candidate persons and party strength.
+ * registered non-candidate persons, party strength and facts about councils.
  *
  *   1. each file against its JSON schema (data/schemas/*.schema.json);
  *   2. the rules a schema cannot state (scripts/lib/facts-model.mjs checkFactsModel): unique ids,
@@ -71,7 +71,7 @@ for (const body of index.bodies || []) {
 
 const counts = `${model.offices.length} offices, ${model.tenures.length} tenures, ${model.events.length} party events, `
   + `${model.affiliations.length} affiliations, ${model.nonCandidates.length} registered non-candidates, `
-  + `${(model.strength || []).length} party-strength snapshots`;
+  + `${(model.strength || []).length} party-strength snapshots, ${(model.bodyFacts || []).length} facts about councils`;
 if (errors.length) {
   console.error(`FAIL: facts model (${counts}): ${errors.length} problem(s)`);
   for (const e of errors.slice(0, 60)) console.error(`  - ${e}`);

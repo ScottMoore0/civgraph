@@ -547,6 +547,13 @@ test('register entry: a payer’s postal address is never shown; the rest of the
 
 // ------------------------------------------------------------------------------------ office, map
 
+test('a post held jointly names the others on both pages, linked and escaped', () => {
+  const sharedWith = [{ personSlug: 'ann-bell-900001', name: 'Ann Bell' }, { name: 'Tom Roe <x>' }];
+  const want = /Shared with: <a href="\/browse\/persons\/ann-bell-900001">Ann Bell<\/a>, Tom Roe &lt;x&gt;<\/span>/;
+  assert.match(render(officeBody({ slug: 'x', title: 'Leader', holders: [{ name: 'Joe Day', inPostBy: 'in post by 2002', sharedWith }] })), want);
+  assert.match(render(personBody({ ...PERSON, offices: [{ office: 'Leader', held: 'in post by 2002', sharedWith }] })), want);
+});
+
 test('office: infobox, holders oldest first linked to persons and cited, other names', () => {
   const record = {
     slug: 'ni-attorney-general', title: 'Attorney General for Northern Ireland', institution: 'Government of Northern Ireland', jurisdiction: 'Northern Ireland',

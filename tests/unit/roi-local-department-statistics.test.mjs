@@ -54,7 +54,14 @@ test('each contest of 1934 to 1967 cites the statistics for its council, never a
     assert.equal(r.scope, 'same section', r.file);
     // the portal's host, so the downloads give these contests' citations the portal's share-alike terms
     assert.equal(new URL(r.url).host, 'opendata.housing.gov.ie', r.file);
-    assert.match(r.check, /^(Partly checked|Not checked): The Department gives only the totals of /, r.file);
+    assert.match(r.check, /^(Partly checked|Not checked): The (Department gives only|figures compared are) the totals of /, r.file);
+  }
+  // In 1967 the Department's typescript also gives each area's votes: no contest compared with them says it does not.
+  const byArea = web.records.filter((/** @type {any} */ r) => r.batch === 'w68-results-books-2026-12-26' && r.title.startsWith('Local Elections, 1967 (typescript'));
+  assert.ok(byArea.length > 90);
+  for (const own of byArea) {
+    const page = /page (\d+) of the file/.exec(own.title)?.[1];
+    assert.match(mine.find((/** @type {any} */ r) => r.file === own.file).check, new RegExp(`each area's valid poll and votes by party are on page ${page} of the file`), own.file);
   }
   assert.ok(web.batches.some((/** @type {any} */ b) => b.id === 'w52-housing-local-stats-2026-12-10'));
 });

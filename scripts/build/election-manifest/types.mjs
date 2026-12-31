@@ -46,6 +46,7 @@
  *   boundaryNote?: string,
  *   correctionNote?: string | undefined,
  *   sourceNote?: string | undefined,
+ *   alsoGiven?: import('@civgraph/core/also-given.mjs').AlsoGiven[] | undefined,
  *   countSourceNote?: string | undefined,
  *   officialCheck?: import('@civgraph/core/official-check.mjs').OfficialCheck | import('@civgraph/core/official-check.mjs').NoteCheck | undefined
  * }} RawResult
@@ -268,10 +269,10 @@
  * @typedef {{
  *   sourceFile: string,
  *   operations?: SourceCheckedFixOp[],
- *   source?: { publisher?: string, title?: string, kind?: string },
+ *   source?: { publisher?: string, title?: string, gives?: string, kind?: string },
  *   reason?: string,
  *   sourceNote?: string,
- *   additionalSources?: Array<{ publisher?: string, title?: string, kind?: string }>,
+ *   additionalSources?: Array<{ publisher?: string, title?: string, gives?: string, kind?: string }>,
  *   officialResults?: Omit<import('@civgraph/core/official-check.mjs').OfficialCheck, 'validPoll' | 'seats' | 'book'>
  * }} SourceCheckedFix
  */

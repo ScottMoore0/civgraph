@@ -562,6 +562,12 @@ function bibliographyLayer() {
     note(r.sourceFile, volume?.title, r.note ? `${what}. ${r.note.replace(/\.$/, '')}` : what);
   }
 
+  // The total poll and spoiled votes Nealon's Guides supplied (1997, and the European elections of 1999 and 2009).
+  for (const r of corrections('nealon-polls.json')?.records ?? []) {
+    const n = (/** @type {unknown} */ v) => Number(v).toLocaleString('en-GB');
+    note(r.sourceFile, (doc.volumes ?? []).find((v) => v.id === r.volume)?.title, `total votes ${n(r.totalPoll)} and invalid votes ${n(r.spoilt)} taken from this volume (p. ${r.page})`);
+  }
+
   /**
    * @param {string} body
    * @param {string} date

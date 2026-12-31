@@ -52,7 +52,7 @@ import { bodyNameOfKey, bodySlugOfKey, oldestFirst, constituencyPath, ownIndexSo
  * @typedef {{ kind?: string, text?: string }} PersonNote
  * @typedef {{ title?: string, url?: string, page?: string, note?: string }} FactCitation  a citation of the facts model
  * @typedef {{ officeSlug?: string, office?: string, institution?: string, start?: string, end?: string, held?: string,
- *   note?: string, began?: string, ended?: string, citations?: FactCitation[] }} PersonOffice  one of record.offices
+ *   note?: string, sharedWith?: { personSlug?: string, name?: string }[], began?: string, ended?: string, citations?: FactCitation[] }} PersonOffice  one of record.offices
  * @typedef {{ kind?: string, title?: string, body?: string, start?: string, end?: string, held?: string, ended?: string,
  *   note?: string, citations?: FactCitation[] }} PersonHonour
  * @typedef {{ kind?: string, party?: string, partySlug?: string, start?: string, end?: string, span?: string,
@@ -454,7 +454,7 @@ export function personBody(record, { canonical, links } = {}) {
         ...(record.offices || []).map((o, i) => [
           officeLabel(o),
           o.institution || '',
-          html`${heldText(o)}${o.note ? html`<br><span class="cg-muted">${o.note}</span>` : ''}`,
+          html`${heldText(o)}${o.sharedWith?.length ? html`<br><span class="cg-muted">Shared with: ${join(o.sharedWith.map((p) => (p.personSlug ? link(recordPagePath('persons', p.personSlug), p.name || p.personSlug) : p.name || '')), ', ')}</span>` : ''}${o.note ? html`<br><span class="cg-muted">${o.note}</span>` : ''}`,
           [TENURE_BEGAN[o.began || ''] || o.began, TENURE_ENDED[o.ended || ''] || o.ended].filter(Boolean).join('; '),
           refMarks(officeRefs[i], { max: 8 }),
         ]),
