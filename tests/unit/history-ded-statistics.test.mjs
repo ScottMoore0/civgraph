@@ -8,6 +8,7 @@ import { parseCsv } from '@civgraph/map/census-overlay.mjs';
 import { REPO_PATHS, REPO_ROOT } from '@civgraph/config/node';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
+const readFixture = (name) => readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8');
 const entries = JSON.parse(read('data/database/data-entries/history-deds.json')).dataEntries;
 const PROVINCES = ['connacht', 'leinster', 'munster', 'ulster'];
 const TOTALS = { 1926: 2971992, 1936: 2968420, 1946: 2955107, 1951: 2960593, 1956: 2898264, 1961: 2818341, 1966: 2884002, 1971: 2978248, 1979: 3368217, 1981: 3443405, 1986: 3540643, 1991: 3525719 };
@@ -164,7 +165,7 @@ const ACRES_DIFFER = {
 };
 for (const [year, differ] of Object.entries(ACRES_DIFFER)) {
   test(`the acres of ${year} add up to every district the census prints, but for those named`, () => {
-    const { districts } = JSON.parse(read(`tests/fixtures/census-${year}-printed-totals.json`));
+    const { districts } = JSON.parse(readFixture(`census-${year}-printed-totals.json`));
     const acres = new Map();
     for (const r of once(rowsOf(year))) acres.set(`${r.County}|${r.District}`, (acres.get(`${r.County}|${r.District}`) || 0) + Number(r.Acres));
     assert.equal(acres.size, districts.length);
@@ -181,7 +182,7 @@ test('a figure the census misprints is corrected, with the printed one in Note',
   assert.deepEqual(rowsOf(1956).filter((r) => r.Note).map((r) => [r.Geography, r.Acres, r.Note]), [['Mount Falcon', '6953', 'Printed in Table 11: 6,593']]);
   // The district's 147,102 acres, and the books of 1961 and 1966, give Owenbrin 11,183.
   assert.deepEqual(rowsOf(1971).filter((r) => r.Note).map((r) => [r.Geography, r.Acres, r.Note]), [['Owenbrin', '11183', 'Printed in Table 11: 1,183']]);
-  const { over21 } = JSON.parse(read('tests/fixtures/census-1936-printed-totals.json'));
+  const { over21 } = JSON.parse(readFixture('census-1936-printed-totals.json'));
   const rows = rowsOf(1936);
   // Table 11 misprints the 1926 people of two Dublin wards; Table 6 has them right.
   const wards = parseCsv(read('data/census/derived/roi-1936-borough-ward.csv')).rows;

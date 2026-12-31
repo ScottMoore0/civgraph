@@ -106,6 +106,7 @@ export function labelFaults(label) {
 // Genuine party names the word list would take for an occupation, each a party of its own.
 const GENUINE = new Map([
   ['Independent Farmer', 'Dail 1937-48: independents standing as farmers\' candidates, a label of the time'],
+  ['Independent Farmer and Business', '1945 Irish local elections (Cahir): independent farmers\' and business label of the time'],
   ['Irish Worker League', 'Dail 1927: Jim Larkin\'s party'],
   ['Business Party', 'Dail 1924: a party of its own'],
 ]);
@@ -298,8 +299,9 @@ test('the Republic and the Dail keep their labels', () => {
   assert.deepEqual(touched.map((c) => `${c.file}: ${c.name} ${c.party}`), [], 'no Dail or Republic candidacy reads or prints a folded label');
   const dail = candidates.filter((c) => c.file.startsWith('dail-eireann__'));
   assert.ok(dail.length > 10000, `read the Dail (${dail.length} candidates)`);
+  const republic = candidates.filter((c) => isNotNi(c.file));
   for (const label of GENUINE.keys()) {
-    assert.ok(dail.some((c) => c.party === label), `${label} still reads as itself in the Dail`);
+    assert.ok(republic.some((c) => c.party === label), `${label} still reads as itself in the Republic`);
     assert.ok(!foldedTo.has(label), `${label} is not folded`);
   }
 });

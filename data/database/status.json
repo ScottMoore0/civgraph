@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T18:02:44.738Z",
+  "generatedAt": "2026-12-31T18:48:36.702Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -642,18 +642,26 @@
         "unit": "contests",
         "about": null,
         "totals": {
-          "known": 2077,
-          "onSite": 2077,
-          "full": 2072,
-          "verified": 1929
+          "known": 2273,
+          "onSite": 2273,
+          "full": 2268,
+          "verified": 2175
         },
         "segments": [
           {
+            "label": "1910s",
+            "known": 3,
+            "onSite": 3,
+            "full": 3,
+            "verified": 3,
+            "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
+          },
+          {
             "label": "1920s",
-            "known": 4,
-            "onSite": 4,
-            "full": 0,
-            "verified": 4,
+            "known": 81,
+            "onSite": 81,
+            "full": 77,
+            "verified": 81,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -666,10 +674,10 @@
           },
           {
             "label": "1940s",
-            "known": 88,
-            "onSite": 88,
-            "full": 88,
-            "verified": 88,
+            "known": 166,
+            "onSite": 166,
+            "full": 166,
+            "verified": 166,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -682,18 +690,18 @@
           },
           {
             "label": "1960s",
-            "known": 190,
-            "onSite": 190,
-            "full": 190,
+            "known": 218,
+            "onSite": 218,
+            "full": 218,
             "verified": 190,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
             "label": "1970s",
-            "known": 296,
-            "onSite": 296,
-            "full": 296,
-            "verified": 149,
+            "known": 306,
+            "onSite": 306,
+            "full": 306,
+            "verified": 237,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -826,10 +834,10 @@
         "unit": "rounds",
         "about": "Councils elected before the 1973 reorganisation: county boroughs, boroughs, urban and rural district councils and county councils. No complete list of their elections exists yet, so each bar counts rounds (one council's election on one date) against the known rounds so far: the rounds filed on the site plus rounds documented as not held.",
         "totals": {
-          "known": 1643,
-          "onSite": 1588,
-          "full": 1491,
-          "verified": 1588
+          "known": 1652,
+          "onSite": 1597,
+          "full": 1497,
+          "verified": 1597
         },
         "segments": [
           {
@@ -1483,10 +1491,10 @@
               1749,
               1798
             ],
-            "known": 5,
-            "onSite": 5,
-            "full": 5,
-            "verified": 5,
+            "known": 6,
+            "onSite": 6,
+            "full": 6,
+            "verified": 6,
             "notHeld": 0,
             "basis": null
           },
@@ -2021,6 +2029,20 @@
             "verified": 20,
             "notHeld": 5,
             "basis": "Known rounds so far: 20 rounds on the site and 5 documented as not held."
+          },
+          {
+            "label": "Town councils (Ireland)",
+            "body": "ireland-local-towns",
+            "span": [
+              1967,
+              2009
+            ],
+            "known": 8,
+            "onSite": 8,
+            "full": 5,
+            "verified": 8,
+            "notHeld": 0,
+            "basis": null
           },
           {
             "label": "Tyrone County Council",

@@ -69,7 +69,8 @@ test('a person held already has the surname and a forename the notice prints', (
     const surname = printed.pop();
     assert.ok(known.includes(surname), `${id}: ${name} is not ${p.displayName}`);
     const forenames = printed.filter((w) => w.length > 1 && w !== 'lord');
-    if (forenames.length) assert.ok(forenames.some((f) => known.some((k) => k === f || k === f[0] || (k.length > 2 && f.startsWith(k)))), `${id}: ${name} is not ${p.displayName}`);
+    const nicknames = { eddie: ['edward'] };
+    if (forenames.length) assert.ok(forenames.some((f) => known.some((k) => k === f || k === f[0] || (k.length > 2 && f.startsWith(k)) || (nicknames[k]?.includes(f)))), `${id}: ${name} is not ${p.displayName}`);
   }
 });
 
