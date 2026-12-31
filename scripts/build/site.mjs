@@ -116,6 +116,7 @@ export const EXCLUDE = [
   'render/metadata/duplicate-feature-ids/',
   // Operational config and build-time source material.
   'data/database/r2-publication-allowlist.json', 'data/database/elections-schema.sql',
+  'data/database/nai-links.json',
   'data/database/approved-publication-sources.json', 'data/database/approved-publication-sources-shards/',
   'data/database/medium-priority-publication-sources.json', 'data/database/ni-register-interests/',
   'data/provider-mirror-audit/', 'data/timeline-transitions/', 'data/documents/', 'data/downloads/',

@@ -11,6 +11,7 @@ import {
 } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
+import { naiLinksSection } from './nai-links.js';
 
 /**
  * The office_cards.detail fields this page reads (every one may be absent).
@@ -174,6 +175,7 @@ export function officeBody(record, { canonical, links } = {}) {
       recordSection({ id: 'dissolutions', title: 'Dissolutions', count: dissolutions.length || null, body: dissolutionTable }),
       recordSection({ id: 'names', title: 'Other names', count: record.nameHistory?.length || null, body: names }),
       recordSection({ id: 'renames', title: 'Renames', count: renames.length || null, body: renameTable }),
+      naiLinksSection('offices', record.slug),
     ],
     after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
   })}`;

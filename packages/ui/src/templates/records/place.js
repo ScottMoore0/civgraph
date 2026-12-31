@@ -9,6 +9,7 @@ import { siteNumber } from '@civgraph/core/format.js';
 import { backlinks, infobox, link, recordHeader, recordLayout, recordSection } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
+import { naiLinksSection } from './nai-links.js';
 
 /**
  * The browse_entities.detail fields this page reads (every one may be absent).
@@ -103,6 +104,7 @@ export function placeBody(record, { canonical, links } = {}) {
     ? html`<ul class="cg-columns-list">${sameName.map((o) => html`<li>${link(recordPagePath('places', /** @type {string} */ (o.slug)), o.title || o.slug || '')}${o.kind ? html` <span class="cg-muted">${o.kind}</span>` : ''}</li>`)}</ul>`
     : '';
   const main = [
+    naiLinksSection('places', record.slug),
     recordSection({ id: 'same-name', title: 'Same name elsewhere', count: sameName.length || null, note: sameName.length ? 'Separate places: not merged' : '', body: sameNameList }),
   ];
 

@@ -217,7 +217,9 @@ export function browserSlices(root = REPO_ROOT) {
       loadRegistry('jurisdictions', { root }).jurisdictions,
       createPartyResolver(/** @type {import('../party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (parties)))),
     // The heads, deputies, chief executives and committees of the councils that have a page in Browse.
-    'council-offices.json': browserCouncilOffices(loadRegistry('offices', { root }), loadRegistry('councils', { root }))
+    'council-offices.json': browserCouncilOffices(loadRegistry('offices', { root }), loadRegistry('councils', { root })),
+    // Verified links from Browse record pages to the National Archives of Ireland catalogue (owner-approved #17, 31 Dec 2026).
+    'nai-links.json': /** @type {{ entryUrlPrefix: string, pages: Record<string, unknown> }} */ (JSON.parse(readFileSync(path.join(root, 'data', 'database', 'nai-links.json'), 'utf8')))
   };
 }
 

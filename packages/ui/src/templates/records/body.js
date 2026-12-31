@@ -11,6 +11,7 @@ import { votingSystemWords } from '@civgraph/registries/browser/election-type-na
 import { backlinks, createRefs, dataTable, infobox, link, recordHeader, recordLayout, recordSection, refList } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
+import { naiLinksSection } from './nai-links.js';
 import { sourceTextsSection } from './source-texts.js';
 
 /**
@@ -137,6 +138,7 @@ export function bodyBody(record, { canonical, links } = {}) {
       body: constituencyTable,
     }),
     sourceTextsSection({ bodySlug: record.slug, from: record.firstYear, to: record.lastYear }),
+    naiLinksSection('bodies', record.slug),
   ];
 
   const jsonLd = {

@@ -21,6 +21,7 @@ import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
 import { cardReferences, countGrid, providerGroups } from './page-facts.js';
 import { agreeingArticlesSection, contestLiteratureSection, electionLiteratureSection } from './literature.js';
+import { naiLinksSection } from './nai-links.js';
 import { sourceTextsSection } from './source-texts.js';
 
 /**
@@ -390,6 +391,7 @@ export function electionBody(page, { canonical, links } = {}) {
         sources.section,
         // Links to the contest's election literature (w40-leaflets).
         contestLiteratureSection(page.literature || []),
+        naiLinksSection('elections', election.slug && contest.slug ? `${election.slug}-${contest.slug}` : ''),
       ],
       after: [backlinks({ groups: backlinkGroups(links) }), refList(refs)],
     });
@@ -500,7 +502,7 @@ export function electionBody(page, { canonical, links } = {}) {
     body = recordLayout({
       header,
       infobox: box,
-      main: [reviewNote(page), description, context, result, constituencies, areaResults(election), sources.section, agreeingArticlesSection(page.articles), sourceTextsSection({ bodySlug: String(election.meta?.bodySlug || page.card?.bodySlug || String(election.key || '').split('__')[0]), from: election.date, to: election.date }), electionLiteratureSection(page.literature || []), openDataSection(election)],
+      main: [reviewNote(page), description, context, result, constituencies, areaResults(election), sources.section, agreeingArticlesSection(page.articles), sourceTextsSection({ bodySlug: String(election.meta?.bodySlug || page.card?.bodySlug || String(election.key || '').split('__')[0]), from: election.date, to: election.date }), electionLiteratureSection(page.literature || []), overall ? '' : naiLinksSection('elections', election.slug), openDataSection(election)],
       after: [backlinks({ groups: backlinkGroups(links) }), refList(refs)],
     });
     jsonLd = {
