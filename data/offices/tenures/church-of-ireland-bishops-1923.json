@@ -1,0 +1,413 @@
+{
+ "schemaVersion": 1,
+ "description": "Bishops of the Church of Ireland from Thom's Irish Who's Who (1923), whose preface is of December 1922. A start is the election, or the consecration where the entry says for which see; otherwise startBy is 1922 and the consecration is the note. An end is one the entry prints, never the start of the next bishop; otherwise stillInPostOn is 1922. The entry of John Baptist Crozier, who died in 1920, is out of date: only his earlier sees are taken from it. Written by scripts/ingest/facts/import_books_offices.py --set church-of-ireland-bishops-1923 from data/facts/church-of-ireland-bishops-1923-offices.json (w81-bishops).",
+ "tenures": [
+  {
+   "id": "church-of-ireland-archbishop-dublin-and-glendalough:957008:1920",
+   "personId": "957008",
+   "officeId": "church-of-ireland-archbishop-dublin-and-glendalough",
+   "start": "1920",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 69",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "69",
+     "citation": "Thom's Irish Who's Who, 1923, p. 69",
+     "fact": "archbishop-dublin-and-glendalough-1920-john-allen-fitzgerald-gregg@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cashel-and-emly-waterford-and-lismore:957001:1900",
+   "personId": "957001",
+   "officeId": "church-of-ireland-bishop-cashel-and-emly-waterford-and-lismore",
+   "start": "1900",
+   "startPrecision": "year",
+   "end": "1919",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 190",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "190",
+     "citation": "Thom's Irish Who's Who, 1923, p. 190",
+     "fact": "bishop-cashel-and-emly-waterford-and-lismore-1900-henry-stewart-o-hara@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cashel-and-emly-waterford-and-lismore:957002:by-1922",
+   "personId": "957002",
+   "officeId": "church-of-ireland-bishop-cashel-and-emly-waterford-and-lismore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1922",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 1919",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 33",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "33",
+     "citation": "Thom's Irish Who's Who, 1923, p. 33",
+     "fact": "bishop-cashel-and-emly-waterford-and-lismore-1922-robert-miller@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-clogher:957005:1907-12",
+   "personId": "957005",
+   "officeId": "church-of-ireland-bishop-clogher",
+   "start": "1907-12",
+   "startPrecision": "month",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Consecrated January 1908",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 39",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "39",
+     "citation": "Thom's Irish Who's Who, 1923, p. 39",
+     "fact": "bishop-clogher-1907-maurice-day@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-cork-cloyne-and-ross:957006:1912",
+   "personId": "957006",
+   "officeId": "church-of-ireland-bishop-cork-cloyne-and-ross",
+   "start": "1912",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 47",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "47",
+     "citation": "Thom's Irish Who's Who, 1923, p. 47",
+     "fact": "bishop-cork-cloyne-and-ross-1912-charles-dowse@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-derry-and-raphoe:957003:1896",
+   "personId": "957003",
+   "officeId": "church-of-ireland-bishop-derry-and-raphoe",
+   "start": "1896",
+   "startPrecision": "year",
+   "end": "1915",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 34",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "34",
+     "citation": "Thom's Irish Who's Who, 1923, p. 34",
+     "fact": "bishop-derry-and-raphoe-1896-george-alexander-chadwick@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-derry-and-raphoe:957004:1916",
+   "personId": "957004",
+   "officeId": "church-of-ireland-bishop-derry-and-raphoe",
+   "start": "1916",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 59",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "59",
+     "citation": "Thom's Irish Who's Who, 1923, p. 59",
+     "fact": "bishop-derry-and-raphoe-1916-joseph-irvine-peacocke@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-connor-and-dromore:920053:1907",
+   "personId": "920053",
+   "officeId": "church-of-ireland-bishop-down-connor-and-dromore",
+   "start": "1907",
+   "startPrecision": "year",
+   "end": "1911",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the entry names him, and both books give his election to Armagh in 1911",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 7",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "7",
+     "citation": "Thom's Irish Who's Who, 1923, p. 7",
+     "fact": "bishop-down-connor-and-dromore-1907-920053@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-down-connor-and-dromore:957007:1919-10",
+   "personId": "957007",
+   "officeId": "church-of-ireland-bishop-down-connor-and-dromore",
+   "start": "1919-10",
+   "startPrecision": "month",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 67",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "67",
+     "citation": "Thom's Irish Who's Who, 1923, p. 67",
+     "fact": "bishop-down-connor-and-dromore-1919-charles-thornton-primrose-grierson@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh:957006:1912-05-17",
+   "personId": "957006",
+   "officeId": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh",
+   "start": "1912-05-17",
+   "startPrecision": "day",
+   "end": "1912",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 47",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "47",
+     "citation": "Thom's Irish Who's Who, 1923, p. 47",
+     "fact": "bishop-killaloe-kilfenora-clonfert-and-kilmacduagh-1912-charles-dowse@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh:957009:by-1922",
+   "personId": "957009",
+   "officeId": "church-of-ireland-bishop-killaloe-kilfenora-clonfert-and-kilmacduagh",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1922",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 126",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "126",
+     "citation": "Thom's Irish Who's Who, 1923, p. 126",
+     "fact": "bishop-killaloe-kilfenora-clonfert-and-kilmacduagh-1922-thomas-sterling-berry@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-kilmore-elphin-and-ardagh:957010:1915-11-10",
+   "personId": "957010",
+   "officeId": "church-of-ireland-bishop-kilmore-elphin-and-ardagh",
+   "start": "1915-11-10",
+   "startPrecision": "day",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Consecrated 30 November 1915",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 126",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "126",
+     "citation": "Thom's Irish Who's Who, 1923, p. 126",
+     "fact": "bishop-kilmore-elphin-and-ardagh-1915-william-richard-moore@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe:957011:1921",
+   "personId": "957011",
+   "officeId": "church-of-ireland-bishop-limerick-ardfert-and-aghadoe",
+   "start": "1921",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 136",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "136",
+     "citation": "Thom's Irish Who's Who, 1923, p. 136",
+     "fact": "bishop-limerick-ardfert-and-aghadoe-1921-harry-vere-white@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory-ferns-and-leighlin:920053:1897",
+   "personId": "920053",
+   "officeId": "church-of-ireland-bishop-ossory-ferns-and-leighlin",
+   "start": "1897",
+   "startPrecision": "year",
+   "end": "1907",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "the person Civgraph holds: the entry names him, and both books give his election to Armagh in 1911",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 7",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "7",
+     "citation": "Thom's Irish Who's Who, 1923, p. 7",
+     "fact": "bishop-ossory-ferns-and-leighlin-1897-920053@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory-ferns-and-leighlin:957008:1915",
+   "personId": "957008",
+   "officeId": "church-of-ireland-bishop-ossory-ferns-and-leighlin",
+   "start": "1915",
+   "startPrecision": "year",
+   "end": "1920",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 69",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "69",
+     "citation": "Thom's Irish Who's Who, 1923, p. 69",
+     "fact": "bishop-ossory-ferns-and-leighlin-1915-john-allen-fitzgerald-gregg@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-ossory-ferns-and-leighlin:957012:1921",
+   "personId": "957012",
+   "officeId": "church-of-ireland-bishop-ossory-ferns-and-leighlin",
+   "start": "1921",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 198",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "198",
+     "citation": "Thom's Irish Who's Who, 1923, p. 198",
+     "fact": "bishop-ossory-ferns-and-leighlin-1921-john-godfrey-fitzmaurice-day@w81-church-of-ireland-bishops"
+    }
+   ]
+  },
+  {
+   "id": "church-of-ireland-bishop-tuam-killala-and-achonry:957013:1920",
+   "personId": "957013",
+   "officeId": "church-of-ireland-bishop-tuam-killala-and-achonry",
+   "start": "1920",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), pp. 221, 250",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "221",
+     "citation": "Thom's Irish Who's Who, 1923, pp. 221, 250",
+     "fact": "bishop-tuam-killala-and-achonry-1920-arthur-edwin-ross@w81-church-of-ireland-bishops"
+    }
+   ]
+  }
+ ]
+}

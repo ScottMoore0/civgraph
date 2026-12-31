@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import path from 'node:path';
 import { TENURE_ROLES, browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { BROWSE_DIR } from '@civgraph/loader/paths.mjs';
-import { renamesOfOffice } from '@civgraph/registries/offices.mjs';
+import { renamesOfOffice, sameSeeOffices } from '@civgraph/registries/offices.mjs';
 
 const ROOT = process.cwd();
 // The Browse tree the records build writes (tmp/records/browse; CIVGRAPH_BUILD_DIR=legacy for data/browse).
@@ -88,6 +88,7 @@ function main() {
   }
   for (const id of dissolutionPage.values()) withPage.add(id);
   const renamesDoc = { renames: model.officesDoc.renames || [] };
+  const seesDoc = { sees: model.officesDoc.sees || [], offices: model.offices };
   for (const office of model.offices) {
     const tenures = index.tenuresByOffice.get(office.id) || [];
     if (!withPage.has(office.id)) continue;
@@ -137,6 +138,8 @@ function main() {
         relation: r.relation, name: r.name, officeSlug: r.office && withPage.has(r.office) ? r.office : undefined, date: r.date,
         citations: r.rename.citations.map((c) => compact({ title: c.title, url: c.url })),
       })),
+      // the bishops of the same see in the other church, those with a page
+      sameSee: sameSeeOffices(seesDoc, office.id).filter((o) => withPage.has(o.id)).map((o) => ({ name: o.name, officeSlug: o.id })),
       // when the state dissolved the body and who took its place, on every office of it but its committees
       dissolutions: office.kind === 'council-committee' ? undefined : (institution.dissolutions || []).map((d) => compact({
         dissolved: d.dissolved, until: d.restored || d.abolished, abolished: d.abolished ? true : undefined, replacedBy: d.replacedBy,

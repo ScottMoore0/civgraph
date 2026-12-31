@@ -67,6 +67,19 @@ export function renamesOfOffice(offices, officeId) {
 }
 
 /**
+ * The offices of another church that had a bishop of the same see (offices.json `sees`), by name.
+ * @param {Pick<OfficesRegistry['offices'], 'sees' | 'offices'>} offices  offices.json
+ * @param {string} officeId
+ * @returns {Office[]}
+ */
+export function sameSeeOffices(offices, officeId) {
+  const ids = new Set((offices.sees || []).filter((s) => s.offices.includes(officeId)).flatMap((s) => s.offices));
+  if (!ids.size) return [];
+  const own = offices.offices.find((o) => o.id === officeId)?.institution;
+  return offices.offices.filter((o) => ids.has(o.id) && o.institution !== own).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
  * The offices of one institution, in file order.
  * @param {OfficesRegistry} registry
  * @param {string} institutionId

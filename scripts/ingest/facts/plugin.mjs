@@ -280,11 +280,41 @@ export default definePlugin({
       title: 'Load the mayors of Drogheda named in three journal articles, 1354 to 1585, and two aldermen of 1664 (data/offices/tenures/journal-drogheda-mayors.json, persons from 953001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'drogheda-articles', '--rows', 'data/facts/drogheda-articles-offices.json', '--write'],
     },
+    // Bishops of the Church of Ireland in Haydn and Ockerby (1890) and the almanacks (w80-bishops). After dib-bishops and the Irish Parliament steps,
+    // whose people it uses. Its rows are in the repository.
+    'haydn-bishops': {
+      title: 'Load the bishops of the Church of Ireland in The Book of Dignities, 1890 (data/offices/tenures/haydn-bishops.json, persons from 954001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'haydn-bishops', '--rows', 'data/facts/haydn-bishops-offices.json', '--write'],
+    },
     // The owner's approval of 26 Dec 2026 (w68-offices): the bishops of the Dictionary of Irish Biography. After directory-whoswho-offices,
     // whose people and offices it shares.
     'dib-bishops': {
       title: 'Load the bishops of the Dictionary of Irish Biography (data/offices/tenures/dictionary-of-irish-biography-2009.json, persons from 920001)',
       argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'dib', '--rows', '{input:dibBishops}', '--write'],
+    },
+    // Bishops of the Catholic Church in Comerford (1883) and the directories (w80-bishops). After dib-bishops, whose people it uses and to whose
+    // terms it gives a last year in post. Its rows are in the repository.
+    'catholic-bishops': {
+      title: 'Load the bishops of the Catholic Church in Comerford, 1883, and the directories of 1857 to 1923 (data/offices/tenures/catholic-bishops.json, persons from 956001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'catholic-bishops', '--rows', 'data/facts/catholic-bishops-offices.json', '--write'],
+    },
+    // Bishops of the Church of Ireland in Thom's Irish Who's Who, 1923 (w81-bishops). After dib-bishops, to two of whose terms it gives an end.
+    // Its rows are in the repository.
+    'church-of-ireland-bishops-1923': {
+      title: 'Load the bishops of the Church of Ireland in Thom\'s Irish Who\'s Who, 1923 (data/offices/tenures/church-of-ireland-bishops-1923.json, persons from 957001)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'church-of-ireland-bishops-1923', '--rows', 'data/facts/church-of-ireland-bishops-1923-offices.json', '--write'],
+    },
+    // Bishops of the Catholic Church in five histories of dioceses (w82-bishops). After catholic-bishops, to seven of whose terms it gives a start or an end.
+    // Its rows are in the repository.
+    'diocesan-histories': {
+      title: 'Load the bishops of the Catholic Church in five histories of dioceses, 1867 to 1937, and the coadjutors and the bishops of other sees they name (data/offices/tenures/diocesan-histories.json, persons from 957501)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'diocesan-histories', '--rows', 'data/facts/diocesan-histories-offices.json', '--write'],
+    },
+    // The ends that the Dictionary of Irish Biography prints for bishops' terms (w82-bishops). After dib-bishops and catholic-bishops, whose terms
+    // they are, and after the other sets that date a term of dib-bishops. Its rows are in the repository.
+    'dib-bishops-ends': {
+      title: 'Give 117 terms of bishops the end the Dictionary of Irish Biography prints (data/offices/tenures/dictionary-of-irish-biography-2009.json, catholic-bishops.json)',
+      argv: ['python', 'scripts/ingest/facts/import_books_offices.py', '--set', 'dib-bishops-ends', '--rows', 'data/facts/dib-bishops-ends.json', '--write'],
     },
     // The appointments printed in the Belfast Gazette (w68-gazette). After every step above that writes the ministers, judges and high sheriffs of
     // Northern Ireland: it gives their terms the day the notice prints, in the file each term is in. Its rows are in the repository.

@@ -1,0 +1,1972 @@
+{
+ "schemaVersion": 1,
+ "description": "Bishops of the Catholic Church in Ireland: of Kildare and Leighlin from Comerford, Collections relating to the Dioceses of Kildare and Leighlin (1883), where he prints how a term ended or Thom's directory also names the bishop; of the other sees from Thom's directories of 1857 and 1884, Thom's Irish Who's Who (1923) and Guy's Cork directory of 1875-76. An end is one a source prints for that bishop at that see, never the start of the next bishop; otherwise stillInPostOn is the year before a Thom's, or the first year of Guy's. A consecration is startBy only where the page says for which see; otherwise it is the note, because the man may first have been a coadjutor. Written by scripts/ingest/facts/import_books_offices.py --set catholic-bishops from data/facts/catholic-bishops-offices.json (w80-bishops).",
+ "tenures": [
+  {
+   "id": "catholic-archbishop-armagh:956011:by-1852-11-21",
+   "personId": "956011",
+   "officeId": "catholic-archbishop-armagh",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1852-11-21",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 689",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "689",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 689",
+     "fact": "archbishop-armagh-1852-joseph-dixon@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-cashel-and-emly:956048:1903",
+   "personId": "956048",
+   "officeId": "catholic-archbishop-cashel-and-emly",
+   "start": "1903",
+   "startPrecision": "year",
+   "end": "1913",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 78",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "78",
+     "citation": "Thom's Irish Who's Who, 1923, p. 78",
+     "fact": "archbishop-cashel-and-emly-1903-thomas-fennelly@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-cashel-and-emly:956049:by-1922",
+   "personId": "956049",
+   "officeId": "catholic-archbishop-cashel-and-emly",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1922",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 33",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "33",
+     "citation": "Thom's Irish Who's Who, 1923, p. 33",
+     "fact": "archbishop-cashel-and-emly-1922-john-harty@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-tuam:920094:1834-08-08",
+   "personId": "920094",
+   "officeId": "catholic-archbishop-tuam",
+   "start": "1834-08-08",
+   "startPrecision": "day",
+   "end": "1881-11-07",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 706",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "706",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 706",
+     "fact": "archbishop-tuam-1834-920094@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 6, p. 10, “John MacHale”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "10",
+     "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 10",
+     "fact": "end-catholic-archbishop-tuam-920094@w82-dib-bishops-ends"
+    }
+   ]
+  },
+  {
+   "id": "catholic-archbishop-tuam:956052:1918",
+   "personId": "956052",
+   "officeId": "catholic-archbishop-tuam",
+   "start": "1918",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 250",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "250",
+     "citation": "Thom's Irish Who's Who, 1923, p. 250",
+     "fact": "archbishop-tuam-1918-thomas-gilmartin@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-armagh:956064:1922-02-14",
+   "personId": "956064",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-armagh",
+   "start": "1922-02-14",
+   "startPrecision": "day",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 215",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "215",
+     "citation": "Thom's Irish Who's Who, 1923, p. 215",
+     "fact": "auxiliary-or-coadjutor-bishop-armagh-1922-patrick-o-donnell@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-elphin:956027:by-1856-09-07",
+   "personId": "956027",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-elphin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856-09-07",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 708",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "708",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 708",
+     "fact": "auxiliary-or-coadjutor-bishop-elphin-1856-lawrence-gillooly@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-auxiliary-or-coadjutor-bishop-killaloe:956037:by-1872-02-04",
+   "personId": "956037",
+   "officeId": "catholic-auxiliary-or-coadjutor-bishop-killaloe",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1872-02-04",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 946",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "946",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 946",
+     "fact": "auxiliary-or-coadjutor-bishop-killaloe-1872-james-ryan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-achonry:956025:by-1856",
+   "personId": "956025",
+   "officeId": "catholic-bishop-achonry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 30 November 1852",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 708",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "708",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 708",
+     "fact": "bishop-achonry-1856-patrick-durcan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-achonry:956044:1875",
+   "personId": "956044",
+   "officeId": "catholic-bishop-achonry",
+   "start": "1875",
+   "startPrecision": "year",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 4 February 1872",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 206, 952",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "206",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 206, 952",
+     "fact": "bishop-achonry-1875-francis-j-mccormack@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-achonry:956047:by-1922",
+   "personId": "956047",
+   "officeId": "catholic-bishop-achonry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1922",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 3 September 1911",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 1",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "1",
+     "citation": "Thom's Irish Who's Who, 1923, p. 1",
+     "fact": "bishop-achonry-1922-patrick-morrisroe@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ardagh-and-clonmacnois:956017:by-1856",
+   "personId": "956017",
+   "officeId": "catholic-bishop-ardagh-and-clonmacnois",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1853-06-29",
+   "end": "1867-06-21",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "note": "Consecrated 29 June 1853",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 693",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "693",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 693",
+     "fact": "bishop-ardagh-and-clonmacnois-1856-john-kilduff@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Monahan, J., Records Relating to the Dioceses of Ardagh and Clonmacnoise (Dublin, 1886), pp. 208, 268, 320",
+     "publisher": "M. H. Gill and Son",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/169_Record-Relating-to-the-Dioceses-of-Ardagh-and-Clonmacnoise/169-Record-Relating-to-the-Dioceses-of-Ardagh-and-Clonmacnoise.pdf",
+     "page": "208",
+     "citation": "Monahan, Records Relating to the Dioceses of Ardagh and Clonmacnoise (1886), pp. 208, 268, 320",
+     "fact": "bishop-ardagh-and-clonmacnois-956017@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ardagh-and-clonmacnois:956032:by-1883",
+   "personId": "956032",
+   "officeId": "catholic-bishop-ardagh-and-clonmacnois",
+   "start": "1879",
+   "startPrecision": "year",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 1 June 1879",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 212, 937",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "212",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 212, 937",
+     "fact": "bishop-ardagh-and-clonmacnois-1883-bartholomew-woodlock@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Monahan, J., Records Relating to the Dioceses of Ardagh and Clonmacnoise (Dublin, 1886), p. 316",
+     "publisher": "M. H. Gill and Son",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/169_Record-Relating-to-the-Dioceses-of-Ardagh-and-Clonmacnoise/169-Record-Relating-to-the-Dioceses-of-Ardagh-and-Clonmacnoise.pdf",
+     "page": "316",
+     "citation": "Monahan, Records Relating to the Dioceses of Ardagh and Clonmacnoise (1886), p. 316",
+     "fact": "bishop-ardagh-and-clonmacnois-956032@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ardagh-and-clonmacnois:956066:by-1922",
+   "personId": "956066",
+   "officeId": "catholic-bishop-ardagh-and-clonmacnois",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1922",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 19 March 1895",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 6",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "6",
+     "citation": "Thom's Irish Who's Who, 1923, p. 6",
+     "fact": "bishop-ardagh-and-clonmacnois-1922-joseph-hoare@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clogher:956013:by-1856",
+   "personId": "956013",
+   "officeId": "catholic-bishop-clogher",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 5 November 1843",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 690",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "690",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 690",
+     "fact": "bishop-clogher-1856-charles-mcnally@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clogher:956029:1865",
+   "personId": "956029",
+   "officeId": "catholic-bishop-clogher",
+   "start": "1865",
+   "startPrecision": "year",
+   "stillInPostOn": "1886",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 26 February 1865",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 260, 934",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "260",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 260, 934",
+     "fact": "bishop-clogher-1865-james-donnelly@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "O'Connell, P., The Diocese of Kilmore: Its History and Antiquities (Dublin, 1937), p. 547",
+     "publisher": "Browne and Nolan",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/184-Diocese%20of%20Kilmore/184-Diocese%20of%20Kilmore.pdf",
+     "page": "547",
+     "citation": "O'Connell, The Diocese of Kilmore (1937), p. 547",
+     "fact": "bishop-clogher-956029@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clogher:956050:by-1922",
+   "personId": "956050",
+   "officeId": "catholic-bishop-clogher",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1922",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 10 October 1909",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 39",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "39",
+     "citation": "Thom's Irish Who's Who, 1923, p. 39",
+     "fact": "bishop-clogher-1922-patrick-mckenna@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clonfert:956024:by-1856",
+   "personId": "956024",
+   "officeId": "catholic-bishop-clonfert",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 21 September 1847",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 707",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "707",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 707",
+     "fact": "bishop-clonfert-1856-john-derry@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clonfert:956043:by-1883",
+   "personId": "956043",
+   "officeId": "catholic-bishop-clonfert",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 14 January 1872",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 951",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "951",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 951",
+     "fact": "bishop-clonfert-1883-patrick-duggan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clonfert:956051:by-1903-08-30",
+   "personId": "956051",
+   "officeId": "catholic-bishop-clonfert",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1903-08-30",
+   "end": "1909-04",
+   "endPrecision": "month",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 89",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "89",
+     "citation": "Thom's Irish Who's Who, 1923, p. 89",
+     "fact": "bishop-clonfert-1903-thomas-o-dea@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clonfert:956052:by-1910-02-13",
+   "personId": "956052",
+   "officeId": "catholic-bishop-clonfert",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1910-02-13",
+   "end": "1918",
+   "endPrecision": "year",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 250",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "250",
+     "citation": "Thom's Irish Who's Who, 1923, p. 250",
+     "fact": "bishop-clonfert-1910-thomas-gilmartin@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-clonfert:956053:by-1919-09-14",
+   "personId": "956053",
+   "officeId": "catholic-bishop-clonfert",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1919-09-14",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), pp. 40, 186",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "40",
+     "citation": "Thom's Irish Who's Who, 1923, pp. 40, 186",
+     "fact": "bishop-clonfert-1919-thomas-o-doherty@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-cloyne:956041:by-1874-10-28",
+   "personId": "956041",
+   "officeId": "catholic-bishop-cloyne",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1874-10-28",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 261, 949",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "261",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 261, 949",
+     "fact": "bishop-cloyne-1874-john-mccarthy@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Francis Guy's County and City of Cork Directory, 1875-76 (Internet Archive), p. 110",
+     "publisher": null,
+     "url": "https://archive.org/details/francisguyscount00guycuoft",
+     "page": "110",
+     "citation": "Francis Guy's County and City of Cork Directory, 1875-76, p. 110",
+     "fact": "bishop-cloyne-1874-john-mccarthy@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-cork:956020:by-1847-08-15",
+   "personId": "956020",
+   "officeId": "catholic-bishop-cork",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1847-08-15",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 701",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "701",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 701",
+     "fact": "bishop-cork-1847-william-delany@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 266, 945",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "266",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 266, 945",
+     "fact": "bishop-cork-1847-william-delany@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-derry:956012:by-1856",
+   "personId": "956012",
+   "officeId": "catholic-bishop-derry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 16 July 1837",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 690",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "690",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 690",
+     "fact": "bishop-derry-1856-john-mcloughlin@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-down-and-connor:956015:by-1856",
+   "personId": "956015",
+   "officeId": "catholic-bishop-down-and-connor",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 22 November 1835",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 692",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "692",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 692",
+     "fact": "bishop-down-and-connor-1856-cornelius-denvir@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-down-and-connor:956030:by-1883",
+   "personId": "956030",
+   "officeId": "catholic-bishop-down-and-connor",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 19 August 1860",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 936",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "936",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 936",
+     "fact": "bishop-down-and-connor-1883-patrick-dorrian@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-dromore:956018:by-1856",
+   "personId": "956018",
+   "officeId": "catholic-bishop-dromore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 17 March 1833",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 695",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "695",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 695",
+     "fact": "bishop-dromore-1856-michael-blake@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-dromore:956033:1866-03",
+   "personId": "956033",
+   "officeId": "catholic-bishop-dromore",
+   "start": "1866-03",
+   "startPrecision": "month",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 1 October 1854",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 287, 939",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "287",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 287, 939",
+     "fact": "bishop-dromore-1866-john-pius-leahy@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-dromore:956054:by-1916-04-30",
+   "personId": "956054",
+   "officeId": "catholic-bishop-dromore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1916-04-30",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 69",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "69",
+     "citation": "Thom's Irish Who's Who, 1923, p. 69",
+     "fact": "bishop-dromore-1916-edward-mulhern@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-elphin:956026:1844-03-26",
+   "personId": "956026",
+   "officeId": "catholic-bishop-elphin",
+   "start": "1844-03-26",
+   "startPrecision": "day",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 708",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "708",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 708",
+     "fact": "bishop-elphin-1844-george-joseph-plunkett-browne@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-elphin:956027:by-1883",
+   "personId": "956027",
+   "officeId": "catholic-bishop-elphin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 952",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "952",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 952",
+     "fact": "bishop-elphin-1883-lawrence-gillooly@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-elphin:956055:by-1922",
+   "personId": "956055",
+   "officeId": "catholic-bishop-elphin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1922",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 30 March 1913",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 72",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "72",
+     "citation": "Thom's Irish Who's Who, 1923, p. 72",
+     "fact": "bishop-elphin-1922-bernard-coyne@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ferns:956035:by-1883",
+   "personId": "956035",
+   "officeId": "catholic-bishop-ferns",
+   "start": "1876",
+   "startPrecision": "year",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 7 May 1876",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 943",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "943",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 943",
+     "fact": "bishop-ferns-1883-michael-warren@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Carrigan, W., The History and Antiquities of the Diocese of Ossory, vol. 1 (Dublin, 1905), p. 233",
+     "publisher": null,
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/183-185-186-190-History%20and%20Antiquities%20of%20the%20Diocese%20of%20Ossory/190-History%20and%20Antiquities%20of%20the%20Diocese%20of%20Ossory%20Vol%201.pdf",
+     "page": "233",
+     "citation": "Carrigan, The History and Antiquities of the Diocese of Ossory, vol. 1 (1905), p. 233",
+     "fact": "bishop-ferns-956035@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ferns:956056:1917",
+   "personId": "956056",
+   "officeId": "catholic-bishop-ferns",
+   "start": "1917",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 78",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "78",
+     "citation": "Thom's Irish Who's Who, 1923, p. 78",
+     "fact": "bishop-ferns-1917-william-codd@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-galway:956026:by-1831-10-23",
+   "personId": "956026",
+   "officeId": "catholic-bishop-galway",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1831-10-23",
+   "end": "1844-03-26",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 708",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "708",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 708",
+     "fact": "bishop-galway-1831-george-joseph-plunkett-browne@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-galway:956045:by-1883-08-26",
+   "personId": "956045",
+   "officeId": "catholic-bishop-galway",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883-08-26",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 313, 953",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "313",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 313, 953",
+     "fact": "bishop-galway-1883-thomas-j-carr@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-galway:956051:1909-04",
+   "personId": "956051",
+   "officeId": "catholic-bishop-galway",
+   "start": "1909-04",
+   "startPrecision": "month",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 89",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "89",
+     "citation": "Thom's Irish Who's Who, 1923, p. 89",
+     "fact": "bishop-galway-1909-thomas-o-dea@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kerry:920116:by-1856",
+   "personId": "920116",
+   "officeId": "catholic-bishop-kerry",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "end": "1877-10-01",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "the person Civgraph holds: the name, the see and the years agree",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 703",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "703",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 703",
+     "fact": "bishop-kerry-1856-920116@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Francis Guy's County and City of Cork Directory, 1875-76 (Internet Archive), p. 111",
+     "publisher": null,
+     "url": "https://archive.org/details/francisguyscount00guycuoft",
+     "page": "111",
+     "citation": "Francis Guy's County and City of Cork Directory, 1875-76, p. 111",
+     "fact": "bishop-kerry-1856-920116@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Dictionary of Irish Biography (2009), vol. 6, p. 685, “David Moriarty”",
+     "publisher": "Cambridge University Press for the Royal Irish Academy",
+     "url": null,
+     "page": "685",
+     "citation": "Dictionary of Irish Biography (2009), vol. 6, p. 685",
+     "fact": "end-catholic-bishop-kerry-920116@w82-dib-bishops-ends"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kerry:956038:1882-01",
+   "personId": "956038",
+   "officeId": "catholic-bishop-kerry",
+   "start": "1882-01",
+   "startPrecision": "month",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 5 February 1882",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 354, 947",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "354",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 354, 947",
+     "fact": "bishop-kerry-1882-andrew-higgins@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kerry:956057:1917",
+   "personId": "956057",
+   "officeId": "catholic-bishop-kerry",
+   "start": "1917",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 125",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "125",
+     "citation": "Thom's Irish Who's Who, 1923, p. 125",
+     "fact": "bishop-kerry-1917-charles-o-sullivan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare:956001:1676-10-08",
+   "personId": "956001",
+   "officeId": "catholic-bishop-kildare",
+   "start": "1676-10-08",
+   "startPrecision": "day",
+   "end": "1683-02-07",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 37-41",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "37-41",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 37-41",
+     "fact": "bishop-kildare-1676-mark-forstall@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956002:1724-12-16",
+   "personId": "956002",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1724-12-16",
+   "startPrecision": "day",
+   "end": "1733",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), p. 74",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "74",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), p. 74",
+     "fact": "bishop-kildare-and-leighlin-1724-bernard-dunne@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956003:1737-05-18",
+   "personId": "956003",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1737-05-18",
+   "startPrecision": "day",
+   "end": "1751-05",
+   "endPrecision": "month",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 75-78",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "75-78",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 75-78",
+     "fact": "bishop-kildare-and-leighlin-1737-james-gallagher@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956004:1752-01-19",
+   "personId": "956004",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1752-01-19",
+   "startPrecision": "day",
+   "end": "1787",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 82-86",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "82-86",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 82-86",
+     "fact": "bishop-kildare-and-leighlin-1752-james-keeffe@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956005:by-1788-02-17",
+   "personId": "956005",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1788-02-17",
+   "end": "1814-07-09",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 87-91",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "87-91",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 87-91",
+     "fact": "bishop-kildare-and-leighlin-1788-daniel-delany@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956006:1815-03-12",
+   "personId": "956006",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1815-03-12",
+   "startPrecision": "day",
+   "end": "1819-02-22",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 91-92",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "91-92",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 91-92",
+     "fact": "bishop-kildare-and-leighlin-1815-michael-corcoran@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956007:1819-08-08",
+   "personId": "956007",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1819-08-08",
+   "startPrecision": "day",
+   "end": "1834-06-15",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 92-109",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "92-109",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 92-109",
+     "fact": "bishop-kildare-and-leighlin-1819-james-doyle@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956008:1834-08-31",
+   "personId": "956008",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1834-08-31",
+   "startPrecision": "day",
+   "end": "1837-10-14",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 122-136",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "122-136",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 122-136",
+     "fact": "bishop-kildare-and-leighlin-1834-edward-nolan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956009:1838-02-10",
+   "personId": "956009",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1838-02-10",
+   "startPrecision": "day",
+   "end": "1855-08-19",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 144-150",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "144-150",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 144-150",
+     "fact": "bishop-kildare-and-leighlin-1838-francis-haly@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956010:1856-02-14",
+   "personId": "956010",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1856-02-14",
+   "startPrecision": "day",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Comerford, M., Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (Dublin, 1883), pp. 150-151",
+     "publisher": "James Duffy and Sons",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/193-195-198%20Collections%20Relating%20to%20the%20Dioceses%20of%20Kildare%20and%20Leighlin/195-Diocese%20of%20Kildare%20and%20Leighlin%20Vol%201.pdf",
+     "page": "150-151",
+     "citation": "Comerford, Collections relating to the Dioceses of Kildare and Leighlin, vol. 1 (1883), pp. 150-151",
+     "fact": "bishop-kildare-and-leighlin-1856-james-walshe@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 697",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "697",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 697",
+     "fact": "bishop-kildare-and-leighlin-1856-james-walshe@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 941",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "941",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 941",
+     "fact": "bishop-kildare-and-leighlin-1856-james-walshe@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kildare-and-leighlin:956058:1896-12-19",
+   "personId": "956058",
+   "officeId": "catholic-bishop-kildare-and-leighlin",
+   "start": "1896-12-19",
+   "startPrecision": "day",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 31 May 1896",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 125",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "125",
+     "citation": "Thom's Irish Who's Who, 1923, p. 125",
+     "fact": "bishop-kildare-and-leighlin-1896-patrick-foley@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-killala:956046:by-1883",
+   "personId": "956046",
+   "officeId": "catholic-bishop-killala",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 4 February 1872",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 953",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "953",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 953",
+     "fact": "bishop-killala-1883-hugh-conway@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-killaloe:956021:by-1856",
+   "personId": "956021",
+   "officeId": "catholic-bishop-killaloe",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 8 June 1851",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 702",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "702",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 702",
+     "fact": "bishop-killaloe-1856-daniel-vaughan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-killaloe:956036:by-1883",
+   "personId": "956036",
+   "officeId": "catholic-bishop-killaloe",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 5 September 1858",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 946",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "946",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 946",
+     "fact": "bishop-killaloe-1883-michael-flannery@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-killaloe:956059:1904-06-29",
+   "personId": "956059",
+   "officeId": "catholic-bishop-killaloe",
+   "start": "1904-06-29",
+   "startPrecision": "day",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 4 September 1904",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), pp. 125, 126",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "125",
+     "citation": "Thom's Irish Who's Who, 1923, pp. 125, 126",
+     "fact": "bishop-killaloe-1904-michael-fogarty@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kilmore:956016:by-1856",
+   "personId": "956016",
+   "officeId": "catholic-bishop-kilmore",
+   "start": "1829-04-30",
+   "startPrecision": "day",
+   "end": "1865-04-11",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 692",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "692",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 692",
+     "fact": "bishop-kilmore-1856-james-browne@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "O'Connell, P., The Diocese of Kilmore: Its History and Antiquities (Dublin, 1937), pp. 539, 545",
+     "publisher": "Browne and Nolan",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/184-Diocese%20of%20Kilmore/184-Diocese%20of%20Kilmore.pdf",
+     "page": "539",
+     "citation": "O'Connell, The Diocese of Kilmore (1937), pp. 539, 545",
+     "fact": "bishop-kilmore-956016@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kilmore:956031:by-1883",
+   "personId": "956031",
+   "officeId": "catholic-bishop-kilmore",
+   "start": "1865-04-11",
+   "startPrecision": "day",
+   "end": "1886-01-17",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "note": "Consecrated 24 May 1863",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 936",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "936",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 936",
+     "fact": "bishop-kilmore-1883-nicholas-conaty@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "O'Connell, P., The Diocese of Kilmore: Its History and Antiquities (Dublin, 1937), pp. 545-546",
+     "publisher": "Browne and Nolan",
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/184-Diocese%20of%20Kilmore/184-Diocese%20of%20Kilmore.pdf",
+     "page": "545-546",
+     "citation": "O'Connell, The Diocese of Kilmore (1937), pp. 545-546",
+     "fact": "bishop-kilmore-956031@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-kilmore:956060:1910-06",
+   "personId": "956060",
+   "officeId": "catholic-bishop-kilmore",
+   "start": "1910-06",
+   "startPrecision": "month",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 11 September 1910",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), pp. 80, 126",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "80",
+     "citation": "Thom's Irish Who's Who, 1923, pp. 80, 126",
+     "fact": "bishop-kilmore-1910-patrick-finegan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-limerick:956022:by-1856",
+   "personId": "956022",
+   "officeId": "catholic-bishop-limerick",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "end": "1864",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "note": "Consecrated 11 December 1825",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 703",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "703",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 703",
+     "fact": "bishop-limerick-1856-john-ryan@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 368",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "368",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 368",
+     "fact": "bishop-limerick-1856-john-ryan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-limerick:956039:1864",
+   "personId": "956039",
+   "officeId": "catholic-bishop-limerick",
+   "start": "1864",
+   "startPrecision": "year",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 25 July 1861",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 368, 947",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "368",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 368, 947",
+     "fact": "bishop-limerick-1864-george-butler@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-limerick:956061:1918",
+   "personId": "956061",
+   "officeId": "catholic-bishop-limerick",
+   "start": "1918",
+   "startPrecision": "year",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), pp. 101, 136",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "101",
+     "citation": "Thom's Irish Who's Who, 1923, pp. 101, 136",
+     "fact": "bishop-limerick-1918-denis-hallinan@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-meath:956062:by-1906-06-24",
+   "personId": "956062",
+   "officeId": "catholic-bishop-meath",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1906-06-24",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 163",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "163",
+     "citation": "Thom's Irish Who's Who, 1923, p. 163",
+     "fact": "bishop-meath-1906-laurence-gaughran@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ossory:956019:by-1856",
+   "personId": "956019",
+   "officeId": "catholic-bishop-ossory",
+   "start": "1846-04-24",
+   "startPrecision": "day",
+   "end": "1872-08-11",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "note": "Consecrated 26 July 1846",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 698",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "698",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 698",
+     "fact": "bishop-ossory-1856-edward-walsh@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Carrigan, W., The History and Antiquities of the Diocese of Ossory, vol. 1 (Dublin, 1905), p. 228",
+     "publisher": null,
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/183-185-186-190-History%20and%20Antiquities%20of%20the%20Diocese%20of%20Ossory/190-History%20and%20Antiquities%20of%20the%20Diocese%20of%20Ossory%20Vol%201.pdf",
+     "page": "228",
+     "citation": "Carrigan, The History and Antiquities of the Diocese of Ossory, vol. 1 (1905), p. 228",
+     "fact": "bishop-ossory-956019@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ossory:956034:1872",
+   "personId": "956034",
+   "officeId": "catholic-bishop-ossory",
+   "start": "1872-08-11",
+   "startPrecision": "day",
+   "end": "1884-03-21",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 5 March 1872",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 407, 942",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "407",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 407, 942",
+     "fact": "bishop-ossory-1872-patrick-francis-moran@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Carrigan, W., The History and Antiquities of the Diocese of Ossory, vol. 1 (Dublin, 1905), pp. 230-231",
+     "publisher": null,
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/183-185-186-190-History%20and%20Antiquities%20of%20the%20Diocese%20of%20Ossory/190-History%20and%20Antiquities%20of%20the%20Diocese%20of%20Ossory%20Vol%201.pdf",
+     "page": "230-231",
+     "citation": "Carrigan, The History and Antiquities of the Diocese of Ossory, vol. 1 (1905), pp. 230-231",
+     "fact": "bishop-ossory-956034@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ossory:956063:by-1884-12-14",
+   "personId": "956063",
+   "officeId": "catholic-bishop-ossory",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1884-12-14",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 198",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "198",
+     "citation": "Thom's Irish Who's Who, 1923, p. 198",
+     "fact": "bishop-ossory-1884-abraham-brownrigg@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-raphoe:956014:by-1856",
+   "personId": "956014",
+   "officeId": "catholic-bishop-raphoe",
+   "start": "1820",
+   "startPrecision": "year",
+   "end": "1861",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "note": "Consecrated 17 September 1820",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 691",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "691",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 691",
+     "fact": "bishop-raphoe-1856-patrick-mcgettigan@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 212",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "212",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 212",
+     "fact": "bishop-raphoe-1856-patrick-mcgettigan@w80-catholic-bishops"
+    },
+    {
+     "kind": "book",
+     "title": "Maguire, E., A History of the Diocese of Raphoe, part 1, vol. 1 (Dublin, 1920), pp. 188, 190",
+     "publisher": null,
+     "url": "https://askaboutireland.ie/aai-files/assets/ebooks/225_A-History-of-the-Diocese-of-Raphoe/225_A-History-of-the-Diocese-of-Raphoe-1.pdf",
+     "page": "188",
+     "citation": "Maguire, A History of the Diocese of Raphoe, part 1, vol. 1 (1920), pp. 188, 190",
+     "fact": "bishop-raphoe-956014@w82-diocesan-histories"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-raphoe:956064:1888",
+   "personId": "956064",
+   "officeId": "catholic-bishop-raphoe",
+   "start": "1888",
+   "startPrecision": "year",
+   "end": "1922-02-14",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 3 April 1888",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 215",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "215",
+     "citation": "Thom's Irish Who's Who, 1923, p. 215",
+     "fact": "bishop-raphoe-1888-patrick-o-donnell@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ross:956028:by-1875",
+   "personId": "956028",
+   "officeId": "catholic-bishop-ross",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1875",
+   "stillInPostOn": "1875",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 7 February 1858",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Francis Guy's County and City of Cork Directory, 1875-76 (Internet Archive), p. 111",
+     "publisher": null,
+     "url": "https://archive.org/details/francisguyscount00guycuoft",
+     "page": "111",
+     "citation": "Francis Guy's County and City of Cork Directory, 1875-76, p. 111",
+     "fact": "bishop-ross-1875-michael-o-hea@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-ross:956042:by-1883",
+   "personId": "956042",
+   "officeId": "catholic-bishop-ross",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 11 November 1877",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), pp. 428, 950",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "428",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, pp. 428, 950",
+     "fact": "bishop-ross-1883-william-fitzgerald@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-waterford-and-lismore:956023:by-1856",
+   "personId": "956023",
+   "officeId": "catholic-bishop-waterford-and-lismore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1856",
+   "stillInPostOn": "1856",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 30 September 1855",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Almanac and Official Directory, 1857 (Internet Archive), p. 704",
+     "publisher": null,
+     "url": "https://archive.org/details/ThomIrishAlmanacOfficialDirectory1857",
+     "page": "704",
+     "citation": "Thom's Irish Almanac and Official Directory, 1857, p. 704",
+     "fact": "bishop-waterford-and-lismore-1856-dominick-o-brien@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-waterford-and-lismore:956040:by-1883",
+   "personId": "956040",
+   "officeId": "catholic-bishop-waterford-and-lismore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1883",
+   "stillInPostOn": "1883",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Consecrated 20 July 1873",
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884 (Internet Archive), p. 948",
+     "publisher": null,
+     "url": "https://archive.org/details/vol1884thomsoffi00unse",
+     "page": "948",
+     "citation": "Thom's Official Directory of the United Kingdom of Great Britain and Ireland, 1884, p. 948",
+     "fact": "bishop-waterford-and-lismore-1883-john-power@w80-catholic-bishops"
+    }
+   ]
+  },
+  {
+   "id": "catholic-bishop-waterford-and-lismore:956065:by-1916-03-17",
+   "personId": "956065",
+   "officeId": "catholic-bishop-waterford-and-lismore",
+   "start": null,
+   "startPrecision": null,
+   "startBy": "1916-03-17",
+   "stillInPostOn": "1922",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "registered by this step: the name, the see and the date as printed; joined to nobody on the name alone",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Thom's Irish Who's Who (Dublin, 1923) (Internet Archive), p. 257",
+     "publisher": "Alexander Thom and Co. Ltd",
+     "url": "https://archive.org/details/thomsirishwhoswh00dubl",
+     "page": "257",
+     "citation": "Thom's Irish Who's Who, 1923, p. 257",
+     "fact": "bishop-waterford-and-lismore-1916-bernard-hackett@w80-catholic-bishops"
+    }
+   ]
+  }
+ ]
+}

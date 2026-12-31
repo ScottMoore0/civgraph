@@ -323,6 +323,11 @@ export function checkFactsModel(model, refs = {}) {
     for (const id of [r.from, r.to]) if (id && !officeIds.has(id)) err(`rename ${r.fromName} -> ${r.toName} (${r.date}): unknown office ${id}`);
     if (!(r.citations || []).length) err(`rename ${r.fromName} -> ${r.toName} (${r.date}): no citation`);
   }
+  const churchOf = new Map(model.offices.map((o) => [o.id, o.institution]));
+  for (const s of model.officesDoc.sees || []) {
+    for (const id of s.offices) if (!officeIds.has(id)) err(`see ${s.see}: unknown office ${id}`);
+    if (new Set(s.offices.map((id) => churchOf.get(id))).size < 2) err(`see ${s.see}: its offices are all of one church`);
+  }
   const officeKinds = new Map(model.offices.map((o) => [o.id, o.kind]));
   for (const t of model.tenures) {
     const what = `tenure ${t.id}`;

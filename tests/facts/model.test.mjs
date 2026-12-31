@@ -54,6 +54,14 @@ test('schemas reject a book citation without a page, an unknown begin, a malform
   assert.ok(errors.some((e) => /page/.test(e)), errors.join('\n'));
 });
 
+test('a see names offices that exist, of two churches', () => {
+  const model = tinyModel();
+  model.officesDoc.sees = [{ see: 'Kildare', offices: ['uup-leader', 'bishop-of-nowhere'] }, { see: 'Meath', offices: ['uup-leader', 'uup-leader'] }];
+  const errors = checkFactsModel(model, refs);
+  assert.ok(errors.some((e) => e === 'see Kildare: unknown office bishop-of-nowhere'), errors.join('\n'));
+  assert.ok(errors.some((e) => e === 'see Meath: its offices are all of one church'), errors.join('\n'));
+});
+
 test('rules catch references, precision, order and the registered block', () => {
   const base = tinyModel();
   const errors = checkFactsModel(tinyModel({

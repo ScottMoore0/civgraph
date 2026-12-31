@@ -69,6 +69,11 @@ export interface OfficesDocument {
     dateBasis?: "made";
     citations: import('./citation.js').CitationDocument[];
   }[];
+  /** The sees that two churches each had a bishop of: the see, and every office of either church whose title names it, alone or united with others. The page of each links to the offices of the other church, so that neither church's list reads as the only one. Coadjutors and auxiliaries are left out. */
+  sees?: {
+    see: string;
+    offices: Slug[];
+  }[];
 }
 
 export type Slug = string;
