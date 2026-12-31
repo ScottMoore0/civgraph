@@ -1,10 +1,47 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T20:32:08.353Z",
+  "generatedAt": "2026-12-31T15:45:24.784Z",
   "kind": "ni-register-interests",
   "shard": "ni-register-interests-003.json",
   "total": 750,
   "interests": [
+    {
+      "id": "ni-register-interest:mla-pdf:e5847c63591f85bc",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Alastair Ross",
+      "memberHeading": "ROSS, Alastair (East Antrim)",
+      "constituency": "East Antrim",
+      "category": "Miscellaneous Interests",
+      "categoryNumber": 10,
+      "interestText": "None.",
+      "isNone": true,
+      "inferredEmptyCategory": false,
+      "date": "2015-07-03",
+      "editionDate": "2015-07-03",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-pdf-register",
+      "sourceRecordId": "ni-register:assembly:pdf:5e0f6c1e246602db",
+      "sourceTitle": "NI Assembly Register of Members Interests (3 July 2015)",
+      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/030715.pdf",
+      "sourcePageStart": 118,
+      "sourcePageEnd": 118,
+      "extractionMethod": "pdf-text-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Miscellaneous Interests",
+        "Alastair Ross",
+        "East Antrim",
+        "PDF"
+      ]
+    },
     {
       "id": "ni-register-interest:mla-html:6d3d823be651fe6d",
       "type": "register-interest",
@@ -3114,6 +3151,70 @@
         "Alastair Ross",
         "East Antrim",
         "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:1cb3399f696a261e",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Alban Maginness",
+      "memberHeading": "MAGINNESS, Alban (North Belfast)",
+      "constituency": "North Belfast",
+      "category": "Remunerated Employment, Office, Profession, etc",
+      "interestText": "Barrister-at-Law. District Councillor Belfast City Council.",
+      "isNone": false,
+      "date": "2001-11-26",
+      "editionDate": "2001-11-26",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:3315a8c292c7aa1d",
+      "sourceTitle": "NI Assembly Register of Members Interests (26 November 2001)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Remunerated Employment, Office, Profession, etc",
+        "Alban Maginness",
+        "North Belfast"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:2d1c380c9cffc078",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Alban Maginness",
+      "memberHeading": "MAGINNESS, Alban (North Belfast)",
+      "constituency": "North Belfast",
+      "category": "Unremunerated interests",
+      "interestText": "Action Cancer Council. Member of North Belfast Partnership Board. Member of the Board of Governors of St Patrick's College, Antrim Road, Belfast.",
+      "isNone": false,
+      "date": "2001-11-26",
+      "editionDate": "2001-11-26",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:3315a8c292c7aa1d",
+      "sourceTitle": "NI Assembly Register of Members Interests (26 November 2001)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Unremunerated interests",
+        "Alban Maginness",
+        "North Belfast"
       ]
     },
     {
@@ -25043,6 +25144,38 @@
       ]
     },
     {
+      "id": "ni-register-interest:mla-html:51b366f9f6d5bd54",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Alex Attwood",
+      "memberHeading": "ATTWOOD, Alex (West Belfast)",
+      "constituency": "West Belfast",
+      "category": "Remunerated Employment, Office, Profession, etc",
+      "interestText": "Belfast City Councillor.",
+      "isNone": false,
+      "date": "2001-11-26",
+      "editionDate": "2001-11-26",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:3315a8c292c7aa1d",
+      "sourceTitle": "NI Assembly Register of Members Interests (26 November 2001)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Remunerated Employment, Office, Profession, etc",
+        "Alex Attwood",
+        "West Belfast"
+      ]
+    },
+    {
       "id": "ni-register-interest:mla-pdf:ecf9adb76cce7d84",
       "type": "register-interest",
       "chamber": "Northern Ireland Assembly",
@@ -25728,144 +25861,6 @@
         "MLA",
         "Northern Ireland Assembly",
         "Remunerated Employment, Office, Profession, etc",
-        "Alex Attwood",
-        "West Belfast"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:0e4bb91ed9ad160c",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Alex Attwood",
-      "memberHeading": "ATTWOOD, Alex (West Belfast)",
-      "constituency": "West Belfast",
-      "category": "Remunerated Employment, Office, Profession, etc",
-      "categoryNumber": 2,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2009-11-25",
-      "editionDate": "2009-11-25",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:c5996640c13687a7",
-      "sourceTitle": "NI Assembly Register of Members Interests (25 November 2009)",
-      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_251107.pdf",
-      "sourcePageStart": 10,
-      "sourcePageEnd": 10,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Remunerated Employment, Office, Profession, etc",
-        "Alex Attwood",
-        "West Belfast",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:2fbe97b7b3781f18",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Alex Attwood",
-      "memberHeading": "ATTWOOD, Alex (West Belfast)",
-      "constituency": "West Belfast",
-      "category": "Shareholdings",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2009-11-25",
-      "editionDate": "2009-11-25",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:da7008ee50ca2963",
-      "sourceTitle": "NI Assembly Register of Members Interests (25 November 2009)",
-      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register251109.htm",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Shareholdings",
-        "Alex Attwood",
-        "West Belfast"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:f8c4e5122d9fad44",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Alex Attwood",
-      "memberHeading": "ATTWOOD, Alex (West Belfast)",
-      "constituency": "West Belfast",
-      "category": "Shareholdings",
-      "categoryNumber": 9,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2009-11-25",
-      "editionDate": "2009-11-25",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:c5996640c13687a7",
-      "sourceTitle": "NI Assembly Register of Members Interests (25 November 2009)",
-      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register_251107.pdf",
-      "sourcePageStart": 10,
-      "sourcePageEnd": 10,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Shareholdings",
-        "Alex Attwood",
-        "West Belfast",
-        "PDF"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-html:d71070dd5bee76ae",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Alex Attwood",
-      "memberHeading": "ATTWOOD, Alex (West Belfast)",
-      "constituency": "West Belfast",
-      "category": "Unremunerated interests",
-      "interestText": "None.",
-      "isNone": true,
-      "date": "2009-11-25",
-      "editionDate": "2009-11-25",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-html-register",
-      "sourceRecordId": "ni-register:assembly:html:da7008ee50ca2963",
-      "sourceTitle": "NI Assembly Register of Members Interests (25 November 2009)",
-      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register251109.htm",
-      "extractionMethod": "html-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Unremunerated interests",
         "Alex Attwood",
         "West Belfast"
       ]

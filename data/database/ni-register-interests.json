@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T20:32:08.353Z",
+  "generatedAt": "2026-12-31T15:45:24.784Z",
   "title": "Northern Ireland register of interests structured data",
   "detailLayout": "sharded",
   "shardSize": 750,
@@ -13,13 +13,13 @@
   "browseShardMaxBytes": 25165824,
   "browseShardDir": "/data/database/ni-register-browse-records",
   "summary": {
-    "totalInterests": 80538,
-    "totalSourceRows": 80538,
-    "totalCanonicalInterests": 7871,
-    "totalBrowseRegisterRecords": 5101,
-    "duplicateSourceRowsMerged": 72667,
+    "totalInterests": 80788,
+    "totalSourceRows": 80788,
+    "totalCanonicalInterests": 8120,
+    "totalBrowseRegisterRecords": 5196,
+    "duplicateSourceRowsMerged": 72668,
     "assemblyCurrentApiInterests": 424,
-    "assemblyHistoricalHtmlInterests": 36063,
+    "assemblyHistoricalHtmlInterests": 36313,
     "assemblyHistoricalPdfInterests": 42429,
     "mpInterests": 1622,
     "assemblySourceRecords": 75,
@@ -86,6 +86,11 @@
     {
       "url": "https://archive.niassembly.gov.uk/members/expenses/register291110.htm",
       "date": "2010-11-29",
+      "members": 108
+    },
+    {
+      "url": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
+      "date": "2001-11-26",
       "members": 108
     },
     {
@@ -898,7 +903,7 @@
     {
       "name": "ni-register-interests-107.json",
       "url": "/data/database/ni-register-interests/ni-register-interests-107.json",
-      "count": 288
+      "count": 538
     }
   ],
   "canonicalShards": [
@@ -955,7 +960,7 @@
     {
       "name": "ni-register-canonical-interests-010.json",
       "url": "/data/database/ni-register-canonical-interests/ni-register-canonical-interests-010.json",
-      "count": 371
+      "count": 620
     }
   ],
   "browseShards": [
@@ -1028,14 +1033,14 @@
     {
       "name": "ni-register-browse-records-011.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-011.json",
-      "count": 499,
-      "bytes": 16770066
+      "count": 491,
+      "bytes": 16770677
     },
     {
       "name": "ni-register-browse-records-012.json",
       "url": "/data/database/ni-register-browse-records/ni-register-browse-records-012.json",
-      "count": 59,
-      "bytes": 522319
+      "count": 162,
+      "bytes": 1390431
     }
   ]
 }

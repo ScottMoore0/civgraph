@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T20:32:08.353Z",
+  "generatedAt": "2026-12-31T15:45:24.784Z",
   "kind": "ni-register-interests",
   "shard": "ni-register-interests-001.json",
   "total": 750,
@@ -6071,6 +6071,38 @@
         "Alan Chambers",
         "North Down",
         "PDF"
+      ]
+    },
+    {
+      "id": "ni-register-interest:mla-html:7323008f553e2d96",
+      "type": "register-interest",
+      "chamber": "Northern Ireland Assembly",
+      "memberType": "MLA",
+      "jurisdiction": "Northern Ireland",
+      "memberName": "Alan McFarland",
+      "memberHeading": "McFARLAND, Alan (North Down)",
+      "constituency": "North Down",
+      "category": "Gifts, benefits and hospitality (UK)",
+      "interestText": "4 February 2000: Flax Trust Superbowl Ball, Europa Hotel. Guest of Bombardier Aerospace. 3 June 2000: Castleward Opera, Castleward. Guest of Bombardier Aerospace. 15 February 2001: Institute of Director's dinner, Europa Hotel. Guest of NITH Co./Translink. 26 June 2001: Castleward Opera, Castleward. Guest of Bombardier Aerospace.",
+      "isNone": false,
+      "date": "2001-11-26",
+      "editionDate": "2001-11-26",
+      "provider": [
+        "Northern Ireland Assembly"
+      ],
+      "sourceKind": "historical-html-register",
+      "sourceRecordId": "ni-register:assembly:html:3315a8c292c7aa1d",
+      "sourceTitle": "NI Assembly Register of Members Interests (26 November 2001)",
+      "sourceUrl": "https://archive.niassembly.gov.uk/members/expenses/register.htm",
+      "extractionMethod": "html-heading-parser",
+      "extractionConfidence": "medium",
+      "keywords": [
+        "register of interests",
+        "MLA",
+        "Northern Ireland Assembly",
+        "Gifts, benefits and hospitality (UK)",
+        "Alan McFarland",
+        "North Down"
       ]
     },
     {
@@ -26838,43 +26870,6 @@
         "Overseas benefits and gifts",
         "Alasdair McDonnell",
         "South Belfast"
-      ]
-    },
-    {
-      "id": "ni-register-interest:mla-pdf:1efd4d37be6da3d5",
-      "type": "register-interest",
-      "chamber": "Northern Ireland Assembly",
-      "memberType": "MLA",
-      "jurisdiction": "Northern Ireland",
-      "memberName": "Alasdair McDonnell",
-      "memberHeading": "MCDONNELL, Alasdair (South Belfast)",
-      "constituency": "South Belfast",
-      "category": "Overseas benefits and gifts",
-      "categoryNumber": 7,
-      "interestText": "None.",
-      "isNone": true,
-      "inferredEmptyCategory": false,
-      "date": "2013-10-16",
-      "editionDate": "2013-10-16",
-      "provider": [
-        "Northern Ireland Assembly"
-      ],
-      "sourceKind": "historical-pdf-register",
-      "sourceRecordId": "ni-register:assembly:pdf:36a652ac4f596c5b",
-      "sourceTitle": "NI Assembly Register of Members Interests (16 October 2013)",
-      "sourceUrl": "https://www.niassembly.gov.uk/globalassets/documents/your_mlas/register-of-interests/register_161013.pdf",
-      "sourcePageStart": 88,
-      "sourcePageEnd": 88,
-      "extractionMethod": "pdf-text-heading-parser",
-      "extractionConfidence": "medium",
-      "keywords": [
-        "register of interests",
-        "MLA",
-        "Northern Ireland Assembly",
-        "Overseas benefits and gifts",
-        "Alasdair McDonnell",
-        "South Belfast",
-        "PDF"
       ]
     }
   ]

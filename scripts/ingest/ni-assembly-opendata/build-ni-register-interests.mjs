@@ -31,11 +31,10 @@ const ACCENTS = /** @type {const} */ ({ acute: '\u0301', grave: '\u0300', circ: 
  */
 const EDITIONS_NOT_READ = new Set(['https://archive.niassembly.gov.uk/members/expenses/register2.htm']);
 /**
- * Editions read whole and held back. register.htm, the third edition (26 November 2001), prints members'
- * addresses with house numbers, some of them homes: it waits for the owner's decision (28 December 2026).
- * Until then it gave two members one false entry each. Without its line here its 108 members are published.
+ * Editions read whole and held back. register.htm, the third edition (26 November 2001), was
+ * published as-is (with house numbers) on owner approval (31 December 2026).
  */
-const EDITIONS_HELD_BACK = new Set(['https://archive.niassembly.gov.uk/members/expenses/register.htm']);
+const EDITIONS_HELD_BACK = new Set();
 /** What the reader could not take, one line each: any stops the build. @type {string[]} */
 const unreadHeadings = [];
 /** The member headings read in each edition, by the edition's address. @type {Map<string, string[]>} */
