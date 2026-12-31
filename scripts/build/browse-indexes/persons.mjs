@@ -167,8 +167,9 @@ function preciser(a, b) {
  * @param {Map<string, ElectionDetail>} electionDetails
  * @param {PartyItem[]} partyRecords
  * @param {Record<string, string>} [partyNames]
+ * @param {Set<string>} [withoutMap]  the elections the map cannot show: no link to it
  */
-export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
+export function buildPersons(electionDetails, partyRecords, partyNames = {}, withoutMap = new Set()) {
   const byId = new Map();
   // Offices held, and party affiliation over time, from the facts model (docs/facts-model.md).
   const factsModel = loadFactsModel(ROOT);
@@ -196,7 +197,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       title: cleanText(election.displayTitle || canonicalElectionTitle(election) || election.body || key),
       date: election.date,
       year: Number(election.year || election.date?.slice(0, 4)) || null,
-      interactiveUrl: interactiveLayerUrl(mainElectionLayerId(election))
+      interactiveUrl: withoutMap.has(key) ? undefined : interactiveLayerUrl(mainElectionLayerId(election))
     };
     const electionBody = cleanText(election.body || '');
     for (const result of normalizeArray(election.results)) {
@@ -535,11 +536,11 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     else lifeCitationCounts.unreferenced += 1;
     return { [`${field}Source`]: lifeCitationText(citation), [`${field}Citation`]: citation };
   };
-  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, overHop?: boolean, approx?: boolean, approxTo?: string | undefined, source: string } | null} */ reference, /** @type {string} */ field) => {
+  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, overHop?: boolean, approx?: boolean, approxTo?: string | undefined, source: string, sourceLink?: { text: string, url: string } } | null} */ reference, /** @type {string} */ field) => {
     // History of Parliament's date stands, unless a reference date settled against it replaces it.
     if (hop.length && !reference?.overHop) return {};
     const wikidata = official.life?.[field];
-    if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source, ...(reference.approx ? { [`${field}Approx`]: true } : {}), ...(reference.approxTo ? { [`${field}ApproxTo`]: reference.approxTo } : {}) };
+    if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source, ...(reference.sourceLink ? { [`${field}SourceLink`]: reference.sourceLink } : {}), ...(reference.approx ? { [`${field}Approx`]: true } : {}), ...(reference.approxTo ? { [`${field}ApproxTo`]: reference.approxTo } : {}) };
     // wikidata was read from official.life; a date given there with its own source keeps it.
     if (!wikidata) return {};
     const own = /** @type {Record<string, string>} */ (official.life)[`${field}Source`];
@@ -719,7 +720,8 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       subtitle: person.nonCandidate
         ? compactJoin([offices[0]?.office, offices[0]?.held])
         : compactJoin([parties[0]?.name, formatYearRange(person.firstYear, person.lastYear), `${person.totals.stood} contests`]),
-      interactiveUrl: person.elections[0]?.interactiveUrl || null,
+      // The latest contest the map can show; no link where it can show none.
+      interactiveUrl: person.elections.find((/** @type {{ interactiveUrl?: string }} */ e) => e.interactiveUrl)?.interactiveUrl || null,
       ...(hop.length ? {
         historyOfParliament: hop.map(({ born, died, member, seats, ...page }) => page),
         // The seats he held and when, as HoP gives them; both volumes list the same seats,

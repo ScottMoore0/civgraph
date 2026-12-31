@@ -402,6 +402,18 @@ test('contest: an STV outcome gives its stage in the body’s word and the order
   assert.ok(printed.includes('Elected Stage 3 · 1st elected') && !printed.includes('data-order-note'));
 });
 
+test('contest: a seat filled without a poll says how, never a stage (as the Elections app does)', () => {
+  /** @param {string} status */
+  const result = (status) => {
+    const candidates = STAGED_PAGE.candidates.map((c, i) => (i === 0 ? { ...c, status, firstPrefs: null } : c));
+    const body = render(electionBody({ ...STAGED_PAGE, candidates }));
+    return /<tr class="cg-elected">[\s\S]*?&#10003;<\/span> ([^<]*)</.exec(body)?.[1].trim();
+  };
+  assert.equal(result('Elected unopposed'), 'Returned unopposed');
+  assert.equal(result('Elected (auto returned)'), 'Returned automatically');
+  assert.equal(result('Elected'), 'Elected Stage 1 · 1st elected');
+});
+
 test('contest: a Seanad panel shows votes, with its printed values behind a switch that needs no script', () => {
   const seanad = { ...STAGED_PAGE, election: { ...STAGED_PAGE.election, meta: { bodySlug: 'seanad-eireann' } }, contest: { ...STAGED_PAGE.contest, quota: 300500 } };
   seanad.candidates = seanad.candidates.map((c) => ({ ...c, firstPrefs: Number(c.firstPrefs) * 1000 }));

@@ -25,7 +25,8 @@ import { SOURCE_WORDS, sourceWords, sourcesLead, strongestFirst } from '../lib/s
 import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { anyParty, BALLOT_TEXT, ballotTable } from '../../../pkg/core/src/repeated-ballots.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
-import { exclusionShownAt } from '../../../pkg/core/src/stv-stages.mjs';
+import { NO_POLL_OUTCOME } from '../../../pkg/core/src/unopposed.mjs';
+import { exclusionShownAt, lastCountNumber } from '../../../pkg/core/src/stv-stages.mjs';
 import { referendumContestHtml } from './referendum.js';
 import { recallPetitionHtml } from './recall-petition.js';
 import { contestBallotPapersHtml } from '../lib/ballot-papers.js';
@@ -184,7 +185,7 @@ export async function render(root, route, ctx) {
     <header class="el-head el-head--chamber" style="--chamber:${chamberColour(detail.bodySlug)}">
       <div class="el-head__main">
       <h1>${esc(c['name'] || c['constituency'])}</h1>
-      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))} · <span data-system>${esc(systemName(system))}</span></p>
+      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))}${systemName(system) ? ` · <span data-system>${esc(systemName(system))}</span>` : ''}</p>
       </div>
       <span class="el-head__glyph" aria-hidden="true">${icon('hemicycle', { size: 34 })}</span>
     </header>
@@ -367,10 +368,10 @@ function personLink(r) {
  * @param {import('../lib/count.js').SheetRow} r @param {boolean} [order] @param {ReturnType<typeof countSheet> | null} [sheet]
  */
 export function outcome(r, order = true, sheet = null) {
-  if (r.unopposed) return '<span class="cg-badge cg-badge--success">Returned unopposed</span>';
-  if (r.autoReturned) return '<span class="cg-badge cg-badge--success">Returned automatically</span> <span class="el-muted">outgoing Ceann Comhairle, no poll for this seat</span>';
+  if (r.unopposed) return `<span class="cg-badge cg-badge--success">${NO_POLL_OUTCOME.unopposed}</span>`;
+  if (r.autoReturned) return `<span class="cg-badge cg-badge--success">${NO_POLL_OUTCOME['auto-returned']}</span> <span class="el-muted">outgoing Ceann Comhairle, no poll for this seat</span>`;
   const text = wordText(sheet);
-  const total = sheet?.kind === 'stages' ? sheet.stages.length : Math.max(r.electedAt || 0, r.excludedAt || 0, ...((sheet?.rows || []).map((x) => Math.max(x.electedAt || 0, x.excludedAt || 0))));
+  const total = lastCountNumber(sheet?.kind === 'stages' ? sheet.stages : [], [r, ...(sheet?.rows || [])].flatMap((x) => [x.electedAt || 0, x.excludedAt || 0]));
   const place = r.electedOrder ? ` <span class="el-muted" data-elected-order>${esc(orderText(r.electedOrder))}</span>` : '';
   if (r.elected) return `<span class="cg-badge cg-badge--success">${esc(order && r.electedAt ? fill(text.electedBadge, { count: r.electedAt }) : 'Elected')}</span>${place}`;
   // The count whose column passes the votes on, as its header says (O4, fix 7); an order-only

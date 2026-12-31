@@ -49,7 +49,9 @@ import { withLinkHealth } from '@civgraph/core/link-health.mjs';
 import { SITE } from '@civgraph/config/config.js';
 import { creditsFromLedger, withCredit } from '../lib/credited-sources.mjs';
 import { figureStatements } from '../lib/figure-statements.mjs';
-import { best, onlyElectorate, ordered, statusOf } from '../lib/provenance-order.mjs';
+import { addedNote, best, onlyElectorate, onlyVoters, ordered, statusOf, withCorrections } from '../lib/provenance-order.mjs';
+import { ownSources } from '../lib/provenance-own-sources.mjs';
+import { withOwnLink } from '../lib/provenance-own-links.mjs';
 
 const ELECTIONS = path.join('data', 'elections-source', 'data', 'elections');
 const REVIEW = path.join('data', 'review-inputs', 'wikipedia-cited-sources', 'contest-sources.json');
@@ -82,18 +84,22 @@ const LEGISLATION = path.join('data', 'elections', 'legislation-citations.json')
 // Links the link review found dead, each with the copy to show instead (scripts/build/build-dead-links.mjs):
 // a citation of one is marked urlDead and carries that copy as its archiveUrl.
 const DEAD_LINKS = path.join('data', 'database', 'dead-links.json');
+// The newspaper archives' codes for their papers: which archive address is the page a source names.
+const ARCHIVE_PAPERS = path.join('data', 'elections', 'newspaper-archive-papers.json');
 // The corrections found by checking contests against a named source (applySourceCheckedFixes in the
 // election manifest lays them over the imported files): each record's source, and its additional
 // sources, become citations of the contest it corrects (Elections review of 28 Nov 2026, C1). A
 // fill from a source (gap-fill: the import had no figures) is transcribed, not checked; any other
-// correction was made by checking the contest against the source, for what the category names.
+// correction was made by checking the contest against the source, for what the category names. A
+// figure the contest did not have is added, not corrected, and its note says so (ADDED).
 const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-checked-fixes.json');
 // The Dáil and Seanad 2020 contests read against How Ireland Voted 2020 (2021): agreement, and
 // each figure the volume gives differently (bibliographyLayer).
 const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
 // The notices that print the names and descriptions on the ballot paper, shown beside a candidate's
-// usual name and party (applyBallotNames and applyBallotDescriptions in the election manifest).
-const BALLOT_FILES = [path.join('data', 'elections', 'ballot-names.json'), path.join('data', 'elections', 'ballot-descriptions.json')];
+// usual name and party, and the declarations that print the order members were elected in
+// (applyBallotNames, applyBallotDescriptions and applyOrderOfElection in the election manifest).
+const BALLOT_FILES = ['ballot-names.json', 'ballot-descriptions.json', 'order-of-election.json'].map((f) => path.join('data', 'elections', f));
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
 // Count sidecars the election manifest lays over a body's contests, read from an official results
 // book: each names the book and page its counts and poll figures are taken from. A sidecar from
@@ -118,8 +124,10 @@ const CORRECTION_SUPPLIES = /** @type {Record<string, string>} */ ({
   figures: 'figures', arithmetic: 'figures', votes: 'votes', 'first-preferences': 'first preferences',
   electorate: 'electorate', quota: 'quota', stages: 'count stages', count: 'count stages',
   'missing-candidates': 'missing candidates', 'auto-return': "the Ceann Comhairle's automatic return",
-  date: 'date', 'person-identity': 'candidate identity', 'source-check': 'figures', constituency: 'constituency',
+  date: 'date', 'person-identity': 'candidate identity', 'source-check': 'figures', constituency: 'constituency', 'total-poll-added': 'total poll',
 });
+/** The categories whose figure the contest did not have. */
+const ADDED = new Set(['total-poll-added']);
 const OUT = PROVENANCE_FILE;
 // Per-election shards for the browser. The whole document is 25 MB, far too much to fetch, so the app
 // loads only the election it is showing, keyed by the constituency name it already has.
@@ -132,9 +140,9 @@ const CHECK = process.argv.includes('--check');
  *   kind: string | null, origin: string, basis: string | null, scope: string | null, checked: boolean, check: string | null,
  *   match: string | null, document: { url: string, archiveUrl: string | null, label: string | null } | null,
  *   supplies?: string[], locator?: string | null, edition?: string | null, accessed?: string, urlDead?: true,
- *   electorateOnly?: true }} Source electorateOnly: named for the electorate and nothing else (provenance-order.mjs); not written out
+ *   electorateOnly?: true, added?: string }} Source electorateOnly: named for the electorate or the number who voted and nothing else (provenance-order.mjs); added: the figure a correction added from it; neither is written out
  */
-/** A printed source recorded in a contest file. @typedef {{ title?: string, publisher?: string, kind?: string, check?: string }} PrintedSource */
+/** A printed source recorded in a contest file. @typedef {import('../lib/provenance-own-sources.mjs').PrintedSource} PrintedSource */
 /** A work a contest file names as its source (the Irish Parliament polls). @typedef {{ title?: string, publisher?: string, kind?: string, url?: string, note?: string }} FileSource */
 /** A contest file, the fields read. @typedef {{ constituency?: unknown, Constituency?: unknown, source_url?: unknown, source?: PrintedSource, sources?: FileSource[], checked?: unknown, figureSources?: unknown }} ContestFile */
 /** @typedef {{ file: string, body: string, date: string, constituency: string, sourceUrl: string | null, printed: PrintedSource | null, fileSources: FileSource[], fileCheck: string | null, doc: ContestFile }} DiskContest */
@@ -837,6 +845,7 @@ function correctionsLayer() {
     if (!r.sourceFile || !r.source?.title) continue;
     const file = r.sourceFile.startsWith(CONTEST_PREFIX) ? r.sourceFile.slice(CONTEST_PREFIX.length) : r.sourceFile;
     const fill = r.category === 'gap-fill';
+    const added = ADDED.has(r.category || '');
     const supplies = CORRECTION_SUPPLIES[r.category || ''] || 'the corrected figures';
     const list = map.get(file) ?? [];
     [r.source, ...(r.additionalSources ?? [])].forEach((src, i) => {
@@ -851,15 +860,17 @@ function correctionsLayer() {
         host: hostOf(src.url),
         kind: src.kind ?? null,
         origin: 'correction',
-        basis: fill ? 'transcribed' : 'corrected',
+        basis: fill || added ? 'transcribed' : 'corrected',
         scope: 'this contest',
         checked: main && !fill,
         check: !main ? `also consulted for the correction of the ${supplies}`
           : fill ? `${supplies} taken from this source, where the import had none`
-            : `checked against this source, and corrected: ${supplies}`,
+            : added ? addedNote(supplies)
+              : `checked against this source, and corrected: ${supplies}`,
         match: null,
         document: null,
         supplies: [supplies],
+        ...(added && main ? { added: supplies } : {}),
         ...(src.accessed ? { accessed: src.accessed } : {}),
       };
       const same = list.findIndex((p) => (p.url && p.url === entry.url) || (!p.url && !entry.url && p.title === entry.title));
@@ -872,12 +883,12 @@ function correctionsLayer() {
     });
     map.set(file, list);
   }
-  for (const s of [...map.values()].flat()) if (onlyElectorate(s.supplies)) s.electorateOnly = true;
+  for (const s of [...map.values()].flat()) if (onlyVoters(s.supplies)) s.electorateOnly = true;
   return map;
 }
 
 /**
- * ballot-paper: contest path -> the notices its ballot names and descriptions are read from. They print no
+ * ballot-paper: contest path -> the notices its ballot names, descriptions and order of election are read from. They print no
  * figures, so none is marked checked. Only a source with a `kind` is listed: the older descriptions name
  * the Electoral Office's result sheets, which most of their contests cite already under another address.
  * @returns {Map<string, Source[]>}
@@ -942,46 +953,13 @@ function build() {
   const ballotPapers = ballotPaperLayer();
   const credits = existsSync(SOURCE_LEDGER) ? creditsFromLedger(readJson(SOURCE_LEDGER)) : [];
   const statements = figureStatements();
+  const papers = /** @type {import('../lib/provenance-own-links.mjs').ArchivePapers} */ (readJson(ARCHIVE_PAPERS));
   /** The source shown with each contest, by its file. @type {Map<string, Source>} */
   const shown = new Map();
   const contests = disk.map((c) => {
     const extra = wiki.get(c.file);
     /** @type {Source[]} */
-    const sources = [];
-    if (c.sourceUrl) {
-      sources.push({
-        title: null,
-        publisher: null,
-        url: c.sourceUrl,
-        archiveUrl: null,
-        host: hostOf(c.sourceUrl),
-        kind: null,
-        origin: 'import',
-        basis: 'source-url',
-        scope: null,
-        checked: false,
-        check: 'recorded when the contest was imported; not checked against the figures',
-        match: null,
-        document: null,
-      });
-    }
-    if (c.printed) {
-      sources.push({
-        title: c.printed.title,
-        publisher: c.printed.publisher ?? null,
-        url: null,
-        archiveUrl: null,
-        host: null,
-        kind: c.printed.kind ?? 'news',
-        origin: 'import',
-        basis: 'transcribed',
-        scope: 'this contest',
-        checked: true,
-        check: c.printed.check ?? 'figures transcribed from this source',
-        match: 'exact',
-        document: null,
-      });
-    }
+    let sources = ownSources(c);
     for (const src of c.fileSources) {
       sources.push({
         title: src.title,
@@ -1012,9 +990,7 @@ function build() {
       if (book && bookOf(s.url) === bookOf(book.url)) continue;
       if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);
     }
-    for (const s of corrections.get(c.file) ?? []) {
-      if (!sources.some((p) => (p.url && p.url === s.url) || (!p.url && !s.url && p.title === s.title))) sources.push(s);
-    }
+    sources = withCorrections(sources, corrections.get(c.file) ?? []);
     sources.push(...(extra?.sources ?? []));
     // Printed citations last: they are the broadest claim, and anything fetched and compared
     // should sort above them.
@@ -1033,11 +1009,12 @@ function build() {
     }
     const status = statusOf(sources);
     // Anything checked outranks anything not, but a source of the electorate alone follows the source of the votes.
-    sources.splice(0, sources.length, ...ordered(sources));
+    // Its own source takes its link last, so that a row which already has the link stays as it is.
+    sources.splice(0, sources.length, ...ordered(withOwnLink(sources, c.printed, papers)));
     // Which of them each figure came from, where the record proves it. For the record only: the shards
     // the pages read do not carry it.
     const figures = statements.statement(c.file, c.doc, sources);
-    const written = sources.map(({ electorateOnly, ...s }) => withLinkHealth(withCredit(withArticleKind(s), credits), deadLinks, SITE.dataOrigin));
+    const written = sources.map(({ electorateOnly, added, ...s }) => withLinkHealth(withCredit(withArticleKind(s), credits), deadLinks, SITE.dataOrigin));
     const first = best(sources);
     if (first) shown.set(c.file, /** @type {Source} */ (written[sources.indexOf(first)]));
     return {

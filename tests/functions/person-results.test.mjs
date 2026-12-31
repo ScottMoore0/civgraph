@@ -114,14 +114,74 @@ test('without a database the reader is sent to the person page', async () => {
   assert.equal(res.headers.get('location'), `https://civgraph.net/browse/persons/${PERSON.slug}`);
 });
 
+/** A contest of the records with its counts: [name, elected at, excluded at, [count, total, transfer][]]. */
+const CONTESTS = [
+  // Galway, 27 August 1923: counts 1, 2, 3, 4, 15 and 19 are held (the numbers are its own, the votes simplified).
+  { key: 'dail-eireann__1923-08-27', body: 'dail-eireann', name: 'Galway', word: 'Count', quota: 1000, candidates: [
+    ['Pádraic Ó Máille', 1, null, [[1, 1200, 0], [2, 1000, -200], [3, 1000, 0], [4, 1000, 0], [15, 1000, 0], [19, 1000, 0]]],
+    ['Martin Egan', null, 4, [[1, 300, 0], [2, 350, 50], [3, 360, 10], [4, 370, 10], [15, 0, -370]]],
+    ['Thomas Sloyan', null, 4, [[1, 250, 0], [2, 300, 50], [3, 310, 10], [4, 320, 10], [15, 0, -320]]],
+    ['George Nicolls', 19, null, [[1, 600, 0], [2, 650, 50], [3, 660, 10], [4, 670, 10], [15, 900, 230], [19, 990, 90]]],
+  ] },
+  // An ordinary council contest: every stage held (Antrim Area A, 30 May 1973; three of its candidates).
+  { key: 'local-government-local-government-districts__1973-05-30', body: 'local-government-local-government-districts', name: 'Antrim Area A', word: 'Stage', quota: 771, candidates: [
+    ['Stewart Dunlop', 3, null, [[1, 748, 0], [2, 756, 8], [3, 836, 80], [4, 771, -65], [5, 771, 0]]],
+    ['John Blakeley', null, 2, [[1, 410, 0], [2, 423, 13], [3, 0, -423]]],
+    ['John Heffron', 5, null, [[1, 584, 0], [2, 632, 48], [3, 634, 2], [4, 634.81, 0.81], [5, 939.81, 305]]],
+  ] },
+];
+
+test('a person\'s results page and the contest page give one number, though the counts held skip some', async () => {
+  const sqlite = new DatabaseSync(':memory:');
+  for (const file of migrationFiles()) sqlite.exec(readFileSync(file, 'utf8'));
+  transaction(sqlite, () => {
+    const [cards, elections, contests, candidacies, counts] = ['person_cards', 'r_elections', 'contests', 'candidacies', 'r_counts'].map((t) => new TableWriter(sqlite, t));
+    let id = 0;
+    for (const k of CONTESTS) {
+      elections.add({ key: k.key, slug: k.key.replace('__', '-'), body_slug: k.body, display_title: k.name, body: k.body, date: k.key.slice(-10), kind: 'general', voting_system: 'stv-hare', meta: JSON.stringify({ bodySlug: k.body }), ord: id });
+      contests.add({ election_key: k.key, seq: 0, name: k.name, slug: k.name.toLowerCase().replaceAll(' ', '-'), quota: k.quota, meta: '{}' });
+      let row = 0;
+      k.candidates.forEach(([name, electedAt, excludedAt, stages], ord) => {
+        id += 1;
+        const slug = `person-${id}`;
+        cards.add({ slug, id: String(id), title: name, title_norm: name, key_norm: slug, search_norm: name, ord: id, card: JSON.stringify({ id: String(id), slug, title: name, name, elections: [] }) });
+        candidacies.add({ election_key: k.key, contest_seq: 0, ord, person_id: String(id), name, party_label: 'Independent', first_prefs: stages[0][1], elected: electedAt ? 1 : 0, elected_at: electedAt, excluded: excludedAt ? 1 : 0, excluded_at: excludedAt, status: electedAt ? 'Elected' : 'Excluded', meta: '{}' });
+        for (const [n, total, transfers] of stages) { counts.add({ election_key: k.key, contest_seq: 0, ord: row, candidacy_ord: ord, count_number: n, total_votes: total, transfers }); row += 1; }
+      });
+    }
+  });
+  const page = async (type, rest) => {
+    resetDatasetVersionCache();
+    const res = await browsePageHandler(type)({ request: new Request(`https://civgraph.net/browse/${type}/${rest}`), env: { ELECTIONS_DB: toD1(openSqlite(sqlite)), ASSETS } });
+    assert.equal(res.status, 200, rest);
+    return res.text();
+  };
+  const want = { 'Martin Egan': 'Excluded Count 15 of 19', 'Thomas Sloyan': 'Excluded Count 15 of 19', 'George Nicolls': 'Elected Count 19', 'John Blakeley': 'Excluded Stage 3 of 5', 'Stewart Dunlop': 'Elected Stage 3' };
+  let id = 0;
+  for (const k of CONTESTS) {
+    const contest = rowsOf(await page('elections', `${k.key.replace('__', '-')}-${k.name.toLowerCase().replaceAll(' ', '-')}`));
+    for (const [name] of k.candidates) {
+      id += 1;
+      const stage = rowsOf(await page('persons', `person-${id}/results`))[1].split(' | ')[7];
+      assert.ok(stage.includes(k.word), `${name}: ${stage}`);
+      if (want[name]) assert.equal(stage, want[name]);
+      assert.ok(contest.some((r) => r.includes(name) && r.includes(stage)), `${name}: the contest page says ${stage}`);
+    }
+  }
+});
+
 test('the pure parts: the address, the stage words, the party as printed', () => {
   assert.equal(personResultsPath('a-1'), '/browse/persons/a-1/results');
   assert.equal(personResultsPath('a-1', 3), '/browse/persons/a-1/results?page=3');
   // One stage: no stage shown. Irish bodies count, NI ones stage.
-  assert.equal(resultStage({ electionKey: 'x', stages: 1, elected: 1, electedAt: 1 }), '');
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Cork Borough', stages: 9, elected: 1, electedAt: 4 }), 'Elected Count 4');
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'northern-ireland-assembly', contest: 'Strangford', stages: 9, elected: 0, excluded: 1, excludedAt: 2 }), 'Excluded Stage 3 of 9');
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', stages: 9, elected: 0, excluded: 0 }), '');
+  assert.equal(resultStage({ electionKey: 'x', countNumbers: '[1]', elected: 1, electedAt: 1 }), '');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Cork Borough', countNumbers: '[1,2,3,4,5,6,7,8,9]', elected: 1, electedAt: 4 }), 'Elected Count 4');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'northern-ireland-assembly', contest: 'Strangford', countNumbers: '[1,2,3,4,5,6,7,8,9]', elected: 0, excluded: 1, excludedAt: 2 }), 'Excluded Stage 3 of 9');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', countNumbers: '[1,2,3,4,5,6,7,8,9]', elected: 0, excluded: 0 }), '');
+  // The counts' own numbers, in any order: Galway 1923 holds counts 1, 2, 3, 4, 15 and 19 (Martin Egan).
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Galway', countNumbers: '[19,1,2,3,15,4]', elected: 0, excluded: 1, excludedAt: 4 }), 'Excluded Count 15 of 19');
+  // No count held, only the order of election and exclusion (the Seanad of 1925): the source's own number.
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'seanad-eireann', countNumbers: '[1]', lastRecorded: 65, elected: 0, excluded: 1, excludedAt: 61 }), 'Excluded Count 61 of 65');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', ballotDescription: 'Sinn Féin', partyAsPrinted: 'SF', party: 'Sinn Féin' }), 'Sinn Féin');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', partyAsPrinted: 'Ind. U.', party: 'Independent Unionist' }), 'Ind. U.');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', party: 'Labour' }), 'Labour');

@@ -6,6 +6,13 @@ import { countWordOf, isPagesOnlyContest, pagesOnlyBodies, paperValueInFigures }
 
 /** Voting system id -> the system in words (the Elections app's systemName). @type {Readonly<Record<string, string>>} */
 export const votingSystemNames = electionTypes.votingSystemNames;
+/**
+ * A voting system in a reader's words; blank for one the registry does not name. Never the code:
+ * the Seanad's by-elections of 1923-29 read "repeated-ballot" on the live site (29 Dec 2026).
+ * Every page that names a system takes it from here (unit test voting-system-words.test.mjs).
+ * @param {unknown} id @returns {string}
+ */
+export const votingSystemWords = (id) => (Object.hasOwn(votingSystemNames, String(id)) ? votingSystemNames[String(id)] || '' : '');
 /** Kind of election -> its list label (Browse's Type filter). @type {Readonly<Record<string, string>>} */
 export const electionKindLabels = electionTypes.electionKindLabels;
 /** The voting systems whose count transfers votes (the registry's `transfers`): a seat estimate from first preferences leaves the transfers out. @type {readonly string[]} */

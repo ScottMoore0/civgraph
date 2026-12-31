@@ -535,6 +535,9 @@ export interface EntityDetail {
   died?: string | null;
   bornSource?: string | null;
   diedSource?: string | null;
+  /** The part of that text which opens the source's page. */
+  bornSourceLink?: import('../../core/src/life-dates.mjs').LifeSourceLink | null;
+  diedSourceLink?: import('../../core/src/life-dates.mjs').LifeSourceLink | null;
   /** Where Wikidata says a date comes from (packages/core/src/life-dates.mjs). */
   bornCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;
   diedCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;

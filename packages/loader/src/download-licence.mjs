@@ -16,7 +16,8 @@ export function downloadLicence(origin) {
   return {
     licence: `Civgraph's own compiled data and original text are released under the Creative Commons Attribution 4.0 licence `
       + `(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Material from other bodies keeps its own licence, and a `
-      + `record or map that names a licence of its own is under that licence. See ${page} for the licence of each source.`,
+      + `record or map that names a licence of its own is under that licence. Election results taken from Wikipedia are under `
+      + `CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). See ${page} for the licence of each source.`,
     attribution: `Credit "Civgraph (${origin.replace(/^https?:\/\//, '')})" and link to ${origin}, and give the credit each source asks `
       + `for (named in the records, and on ${page}). Crediting Civgraph alone is not enough for material from other bodies. `
       + 'Election results compiled by ARK Northern Ireland Elections (Nicholas Whyte) and by ElectionsIreland.org are used with credit '

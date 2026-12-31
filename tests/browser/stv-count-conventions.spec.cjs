@@ -52,9 +52,13 @@ test.describe('STV count conventions', () => {
     // After the elected mark (hidden from a screen reader): the stage and the order of election.
     await expect(outcome('Joanne Bunting')).toHaveText(/^\W*Elected Stage 1 · 2nd elected$/);
     await expect(outcome('Brian Smyth')).toHaveText('Not elected');
-    await expect(page.locator('#candidates [data-order-note]')).toContainText('derived from the count');
+    // The Declaration of Result of 2022 prints the order, so no note says it was worked out.
+    await expect(page.locator('#candidates [data-order-note]')).toHaveCount(0);
     // The count table's rounds in the body's word.
     await expect(page.locator('#counts thead th').nth(1)).toHaveText('Stage 1');
+    // No sheet held prints the order of 2003: there the note stands.
+    await page.goto('/browse/elections/northern-ireland-assembly-2003-11-26-belfast-east');
+    await expect(page.locator('#candidates [data-order-note]')).toContainText('derived from the count');
   });
 
   test('map By Count: headers say whose votes a count passes on; statuses give the count', async ({ page }) => {
@@ -100,8 +104,12 @@ test.describe('STV count figures', () => {
     const sheet = page.locator('table.el-sheet').first();
     await expect(sheet.locator('tbody tr', { hasText: 'Naomi Long' }).locator('[data-elected-order]')).toHaveText('1st elected');
     await expect(sheet.locator('tbody tr', { hasText: 'Joanne Bunting' }).locator('[data-elected-order]')).toHaveText('2nd elected');
-    await expect(page.locator('[data-order-note]')).toContainText('derived from the count');
+    // The Declaration of Result of 2022 prints the order, so no note says it was worked out.
+    await expect(page.locator('[data-order-note]')).toHaveCount(0);
     await page.locator('table.el-sheet').first().screenshot({ path: path.join(ROOT, 'tmp', 'scratch', 'stv-app-order-nt.png') });
+    // No sheet held prints the order of 2003: there the note stands.
+    await page.goto('/elections/northern-ireland-assembly-2003-11-26/belfast-east/');
+    await expect(page.locator('[data-order-note]')).toContainText('derived from the count');
   });
 
   test('Elections app, a Seanad panel: votes by default, the printed values on the switch', async ({ page }) => {

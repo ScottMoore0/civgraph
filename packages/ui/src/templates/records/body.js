@@ -7,7 +7,7 @@
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, yearSpan } from '@civgraph/core/format.js';
 import { spellByeElection } from '@civgraph/core/bye-election.mjs';
-import electionTypes from '@civgraph/registries/browser/election-types.mjs';
+import { votingSystemWords } from '@civgraph/registries/browser/election-type-names.mjs';
 import { backlinks, createRefs, dataTable, infobox, link, recordHeader, recordLayout, recordSection, refList } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
@@ -42,17 +42,6 @@ import { sourceTextsSection } from './source-texts.js';
 
 /** How many of a term's parties the Terms table names. */
 export const TERM_PARTIES = 5;
-
-/**
- * A voting system's name from the election-types registry, else its id as given.
- * @param {string | null | undefined} id
- * @returns {string}
- */
-export function votingSystemLabel(id) {
-  if (!id) return '';
-  const names = /** @type {Record<string, string | undefined>} */ (electionTypes.votingSystemNames || {});
-  return names[id] || id;
-}
 
 /**
  * A registry source string as a citation: its last http(s) URL is the link, the rest the label.
@@ -104,7 +93,7 @@ export function bodyBody(record, { canonical, links } = {}) {
       { label: 'Jurisdiction', value: record.jurisdiction || '' },
       { label: 'Type', value: record.typeLabel || record.councilType || '' },
       { label: 'Counties', value: (record.counties || []).join(', ') },
-      { label: 'Voting system', value: votingSystemLabel(record.votingSystem) },
+      { label: 'Voting system', value: votingSystemWords(record.votingSystem) },
       { label: 'Elections', value: numberText(record.electionCount || null) },
       { label: 'General elections', value: numberText(record.generalCount || null) },
       { label: byElections, value: numberText(record.byElectionCount || null) },

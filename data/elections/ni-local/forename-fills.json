@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 3017,
-  "reviewed": 1294
+  "filled": 3015,
+  "reviewed": 1296
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -2989,20 +2989,20 @@
   "data/elections-source/data/elections/armagh-county-council/1964-06-04/hockley.json": {
    "M. H. Armstrong": {
     "first": "Michael",
-    "rule": "same-person-forename",
-    "personId": 137162,
+    "rule": "reviewed-same-person",
+    "personId": 63202,
     "evidence": [
      {
-      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1958-06-05/hockley.json",
-      "name": "Michael Henry Armstrong",
-      "year": 1958,
-      "ward": "hockley"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1955-06-02/hockley.json",
       "name": "Michael H. Armstrong",
       "year": 1955,
-      "ward": "hockley"
+      "ward": "hockley",
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1955-06-02/hockley.json"
+     },
+     {
+      "name": "Michael Henry Armstrong",
+      "year": 1958,
+      "ward": "hockley",
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1958-06-05/hockley.json"
      }
     ]
    }
@@ -3248,20 +3248,20 @@
   "data/elections-source/data/elections/armagh-county-council/1967-06-01/hockley.json": {
    "M. H. Armstrong": {
     "first": "Michael",
-    "rule": "same-person-forename",
-    "personId": 137162,
+    "rule": "reviewed-same-person",
+    "personId": 63202,
     "evidence": [
      {
-      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1958-06-05/hockley.json",
-      "name": "Michael Henry Armstrong",
-      "year": 1958,
-      "ward": "hockley"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1955-06-02/hockley.json",
       "name": "Michael H. Armstrong",
       "year": 1955,
-      "ward": "hockley"
+      "ward": "hockley",
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1955-06-02/hockley.json"
+     },
+     {
+      "name": "Michael Henry Armstrong",
+      "year": 1958,
+      "ward": "hockley",
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1958-06-05/hockley.json"
      }
     ]
    }

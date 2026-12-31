@@ -66,6 +66,19 @@ test('createRefs numbers from 1, dedupes by URL and by label + note, and skips i
   assert.equal(refs.items().length, 5, 'items() is a copy');
 });
 
+test('a source beside the linked one is text after the link, and tells one reference from another at the same address', () => {
+  const refs = createRefs();
+  const url = 'https://example.org/a';
+  const cited = ['Work, A; a statement', 'Work, A', 'Work, A; a statement'].map((label) => refs.cite({ label, linked: 'Work, A', url }));
+  assert.deepEqual(cited, [1, 2, 1]);
+  assert.equal(refs.cite({ label: 'Another name', url }), 2, 'the address alone is the reference it was');
+  const list = s(refList(refs));
+  assert.ok(list.includes('<li id="ref-1"><a href="https://example.org/a" rel="noopener">Work, A</a>; a statement</li>'), list);
+  assert.ok(list.includes('<li id="ref-2"><a href="https://example.org/a" rel="noopener">Work, A</a></li>'), list);
+  // a linked part the text does not hold: the whole text is the link
+  assert.ok(s(citations([{ label: 'Work', linked: 'Other', url }])).includes('<a href="https://example.org/a" rel="noopener">Work</a>'));
+});
+
 test('a quotation from a book is on the first reference to it only; a note about its own page stays', () => {
   const refs = createRefs();
   const quote = '“the list is sometimes unreliable” (p. 250)';

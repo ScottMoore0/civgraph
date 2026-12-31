@@ -61,4 +61,7 @@ test('the notes as HTML: the works and Wikidata linked, text escaped', () => {
   assert.match(lifeNoteHtml(/** @type {any} */ (imported)), /^Date of birth: Wikidata, imported from <a href="https:\/\/en\.wikipedia\.org\/wiki\/X"[^>]*>English Wikipedia<\/a>\.$/);
   const [book] = lifeDateNotes({ died: '1943', diedSource: 'Boylan <1998>, p. 3' });
   assert.equal(lifeNoteHtml(/** @type {any} */ (book)), 'Date of death: Boylan &lt;1998&gt;, p. 3.');
+  // an online work's title is the link, the other source beside it is text
+  const [online] = lifeDateNotes({ died: '2023', diedSource: 'Wikipedia (English), A <B>; a statement', diedSourceLink: { text: 'Wikipedia (English), A <B>', url: 'https://en.wikipedia.org/wiki/A' } });
+  assert.equal(lifeNoteHtml(/** @type {any} */ (online)), 'Date of death: <a href="https://en.wikipedia.org/wiki/A" target="_blank" rel="noopener noreferrer">Wikipedia (English), A &lt;B&gt;</a>; a statement.');
 });

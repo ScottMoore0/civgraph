@@ -73,9 +73,11 @@ test('a year with two holders keeps both, and a year the books lack stays blank'
 test('nobody is joined on the name alone', () => {
   // A term joins an earlier one of the same person only by the next year of the same list or by a second fact the book prints.
   const FACT = /burgess table|the list says this is his|the Calendar, vol\. |the same father’s name/;
+  const JOINED = /^the person Civgraph holds: \d+ is joined to \d+ in person_id_confirmed_merges\.csv, which gives the proof$/;
   const people = new Map();
   for (const t of tenures) {
     if (!mine.has(t.personId)) { assert.match(t.matchedBy, /^the (member|alderman of Dublin in 1820 .*the same rank in the same corporation$)/, t.id); continue; }
+    if (JOINED.test(t.matchedBy)) continue; // the merge file gives the proof
     assert.match(t.matchedBy, /^registered by this step: /, t.id);
     people.set(t.personId, [...(people.get(t.personId) || []), t]);
   }
@@ -85,7 +87,7 @@ test('nobody is joined on the name alone', () => {
     assert.equal(new Set(list.map((t) => t.officeId)).size, 1, id);
     for (let i = 1; i < list.length; i++) assert.ok(list[i].startBy - list[i - 1].startBy <= 1, `${id}: ${list[i].startBy}`);
   }
-  assert.equal(persons.length, 2924);
+  assert.equal(persons.length, 2919);
   assert.deepEqual([...new Set(tenures.filter((t) => !mine.has(t.personId)).map((t) => t.personId))].sort(),
     ['125480', '125486', '125885', '126055', '900252', '900400', '900911', '901197', '907017', '908025', '908038', '919647']);
 });

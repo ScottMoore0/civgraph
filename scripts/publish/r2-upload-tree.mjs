@@ -11,12 +11,18 @@
  *   --check         HEAD each key first and skip if already uploaded (default: skip checks)
  *   --changed-only  list the prefix once and skip files whose MD5 matches the object's ETag,
  *                   so a re-sync uploads only what changed (thumbnails: 3,542 files, ~1 new)
+ *   --dry-run       upload nothing; with --changed-only it lists the prefix and says what is new,
+ *                   what would be replaced and what stays
+ *
+ * The order is held by scripts/lib/r2-upload-order.mjs: files at new addresses, then replacements, then
+ * every index.json and manifest.json; a failed file stops the run before the lists are written.
  */
 import { readFileSync, statSync, readdirSync } from 'fs';
 import { createHash } from 'crypto';
 import { join, relative, sep, resolve as resolvePath } from 'path';
 import { execFileSync } from 'child_process';
 import { openS3BlobStore } from '@civgraph/storage/s3.mjs';
+import { runSteps, uploadSteps } from '../lib/r2-upload-order.mjs';
 import { assertPublishable } from '../lib/r2-publication-gate.mjs';
 import { DOWNLOADS_PREFIX } from '@civgraph/loader/downloads-guard.mjs';
 import { r2CredentialsOrExit, s3ClientOptions } from './r2-env.mjs';
@@ -96,16 +102,23 @@ function ctOf(name) {
  * @property {number} start     Date.now() at the start
  */
 
+/** A file's key on the bucket. @param {string} localPath */
+const keyOf = (localPath) => `${KEY_PREFIX}/${relative(LOCAL_DIR, localPath).split(sep).join('/')}`;
+
 /**
  * @param {string} localPath
  * @param {PoolStats} stats
  */
 async function uploadOne(localPath, stats) {
-    const rel = relative(LOCAL_DIR, localPath).split(sep).join('/');
-    const key = `${KEY_PREFIX}/${rel}`;
+    const key = keyOf(localPath);
     const ct = ctOf(localPath);
+    const unchanged = (/** @type {Buffer} */ bytes) => CHANGED_ONLY && remoteEtags.get(key) === createHash('md5').update(bytes).digest('hex');
 
     if (DRY_RUN) {
+        if (CHANGED_ONLY && unchanged(readFileSync(localPath))) {
+            stats.skipped++;
+            return;
+        }
         stats.planned++;
         if (stats.planned <= 3) console.log(`[dry] ${key}`);
         return;
@@ -127,7 +140,7 @@ async function uploadOne(localPath, stats) {
     }
 
     const body = readFileSync(localPath);
-    if (CHANGED_ONLY && remoteEtags.get(key) === createHash('md5').update(body).digest('hex')) {
+    if (unchanged(body)) {
         stats.skipped++;
         stats.done++;
         return;
@@ -241,14 +254,25 @@ async function runPool(items, worker, n) {
     // rehearsed safely. Override: --i-have-reviewed-this-publication
     assertPublishable([`${KEY_PREFIX}/`], { override: GATE_OVERRIDE });
 
-    if (CHANGED_ONLY && !DRY_RUN) {
+    // Read under --dry-run too: the rehearsal then says what is new, what would be replaced and what stays.
+    if (CHANGED_ONLY) {
         await loadRemoteEtags(KEY_PREFIX);
         console.log(`  --changed-only: ${remoteEtags.size} object(s) already under the prefix`);
     }
 
-    const stats = await runPool(files, uploadOne, CONCURRENCY);
-    const secs = ((Date.now() - stats.start) / 1000).toFixed(1);
-    console.log(`\nDone in ${secs}s — uploaded=${stats.uploaded} skipped=${stats.skipped} errors=${stats.errors}`);
+    // New addresses first, then replacements, then the lists that name them (r2-upload-order.mjs):
+    // each step ends before the next begins, and a failure stops the run before any list is written.
+    const start = Date.now();
+    const sum = { uploaded: 0, skipped: 0, planned: 0, errors: 0 };
+    const { notRun } = await runSteps(uploadSteps(files, keyOf, new Set(remoteEtags.keys())), async (items, name) => {
+        const s = await runPool(items, uploadOne, CONCURRENCY);
+        for (const k of /** @type {const} */ (['uploaded', 'skipped', 'planned', 'errors'])) sum[k] += s[k];
+        console.log(`\n  ${name}: ${DRY_RUN ? `would upload=${s.planned}` : `uploaded=${s.uploaded}`} unchanged=${s.skipped} errors=${s.errors}`);
+        return s.errors;
+    });
+    if (notRun.length) console.error(`  ✗ stopped: ${notRun.join(' and ')} not uploaded, so nothing published names a file that is not there`);
+    const secs = ((Date.now() - start) / 1000).toFixed(1);
+    console.log(`\nDone in ${secs}s — ${DRY_RUN ? `would upload=${sum.planned}` : `uploaded=${sum.uploaded}`} skipped=${sum.skipped} errors=${sum.errors}`);
     // A failed file fails the run, so a caller never goes on to upload an index that names it.
-    if (stats.errors) process.exitCode = 1;
+    if (sum.errors) process.exitCode = 1;
 })();

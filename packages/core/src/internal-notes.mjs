@@ -7,8 +7,9 @@
  *
  *   1. fields that are notes for the owner only (INTERNAL_FIELDS), or only a path on a computer or a job's name: the field goes;
  *   2. words inside a public note: the name of a job ("w41-council-parties"), who agreed to a change
- *      ("owner decision of 5 Dec 2026"), a path on a computer, "Civgraph-internal evidence". Only
- *      those words go; the facts, dates and sources of the note stay as written.
+ *      ("owner decision of 5 Dec 2026"), a path on a computer, "Civgraph-internal evidence", where a
+ *      photograph of the source lies among our own ('Keep note "...", photo 3'). Only those words go; the
+ *      facts, dates and sources of the note stay as written.
  *
  * "The owner's photographs" of a printed register says what a figure was read from, so it stays.
  * Pure, no imports. Unit test internal-notes.test.mjs.
@@ -23,6 +24,9 @@ const OWNER = String.raw`\b[Oo]wner(?:['’]s)?[ -](?:decision|decided|ruling|ap
 // Any drive letter (not the end of "https:/"), or a user's folder; a publisher's own paths too (OPW, NIEA).
 const PATH = String.raw`(?:(?<![A-Za-z0-9%])[A-Za-z]:(?:\\{1,2}|/(?!/))[A-Za-z]|(?<![\w./:-])/(?:home|Users)/[\w.])`;
 
+/** The place of a photograph among our own: a citation gives the volume, its reference and the page or date (29 Dec 2026). */
+const PHOTO = String.raw`\bKeep notes? \\{0,3}"|\b[Pp]hotos? #?\d|\b[Pp]hoto numbers\b|\bphotographs of \d{1,2} [A-Z][a-z]+ \d{4}, frames? \d`;
+
 /** A value that is only a path on a computer: its field, or its place in a list, goes. */
 const LOCAL_PATH = new RegExp(`^${PATH}`);
 
@@ -34,14 +38,14 @@ const LOCAL_PATH = new RegExp(`^${PATH}`);
 export const isLocalPath = (value) => typeof value === 'string' && LOCAL_PATH.test(value.trim());
 
 /** Anything that is a working note: what publicNote takes out, and what must not be in public data. */
-export const INTERNAL_NOTE = new RegExp(`${JOB}|${OWNER}|${PATH}|\\bapply\\.py\\b|Civgraph-internal`);
+export const INTERNAL_NOTE = new RegExp(`${JOB}|${OWNER}|${PATH}|${PHOTO}|\\bapply\\.py\\b|Civgraph-internal`);
 
 /** A value that is only a job's name ("batch": "w64-papers"): its field goes. */
 const JOB_NAME = /^w\d{2}-[a-z][\w-]*$/;
 /** @param {unknown} value */
 const onlyInternal = (value) => isLocalPath(value) || (typeof value === 'string' && JOB_NAME.test(value));
 
-const ITEM = new RegExp(`${JOB}|\\bowner\\b(?!['’]s (?:PRONI )?photograph)|${PATH}`, 'i');
+const ITEM = new RegExp(`${JOB}|\\bowner\\b(?!['’]s (?:PRONI )?photograph)|${PATH}|${PHOTO}|\\bphotographs of ${DATE},$|^frames? \\d`, 'i');
 
 /**
  * What a bracket holds without its internal items: "19 Nov 2026, w19-tidy, the owner's decision 4 of

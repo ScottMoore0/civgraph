@@ -77,6 +77,8 @@ import { bodyNameOfKey, bodySlugOfKey, oldestFirst, constituencyPath, ownIndexSo
  * @property {string} [bornApproxTo]  the last year of an approximate span: shown "c. 1970–73"
  * @property {string} [diedApproxTo]
  * @property {string} [diedSource]
+ * @property {import('@civgraph/core/life-dates.mjs').LifeSourceLink} [bornSourceLink]  the part of bornSource that opens its page
+ * @property {import('@civgraph/core/life-dates.mjs').LifeSourceLink} [diedSourceLink]
  * @property {string} [gender]  M, F, or a source's own value, only where a source gives it
  * @property {{ label: string, url?: string, licence?: string }[]} [genderCitations]  the sources of the gender
  * @property {unknown} [portrait]  Civgraph's copy of a Wikimedia Commons portrait, with its credit (packages/core/src/portrait.mjs)
@@ -217,7 +219,8 @@ function lifeDateRefs(refs, record, field) {
   if (citation?.works?.length) return citation.works.map((w) => refs.cite({ label: `${w.title} (via Wikidata)`, url: w.url }));
   if (citation) return [refs.cite({ label: lifeCitationText(citation), url: citation.importUrl || citation.wikidata })];
   const text = String(record[field === 'born' ? 'bornSource' : 'diedSource'] || '').trim();
-  return text ? [refs.cite({ label: text })] : [];
+  const opens = record[field === 'born' ? 'bornSourceLink' : 'diedSourceLink'];
+  return text ? [refs.cite(opens ? { label: text, linked: opens.text, url: opens.url } : { label: text })] : [];
 }
 
 /**

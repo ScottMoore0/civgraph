@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seatRange, versionsByDate } from '@civgraph/ui/templates/records/constituency.js';
-import { largestParties, sourceCitation, votingSystemLabel } from '@civgraph/ui/templates/records/body.js';
+import { largestParties, sourceCitation } from '@civgraph/ui/templates/records/body.js';
 import { publisherJurisdiction } from '@civgraph/ui/templates/records/publisher.js';
 import { centreText, placeCentre, placeMapUrl } from '@civgraph/ui/templates/records/place.js';
 import { counted, entityFactLine, entityFacts, factLine, listPageNumber, listPagePath, pagerState } from '@civgraph/ui/templates/records/entity-list.js';
@@ -39,13 +39,6 @@ test('versionsByDate: by first use, then last, the build order on a tie, undated
   ]).map((v) => v.mapId);
   assert.deepEqual(order, ['a2', 'a', 'b1', 'c', 'none']);
   assert.deepEqual(versionsByDate(null), []);
-});
-
-test('votingSystemLabel: the election-types registry name, else the id', () => {
-  assert.equal(votingSystemLabel('stv-hare'), 'single transferable vote');
-  assert.equal(votingSystemLabel('fptp'), 'first past the post');
-  assert.equal(votingSystemLabel('something-new'), 'something-new');
-  assert.equal(votingSystemLabel(null), '');
 });
 
 test('sourceCitation: a registry source string, its URL linked', () => {

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The mayors of Limerick from the reformed corporation of 1842 to 2008, one tenure a term, and two deputy or acting mayors of 1921, from Matthew Potter, First Citizens of the Treaty City (Limerick City Council, 2007), each cited to the page of the holder's entry and checked against the list on pp. 265-269. Written by scripts/ingest/facts/import_limerick_mayors.py (w65-potter-boundary, owner approval of 23 Dec 2026).",
+ "description": "The mayors of Limerick from the reformed corporation of 1842 to 2008, one tenure a term, and two deputy or acting mayors of 1921, from Matthew Potter, First Citizens of the Treaty City (Limerick City Council, 2007), each cited to the page of the holder's entry and checked against the list on pp. 265-269. Ten elections are dated by the corporation's minutes. Written by scripts/ingest/facts/import_limerick_mayors.py (w65-potter-boundary, owner approval of 23 Dec 2026).",
  "tenures": [
   {
    "id": "deputy-mayor-limerick-city:915056:1921-03-07",
@@ -1394,27 +1394,36 @@
    "officeId": "mayor-limerick-city",
    "start": "1896-01-01",
    "startPrecision": "day",
-   "end": "1896-05",
-   "endPrecision": "month",
+   "end": "1896-05-28",
+   "endPrecision": "day",
    "began": null,
    "ended": "resigned",
    "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 28 May 1896 (Limerick Archives, L/MIN/7, p. 124, image 65R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-7Watermarked.pdf",
+     "page": "124",
+     "citation": "Minutes of Limerick Corporation, 28 May 1896, L/MIN/7, p. 124, image 65R"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 144",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "144",
-     "citation": "Potter, First Citizens (2007), p. 144; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 144; list, pp. 265-269",
+     "note": "The book gives the end as May 1896"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:915039:1896-05-28",
+   "id": "mayor-limerick-city:915039:1896-06-05",
    "personId": "915039",
    "officeId": "mayor-limerick-city",
-   "start": "1896-05-28",
+   "start": "1896-06-05",
    "startPrecision": "day",
    "end": "1896-12-31",
    "endPrecision": "day",
@@ -1423,12 +1432,21 @@
    "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 5 June 1896 (Limerick Archives, L/MIN/7, p. 130, image 68R)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-7Watermarked.pdf",
+     "page": "130",
+     "citation": "Minutes of Limerick Corporation, 5 June 1896, L/MIN/7, p. 130, image 68R"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 145",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "145",
-     "citation": "Potter, First Citizens (2007), p. 145; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 145; list, pp. 265-269",
+     "note": "The book gives the start as 28 May 1896"
     }
    ]
   },
@@ -2164,28 +2182,37 @@
    "officeId": "mayor-limerick-city",
    "start": "1927-06",
    "startPrecision": "month",
-   "end": "1928-06",
-   "endPrecision": "month",
+   "end": "1928-07-07",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 7 July 1928 (Limerick Archives, L/MIN/14, p. 4, image 342)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-14Watermarked.pdf",
+     "page": "4",
+     "citation": "Minutes of Limerick Corporation, 7 July 1928, L/MIN/14, p. 4, image 342"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 174",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "174",
-     "citation": "Potter, First Citizens (2007), p. 174; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 174; list, pp. 265-269",
+     "note": "The book gives the end as June 1928"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:100046:1928-06",
+   "id": "mayor-limerick-city:100046:1928-07-07",
    "personId": "100046",
    "officeId": "mayor-limerick-city",
-   "start": "1928-06",
-   "startPrecision": "month",
+   "start": "1928-07-07",
+   "startPrecision": "day",
    "end": "1929-06",
    "endPrecision": "month",
    "began": null,
@@ -2193,12 +2220,21 @@
    "matchedBy": "the person Civgraph holds: Labour TD for Limerick, and Limerick East to 1957, as the book says",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 7 July 1928 (Limerick Archives, L/MIN/14, p. 4, image 342)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-14Watermarked.pdf",
+     "page": "4",
+     "citation": "Minutes of Limerick Corporation, 7 July 1928, L/MIN/14, p. 4, image 342"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 175",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "175",
-     "citation": "Potter, First Citizens (2007), p. 175; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 175; list, pp. 265-269",
+     "note": "The book gives the start as June 1928"
     }
    ]
   },
@@ -2670,28 +2706,37 @@
    "officeId": "mayor-limerick-city",
    "start": "1949-06",
    "startPrecision": "month",
-   "end": "1950-06",
-   "endPrecision": "month",
+   "end": "1950-09-30",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: Limerick council, Fianna Fail, as the book says",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 30 September 1950 (Limerick Archives, L/MIN/21, p. 249, image 689)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-21Watermarked.pdf",
+     "page": "249",
+     "citation": "Minutes of Limerick Corporation, 30 September 1950, L/MIN/21, p. 249, image 689"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 188",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "188",
-     "citation": "Potter, First Citizens (2007), p. 188; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 188; list, pp. 265-269",
+     "note": "The book gives the end as June 1950"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:915063:1950-06",
+   "id": "mayor-limerick-city:915063:1950-09-30",
    "personId": "915063",
    "officeId": "mayor-limerick-city",
-   "start": "1950-06",
-   "startPrecision": "month",
+   "start": "1950-09-30",
+   "startPrecision": "day",
    "end": "1951-06",
    "endPrecision": "month",
    "began": null,
@@ -2699,12 +2744,21 @@
    "matchedBy": "registered by this step: no person Civgraph holds is this man or woman on two facts besides the name",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 30 September 1950 (Limerick Archives, L/MIN/21, p. 249, image 689)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-21Watermarked.pdf",
+     "page": "249",
+     "citation": "Minutes of Limerick Corporation, 30 September 1950, L/MIN/21, p. 249, image 689"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 189",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "189",
-     "citation": "Potter, First Citizens (2007), p. 189; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 189; list, pp. 265-269",
+     "note": "The book gives the start as June 1950"
     }
    ]
   },
@@ -2780,28 +2834,37 @@
    "officeId": "mayor-limerick-city",
    "start": "1954-06",
    "startPrecision": "month",
-   "end": "1955-06",
-   "endPrecision": "month",
+   "end": "1955-07-04",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: Limerick East, Clann na Poblachta and then Independent; senator, as the book says",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 4 July 1955 (Limerick Archives, L/MIN/23, p. 382, image 167)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-23Watermarked.pdf",
+     "page": "382",
+     "citation": "Minutes of Limerick Corporation, 4 July 1955, L/MIN/23, p. 382, image 167"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 192",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "192",
-     "citation": "Potter, First Citizens (2007), p. 192; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 192; list, pp. 265-269",
+     "note": "The book gives the end as June 1955"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:100686:1955-06",
+   "id": "mayor-limerick-city:100686:1955-07-04",
    "personId": "100686",
    "officeId": "mayor-limerick-city",
-   "start": "1955-06",
-   "startPrecision": "month",
+   "start": "1955-07-04",
+   "startPrecision": "day",
    "end": "1956-06",
    "endPrecision": "month",
    "began": null,
@@ -2809,12 +2872,21 @@
    "matchedBy": "the person Civgraph holds: Limerick East, Clann na Poblachta and then Independent; senator, as the book says",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 4 July 1955 (Limerick Archives, L/MIN/23, p. 382, image 167)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-23Watermarked.pdf",
+     "page": "382",
+     "citation": "Minutes of Limerick Corporation, 4 July 1955, L/MIN/23, p. 382, image 167"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 192",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "192",
-     "citation": "Potter, First Citizens (2007), p. 192; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 192; list, pp. 265-269",
+     "note": "The book gives the start as June 1955"
     }
    ]
   },
@@ -2890,50 +2962,76 @@
    "officeId": "mayor-limerick-city",
    "start": "1959-06",
    "startPrecision": "month",
-   "end": "1960-06",
-   "endPrecision": "month",
+   "end": "1960-07-08",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: Fine Gael TD for Limerick East, 1952 to 1961, as the book says",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 8 July 1960 (Limerick Archives, L/MIN/25, p. 479, image 530)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-25Watermarked.pdf",
+     "page": "479",
+     "citation": "Minutes of Limerick Corporation, 8 July 1960, L/MIN/25, p. 479, image 530"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 191",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "191",
-     "citation": "Potter, First Citizens (2007), p. 191; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 191; list, pp. 265-269",
+     "note": "The book gives the end as June 1960"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:132354:1960-06",
+   "id": "mayor-limerick-city:132354:1960-07-08",
    "personId": "132354",
    "officeId": "mayor-limerick-city",
-   "start": "1960-06",
-   "startPrecision": "month",
-   "end": "1961-06",
-   "endPrecision": "month",
+   "start": "1960-07-08",
+   "startPrecision": "day",
+   "end": "1961-07-01",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: Limerick council, 1960 to 1967, Labour, as the book says",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 8 July 1960 (Limerick Archives, L/MIN/25, p. 479, image 530)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-25Watermarked.pdf",
+     "page": "479",
+     "citation": "Minutes of Limerick Corporation, 8 July 1960, L/MIN/25, p. 479, image 530"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 1 July 1961 (Limerick Archives, L/MIN/26, p. 75, image 461)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-26Watermarked.pdf",
+     "page": "75",
+     "citation": "Minutes of Limerick Corporation, 1 July 1961, L/MIN/26, p. 75, image 461"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 196",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "196",
-     "citation": "Potter, First Citizens (2007), p. 196; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 196; list, pp. 265-269",
+     "note": "The book gives the start as June 1960 and the end as June 1961"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:101106:1961-06",
+   "id": "mayor-limerick-city:101106:1961-07-01",
    "personId": "101106",
    "officeId": "mayor-limerick-city",
-   "start": "1961-06",
-   "startPrecision": "month",
+   "start": "1961-07-01",
+   "startPrecision": "day",
    "end": "1961-11",
    "endPrecision": "month",
    "began": null,
@@ -2941,12 +3039,21 @@
    "matchedBy": "the person Civgraph holds: Fianna Fail TD for Limerick East, 1954 to 1968, as the book says",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 1 July 1961 (Limerick Archives, L/MIN/26, p. 75, image 461)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-26Watermarked.pdf",
+     "page": "75",
+     "citation": "Minutes of Limerick Corporation, 1 July 1961, L/MIN/26, p. 75, image 461"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 197",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "197",
-     "citation": "Potter, First Citizens (2007), p. 197; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 197; list, pp. 265-269",
+     "note": "The book gives the start as June 1961"
     }
    ]
   },
@@ -2978,28 +3085,37 @@
    "officeId": "mayor-limerick-city",
    "start": "1962-06",
    "startPrecision": "month",
-   "end": "1963-06",
-   "endPrecision": "month",
+   "end": "1963-07-01",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: elected to the Limerick council in 1960, for the Ratepayers, whose association the book places her in",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 1 July 1963 (Limerick Archives, L/MIN/28, p. 59, image 479)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-28Watermarked.pdf",
+     "page": "59",
+     "citation": "Minutes of Limerick Corporation, 1 July 1963, L/MIN/28, p. 59, image 479"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 200",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "200",
-     "citation": "Potter, First Citizens (2007), p. 200; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 200; list, pp. 265-269",
+     "note": "The book gives the end as June 1963"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:179236:1963-06",
+   "id": "mayor-limerick-city:179236:1963-07-01",
    "personId": "179236",
    "officeId": "mayor-limerick-city",
-   "start": "1963-06",
-   "startPrecision": "month",
+   "start": "1963-07-01",
+   "startPrecision": "day",
    "end": "1964-06",
    "endPrecision": "month",
    "began": null,
@@ -3007,12 +3123,21 @@
    "matchedBy": "the person Civgraph holds: elected to the Limerick council in 1960, for the Ratepayers, whose association the book places her in",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 1 July 1963 (Limerick Archives, L/MIN/28, p. 59, image 479)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-28Watermarked.pdf",
+     "page": "59",
+     "citation": "Minutes of Limerick Corporation, 1 July 1963, L/MIN/28, p. 59, image 479"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 200",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "200",
-     "citation": "Potter, First Citizens (2007), p. 200; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 200; list, pp. 265-269",
+     "note": "The book gives the start as June 1963"
     }
    ]
   },
@@ -3066,28 +3191,37 @@
    "officeId": "mayor-limerick-city",
    "start": "1966-06",
    "startPrecision": "month",
-   "end": "1967-06",
-   "endPrecision": "month",
+   "end": "1967-07-08",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: Limerick council, 1967 to 1974, Fianna Fail, as the book says",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 8 July 1967 (Limerick Archives, L/MIN/32, p. 58, image 770)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-32Watermarked.pdf",
+     "page": "58",
+     "citation": "Minutes of Limerick Corporation, 8 July 1967, L/MIN/32, p. 58, image 770"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 202",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "202",
-     "citation": "Potter, First Citizens (2007), p. 202; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 202; list, pp. 265-269",
+     "note": "The book gives the end as June 1967"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:100686:1967-06",
+   "id": "mayor-limerick-city:100686:1967-07-08",
    "personId": "100686",
    "officeId": "mayor-limerick-city",
-   "start": "1967-06",
-   "startPrecision": "month",
+   "start": "1967-07-08",
+   "startPrecision": "day",
    "end": "1968-06",
    "endPrecision": "month",
    "began": null,
@@ -3095,12 +3229,21 @@
    "matchedBy": "the person Civgraph holds: Limerick East, Clann na Poblachta and then Independent; senator, as the book says",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 8 July 1967 (Limerick Archives, L/MIN/32, p. 58, image 770)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-32Watermarked.pdf",
+     "page": "58",
+     "citation": "Minutes of Limerick Corporation, 8 July 1967, L/MIN/32, p. 58, image 770"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 192",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "192",
-     "citation": "Potter, First Citizens (2007), p. 192; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 192; list, pp. 265-269",
+     "note": "The book gives the start as June 1967"
     }
    ]
   },
@@ -3154,50 +3297,76 @@
    "officeId": "mayor-limerick-city",
    "start": "1970-06",
    "startPrecision": "month",
-   "end": "1971-06",
-   "endPrecision": "month",
+   "end": "1971-07-05",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: Limerick council, 1960 to 1974, Fianna Fail, as the book says",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 5 July 1971 (Limerick Archives, L/MIN/36, p. 62, image 681)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-36Watermarked.pdf",
+     "page": "62",
+     "citation": "Minutes of Limerick Corporation, 5 July 1971, L/MIN/36, p. 62, image 681"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 195",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "195",
-     "citation": "Potter, First Citizens (2007), p. 195; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 195; list, pp. 265-269",
+     "note": "The book gives the end as June 1971"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:121358:1971-06",
+   "id": "mayor-limerick-city:121358:1971-07-05",
    "personId": "121358",
    "officeId": "mayor-limerick-city",
-   "start": "1971-06",
-   "startPrecision": "month",
-   "end": "1972-06",
-   "endPrecision": "month",
+   "start": "1971-07-05",
+   "startPrecision": "day",
+   "end": "1972-07-03",
+   "endPrecision": "day",
    "began": null,
    "ended": null,
    "matchedBy": "the person Civgraph holds: Limerick council from 1967, Fine Gael, as the book says",
    "citations": [
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 5 July 1971 (Limerick Archives, L/MIN/36, p. 62, image 681)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-36Watermarked.pdf",
+     "page": "62",
+     "citation": "Minutes of Limerick Corporation, 5 July 1971, L/MIN/36, p. 62, image 681"
+    },
+    {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 3 July 1972 (Limerick Archives, L/MIN/38, p. 85, image 13)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-38Watermarked.pdf",
+     "page": "85",
+     "citation": "Minutes of Limerick Corporation, 3 July 1972, L/MIN/38, p. 85, image 13"
+    },
     {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 205",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "205",
-     "citation": "Potter, First Citizens (2007), p. 205; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 205; list, pp. 265-269",
+     "note": "The book gives the start as June 1971 and the end as June 1972"
     }
    ]
   },
   {
-   "id": "mayor-limerick-city:118827:1972-06",
+   "id": "mayor-limerick-city:118827:1972-07-03",
    "personId": "118827",
    "officeId": "mayor-limerick-city",
-   "start": "1972-06",
-   "startPrecision": "month",
+   "start": "1972-07-03",
+   "startPrecision": "day",
    "end": "1973-06",
    "endPrecision": "month",
    "began": null,
@@ -3205,12 +3374,21 @@
    "matchedBy": "the person Civgraph holds: Limerick council, to 1985, Fianna Fail, as the book says",
    "citations": [
     {
+     "kind": "official",
+     "title": "Minutes of Limerick Corporation, 3 July 1972 (Limerick Archives, L/MIN/38, p. 85, image 13)",
+     "publisher": "Limerick Archives",
+     "url": "https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/L.Min+Limerick+City+Council+Minutebooks/L-MIN-38Watermarked.pdf",
+     "page": "85",
+     "citation": "Minutes of Limerick Corporation, 3 July 1972, L/MIN/38, p. 85, image 13"
+    },
+    {
      "kind": "book",
      "title": "Matthew Potter, First Citizens of the Treaty City: The Mayors and Mayoralty of Limerick 1197-2007 (Limerick: Limerick City Council, 2007), p. 206",
      "publisher": "Limerick City Council",
      "url": null,
      "page": "206",
-     "citation": "Potter, First Citizens (2007), p. 206; list, pp. 265-269"
+     "citation": "Potter, First Citizens (2007), p. 206; list, pp. 265-269",
+     "note": "The book gives the start as June 1972"
     }
    ]
   },

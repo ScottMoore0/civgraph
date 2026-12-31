@@ -6,7 +6,7 @@
  * quotes doubled, so a URL cannot inject SQL.
  */
 
-import { contestNames } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+import { contestNames, votingSystemNames } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 
 /** Dimensions: column -> label. `contest` marks a contest-level column (one value per contest). */
 export const DIMENSIONS = Object.freeze({
@@ -145,6 +145,8 @@ export function dimSql(/** @type {string} */ d) {
   if (d === 'party_folded') return 'COALESCE(pf.pf_name, party_name)';
   // The contest's name as the app writes it; a filter still reads the stored name.
   if (d === 'area') return `CASE area ${Object.entries(contestNames).map(([from, to]) => `WHEN ${lit(from)} THEN ${lit(to)}`).join(' ')} ELSE COALESCE(area, '') END`;
+  // The system's words, as the election and contest pages write them; a filter still reads the stored id.
+  if (d === 'voting_system') return `CASE voting_system ${Object.entries(votingSystemNames).map(([id, words]) => `WHEN ${lit(id)} THEN ${lit(words)}`).join(' ')} ELSE '' END`;
   if (d === 'gender') return "COALESCE(gender, 'not recorded')";
   if (d === 'incumbent') return "CASE WHEN incumbent IS NULL THEN 'unknown' WHEN incumbent THEN 'incumbent' ELSE 'not incumbent' END";
   if (d === 'unopposed') return "CASE WHEN unopposed THEN 'unopposed' ELSE 'contested' END";

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Appointments printed in the Belfast Gazette, 1922 to 2026, read by eye from the page and checked against its text: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette loads. \"tenures\" are terms Civgraph did not hold; \"notices\" are the notices by their mark; \"dated\" are terms it held with a year, a month or an \"in post by\" date, or without the notice, which keep their id. A date is the one the notice prints; startBy is the date of the notice where it prints none. No addresses. Written by hand-checked rows (w68-gazette); edit the rows here; and (w68-gazette-2) the commissioners who replaced councils, five dates of other books corrected (\"corrects\": the notice and a second source agree), and the notices of seven senators the honours list already has (\"honours\").",
+ "description": "Appointments printed in the Belfast Gazette, 1922 to 2026, read by eye from the page and checked against its text: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette loads. \"tenures\" are terms Civgraph did not hold; \"notices\" are the notices by their mark; \"dated\" are terms it held with a year, a month or an \"in post by\" date, or without the notice, which keep their id. A date is the one the notice prints; startBy is the date of the notice where it prints none. No addresses. Written by hand-checked rows (w68-gazette); edit the rows here; and (w68-gazette-2) the commissioners who replaced councils, five dates of other books corrected (\"corrects\": the notice and a second source agree), and the notices of seven senators the honours list already has (\"honours\"). \"withdrawn\" are terms another book gives that the notices show nobody held (w85-gaps-1).",
  "institutions": [
   {
    "id": "armagh-urban-district-council",
@@ -18778,14 +18778,21 @@
    "personId": "54656",
    "officeId": "ni-minister-of-commerce",
    "was": {
-    "start": null
+    "start": null,
+    "end": "1969-05"
    },
    "start": "1963-03-27",
    "startPrecision": "day",
    "began": "appointed",
    "citations": [
-    "bg-2181-p111"
-   ]
+    "bg-2181-p111",
+    "bg-2530-p38",
+    "cain-ch69-24jan"
+   ],
+   "end": "1969-01-24",
+   "endPrecision": "day",
+   "ended": "resigned",
+   "corrects": "CAIN gives his resignation on 24 January 1969, the day the notice appoints the next minister"
   },
   {
    "file": "ni-government.json",
@@ -20017,6 +20024,80 @@
    "citations": [
     "bg-42-p411",
     "bg-71-p641"
+   ]
+  },
+  {
+   "file": "ni-government.json",
+   "id": "ni-minister-of-development:104077:1967",
+   "personId": "104077",
+   "officeId": "ni-minister-of-development",
+   "was": {
+    "start": "1967",
+    "end": "1969-01"
+   },
+   "start": "1966-10-07",
+   "startPrecision": "day",
+   "began": "appointed",
+   "end": "1968-12-19",
+   "endPrecision": "day",
+   "ended": null,
+   "corrects": "the notices appoint him to Development on 7 October 1966, and his successor on 19 December 1968; Wikipedia gives 1966 and 1968",
+   "citations": [
+    "bg-2386-p363",
+    "bg-2521-p469",
+    "wikipedia-william-fitzsimmons"
+   ]
+  },
+  {
+   "file": "ni-government.json",
+   "id": "ni-minister-of-education:104077:1969-01",
+   "personId": "104077",
+   "officeId": "ni-minister-of-education",
+   "was": {
+    "start": "1969-01"
+   },
+   "start": "1968-12-19",
+   "startPrecision": "day",
+   "began": "appointed",
+   "corrects": "the notice prints 19 December 1968; Wikipedia gives 1968",
+   "citations": [
+    "bg-2521-p469",
+    "wikipedia-william-fitzsimmons"
+   ]
+  },
+  {
+   "file": "ni-government.json",
+   "id": "ni-minister-of-commerce:56314:1969-05",
+   "personId": "56314",
+   "officeId": "ni-minister-of-commerce",
+   "was": {
+    "start": "1969-05"
+   },
+   "start": "1969-01-24",
+   "startPrecision": "day",
+   "began": "appointed",
+   "corrects": "the notice prints 24 January 1969, the day CAIN gives for the resignation of the last minister",
+   "citations": [
+    "bg-2530-p38",
+    "cain-ch69-24jan"
+   ]
+  },
+  {
+   "file": "directory-1981-whos-who-1973.json",
+   "id": "ni-high-sheriff-county-tyrone:916302:1965",
+   "personId": "916302",
+   "officeId": "ni-high-sheriff-county-tyrone",
+   "was": {
+    "start": "1965"
+   },
+   "start": "1966-01-01",
+   "startPrecision": "day",
+   "began": "appointed",
+   "note": "High Sheriff for 1966",
+   "corrects": "the notice for 1966 appoints him; that for 1965 appoints Robert Hawkes Ellis",
+   "citations": [
+    "bg-2340-p6",
+    "bg-2284-p11"
    ]
   }
  ],
@@ -23937,6 +24018,20 @@
    "publisher": "Government of Northern Ireland (Hansard)",
    "url": null,
    "citation": "Parliament of Northern Ireland, House of Commons debates, vol. XXVI (1943), index, Midgley"
+  },
+  "cain-ch69-24jan": {
+   "kind": "web",
+   "title": "CAIN chronology, CAIN Web Service, A Chronology of the Conflict, 1969 (entry Friday 24 January 1969)",
+   "publisher": "Ulster University",
+   "url": "https://cain.ulster.ac.uk/othelem/chron/ch69.htm",
+   "citation": "CAIN, A Chronology of the Conflict, 1969, Friday 24 January 1969"
+  },
+  "wikipedia-william-fitzsimmons": {
+   "kind": "web",
+   "title": "Wikipedia, \"William Fitzsimmons (Northern Ireland politician)\"",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/William_Fitzsimmons_(Northern_Ireland_politician)",
+   "citation": "Wikipedia, William Fitzsimmons (Northern Ireland politician)"
   }
  },
  "honours": [
@@ -24040,6 +24135,19 @@
     {
      "notice": "bg-2663-p443"
     }
+   ]
+  }
+ ],
+ "withdrawn": [
+  {
+   "file": "books-office-holders.json",
+   "id": "ni-minister-of-commerce:27185:1969",
+   "personId": "27185",
+   "officeId": "ni-minister-of-commerce",
+   "why": "One almanac (Irish Almanac and Yearbook of Facts 1997, p. 57) lists P. R. H. O'Neill as Minister of Commerce in 1969. The notices have R. H. Bradford in that office from 24 January 1969 (issue 2530, p. 38) and O'Neill at Education from 12 March, the day he joined the Privy Council (issue 2539, p. 99), and at Agriculture from 3 May (issue 2548, p. 169); Elliott and Flackes (1999), p. 416, gives him Education and Agriculture only.",
+   "citations": [
+    "bg-2530-p38",
+    "bg-2539-p99"
    ]
   }
  ]

@@ -389,3 +389,15 @@ test('one operation a header: a column the source merged says so; the non-transf
   assert.match(valuesSwitchHtml(values), /data-values-switch checked/);
   assert.equal(valuesSwitchHtml(countSheet(panel, { bodySlug: 'seanad-eireann', votingSystem: 'stv-hare' })), '', 'the university constituencies count whole papers');
 });
+
+test('a Seanad panel, shown in votes: elected at the count the printed quota was reached, not one short of it', () => {
+  // Patrick Kennedy, Administrative Panel 1989: 118,000 at count 4, 124,000 at count 5; quota 118,001.
+  const counts = [104000, 104000, 114000, 118000, 124000, 118001].map((total, i) => ({ count: i + 1, total, transfers: null }));
+  const other = [90000, 90000, 80000, 76000, 70000, 0].map((total, i) => ({ count: i + 1, total, transfers: null }));
+  const sheet = countSheet([
+    { id: 'k', name: 'Kennedy', firstPrefs: 104000, elected: 1, electedAt: 5, counts },
+    { id: 'o', name: 'Other', firstPrefs: 90000, elected: 0, excludedAt: 5, counts: other },
+  ], { bodySlug: 'seanad-eireann', name: 'Administrative Panel', votingSystem: 'stv-gregory', quota: 118001, validPoll: 944000, seatsTotal: 7 });
+  const k = sheet.rows.find((r) => r.id === 'k');
+  assert.deepEqual([k?.firstPrefs, sheet.quota, k?.electedAt], [104, 118.001, 5]);
+});

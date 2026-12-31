@@ -8,8 +8,8 @@
  */
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
-import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
-import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, NO_POLL_OUTCOME, partyHadNoPoll, partyVotesNotRecorded, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
+import { votingSystemWords, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
 import {
@@ -148,9 +148,6 @@ function ballotsTable(candidates, ballots, countsByOrd) {
   })}<p class="cg-record-section__note">&ndash; ${BALLOT_TEXT.absent}</p>`;
 }
 
-/** The voting system in words, from the election-types registry. @param {string | null | undefined} id */
-const systemName = (id) => (id ? votingSystemNames[id] || id : '');
-
 /**
  * A contest's candidates' share of the vote, only where one vote a voter makes it meaningful: a
  * single seat, or a transferable vote (first preferences). Null otherwise, or with no poll.
@@ -275,9 +272,12 @@ export function electionBody(page, { canonical, links } = {}) {
   const base = recordPagePath('elections', election.slug || '');
   const refs = createRefs();
   const card = page.card || null;
-  const mapUrl = card?.interactiveUrl || ('electionCard' in page ? page.electionCard?.interactiveUrl : '') || `/maps/#layers=election-${election.slug}`;
-  // Repeated ballots are the votes of a House's own members: there is no map to open.
-  const noMap = election.votingSystem === REPEATED_BALLOT || (page.kind === 'contest' && contestBallots(page.contest));
+  const cards = [card, 'electionCard' in page ? page.electionCard : null].filter((c) => c !== null && c !== undefined);
+  // The link the record gives. A record that gives none has no map to open: its areas are not on the
+  // map yet, or only a round's figures are held. Without its record, the link its key makes.
+  const mapUrl = cards.length ? cards.find((c) => c.interactiveUrl)?.interactiveUrl : `/maps/#layers=election-${election.slug}`;
+  // Repeated ballots are the votes of a House's own members: no map to open.
+  const noMap = !mapUrl || election.votingSystem === REPEATED_BALLOT || (page.kind === 'contest' && contestBallots(page.contest));
   const actions = noMap ? [] : [{ href: mapUrl, label: 'Open on the map', primary: true }];
   // The references of the card (the overview articles and Wikidata, the result pages and printed
   // works), numbered after the results' sources: a source both give is numbered once.
@@ -334,12 +334,17 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Electorate', value: contest.electorate ? numberText(contest.electorate) : '', refs: sources.first },
         { label: 'Valid poll', value: poll ? infoFigure(poll) : '', refs: sources.first },
         { label: 'Quota', value: contest.quota ? infoFigure(Number(contest.quota)) : '' },
-        { label: 'Electoral system', value: ballots ? systemName(REPEATED_BALLOT) : '' },
+        { label: 'Electoral system', value: ballots ? votingSystemWords(REPEATED_BALLOT) : '' },
         ballots ? { label: BALLOT_TEXT.heading, value: numberText(ballots.length) } : { label: 'Counts', value: grid.counts > 1 ? numberText(grid.counts) : '' },
         { label: 'Turnout', value: !uncontested && contest.turnoutPct ? percentText(contest.turnoutPct) : '' },
         { label: 'Poll', value: union ? 'None: members at the Union' : uncontested ? 'None: returned unopposed' : '' },
       ],
     });
+    // A seat filled without a poll has no stage: the page says how it was filled.
+    const resultText = (/** @type {typeof candidates[number]} */ c, /** @type {number} */ i) => {
+      const noPoll = elected(c.elected) ? candidateReturnWithoutPoll(c) : null;
+      return (noPoll && NO_POLL_OUTCOME[noPoll]) || staged[i] || c.status || (elected(c.elected) ? 'Elected' : '');
+    };
     const candidateTable = dataTable({
       label: 'Candidates',
       cards: true,
@@ -355,7 +360,7 @@ export function electionBody(page, { canonical, links } = {}) {
           c.partyAsPrinted && c.partyAsPrinted !== c.party ? c.partyAsPrinted : '',
           votesCell(c, paperValue),
           ...(poll ? [c.firstPrefs === null ? '' : percentText((Number(c.firstPrefs) / poll) * 100)] : []),
-          elected(c.elected) ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${staged[i] || c.status || 'Elected'}` : staged[i] || c.status || '',
+          elected(c.elected) ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${resultText(c, i)}` : resultText(c, i),
         ],
       })),
     });
@@ -416,7 +421,7 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Body', value: bodyValue(page, links) },
         { label: 'Date', value: election.date ? dateText(election.date) : '', refs: cardRefs },
         { label: 'Seats', value: seats ? numberText(seats) : '', refs: sources.first },
-        { label: 'Electoral system', value: systemName(election.votingSystem) },
+        { label: 'Electoral system', value: votingSystemWords(election.votingSystem) },
         { label: 'Constituencies', value: contests.length ? numberText(contests.length) : '' },
         { label: 'Electorate', value: electorate ? numberText(electorate) : '' },
         { label: 'Valid poll', value: card?.totals?.validPoll ? numberText(card.totals.validPoll) : '', refs: sources.first },

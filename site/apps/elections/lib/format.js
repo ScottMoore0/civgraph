@@ -5,10 +5,11 @@
  * packages/served.json; the imports resolve to site/pkg/ in Node and tsc): the app keeps no copy.
  */
 import { escapeHtml } from '../../../pkg/core/src/html.js';
+import { byeElectionWord } from '../../../pkg/core/src/bye-election.mjs';
 import { formatDisplayDate } from '../../../pkg/core/src/date-format.mjs';
 import { personRecordPath, siteNumber, slugify } from '../../../pkg/core/src/format.js';
 import { POLL_STATUS_TEXT, contestPollStatus, summaryPollStatus } from '../../../pkg/core/src/unopposed.mjs';
-import { votingSystemNames, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+import { votingSystemWords, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { ballotIsOneVote, contestTurnout } from '../../../pkg/core/src/turnout.mjs';
 import { electionsAppColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 
@@ -18,6 +19,14 @@ export const esc = escapeHtml;
 export const fmtDate = (/** @type {unknown} */ iso) => formatDisplayDate(/** @type {string | null | undefined} */ (iso ?? ''));
 /** URL slug of a name, the same rule as Browse's (packages/core/src/format.js). */
 export { slugify };
+
+/**
+ * An election's kind in words, a by-election by its body's own spelling (packages/core/src/bye-election.mjs):
+ * "bye-election" for the Dáil, the Seanad and the Irish House of Commons. Of several bodies with different
+ * spellings, the site's word, "bye-election". @param {unknown} kind @param {...unknown} bodies  names, slugs or keys
+ */
+export const kindName = (kind, ...bodies) => (kind !== 'by-election' ? String(kind || '')
+  : bodies.length && bodies.every((b) => byeElectionWord(b) === 'by-election') ? 'by-election' : 'bye-election');
 
 /** A finite number or null. @param {unknown} value @returns {number | null} */
 export function num(value) {
@@ -75,13 +84,12 @@ export const appUrl = {
   contest: (/** @type {string} */ key, /** @type {string} */ contestSlug) => `/elections/${encodeURIComponent(electionSlug(key))}/${encodeURIComponent(contestSlug)}/`,
 };
 
-/** The voting system in words: its name in the election-types registry (REG-2), else its id. */
-/** @param {string | null | undefined} system */
-export function systemName(system) {
-  /** @type {Record<string, string>} */
-  const names = votingSystemNames;
-  return names[String(system)] || system || 'unknown system';
-}
+/**
+ * The voting system in words: its name in the election-types registry (REG-2). A system the
+ * registry does not name is left out (blank), never shown by its id.
+ * @param {string | null | undefined} system
+ */
+export const systemName = (system) => (system ? votingSystemWords(system) : 'unknown system');
 
 export const isStv = (/** @type {unknown} */ system) => /^stv/.test(String(system || ''));
 

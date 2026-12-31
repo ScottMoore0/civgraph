@@ -41,7 +41,8 @@ const bookQuotation = ({ label, note }) => (/“/.test(note || '') ? `${String(l
 
 /**
  * A page's numbered reference list. cite() numbers a citation from 1, once: the same URL, or
- * with no URL the same label and note, gets the number it had. A quotation from a book is on the first
+ * with no URL the same label and note, gets the number it had (a label only part of which is the link, the same
+ * label too: another source beside the link is told apart). A quotation from a book is on the first
  * reference to it only, not on every page of the book the record cites. A citation with neither label nor
  * URL, or one that is Civgraph's own index, gets null (nothing to number).
  * @returns {Refs}
@@ -56,7 +57,7 @@ export function createRefs() {
   return {
     cite(citation) {
       if (!citation || (!citation.label && !citation.url) || ownIndex(citation)) return null;
-      const keyOf = (/** @type {string} */ note) => (citation.url ? `u ${citation.url}` : `l ${citation.label}\u0000${note}`);
+      const keyOf = (/** @type {string} */ note) => (citation.url ? `u ${citation.url}${citation.linked && citation.linked !== citation.label ? `\u0000${citation.label}` : ''}` : `l ${citation.label}\u0000${note}`);
       const quotation = bookQuotation(citation);
       const shown = quoted.get(quotation);
       const repeats = shown !== undefined && shown !== keyOf(citation.note || '');

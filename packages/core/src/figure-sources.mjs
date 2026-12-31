@@ -106,6 +106,7 @@ export function operationFigures(op) {
       const row = given(op['row']) ? bag(op['row']) : bags(op['rows'])[0] ?? {};
       return candidateFigures(Object.keys(row).filter((k) => given(row[k]))).map((f) => `${f}@${fullName(row)}`);
     }
+    case 'candidateStages': return [`counts@${op['name']}`];
     case 'replaceCandidates': return [...figuresHeld({ candidates: op['candidates'] })];
     case 'replaceCountRows': return ['votes', 'counts'];
     default: return [];

@@ -18,8 +18,9 @@ import { partyPageSlug, partyRecordKey } from '@civgraph/core/party-browse-slugs
 /**
  * @param {PartyIdsFile} partyIds
  * @param {Map<string, ElectionDetail>} electionDetails
+ * @param {Set<string>} [withoutMap]  the elections the map cannot show: no link to it
  */
-export function buildParties(partyIds, electionDetails) {
+export function buildParties(partyIds, electionDetails, withoutMap = new Set()) {
   const aliasToId = new Map();
   const byId = new Map();
   // The curated registry gives the full name ("Ulster Unionist Party") where party-ids.json
@@ -151,7 +152,7 @@ export function buildParties(partyIds, electionDetails) {
           stood: row.stood,
           votes: row.votes ?? row.firstPrefs,
           share: row.share,
-          interactiveUrl: interactiveLayerUrl(mainElectionLayerId(detail))
+          interactiveUrl: withoutMap.has(key) ? undefined : interactiveLayerUrl(mainElectionLayerId(detail))
         }));
       }
     }
@@ -188,7 +189,7 @@ export function buildParties(partyIds, electionDetails) {
   const details = Object.fromEntries([...byId.values()].map((party) => [party.slug, {
     ...party,
     subtitle: compactJoin([party.shortName, formatYearRange(party.firstYear, party.lastYear), `${party.relatedElections.length} linked elections`]),
-    interactiveUrl: party.relatedElections[0]?.interactiveUrl || null,
+    interactiveUrl: party.relatedElections.find((/** @type {{ interactiveUrl?: string }} */ e) => e.interactiveUrl)?.interactiveUrl || null,
     // A label seen on a handful of ballot papers and in no election's party table, and not a
     // party in the curated registry: listed behind "Show ballot-paper labels" in Browse, so the
     // parties a reader is looking for are not lost among 500 one-off spellings.

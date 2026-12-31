@@ -7,7 +7,7 @@
  * page makes no summary request (there is none to ask for).
  */
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
-import { appUrl, electionSlug, esc, fmtDate, fmtInt, fmtPct, systemName } from '../lib/format.js';
+import { appUrl, electionSlug, esc, fmtDate, fmtInt, fmtPct, kindName, systemName } from '../lib/format.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { asPrintedHtml, partyChip } from '../lib/party.js';
 import { PARTY_TOTALS_TEXT as T, partyTotalsNotes } from '../lib/party-totals.js';
@@ -60,7 +60,7 @@ export function renderPartyTotals(root, detail, opts = {}) {
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › ${esc(detail.body)} › ${esc(fmtDate(detail.date))}</nav>
     <header class="el-head">
       <h1>${esc(detail.title)}</h1>
-      <p class="el-lead">${[fmtDate(detail.date), detail.kind || '', systemName(detail.votingSystem)].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
+      <p class="el-lead">${[fmtDate(detail.date), kindName(detail.kind, key), systemName(detail.votingSystem)].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
       <p class="el-nav">${nav}</p>
     </header>
     <p class="cg-notice" data-party-totals-only>${esc(T.notice)}</p>

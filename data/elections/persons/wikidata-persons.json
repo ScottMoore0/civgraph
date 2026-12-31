@@ -19,18 +19,18 @@
   "scripts": "built by the wikidata-all stream (11 Nov 2026): pop.py, harvest.py, match.py, finalize.py; re-run match.py and finalize.py after a person-id re-stamp. Extended by w8-wikilink (12 Nov 2026: harvest2.py, match2.py, apply.mjs in the batch-4 intake folder): Irish and Northern Irish office holders, party members, election candidates (P3602) and politicians not yet linked."
  },
  "counts": {
-  "links": 4930,
+  "links": 4929,
   "confidence:high": 1060,
-  "confidence:medium": 316,
+  "confidence:medium": 315,
   "confidence:official": 3554,
-  "elected:commons": 1400,
-  "elected:convention": 72,
-  "elected:council": 1381,
-  "elected:dail": 1425,
+  "elected:commons": 1405,
+  "elected:convention": 73,
+  "elected:council": 1618,
+  "elected:dail": 1427,
   "elected:ep": 83,
-  "elected:nia": 414,
+  "elected:nia": 412,
   "elected:president": 10,
-  "elected:stormont": 207,
+  "elected:stormont": 213,
   "mergeLeads": 6,
   "heldBack": 26,
   "ambiguous": 1,
@@ -28031,16 +28031,6 @@
     "oireachtas:Patrick-O'Reilly.D.1948-02-18 (Wikidata P4690)",
     "person registry officialPersonIds wikidata:Q7147414",
     "P39 Teachta Dála 1948-02-18 to 1951-05-02, P768 Cavan, P4100 independent politician (statement Q7147414-9B2400D0-03E3-44E7-A413-3E0C8C963A4B) vs Civgraph dail 1948-02-04 Cavan (Independent) [district matches]"
-   ]
-  },
-  "102771": {
-   "qid": "Q1822662",
-   "name": "Liam Kelly",
-   "label": "Liam Kelly",
-   "confidence": "medium",
-   "evidence": [
-    "P39 Member of the Parliament of Northern Ireland undated (statement Q1822662-AFA490E1-E6CB-4764-B886-796E30071192) vs Civgraph stormont 1953-10-22 Mid Tyrone (Anti-Partitionist)",
-    "undated single office, one-to-one, exact name, no rival item (medium)"
    ]
   },
   "103021": {

@@ -160,4 +160,8 @@ test('the Browse page of the contest, whatever its election is filed as', () => 
   assert.doesNotMatch(whole(REPEATED_BALLOT), /Open on the map/);
   assert.match(whole('stv-hare'), /Open on the map/);
   assert.match(String(electionBody({ ...page, contest: { ...page.contest, meta: JSON.stringify({ contestStatus: 'contested' }) } }).body), /Open on the map/);
+  // any other election the map cannot show: its record gives no link, and the page makes none up
+  const carded = (card) => String(electionBody({ kind: 'election', card, election: { ...page.election, votingSystem: 'stv-hare' }, contests: [row] }).body);
+  assert.doesNotMatch(carded({ title: 'x' }), /Open on the map/);
+  assert.match(carded({ title: 'x', interactiveUrl: '/maps/#layers=y' }), /href="\/maps\/#layers=y"[^>]*>Open on the map/);
 });

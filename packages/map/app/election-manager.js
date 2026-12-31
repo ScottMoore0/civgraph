@@ -371,7 +371,8 @@ export class Test2ElectionManager {
     const entry = groupEntry;
     if (!entry) throw new Error(`Election not found: ${body} ${date}`);
     if (!entry.loadable && !entry.resultsOnly) {
-      throw new Error(`${body} ${date} is in the election catalogue, but its geography is not converted for MapLibre yet.`);
+      // Nothing failed and there is nothing to try again: the reader is told (messages.js), with no Retry.
+      throw Object.assign(new Error('There is no map of this election.'), { nothingToRetry: true });
     }
 
     // Opening an election is a step Back can undo; stepping along the timeline (keepView) is

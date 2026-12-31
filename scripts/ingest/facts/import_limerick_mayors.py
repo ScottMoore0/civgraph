@@ -11,6 +11,9 @@ are registered from 915001, in the book's order. A holder alive when the book wa
 prints (every one held an office: birth_date_rule.py; owner, 26 Dec 2026), and no occupation: the prepared rows carry none,
 and this step stops if they do. A date is written only where the person's page shows none.
 
+Ten terms start on the day the corporation's minutes give for the election, not the book's date (ELECTED; owner, 26 Dec 2026:
+a body's own minutes come before a later book). The book's date stays as a note on its citation.
+
 Inputs (outside the repository, prepared from the page images):
   --people   people.csv: name, person_id, born, died, living_in_2007, occupation, page
   --terms    terms.csv: name, office (mayor, deputy), start, end, began, ended, page
@@ -54,7 +57,7 @@ OFFICES = {'mayor': ('mayor-limerick-city', 'Mayor of Limerick', 'mayor'),
 DESCRIPTION = (
     'The mayors of Limerick from the reformed corporation of 1842 to 2008, one tenure a term, and two deputy or acting mayors of 1921, '
     'from Matthew Potter, First Citizens of the Treaty City (Limerick City Council, 2007), each cited to the page of the holder\'s '
-    'entry and checked against the list on pp. 265-269. Written by scripts/ingest/facts/import_limerick_mayors.py '
+    'entry and checked against the list on pp. 265-269. Ten elections are dated by the corporation\'s minutes. Written by scripts/ingest/facts/import_limerick_mayors.py '
     '(w65-potter-boundary, owner approval of 23 Dec 2026).')
 HELD = {   # person id -> two facts the book and Civgraph share, besides the name
     '125022': 'stood for Limerick City in 1852, as a Conservative, as the book says',
@@ -109,6 +112,26 @@ HELD = {   # person id -> two facts the book and Civgraph share, besides the nam
     '118012': 'Limerick council from 1985, Fine Gael, as the book says',
 }
 
+# (the person, the book's start) -> the day the corporation elected the mayor, by its minutes, and the page: volume, printed page,
+# image of the scan. In nine the last mayor was still in office at the meeting, so that term ends the same day; in 1896 the
+# last mayor had resigned, and VACATED has the day the council accepted that. Each page was looked at twice.
+ELECTED = {
+    ('915039', '1896-05-28'): ('1896-06-05', '7', '130', '68R'),
+    ('100046', '1928-06'): ('1928-07-07', '14', '4', '342'),
+    ('915063', '1950-06'): ('1950-09-30', '21', '249', '689'),
+    ('100686', '1955-06'): ('1955-07-04', '23', '382', '167'),
+    ('132354', '1960-06'): ('1960-07-08', '25', '479', '530'),
+    ('101106', '1961-06'): ('1961-07-01', '26', '75', '461'),
+    ('179236', '1963-06'): ('1963-07-01', '28', '59', '479'),
+    ('100686', '1967-06'): ('1967-07-08', '32', '58', '770'),
+    ('121358', '1971-06'): ('1971-07-05', '36', '62', '681'),
+    ('118827', '1972-06'): ('1972-07-03', '38', '85', '13'),
+}
+VACATED = {('915039', '1896-05-28'): ('1896-05-28', '7', '124', '65R')}
+# person id -> the day of death the corporation's minutes give, not the book's, and the page: the day of the meeting, volume, page, image.
+DIED = {'915008': ('1876-04-02', '1876-04-13', '4', '619', '313L')}   # the book gives 12 April
+MONTHS = 'January February March April May June July August September October November December'.split()
+
 
 def precision(d):
     return None if not d else {4: 'year', 7: 'month', 10: 'day'}[len(d)]
@@ -138,6 +161,44 @@ def display(name):
 def citation(page):
     return {'kind': 'book', 'title': f'{AUTHOR}, {WORK} (Limerick: {PUBLISHER}, {YEAR}), p. {page}', 'publisher': PUBLISHER, 'url': None,
             'page': str(page), 'citation': f'Potter, First Citizens (2007), p. {page}; list, pp. {LIST_PAGES}'}
+
+
+def in_words(d):
+    """1928-07-07 -> 7 July 1928; 1928-06 -> June 1928."""
+    y, m, *day = d.split('-')
+    return ' '.join([str(int(x)) for x in day] + [MONTHS[int(m) - 1], y])
+
+
+def minutes_citation(day, volume, page, image):
+    """In the form of council-minute-books.json."""
+    head = f'Minutes of Limerick Corporation, {in_words(day)}'
+    return {'kind': 'official', 'title': f'{head} (Limerick Archives, L/MIN/{volume}, p. {page}, image {image})', 'publisher': 'Limerick Archives',
+            'url': 'https://s3-eu-west-1.amazonaws.com/archives.limerick.ie/Digital+Archive/Government+Collections/'
+                   f'L.Min+Limerick+City+Council+Minutebooks/L-MIN-{volume}Watermarked.pdf',
+            'page': page, 'citation': f'{head}, L/MIN/{volume}, p. {page}, image {image}'}
+
+
+def elected_by_minutes(rows):
+    """Put the minutes' day on the terms of ELECTED and on the end of the term before; each changed row gets its `cites` and the book's dates."""
+    left, last = dict(ELECTED), None
+    for r in rows:
+        r['cites'], r['book'] = [], []
+        if r['office'] != 'mayor':
+            continue
+        key = (r['person'], r['start'])
+        if key in left:
+            day, *where = left.pop(key)
+            r['book'].append(f"the start as {in_words(r['start'])}")
+            r['cites'].append(minutes_citation(day, *where))
+            if not last or not r['start'].startswith(last['end']):
+                sys.exit(f'FAIL: the term before {key} does not end when it starts')
+            ended, *where = VACATED.get(key, ELECTED[key])
+            last['book'].append(f"the end as {in_words(last['end'])}")
+            last['cites'].append(minutes_citation(ended, *where))
+            last['end'], r['start'] = ended, day
+        last = r
+    if left:
+        sys.exit(f'FAIL: no such terms in the rows: {sorted(left)}')
 
 
 def shown_dates():
@@ -171,19 +232,27 @@ def main():
             fresh += 1
         ids[p['name']] = p['person_id'] or str(REGISTER_FROM + fresh - 1)
 
+    for r in terms:
+        r['person'] = ids[r['name']]
+    terms.sort(key=lambda r: r['start'] or r['end'])
+    elected_by_minutes(terms)
+
     taken = set()
     for f in sorted(os.listdir(TENURES_DIR)):
         if f.endswith('.json') and f != os.path.basename(OUT_FILE):
             taken |= {t['id'] for t in load(os.path.join(TENURES_DIR, f))['tenures']}
+    # What another source has added to a term stays (the Irish Almanac's, w64-yearbooks).
+    own = {minutes_citation(*row)['title'] for row in [*ELECTED.values(), *VACATED.values()]}
+    others = {t['id']: [c for c in t['citations'] if WORK not in c['title'] and c['title'] not in own] for t in load(OUT_FILE)['tenures']} if os.path.exists(OUT_FILE) else {}
     tenures = []
     for r in terms:
-        pid = ids[r['name']]
+        pid = r['person']
         start, end = r['start'] or None, r['end'] or None
         t = {'id': None, 'personId': pid, 'officeId': OFFICES[r['office']][0], 'start': start, 'startPrecision': precision(start),
              'end': end, 'endPrecision': precision(end), 'began': r['began'] or None, 'ended': r['ended'] or None,
              'matchedBy': (f'the person Civgraph holds: {HELD[pid]}' if pid in HELD
                            else 'registered by this step: no person Civgraph holds is this man or woman on two facts besides the name'),
-             'citations': [citation(r['page'])]}
+             'citations': [*r['cites'], {**citation(r['page']), **({'note': f"The book gives {' and '.join(r['book'])}"} if r['book'] else {})}]}
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t['end'], t['id']))
@@ -213,6 +282,9 @@ def main():
             entry['lifeSource'] = 'the cited sources'
         entry['basis'] = sorted({t['officeId'] for t in tenures if t['personId'] == pid})
         entry['citations'] = [citation(p['page'])]
+        if pid in DIED:
+            entry['died'], *page = DIED[pid]
+            entry['citations'].append(minutes_citation(*page))
         persons.append(entry)
 
     # ---- dates of held persons, where the page shows none (one work per person)

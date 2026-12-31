@@ -44,7 +44,7 @@ const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string
   '1999-06-11': { areas: 180, without: ['artane.json', 'ballyfermot.json', 'bantry.json', 'cabra-glasnevin.json', 'castleconnell.json', 'ennis.json', 'kilbeggan.json', 'pembroke.json', 'rathmines.json'] },
   // Granard was not contested.
   '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'mallow.json'] },
-  '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
+  '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
   // Sheets with running totals hidden by the binding, or that do not close.
   '1979-06-07': { areas: 152, without: ['athlone-roscommon.json', 'ballyragget.json', 'boyle.json', 'ennis.json', 'killaloe.json', 'letterkenny.json', 'miltown-malbay.json', 'naas.json', 'swords.json', 'tallaght.json'] },
 });
@@ -141,4 +141,16 @@ test('RLC-07 Galway Borough 1979: the three areas add up to the borough totals o
     }
   }
   assert.deepEqual(sum, { seats: 12, 'meta.valid_poll': 13408, 'meta.total_poll': 13521, 'meta.spoiled': 113 });
+});
+
+test('RLC-08 no heading of a count breaks into capitals inside a word ("FÉIn", "DÁSon"): the books print Fein\'s and Dáson\'s', () => {
+  // the Department's own spreadsheet of 2024 heads the count so
+  const printed = new Set(['TSionnaigh']);
+  const broken = [];
+  for (const { date, file, data } of sidecars) {
+    for (const word of data.countDescriptions.join(' ').match(/[\p{L}]+/gu) || []) {
+      if (/\p{Lu}{2,}\p{Ll}|\p{Ll}[ÁÉÍÓÚ]/u.test(word.replace(/^Ma?c(?=\p{Lu})/u, '')) && !printed.has(word)) broken.push(`${date}/${file}: ${word}`);
+    }
+  }
+  assert.deepEqual(broken, []);
 });

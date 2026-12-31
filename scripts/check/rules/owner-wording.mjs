@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { patternKey } from '@civgraph/core/owner-notes.mjs';
 import { referenceFieldsText } from '@civgraph/core/reference-fields.mjs';
 import { rowFactsText } from '@civgraph/core/row-facts.mjs';
-import { codeLabel, notePart, ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { codeLabel, notePart, ordersText, pageText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { tableOfEntry } from '../../lib/owner-note-sources.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
@@ -127,6 +127,11 @@ function textAt(place) {
     const at = path.join(ROOT, String(rest[0]));
     if (!/^(site|packages)\/[a-z0-9/.-]+\.m?js$/.test(String(rest[0])) || String(rest[0]).includes('..') || !existsSync(at)) return null;
     return codeLabel(readFileSync(at, 'utf8'), rest.slice(1).join(':'));
+  }
+  if (kind === 'page-text') {
+    // page-text:<a page of site/pages, without .html>:<the paragraph's id>.
+    const at = path.join(ROOT, 'site/pages', `${rest[0]}.html`);
+    return /^[a-z0-9-]+$/.test(String(rest[0])) && existsSync(at) ? pageText(readFileSync(at, 'utf8'), rest.slice(1).join(':')) : null;
   }
   if (kind === 'source-text') {
     // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.

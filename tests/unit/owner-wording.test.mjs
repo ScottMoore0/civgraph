@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
-import { codeLabel, notePart, ordersText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
+import { codeLabel, notePart, ordersText, pageText, wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 
 const texts = new Map([['i18n:a', 'One.'], ['i18n:b', 'Two.'], ['data-entry:x:legendNote', 'Two.'], ['data-entry:y:legendNote', 'Two, changed.']]);
 const textAt = (/** @type {string} */ place) => texts.get(place) ?? null;
@@ -115,6 +115,12 @@ test('a hand-edited note, or one filled with other facts, is refused', () => {
   assert.deepEqual(wordingRefusals(patternRegister(), noteAt('Both figures are from the 1946 census. Some towns grew.'), sources),
     ['note: the note at data-entry:x:legendNote is not its approved patterns filled from its facts']);
   assert.deepEqual(wordingRefusals(patternRegister(), () => null, sources), ['note: no text at data-entry:x:legendNote']);
+});
+
+test('a page\'s paragraph is read by its id, without its tags; a missing or repeated id reads as nothing', () => {
+  assert.equal(pageText('<p id="a">One <code>file</code>\n holds it.</p><p id="b">Two</p>', 'a'), 'One file holds it.');
+  assert.equal(pageText('<p id="a">One</p>', 'c'), null);
+  assert.equal(pageText('<p id="a">One</p><p id="a">Two</p>', 'a'), null);
 });
 
 test("a map's orders are read as a line each and their source, and as nothing where it has none", () => {

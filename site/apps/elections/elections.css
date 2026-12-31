@@ -46,7 +46,7 @@ h2 { margin: var(--space-8) 0 var(--space-3); font-size: var(--text-xl); }
 .el-swing-control input[type="range"] { flex: 1; min-width: 6rem; }
 .el-swing-control output { flex: none; min-width: 4.5ch; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .el-swing-parties th[scope="row"] { white-space: nowrap; }
-.el-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--space-4); align-items: start; }
+.el-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--space-4); align-items: start; }
 .el-seatchart svg { max-width: 30rem; margin: 0 auto; }
 .el-arc text, .el-hbars text, .el-flow text { font-family: var(--font-sans); }
 /* The SVGs are drawn at about 560 units wide: cap them so their text stays near body size. */
@@ -192,7 +192,7 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .el-stepper__now { min-height: 0; }
   .el-stepper__table tr.el-step--out { display: none; }
   /* Long party names wrap, so the figures beside them stay on the screen. */
-  .el-share-change .cg-party, .el-sheet-wrap .cg-party { white-space: normal; }
+  .el-share-change .cg-party, .el-sheet-wrap .cg-party, .el-narrow-only .cg-party, .el-party-link .cg-party { white-space: normal; }
   .el-sheet-wrap td:nth-child(2) { min-width: 5.5rem; max-width: 6.5rem; font-size: var(--text-xs); }
 }
 /* Paper: the whole count sheet, in parts that fit the page (views/contest.js), not the stepper. */

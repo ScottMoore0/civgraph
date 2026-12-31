@@ -14,6 +14,8 @@ const { test, expect } = require('./helpers/no-tile-network.cjs');
  *   npx playwright test --config config/playwright.config.cjs browse-record-pages.spec.cjs
  */
 const { BASE } = require('./helpers/base-url.cjs');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
 
 /** One record of each type, as the records build of 28 Nov 2026 holds them. */
 const PAGES = [
@@ -249,7 +251,9 @@ test('on a phone the long sections start folded, the key one open; on a desktop 
 // read and tabbed to is the order seen.
 const NARROW_ORDER = [
   { url: '/browse/persons/john-hume-58368', lead: 'career', key: ['Born', 'Died'], photo: true, jump: true, firstRow: 700 },
-  { url: '/browse/persons/tom-french-99076', lead: 'career', key: [], photo: true, jump: true, firstRow: 640 },
+  { url: '/browse/persons/tom-french-99076', lead: 'career', key: ['Died'], photo: true, jump: true, firstRow: 700 },
+  // a photo and no dates: his list is taller than the screen at every width here, so the link shows
+  { url: '/browse/persons/claud-hamilton-123765', lead: 'career', key: [], photo: true, jump: true, firstRow: 640 },
   { url: '/browse/persons/a-adair-143965', lead: 'career', key: [], photo: false, jump: true, firstRow: 500 },
   { url: '/browse/persons/tommy-herron-28030', lead: 'career', key: ['Died'], photo: false, jump: false, firstRow: 500 },
   { url: '/browse/parties/sdlp', lead: 'elections', key: ['Founded'], photo: false, jump: true, firstRow: 530 },
@@ -395,4 +399,49 @@ test("a register entry never shows a payer's postal address; a party's history i
   expect(history).toContain('Split');
   expect(history).not.toContain('Ard Fheis');
   expect(await page.locator('#history thead th').allTextContents()).toEqual(['Date', 'Event', 'Election or party', 'Source']);
+});
+
+// A date's source opens from its own title (its address was printed in full until 29 Dec 2026, and Tom
+// French's page ran 137 px over on a phone). The longest address of reference-dates.json, and
+// the one with the longest piece between hyphens, where a browser would break it by itself.
+test('a long source address is the link under its title, fits a phone, and ordinary words stay whole', async ({ page }) => {
+  /** @type {{ people: Record<string, { url?: string }> }} */
+  const { people } = JSON.parse(readFileSync(path.join(__dirname, '../../data/elections/persons/reference-dates.json'), 'utf8'));
+  const cited = Object.entries(people).map(([id, { url = '' }]) => ({ id, url, piece: Math.max(...url.split('-').map((s) => s.length)) }));
+  const longest = cited.reduce((a, b) => (b.url.length > a.url.length ? b : a));
+  const unbroken = cited.reduce((a, b) => (b.piece > a.piece ? b : a));
+  for (const { id, url } of [longest, unbroken]) {
+    for (const width of [375, 320]) {
+      const at = `person ${id} at ${width}px`;
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto(`${BASE}/browse/persons/${id}`, { waitUntil: 'load', timeout: 120_000 });
+      const opens = page.locator(`.cg-citations li a[href="${url}"]`).first();
+      await expect(opens, at).toBeVisible();
+      await expect(page.locator('.cg-citations li', { hasText: url }), `${at}: the address is not text`).toHaveCount(0);
+      // its accessible name is the source's title
+      expect((await opens.textContent())?.trim().length, at).toBeGreaterThan(5);
+      // an address a citation prints as text breaks too
+      await opens.evaluate((a, text) => { a.closest('li')?.append(` ${text}`); }, url);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), at).toBeLessThanOrEqual(1);
+      const split = await page.locator('.cg-citations li').evaluateAll((items) => items.flatMap((li) => {
+        const out = [];
+        const texts = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+        for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+          for (const word of (node.textContent || '').matchAll(/\S+/g)) {
+            // an address, or words a slash or an underline joins, may break
+            if (/[/_]/.test(word[0])) continue;
+            for (const part of word[0].matchAll(/[\p{L}\p{N}’']+/gu)) {
+              const range = document.createRange();
+              const start = word.index + part.index;
+              range.setStart(node, start);
+              range.setEnd(node, start + part[0].length);
+              if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) out.push(part[0]);
+            }
+          }
+        }
+        return out;
+      }));
+      expect(split, `${at}: words broken in the middle`).toEqual([]);
+    }
+  }
 });

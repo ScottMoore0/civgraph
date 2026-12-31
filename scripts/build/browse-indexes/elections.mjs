@@ -125,7 +125,9 @@ export function buildElections(manifest, thumbnailIds) {
       ]),
       previousKey: entry.previousKey || null,
       thumbnail: thumbnailForCandidates(thumbnailIds, [entry.sourceMapId, entry.layerId], title, 'election'),
-      interactiveUrl: interactiveLayerUrl(layerId),
+      // An election the map cannot show (its areas are not on the map yet, or a House voted in repeated
+      // ballots) has no link to it: the link opened an error (29 Dec 2026).
+      interactiveUrl: entry.placeholder ? undefined : interactiveLayerUrl(layerId),
       browseUrl: `/browse/elections/${encodeURIComponent(entry.key)}`
     });
   // Every election has a title (its key at worst).

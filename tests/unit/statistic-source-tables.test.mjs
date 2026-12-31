@@ -20,6 +20,14 @@ test('each table by its publisher\'s code, or its codes', () => {
   assert.deepEqual(tables('Ulster street directories').unknown, ['Ulster street directories']); // no statistic draws on them since the county books took their place (w69-fill-gaps)
 });
 
+test('a paper of returns once by its session and number, a Command paper by its volume and page', () => {
+  for (const code of ['H.C. 1844 (435)', 'H.C. 1847-8 (691)', 'H.C. 1859 (140-I)', 'H.C. 1841 (108, 108*)']) assert.deepEqual(tables(code), { tables: [code.replace('H.C.', 'HC')], unknown: [] });
+  assert.deepEqual(tables('H.C. 1841 (108').unknown, ['H.C. 1841 (108']); // a number cut short
+  assert.deepEqual(tables('H.C. 1824 (577)').tables, tables('HC 1824 (577)').tables); // one paper, however it is written
+  assert.deepEqual(tables('Command paper 1844', 'Returns of parliamentary electors (Command paper 1844, xliii, 323)').tables, ['Command paper 1844, xliii, 323']);
+  assert.deepEqual(tables('Command paper 1844', 'Returns of parliamentary electors').unknown, ['Command paper 1844']);
+});
+
 test('a Small Area table once for each census, a Flexible Table Builder table by its variable', () => {
   assert.deepEqual(tables('KS102NI; T1_1', 'CSO, Census 2011, Small Area Population Statistics').tables, ['KS102NI', '2011 T1_1']);
   assert.deepEqual(tables('T1_1', 'CSO, Census 2016 and Census 2022, Small Area Population Statistics').tables, ['2016 T1_1', '2022 T1_1']);

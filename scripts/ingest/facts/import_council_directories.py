@@ -87,6 +87,7 @@ TOWN_HEADS = {'sovereign': 'Sovereign of', 'vice-sovereign': 'Vice-Sovereign of'
 
 
 CANDIDATE = "name, ward and date: elected to the council on 15 January 1920 (its minute book, p. 121)"
+JOINED = 'joined in person_id_confirmed_merges.csv, which gives the proof'
 
 
 def citation(c):
@@ -153,6 +154,9 @@ def main():
         if p.get('candidacy') in stood:   # the number stays his, unused, so no other person's moves
             p['id'] = ids[p['key']] = candidates[str(room[n - 1])] = current(stood[p['candidacy']])
             p['how'] = CANDIDATE
+        elif current(ids[p['key']]) != ids[p['key']]:   # joined since to a person held: the same, his number unused
+            p['id'] = ids[p['key']] = current(ids[p['key']])
+            p['how'] = JOINED
     people = {p['key']: p for p in rows['people']}
 
     taken, others = held_elsewhere(OUT_FILE)
