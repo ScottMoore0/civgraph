@@ -416,6 +416,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
   const sameWords = {
     // same words: begin
     'Disqualified under section 57, Local Government Act 1941': [
+      'councillor-limerick-corporation:944323:by-1934-11-22',   // four of the corporation by name, the page of 29 December 2026
       'councillor-limerick-county:100664:by-1925-07-06',
       'councillor-limerick-county:179254:by-1960-07-12',
       'councillor-limerick-county:940133:by-1934-07-10',
@@ -430,6 +431,8 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-ardee-town-commissioners:943840:by-1863-10-15',
       'councillor-ballinasloe-no-1-rural-district-council:944762:by-1907-11-09',
       'councillor-inishowen-rural-district-council:943943:by-1915-03-08',
+      'councillor-limerick-corporation:915047:by-1914-01-23',
+      'councillor-limerick-corporation:944266:by-1920-01-30',
       'councillor-limerick-county:940017:by-1925-07-06',   // these two by name, 29 December 2026
       'councillor-limerick-county:940219:by-1926-08-28',
       'councillor-loughrea-town-commissioners:942413:by-1910-01-24',
@@ -460,6 +463,7 @@ test('seats lost by disqualification: the 23 of Galway and Wicklow between 1938 
       'councillor-tuam-town-commissioners:942643:1925-07-15',
     ],
     'Disqualified: reason not given': [
+      'councillor-limerick-corporation:944321:by-1920-01-30',
       'councillor-limerick-corporation:944535:1895-11-25',
       'councillor-limerick-corporation:944541:1897-08-18',
       'councillor-tuam-town-commissioners:942521:1869-10-15',
@@ -588,7 +592,7 @@ test('one man in two or three services, by the owner\'s answer of 28 December 20
   }
 });
 
-test('one man each, by the owner\'s answers of 29 December 2026: O\'Reilly of Wicklow, six of Limerick County Council, McDonough of Drogheda and John Ruxton of Ardee; two Mannions and two O\'Connors stay apart', () => {
+test('one man each, by the owner\'s answers of 29 December 2026: O\'Reilly of Wicklow, six of Limerick County Council, McDonough of Drogheda and John Ruxton of Ardee; and Mannion, O\'Connor and Walsh', () => {
   const all = [...tenures, ...json('data/offices/tenures/drogheda-corporation-1649-1842.json').tenures];
   const service = (/** @type {string} */ id, /** @type {string} */ office) => all.filter((t) => t.personId === id && t.officeId === office).map((t) => `${t.start || t.startBy} ${t.end || t.stillInPostOn || ''}`).sort();
   const county = 'councillor-limerick-county';
@@ -606,7 +610,10 @@ test('one man each, by the owner\'s answers of 29 December 2026: O\'Reilly of Wi
     assert.ok(merges.some((l) => l.startsWith(`${pair},`)), pair);
     assert.equal(names.has(pair.split(',')[1]), false, pair);
   }
-  assert.deepEqual(['942720', '942723', '940234', '940213'].map((id) => names.get(id)), ['W. Mannion', 'W. B. Mannion', "Patrick O'Connor", "Patrick M. O'Connor"]);
+  // rows 24 to 26 of the joins table, by his answer to the page of 29 December 2026
+  assert.deepEqual(['942720', '942723', '940213', '940234', '942251'].map((id) => names.get(id)), ['W. B. Mannion', undefined, "Patrick M. O'Connor", undefined, undefined]);
+  assert.deepEqual(service('942720', 'town-clerk-tuam-town-commissioners'), ['1969-09-02 1970-01-27', '1979-04-03 1984-03-31']);
+  assert.deepEqual([service('117998', 'chair-galway-county'), service('117998', 'vice-chair-galway-county')], [['1991-07-11 1992-06-29'], ['2007-03-26 2007-06-08']]);
 });
 
 test('Tuam and Loughrea: four members are persons held, and ten of names the records also have elsewhere are persons of their own (Scott, 28 December 2026)', () => {
@@ -687,12 +694,12 @@ test('Limerick and Galway: the managers of the minutes are the men of the direct
   assert.deepEqual(at('secretary-galway-county').filter((/** @type {any} */ t) => t.personId === '916165').map((/** @type {any} */ t) => t.stillInPostOn), ['1946-03-23']);
 });
 
-test('Tuam: the town clerks of 1950 to 2012 follow one another, and the acting clerks of 1969 and 1979 are two entries', () => {
+test('Tuam: the town clerks of 1950 to 2012 follow one another, and the acting clerks of 1969 and 1979 are one man', () => {
   const nameOf = new Map(json('data/elections/persons/non-candidate-persons.json').persons.map((/** @type {any} */ p) => [p.personId, p.displayName]));
   const terms = chairs('town-clerk-tuam-town-commissioners', '1950');
-  assert.deepEqual(terms.map((t) => `${nameOf.get(t.personId)}${t.began === 'acting' ? ' (acting)' : ''}`), ["Gerard H. O'Connor", 'W. Mannion (acting)', 'Padraic King', 'Frank Dawson (acting)', 'Gerry Glennon', 'Tom Gilmore', 'W. B. Mannion (acting)', 'G. Heneghan (acting)', 'Angela Holian']);
+  assert.deepEqual(terms.map((t) => `${nameOf.get(t.personId)}${t.began === 'acting' ? ' (acting)' : ''}`), ["Gerard H. O'Connor", 'W. B. Mannion (acting)', 'Padraic King', 'Frank Dawson (acting)', 'Gerry Glennon', 'Tom Gilmore', 'W. B. Mannion (acting)', 'G. Heneghan (acting)', 'Angela Holian']);
   terms.slice(1).forEach((t, i) => { const p = /** @type {typeof t} */ (terms[i]); assert.ok((p.end || p.stillInPostOn || p.startBy) <= (t.start || t.startBy), t.id); });
-  assert.equal(new Set(terms.map((t) => t.personId)).size, terms.length);   // whether the two Mannions are one man is for the owner
+  assert.equal(new Set(terms.map((t) => t.personId)).size, terms.length - 1);   // W. B. Mannion twice
 });
 
 test('Galway County Council: the vice-chairmen of 1942 to 1960 and 2004 to 2008 follow one another, and a death is dated by the meeting that first reports it', () => {
@@ -703,8 +710,8 @@ test('Galway County Council: the vice-chairmen of 1942 to 1960 and 2004 to 2008 
   const keane = terms.find((t) => t.start === '1945-06-28');
   assert.equal(keane?.stillInPostOn, '1948-01-17');
   const walsh = terms.find((t) => t.startBy === '2007-03-26');
-  assert.deepEqual([walsh?.end, nameOf.get(walsh?.personId)], ['2007-06-08', 'T. Walsh']);   // whether he is Tiarnan Walsh, chairman 1991-92, is for the owner
-  assert.notEqual(walsh?.personId, '117998');
+  assert.equal(walsh?.end, '2007-06-08');
+  assert.equal(walsh?.personId, '117998');   // Tiernan Walsh, elected in 2004
 });
 
 test('Wicklow County Council: the vice-chairmen of 1899 to 1928 follow one another, and William Byrne was elected on 22 February 1915', () => {
@@ -731,8 +738,8 @@ test('Limerick Corporation, 1844 to 1926: eleven men who died in office are last
   assert.deepEqual(at('20 April 1848'), []);
 });
 
-test('Limerick County Council, 1926: John McCormack is one member from 1926, and Patrick O\'Connor is not joined to Patrick M. O\'Connor of 1928', () => {
+test('Limerick County Council, 1926: John McCormack is one member from 1926, and Patrick O\'Connor is the Patrick M. O\'Connor of 1928', () => {
   const of = (/** @type {string} */ id) => tenures.filter((/** @type {any} */ t) => t.personId === id && t.id.startsWith('councillor-limerick-county:')).map((/** @type {any} */ t) => [t.startBy, t.stillInPostOn]);
   assert.deepEqual(of('940058'), [['1926-03-27', '1945-05-26']]);
-  assert.deepEqual(of('940234'), [['1926-02-27', '1926-08-28']]);
+  assert.deepEqual(of('940213'), [['1926-02-27', '1926-08-28'], ['1928-07-10', '1934-06-09']]);
 });

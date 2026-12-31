@@ -111,7 +111,7 @@ test('IPD-03 the three records that held two men are split by seat', () => {
   assert.ok(find('900745', 'irish-commons-drogheda').some((t) => t.start === '1749-11-07'));
   // Ruxton's 1661 seat is Ardee, not Dundalk (owner, 15 Dec 2026; w56-records)
   assert.deepEqual(tenuresOf('900789').map((t) => t.officeId), ['irish-commons-ardee']);
-  assert.ok(find('900790', 'irish-commons-ardee').some((t) => t.start === '1751-11-25'));
+  assert.ok(find('180809', 'irish-commons-ardee').some((t) => t.start === '1751-11-25'));
   assert.deepEqual(persons.get('900789')?.basis, ['irish-commons-ardee']);
 });
 

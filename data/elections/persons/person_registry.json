@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 180808,
+ "idHighWater": 180810,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -1159448,6 +1159448,60 @@
    "provisional": true
   },
   {
+   "id": "p180809",
+   "personId": 180809,
+   "displayName": "John Ruxton",
+   "aliases": [
+    "John Ruxton"
+   ],
+   "matchKeys": [
+    "john ruxton"
+   ],
+   "sourceIds": [
+    "John Ruxton|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1768,
+   "lastYear": 1768,
+   "bodies": [
+    "irish-house-of-commons"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p180810",
+   "personId": 180810,
+   "displayName": "George Lowther",
+   "aliases": [
+    "George Lowther"
+   ],
+   "matchKeys": [
+    "george lowther"
+   ],
+   "sourceIds": [
+    "George Lowther|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1768,
+   "lastYear": 1768,
+   "bodies": [
+    "irish-house-of-commons"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1171016,29 +1171070,6 @@
    "provisional": false
   },
   {
-   "id": "p900515",
-   "personId": 900515,
-   "displayName": "George Lowther",
-   "aliases": [
-    "George Lowther"
-   ],
-   "matchKeys": [
-    "george lowther"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900516",
    "personId": 900516,
    "displayName": "George Macartney, sr",
@@ -1177007,29 +1177038,6 @@
   {
    "id": "p900789",
    "personId": 900789,
-   "displayName": "John Ruxton",
-   "aliases": [
-    "John Ruxton"
-   ],
-   "matchKeys": [
-    "john ruxton"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900790",
-   "personId": 900790,
    "displayName": "John Ruxton",
    "aliases": [
     "John Ruxton"
@@ -1535459,10 +1535467,12 @@
    "personId": 940213,
    "displayName": "Patrick M. O'Connor",
    "aliases": [
-    "Patrick M. O'Connor"
+    "Patrick M. O'Connor",
+    "Patrick O'Connor"
    ],
    "matchKeys": [
-    "patrick m o connor"
+    "patrick m o connor",
+    "patrick o'connor"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1535933,29 +1535943,6 @@
    ],
    "matchKeys": [
     "cornelius keogh"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p940234",
-   "personId": 940234,
-   "displayName": "Patrick O'Connor",
-   "aliases": [
-    "Patrick O'Connor"
-   ],
-   "matchKeys": [
-    "patrick o connor"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1549012,29 +1548999,6 @@
    "provisional": false
   },
   {
-   "id": "p942251",
-   "personId": 942251,
-   "displayName": "T. Walsh",
-   "aliases": [
-    "T. Walsh"
-   ],
-   "matchKeys": [
-    "t walsh"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p942401",
    "personId": 942401,
    "displayName": "Patrick Kennedy",
@@ -1556464,12 +1556428,18 @@
   {
    "id": "p942720",
    "personId": 942720,
-   "displayName": "W. Mannion",
+   "displayName": "W. B. Mannion",
    "aliases": [
-    "W. Mannion"
+    "W. B. Mannion",
+    "W. Mannion",
+    "William Mannion",
+    "Willie Mannion"
    ],
    "matchKeys": [
-    "w mannion"
+    "w. b. mannion",
+    "w. mannion",
+    "william mannion",
+    "willie mannion"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1556520,33 +1556490,6 @@
    "matchKeys": [
     "f dawson",
     "frank dawson"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p942723",
-   "personId": 942723,
-   "displayName": "W. B. Mannion",
-   "aliases": [
-    "William Mannion",
-    "Willie Mannion",
-    "W. B. Mannion"
-   ],
-   "matchKeys": [
-    "w b mannion",
-    "william mannion",
-    "willie mannion"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],

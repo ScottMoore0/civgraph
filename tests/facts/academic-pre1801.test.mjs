@@ -61,7 +61,23 @@ test('the Drogheda by-election of 1798: Hardman 203, Smyth 155, 358 voted, in th
   assert.equal(poll.Constituency.countInfo.Total_Poll, '358');
   assert.equal(poll.kind, 'by-election');
   const body = json('data/elections-source/data/elections_index.json').bodies.find((b) => b.slug === 'irish-house-of-commons');
-  assert.deepEqual(body.dates.map((d) => d.date), ['1798-03-16', '1767-11-11', '1761-05-19', '1755-10-20', '1749-11-11']);
+  assert.deepEqual(body.dates.map((d) => d.date), ['1798-03-16', '1768-07-06', '1767-11-11', '1761-05-19', '1755-10-20', '1749-11-11']);
+});
+
+test('the Ardee poll of 6 July 1768: two seats, the poll book and two articles cited, Sibthorpe by surname', () => {
+  const poll = json('data/elections-source/data/elections/irish-house-of-commons/1768-07-06/ardee.json');
+  assert.deepEqual(poll.Constituency.countGroup.map((c) => [c.candidateName, c.Total_Votes, c.Status, c.Candidate_Id]), [
+    ['John Ruxton', '94', 'Elected', ''], ['George Lowther', '94', 'Elected', ''], ['Thomas Tisdall', '33', 'Not elected', ''], ['Sibthorpe', '27', 'Not elected', '']]);
+  assert.equal(poll.Constituency.countInfo.Number_Of_Seats, '2');
+  // the two elected are the members for Ardee the offices already had: one person each
+  const seats = json('data/offices/tenures/irish-parliament.json').tenures.filter((t) => t.officeId === 'irish-commons-ardee');
+  const candidates = json('data/elections/persons/person_registry.json').entities.filter((e) => e.bodies.includes('irish-house-of-commons'));
+  for (const [id, name, terms, old] of [['180809', 'John Ruxton', 3, '900790'], ['180810', 'George Lowther', 1, '900515']]) {
+    assert.deepEqual(candidates.filter((e) => e.displayName === name).map((e) => String(e.personId)), [id]);
+    assert.equal(seats.filter((t) => t.personId === id).length, terms, name);
+    assert.equal(seats.some((t) => t.personId === old), false, name);
+  }
+  assert.equal(poll.sources.length, 3);
 });
 
 test('reference dates of 12 held persons cite their article and page; none overrides another date', () => {
