@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as apiRoute from '@civgraph/api/v1/route.js';
-import { EXCLUDED, PREFIX, ROUTES, indexDocument } from '@civgraph/api/v1/v1.js';
+import { EXCLUDED, PREFIX, ROUTES, indexDocument, publishedRoutes } from '@civgraph/api/v1/v1.js';
 import { delegate, lifecycleHeaders, matchRoute, rewriteLocation } from '@civgraph/api/v1/delegate.js';
 import { REPO_ROOT, loadConfig } from '@civgraph/config/node';
 
@@ -76,10 +76,10 @@ test('every /_api route is in v1 or excluded with a reason', () => {
   for (const reason of Object.values(EXCLUDED)) assert.ok(reason.length > 10);
 });
 
-test('the v1 index lists every route with its legacy path; _routes.json routes /api/*', async () => {
+test('the v1 index lists every route the site serves with its legacy path; _routes.json routes /api/*', async () => {
   const doc = indexDocument();
   assert.equal(doc.version, 'v1');
-  assert.deepEqual(doc.endpoints.map((e) => e.path), Object.keys(ROUTES).map((k) => `${PREFIX}/${k}`));
+  assert.deepEqual(doc.endpoints.map((e) => e.path), Object.keys(publishedRoutes({})).map((k) => `${PREFIX}/${k}`));
   for (const e of doc.endpoints) assert.ok(e.legacy.startsWith('/_api/') && e.summary);
   const routes = JSON.parse(readFileSync(path.join(REPO_ROOT, 'site/_routes.json'), 'utf8'));
   assert.ok(routes.include.includes('/api/*'));

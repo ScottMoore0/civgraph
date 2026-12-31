@@ -9,6 +9,7 @@ About Civgraph ¦ Maidir le Civgraph ¦ Aboot Civgraph
 About page ¦ Leathanach eolais ¦
 Apps - Civgraph ¦ Aipeanna - Civgraph ¦
 Census Explorer - Civgraph ¦ Taiscéalaí an Daonáirimh - Civgraph ¦
+Downloads - Civgraph ¦ Íoslódálacha - Civgraph ¦
 Status - Civgraph ¦ Stádas - Civgraph ¦
 Page not found - Civgraph ¦ Níor aimsíodh an leathanach - Civgraph ¦
 You are offline — Civgraph ¦ Tá tú as líne — Civgraph ¦
@@ -472,3 +473,68 @@ Find an answer ¦ ¦
 Answer or class ¦ ¦
 Reading and writing ¦ ¦
 Answer ¦ ¦
+
+# The Downloads page (/pages/downloads, w72-downloads, 27 Dec 2026), written by scripts/build/downloads/page.mjs, and the README.txt
+# of the combined files (scripts/build/downloads/bundles.mjs). description, collection, licence_records and licence_qub are sentences or rights wording: drafts for the owner in
+# data/owner-wording.json.
+@pages.downloads.description Every Civgraph download in one place: election results, people and offices, statistics, maps by licence, and catalogues. ¦ ¦
+@pages.downloads.collection Each folder keeps its own licence, named in its LICENCE.txt. ¦ ¦
+@pages.downloads.contents On this page ¦ ¦
+@pages.downloads.combined Combined files ¦ ¦
+@pages.downloads.elections Elections ¦ ¦
+@pages.downloads.people People and offices ¦ ¦
+@pages.downloads.statistics Statistics ¦ ¦
+@pages.downloads.maps Maps ¦ ¦
+@pages.downloads.catalogues Catalogues and records ¦ ¦
+@pages.downloads.name Download ¦ ¦
+@pages.downloads.holds Holds ¦ ¦
+@pages.downloads.format Format ¦ ¦
+@pages.downloads.size Size ¦ ¦
+@pages.downloads.licence Licence ¦ ¦
+@pages.downloads.date Date ¦ ¦
+@pages.downloads.map Map ¦ ¦
+@pages.downloads.credit Credit ¦ ¦
+@pages.downloads.files Files ¦ ¦
+@pages.downloads.table Table ¦ ¦
+@pages.downloads.areas Areas ¦ ¦
+@pages.downloads.all_elections All election data ¦ ¦
+@pages.downloads.all_statistics All statistics ¦ ¦
+@pages.downloads.all_maps All maps under {licence} ¦ ¦
+@pages.downloads.map_files List of map files ¦ ¦
+@pages.downloads.map_catalogue Map catalogue ¦ ¦
+@pages.downloads.election_elections Elections ¦ ¦
+@pages.downloads.election_candidacies Candidacies ¦ ¦
+@pages.downloads.election_contests Contests ¦ ¦
+@pages.downloads.election_counts Counts ¦ ¦
+@pages.downloads.election_withheld Contests left out ¦ ¦
+@pages.downloads.election_readme README ¦ ¦
+@pages.downloads.election_datapackage Data dictionary ¦ ¦
+@pages.downloads.each_election Each election ¦ ¦
+@pages.downloads.elections_list List of elections ¦ ¦
+@pages.downloads.people_list People ¦ ¦
+@pages.downloads.interests_list Registers of interests ¦ ¦
+@pages.downloads.census_answers Census of 1901 and 1911: every answer ¦ ¦
+@pages.downloads.records Records database ¦ ¦
+@pages.downloads.graph Linked-data graph ¦ ¦
+@pages.downloads.manifest Checksums ¦ ¦
+@pages.downloads.proni PRONI eCatalogue ¦ ¦
+@pages.downloads.qub QUB Library catalogue ¦ ¦
+@pages.downloads.minute_books Council minute books ¦ ¦
+@pages.downloads.no_licence No licence named ¦ ¦
+@pages.downloads.updated Updated ¦ ¦
+@pages.downloads.year Year ¦ ¦
+@pages.downloads.n_elections {n} elections ¦ ¦
+@pages.downloads.n_contests {n} contests ¦ ¦
+@pages.downloads.n_candidacies {n} candidacies ¦ ¦
+@pages.downloads.n_counts {n} count rows ¦ ¦
+@pages.downloads.n_people {n} people ¦ ¦
+@pages.downloads.n_entries {n} entries ¦ ¦
+@pages.downloads.n_maps {n} maps ¦ ¦
+@pages.downloads.n_maps_one {n} map ¦ ¦
+@pages.downloads.n_files {n} files ¦ ¦
+@pages.downloads.n_files_one {n} file ¦ ¦
+@pages.downloads.n_statistics {n} statistics ¦ ¦
+@pages.downloads.n_volumes {n} volumes ¦ ¦
+@pages.downloads.n_more {n} more ¦ ¦
+@pages.downloads.licence_records CC BY 4.0; material from other bodies keeps its own licence ¦ ¦
+@pages.downloads.licence_qub QUB’s metadata reuse policy: not-for-profit, with a link back to each record ¦ ¦

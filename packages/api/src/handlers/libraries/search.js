@@ -14,6 +14,7 @@ import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { reportError } from '../_error.js';
 import { LIBRARIES } from '../../queries/libraries.js';
+import { absent } from './_absent.js';
 import { buildFilters, buildLibraryMatch, groupWorks, LIMITS, readParams, sortKey } from './_query.js';
 
 /** @typedef {import('@civgraph/types').ApiV1.LibrariesSearchResultsAnswer} LibrariesSearchAnswer */
@@ -51,7 +52,7 @@ export async function onRequestGet(context) {
   const p = readParams(url.searchParams);
   const json = (/** @type {unknown} */ body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
   const bound = binding(context.env, 'LIBRARY_DB');
-  if (!bound) return json({ error: 'LIBRARY_DB binding not configured' }, 503);
+  if (!bound) return absent('json');
   const echo = { query: p.q, tags: p.tags, libraries: p.libs, from: p.from, to: p.to, sort: p.sort, offset: p.offset, limit: p.limit };
   try {
     // through the storage adapter (packages/storage/); the SQL is named in queries/libraries.js

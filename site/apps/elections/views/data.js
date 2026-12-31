@@ -25,6 +25,7 @@ export const DATA_PAGE = Object.freeze({
   rows: 'Rows',
   size: 'Size',
   readme: 'Columns and notes: README.txt and datapackage.json.',
+  allDownloads: 'All downloads',
   each: 'Each election',
   body: 'Body',
   date: 'Date',
@@ -126,6 +127,7 @@ export async function render(root, route, ctx) {
   root.innerHTML = `${head}
     <section aria-labelledby="el-data-licence"><h2 id="el-data-licence">${esc(DATA_PAGE.licence)}</h2>
       <p><a href="${esc(index.licence.url)}" rel="license">${esc(index.licence.name)}</a>. ${esc(DATA_PAGE.credit)}: ${esc(index.licence.credit)}.</p>
+      <p><a href="/pages/downloads">${esc(DATA_PAGE.allDownloads)}</a></p>
       ${index.attribution.credits.length ? `<h3>${esc(DATA_PAGE.creditsHead)}</h3><ul class="el-list">${index.attribution.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       ${index.attribution.statements.length ? `<h3>${esc(DATA_PAGE.statementsHead)}</h3><ul class="el-list">${index.attribution.statements.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
     </section>

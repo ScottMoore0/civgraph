@@ -6,7 +6,8 @@
  *
  * Unlisted and not indexed until the owner says otherwise (as /qub was at first): every answer
  * carries X-Robots-Tag noindex, and the shell its robots meta. Where LIBRARY_DB is not bound (it is
- * not bound anywhere until the owner approves the D1 database) every /libraries address answers 404.
+ * not bound anywhere until the owner approves the D1 database) every /libraries address answers 404,
+ * and so does the shell's own address (serveLibraryShell; owner, 27 Dec 2026).
  */
 import { binding, SITE } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
@@ -39,12 +40,21 @@ async function fetchShell(context, url) {
   return assets?.fetch ? assets.fetch(req) : fetch(req);
 }
 
+const notFound = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain', 'X-Robots-Tag': 'noindex' } });
+
+/**
+ * The shell at its own address, /apps/library-search/: the static page once the database is bound.
+ * serveLibraries reads the shell through ASSETS, so it never comes through here.
+ * @param {FunctionContext} context
+ */
+export const serveLibraryShell = (context) => (binding(context.env, 'LIBRARY_DB') ? context.next() : notFound());
+
 /** @param {FunctionContext} context */
 export async function serveLibraries(context) {
   const url = new URL(context.request.url);
   const page = pageFromPath(url.pathname);
   const bound = binding(context.env, 'LIBRARY_DB');
-  if (!bound || !page) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain', 'X-Robots-Tag': 'noindex' } });
+  if (!bound || !page) return notFound();
   const shell = await fetchShell(context, url);
   const html = await shell.text();
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex, nofollow' };

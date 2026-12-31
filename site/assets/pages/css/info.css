@@ -55,6 +55,7 @@ main code { font-family: var(--font-mono); font-size: .88em; overflow-wrap: anyw
 /* Tables of licences and files: scroll inside their own box on a narrow screen. */
 .table-scroll { overflow-x: auto; margin: 1.2rem 0; }
 .table-scroll table { margin: 0; min-width: 34rem; }
+.table-scroll .downloads-table { min-width: 48rem; }
 .info-table td small { display: block; color: var(--color-gray-600); }
 .info-table .sha { font-family: var(--font-mono); font-size: .78rem; overflow-wrap: anywhere; }
 .manifest-status { font-size: .9rem; color: var(--color-gray-600); }
@@ -70,3 +71,25 @@ main code { font-family: var(--font-mono); font-size: .88em; overflow-wrap: anyw
 .licence-lists > summary:focus-visible { outline: 2px solid var(--color-primary-light); outline-offset: 2px; }
 /* A linked section starts below the site's fixed header. */
 main section[id], .licence-lists, .licence-lists [id], #licence { scroll-margin-top: 6rem; }
+
+/* The Downloads page: its tables, and the maps and statistics folded by licence. */
+.downloads-table { font-size: .93rem; }
+.downloads-table .date, .downloads-table .num, .downloads-table td > div { white-space: nowrap; }
+.downloads-table th.num { text-align: right; }
+.downloads-group { border-top: 1px solid var(--color-border); padding: .5rem 0; }
+.downloads-group > summary { cursor: pointer; }
+.downloads-group > summary > h3 { display: inline; margin: 0; font-size: 1rem; }
+.downloads-group > summary > span { color: var(--color-gray-600); font-size: .9rem; }
+.downloads-group > summary:focus-visible { outline: 2px solid var(--color-primary-light); outline-offset: 2px; }
+.downloads-licence { margin: .5rem 0 0; font-size: .9rem; }
+/* On a phone each download is a line of its own with its facts beneath, so the size and the licence show without scrolling sideways. */
+@media (max-width: 700px) {
+  .table-scroll .downloads-table { min-width: 0; }
+  .downloads-table, .downloads-table tbody, .downloads-table tr { display: block; }
+  .downloads-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .downloads-table tr { border-bottom: 1px solid var(--color-border); padding: .6rem 0; }
+  .downloads-table td { display: inline-block; border: 0; padding: 0 .9rem 0 0; text-align: left; }
+  .downloads-table td:first-child { display: block; padding: 0; }
+  .downloads-table td:empty { display: none; }
+  .downloads-table td > div { white-space: normal; }
+}

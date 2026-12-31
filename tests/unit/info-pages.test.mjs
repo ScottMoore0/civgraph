@@ -9,7 +9,7 @@ import { toHtmlString } from '@civgraph/core/html.js';
 import { TOP_LEVEL_PAGES } from '../../scripts/build/build-sitemap.mjs';
 
 // The information pages (Privacy, Downloads) are drafts until the owner
-// makes each public: a page's `live` flag decides its noindex line, its banner, its footer link
+// makes each public (Downloads: 27 Dec 2026): a page's `live` flag decides its noindex line, its banner, its footer link
 // and its sitemap entry. Licence and How to cite, live from 24 Nov 2026, are sections of About now.
 
 const NOINDEX = '<meta name="robots" content="noindex">';
@@ -29,8 +29,8 @@ test('the two pages, each with both draft regions', () => {
   }
 });
 
-test('Downloads and Privacy are drafts; no information page is public', () => {
-  assert.deepEqual(livePages().map((p) => p.path), []);
+test('Downloads is public (owner, 27 Dec 2026); Privacy is a draft', () => {
+  assert.deepEqual(livePages().map((p) => p.path), ['/pages/downloads']);
   assert.ok(!isLiveInfoPage('site/pages/privacy.html'));
   assert.ok(!isLiveInfoPage('site/pages/about.html'), 'a page that is not an information page is not one');
 });

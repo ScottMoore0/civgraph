@@ -10,7 +10,7 @@ import { d1, context } from '../records/d1-shim.mjs';
 import * as search from '@civgraph/api/handlers/libraries/search.js';
 import * as record from '@civgraph/api/handlers/libraries/record.js';
 import * as exportCsv from '@civgraph/api/handlers/libraries/export.js';
-import { serveLibraries } from '@civgraph/api/handlers/libraries/page.js';
+import { serveLibraries, serveLibraryShell } from '@civgraph/api/handlers/libraries/page.js';
 import { catalogue, LIBRARIES, mmsOf } from './library-fixture.mjs';
 
 const env = () => ({ LIBRARY_DB: d1(catalogue(), { readOnly: false }) });
@@ -118,6 +118,12 @@ test('the pages: 404 with no binding; the shell, a record\'s head, never indexed
   const assets = { fetch: async () => new Response(shell, { status: 200 }) };
   const withDb = { ...env(), ASSETS: assets };
   assert.equal((await serveLibraries(context('/libraries', { ASSETS: assets }))).status, 404, 'unbound: nothing is published');
+  const shellAt = (/** @type {object} */ e) => serveLibraryShell({ ...context('/apps/library-search/', e), next: async () => new Response('the static page') });
+  assert.equal((await shellAt({})).status, 404, 'unbound: nor at the shell\'s own address');
+  assert.equal(await (await shellAt(env())).text(), 'the static page', 'bound: the static page');
+  for (const [handler, url] of /** @type {const} */ ([[search.onRequestGet, 'search?q=x'], [record.onRequestGet, 'record'], [exportCsv.onRequestGet, 'export?q=x']])) {
+    assert.equal((await get(handler, `/_api/libraries/${url}`, /** @type {any} */ ({}))).status, 404, `unbound: ${url}`);
+  }
   const home = await serveLibraries(context('/libraries', withDb));
   assert.equal(home.status, 200);
   assert.match(String(home.headers.get('x-robots-tag')), /noindex/);

@@ -47,7 +47,7 @@ import * as votes from '../handlers/votes/index.js';
 import { jsonAnswer, versionStatus } from './delegate.js';
 import { CONTRACTS } from './contracts/v1.js';
 import { openApiDocument } from './openapi.js';
-import { API, SITE } from '@civgraph/config';
+import { API, SITE, binding } from '@civgraph/config';
 
 export const VERSION = 'v1';
 export const PREFIX = API.prefix(VERSION);
@@ -60,6 +60,8 @@ export const LEGACY_PREFIX = API.legacyPrefix;
  * @property {string} summary
  * @property {string[]} parameters   the query parameters it reads
  * @property {boolean} [catchAll]    a catch-all route: the segments after it reach the handler
+ * @property {'LIBRARY_DB'} [needs]   the binding without which the route answers 404 and is left out of
+ *                                   the index and the OpenAPI document (publishedRoutes)
  */
 /**
  * A /_api handler module, as far as delegate() calls it.
@@ -70,7 +72,7 @@ export const LEGACY_PREFIX = API.legacyPrefix;
  * @param {string} legacy
  * @param {string} summary
  * @param {string[]} [parameters]
- * @param {{ catchAll?: boolean }} [extra]
+ * @param {{ catchAll?: boolean, needs?: 'LIBRARY_DB' }} [extra]
  * @returns {Readonly<V1Route>}
  */
 const route = (module, legacy, summary, parameters = [], extra = {}) => Object.freeze({ module, legacy, summary, parameters, ...extra });
@@ -117,12 +119,13 @@ export const ROUTES = Object.freeze({
   'qub/record': route(qubRecord, '/_api/qub/record', 'QUB Library catalogue: one record with its QUB link, or the figures', ['id']),
   'qub/export': route(qubExport, '/_api/qub/export', 'QUB Library catalogue: matches as CSV (at most 50,000 rows)',
     ['q', 'scope', 'tag', 'format', 'from', 'to']),
-  // The combined Irish university libraries catalogue (28 Nov 2026): answers 503 where LIBRARY_DB is not bound (not bound anywhere yet).
+  // The combined Irish university libraries catalogue (28 Nov 2026): answers 404, and is in neither the index nor the
+  // OpenAPI document, where LIBRARY_DB is not bound (not bound anywhere yet; owner, 27 Dec 2026).
   'libraries/search': route(librariesSearch, '/_api/libraries/search', 'Irish university library catalogues (QUB, University of Galway, UL, DCU), within Civgraph scope: works with their Held by lists',
-    ['q', 'tag', 'format', 'lib', 'from', 'to', 'sort', 'dir', 'limit', 'offset']),
-  'libraries/record': route(librariesRecord, '/_api/libraries/record', 'Irish university library catalogues: one library record with its Held by list, or the figures', ['lib', 'id']),
+    ['q', 'tag', 'format', 'lib', 'from', 'to', 'sort', 'dir', 'limit', 'offset'], { needs: 'LIBRARY_DB' }),
+  'libraries/record': route(librariesRecord, '/_api/libraries/record', 'Irish university library catalogues: one library record with its Held by list, or the figures', ['lib', 'id'], { needs: 'LIBRARY_DB' }),
   'libraries/export': route(librariesExport, '/_api/libraries/export', 'Irish university library catalogues: matches as CSV (at most 50,000 rows)',
-    ['q', 'tag', 'format', 'lib', 'from', 'to']),
+    ['q', 'tag', 'format', 'lib', 'from', 'to'], { needs: 'LIBRARY_DB' }),
   // The Lawmakers app's speech search (28 Nov 2026): answers 503 for a chamber whose database is not bound (none is yet).
   'speeches/search': route(speechesSearch, '/_api/speeches/search', 'Speeches in one chamber: full-text search with speaker, party, language and year filters',
     ['body', 'q', 'speaker', 'party', 'lang', 'from', 'to', 'sort', 'limit', 'offset']),
@@ -141,8 +144,21 @@ export const EXCLUDED = Object.freeze({
   '/_api/elections-preview/*': 'unreleased Elections features (polls, election night) behind switches that are off in production (owner, 29 Nov 2026); each joins v1 with its contract when the owner makes it public',
 });
 
-/** The /api/v1 index document: what v1 holds and where each route came from. */
-export function indexDocument() {
+/**
+ * The routes an environment serves: all of them but those whose database is not bound there
+ * (`needs`). The index, the OpenAPI document and llms.txt name these and no others.
+ * @param {object | null | undefined} [env]  the Function's env; none: a site with no such database
+ * @returns {Readonly<Record<string, Readonly<V1Route>>>}
+ */
+export function publishedRoutes(env) {
+  return Object.fromEntries(Object.entries(ROUTES).filter(([, r]) => !r.needs || binding(env, r.needs)));
+}
+
+/**
+ * The /api/v1 index document: what v1 holds and where each route came from.
+ * @param {object | null | undefined} [env]
+ */
+export function indexDocument(env) {
   return {
     api: SITE.name,
     version: VERSION,
@@ -151,7 +167,7 @@ export function indexDocument() {
     legacyPrefix: LEGACY_PREFIX,
     openapi: `${PREFIX}/openapi.json`,
     methods: ['GET', 'HEAD'],
-    endpoints: Object.entries(ROUTES).map(([path, r]) => ({
+    endpoints: Object.entries(publishedRoutes(env)).map(([path, r]) => ({
       path: `${PREFIX}/${path}`,
       legacy: r.legacy,
       summary: r.summary,
@@ -161,8 +177,11 @@ export function indexDocument() {
   };
 }
 
-/** The OpenAPI 3.1 document of v1: the route table and the contracts (contracts/v1.js). */
-export const openApi = () => openApiDocument({ version: VERSION, prefix: PREFIX, routes: ROUTES, contracts: CONTRACTS }, SITE);
+/**
+ * The OpenAPI 3.1 document of v1: the route table and the contracts (contracts/v1.js).
+ * @param {object | null | undefined} [env]
+ */
+export const openApi = (env) => openApiDocument({ version: VERSION, prefix: PREFIX, routes: publishedRoutes(env), contracts: CONTRACTS }, SITE);
 
 export const V1 = Object.freeze({
   version: VERSION,
@@ -170,9 +189,9 @@ export const V1 = Object.freeze({
   legacyPrefix: LEGACY_PREFIX,
   routes: ROUTES,
   contracts: CONTRACTS,
-  index: () => jsonAnswer(indexDocument()),
+  index: (/** @type {import('../types.js').ApiContext} */ context) => jsonAnswer(indexDocument(context.env)),
   /** Documents about the version, served at <prefix>/<name> before any route is matched. */
-  documents: Object.freeze({ 'openapi.json': () => jsonAnswer(openApi()) }),
+  documents: Object.freeze({ 'openapi.json': (/** @type {import('../types.js').ApiContext} */ context) => jsonAnswer(openApi(context.env)) }),
   /**
    * The version that replaces this one, once it exists ({ version, prefix, routes }); null
    * while v1 is current. With a successor, every v1 answer for a route the successor also

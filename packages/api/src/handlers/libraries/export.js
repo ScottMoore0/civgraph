@@ -7,6 +7,7 @@
 import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { LIBRARIES } from '../../queries/libraries.js';
+import { absent } from './_absent.js';
 import { csvRow } from '../qub/_query.js';
 import { buildFilters, buildLibraryMatch, LIMITS, readParams, recordPath } from './_query.js';
 
@@ -34,7 +35,7 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const p = readParams(url.searchParams);
   const bound = binding(context.env, 'LIBRARY_DB');
-  if (!bound) return new Response('LIBRARY_DB binding not configured', { status: 503 });
+  if (!bound) return absent('text');
   const db = fromD1(bound);
   const match = buildLibraryMatch(p);
   const { where, binds } = buildFilters(p);

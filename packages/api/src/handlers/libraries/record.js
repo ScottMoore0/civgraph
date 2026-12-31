@@ -12,6 +12,7 @@ import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { reportError } from '../_error.js';
 import { LIBRARIES } from '../../queries/libraries.js';
+import { absent } from './_absent.js';
 import { QUB_TAGS } from '../qub/_query.js';
 import { readDetail, sharedSource } from '../qub/record.js';
 import { isLibraryId, isMmsId, recordPath, tagList } from './_query.js';
@@ -104,7 +105,7 @@ export async function onRequestGet(context) {
   const lib = (url.searchParams.get('lib') || '').trim().toLowerCase();
   const json = (/** @type {unknown} */ body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
   const bound = binding(context.env, 'LIBRARY_DB');
-  if (!bound) return json({ error: 'LIBRARY_DB binding not configured' }, 503);
+  if (!bound) return absent('json');
   if (id && (!isMmsId(id) || !isLibraryId(lib))) return json({ error: 'Not a library record (lib=<library>&id=<MMS ID: 99…>)' }, 400);
   try {
     const db = fromD1(bound);
