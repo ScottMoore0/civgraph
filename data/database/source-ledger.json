@@ -61,7 +61,7 @@
     "status": "partial",
     "what": "Every count of 644 of the 654 local election contests of 2004-2019 and of 22 European contests, and the presidential results by constituency; ROI local (1974-2024), referendum and Dáil official results imported as contests",
     "counts": {
-     "provenanceCitations": 3897
+     "provenanceCitations": 4339
     },
     "targets": [
      "data/elections-source/data/elections/",
@@ -101,7 +101,7 @@
     "status": "partial",
     "what": "Every count of 367 of the 371 general election contests of 1973-1997 and of 27 of the 28 by-elections of 1970-1996; electorates 1954-1989",
     "counts": {
-     "provenanceCitations": 845
+     "provenanceCitations": 937
     },
     "targets": [
      "data/elections/oireachtas-dail-count-sheets.json",
@@ -138,7 +138,7 @@
     "status": "partial",
     "what": "NI council, Assembly, Westminster and European results checked against the sheets; 1,735 Civgraph areas audited for a sheet; a full Internet Archive sweep of every EONI domain (11 Nov 2026) recovered the old site's 2007 Assembly result slides, 2011 Assembly and council result sheets, the Westminster results pages of 2010-2019, the 2019 council sheets of Belfast, Derry City and Strabane, Ards and North Down, Lisburn and Castlereagh and Newry, Mourne and Down, and 1985-2007 by-election results; clear transcription errors recorded as source-checked fixes, and 161 contests compared figure by figure (web-checked batch eoni-ia-2026-11-11)",
     "counts": {
-     "provenanceCitations": 2129
+     "provenanceCitations": 2132
     },
     "targets": [
      "data/elections/corrections/source-checked-fixes.json",
@@ -147,7 +147,7 @@
    },
    "remaining": "61 figures where the sheets and Civgraph disagree await a decision; Assembly 1998 and 2003, Forum 1996 and European 1979-1999 are rotated scans not yet compared; of the sheets recovered on 11 Nov 2026, 58 of the 2011 council sheets (most of them scans), 19 scanned 2019 council sheets (Derry City and Strabane, Lisburn and Castlereagh, Newry, Mourne and Down) and 7 of the 2007 Assembly slides still need checking by eye, and the by-election results are not yet compared. For Westminster 2010-2019 EONI published results pages, not sheets.",
    "nextStep": "Mirror the 11 Nov 2026 Internet Archive set to R2, then check the scanned 2011 and 2019 council sheets by eye.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-27",
    "match": {
     "hosts": [
      "eoni.org.uk"
@@ -323,7 +323,7 @@
    },
    "remaining": "One bill PDF is missing at its source; nothing after 9 August 2026; debates are not yet linked to contests, offices or places.",
    "nextStep": "Index speakers and constituencies against person records.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
   },
   {
    "id": "oireachtas-open-data",
@@ -346,7 +346,7 @@
     "status": "partial",
     "what": "Member ids used in person records",
     "counts": {
-     "provenanceCitations": 531
+     "provenanceCitations": 584
     },
     "targets": [
      "D1 civgraph-records"
@@ -577,7 +577,7 @@
    },
    "remaining": "Census cubes are not all joined to boundary layers.",
    "nextStep": "Join the remaining small-area cubes to the ED and SA layers.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-27",
    "match": {
     "hosts": [
      "data.cso.ie",
@@ -612,7 +612,7 @@
    },
    "remaining": "Most report tables are not extracted.",
    "nextStep": "Extract county and barony population tables 1841-1911.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
   },
   {
    "id": "nisra-files",
@@ -645,7 +645,7 @@
    },
    "remaining": "Many tables are mirrored but not modelled.",
    "nextStep": "Prioritise NI small-area tables for the census explorer.",
-   "lastChecked": "2026-12-09",
+   "lastChecked": "2026-12-27",
    "match": {
     "hosts": [
      "nisra.gov.uk"
@@ -663,7 +663,8 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "0.05 GB, 1,115 objects on R2 (data/nisra-portal/)",
     "asOf": "2026-12-07"
@@ -678,7 +679,7 @@
    },
    "remaining": "None known.",
    "nextStep": "Refresh when NISRA releases new tables.",
-   "lastChecked": "2026-12-09"
+   "lastChecked": "2026-12-27"
   },
   {
    "id": "nisra-wayback",
@@ -704,7 +705,7 @@
    },
    "remaining": "Local only; not on R2 or IA.",
    "nextStep": "Upload to the Internet Archive.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-27"
   },
   {
    "id": "nimdm-deprivation",
@@ -762,7 +763,7 @@
    },
    "remaining": "Scans not on IA; tables not extracted to data.",
    "nextStep": "Upload the scans to IA and extract the district population tables.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-27"
   },
   {
    "id": "ni-census-reports-1971-1981",
@@ -1053,7 +1054,7 @@
    },
    "remaining": "Twenty-five large zip files were cut short when downloaded; nothing after 17 June 2026; most datasets not modelled.",
    "nextStep": "Download the cut-short files again.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-27",
    "match": {
     "hosts": [
      "data.gov.ie"
@@ -1090,7 +1091,7 @@
    },
    "remaining": "IA upload is partial; gap report open.",
    "nextStep": "Resume the IA upload from the gap report.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-27",
    "match": {
     "hosts": [
      "opendatani.gov.uk",
@@ -1337,7 +1338,7 @@
    },
    "remaining": "Two editions held; their lists of MPs, poor law unions, town commissioners and officials are not extracted.",
    "nextStep": "List the election and local-government sections of the two editions.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
   },
   {
    "id": "wikipedia",
@@ -1359,7 +1360,7 @@
     "status": "partial",
     "what": "Constituency boxes 1832-1922, cited sources harvested and compared",
     "counts": {
-     "provenanceCitations": 4189
+     "provenanceCitations": 4215
     },
     "targets": [
      "data/elections/",
@@ -1503,7 +1504,7 @@
    },
    "remaining": "Not on IA.",
    "nextStep": "Upload to IA.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
   },
   {
    "id": "lockwood-report-1965",
@@ -1656,7 +1657,7 @@
     "status": "partial",
     "what": "Northern Ireland results 1973-2011 imported from its count spreadsheets; council, Assembly, Westminster and Forum results checked against its pages; gaps filled from it, each cited to its page",
     "counts": {
-     "provenanceCitations": 3409
+     "provenanceCitations": 3602
     },
     "targets": [
      "D1 civgraph-records"
@@ -1696,7 +1697,7 @@
     "status": "partial",
     "what": "Dáil, European, presidential and local results and its candidate ids imported; other results checked against it; gaps filled from it, each cited to its page",
     "counts": {
-     "provenanceCitations": 3204
+     "provenanceCitations": 3205
     },
     "targets": [
      "D1 civgraph-records"
@@ -1704,7 +1705,7 @@
    },
    "remaining": "Some Seanad, by-election and local results not yet compared with its pages.",
    "nextStep": "Compare the remaining bodies and years with its result pages.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-28",
    "match": {
     "hosts": [
      "electionsireland.org"
@@ -1743,6 +1744,39 @@
    "remaining": "Northern Ireland candidates only.",
    "nextStep": "Refresh after the next election.",
    "lastChecked": "2026-12-07"
+  },
+  {
+   "id": "uk-parliament-members-api",
+   "name": "UK Parliament Members API",
+   "category": "parliaments",
+   "publisher": "UK Parliament",
+   "url": "https://members-api.parliament.uk",
+   "rights": "OPL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "none",
+    "where": [],
+    "approxSize": "",
+    "asOf": "2026-12-17"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Checks of the Northern Ireland seats in the Commons",
+    "counts": {
+     "provenanceCitations": 0
+    },
+    "targets": [
+     "data/elections/parties/party-strength.json"
+    ]
+   },
+   "remaining": "Not harvested; queried as needed.",
+   "nextStep": "Query as needed.",
+   "lastChecked": "2026-12-18",
+   "match": {
+    "hosts": [
+     "members-api.parliament.uk"
+    ]
+   }
   }
  ]
 }

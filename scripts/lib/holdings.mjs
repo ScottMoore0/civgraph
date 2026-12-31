@@ -59,7 +59,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
  *   completeness: { held: string, exists: string, gaps: string },
  *   stage: { reached: SourceStage, extracted: string, live: string, amounts: string, scripts: string[], feeds: string[] },
  *   upkeep: { lastChecked: string, how: string, nextStep: string },
- *   notes?: string, aka?: Aka, match?: Match, download?: Download, history?: Move[], quality?: Quality, watch?: Watch, blockedBy?: BlockedBy, citedOnly?: CitedOnly, disclosure?: Disclosure,
+ *   notes?: string, itemList?: import('./item-lists.mjs').ItemList, aka?: Aka, match?: Match, download?: Download, history?: Move[], quality?: Quality, watch?: Watch, blockedBy?: BlockedBy, citedOnly?: CitedOnly, disclosure?: Disclosure,
  *   coveredBy?: string, public?: PublicWords
  * }} Source
  */

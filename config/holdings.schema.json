@@ -157,6 +157,20 @@
        "nextStep": { "type": "string", "pattern": "\\S" }
       }
      },
+     "itemList": {
+      "type": "object",
+      "description": "What is in a collection, one by one. One of: file (a list in the private items/ folder), manifest (a full list of its own beside the files), none (why it needs no list). Checked by scripts/lib/item-lists.mjs.",
+      "required": ["checked"],
+      "additionalProperties": false,
+      "properties": {
+       "file": { "type": "string", "pattern": "^[a-z0-9-]+\\.json$" },
+       "manifest": { "type": "string", "pattern": "\\S" },
+       "none": { "type": "string", "pattern": "\\S" },
+       "items": { "type": "integer", "minimum": 1 },
+       "noReading": { "type": "integer", "minimum": 1, "description": "Held items that did not say how far they had been read when the rule came in, 28 Dec 2026. It may only fall." },
+       "checked": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+     },
      "notes": { "type": "string" },
      "aka": {
       "type": "object",

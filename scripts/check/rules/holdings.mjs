@@ -3,7 +3,9 @@
 /**
  * Is the private holdings master list (scripts/lib/holdings.mjs) still true of this machine?
  * Flags a folder or file under the known roots that no row names, a listed place that has gone,
- * a row not checked within the list's staleAfterDays, a list that breaks its schema, a source that
+ * a row not checked within the list's staleAfterDays, a collection whose contents are not named one
+ * by one, or whose held items do not say how far they have been read (item-lists.mjs), a list that
+ * breaks its schema, a source that
  * cannot be had again and has one copy (worked out from different disks: second-copies.mjs), a
  * public ledger that is not the one the list gives, and a source credit on the site that leads to no
  * row and has no reason (source-index.mjs). A broken row is flagged and set aside: the rest
@@ -22,6 +24,7 @@ import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { mainCheckout } from '../../dev/worktree/lib.mjs';
 import { NOT_TO_SAY, disclosureOf, driveProblems, masterErrors, readMaster, soundPart, staleRows, toPublicLedger } from '../../lib/holdings.mjs';
+import { itemListFlags } from '../../lib/item-lists.mjs';
 import { atRisk } from '../../lib/second-copies.mjs';
 import { againstKnown, buildIndex } from '../../lib/source-index.mjs';
 import { creditsOf, readKnown } from '../../lib/source-index-site.mjs';
@@ -33,6 +36,14 @@ import { LEDGER } from './source-ledger.mjs';
 function list(dir) {
   try {
     return readdirSync(dir, { withFileTypes: true }).map((e) => ({ name: e.name, dir: e.isDirectory() }));
+  } catch { return null; }
+}
+
+/** A list in the private items/ folder, or null when it cannot be read. @param {string} file @returns {import('../../lib/item-lists.mjs').List | null} */
+function itemsIn(file) {
+  try {
+    const list = JSON.parse(readFileSync(path.join(/** @type {string} */ (dir), 'items', file), 'utf8'));
+    return Array.isArray(list.items) ? list : null;
   } catch { return null; }
 }
 
@@ -49,6 +60,7 @@ const flags = masterErrors(master).map((e) => `list: ${e}`);
 const { unlisted, gone, skipped } = driveProblems(sound, { list, exists: existsSync }, paths);
 flags.push(...unlisted.map((p) => `not in the list: ${p}`), ...gone.map((p) => `listed but gone: ${p}`), ...staleRows(sound, new Date()).map((r) => `not checked for ${sound.staleAfterDays} days: ${r}`));
 flags.push(...atRisk(sound, existsSync).map((r) => `no second copy: ${r}`));
+flags.push(...itemListFlags(sound.sources, { listOf: itemsIn, exists: existsSync }));
 for (const p of skipped) console.log(`note: ${p} is not there (drive not connected?); not checked`);
 if (broken.some((b) => b.public) || !sound.ledger || sound.sources.some((s) => s.public && NOT_TO_SAY.includes(disclosureOf(s)))) {
   flags.push('data/database/source-ledger.json not compared: a row with a public entry is broken or may not be said to be held, or the list has no ledger block');
