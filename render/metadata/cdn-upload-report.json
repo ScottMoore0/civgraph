@@ -1,113 +1,57 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T00:41:21.523Z",
+  "generatedAt": "2026-12-31T15:35:10.172Z",
   "bucket": "boundaries-data",
   "dryRun": false,
   "selectedIds": [
-    "deds-ni-1926-vector",
-    "ded-1924-04-01-vector",
-    "ded-1924-06-20-vector",
-    "ded-1925-04-01-vector",
-    "ded-1925-06-24-alias",
-    "ded-1930-04-01-vector",
-    "county-ed-1924-04-01-vector",
-    "county-ed-1924-06-20-vector",
-    "admin-areas-1921-05-03-vector",
-    "admin-areas-1924-06-01-vector",
-    "admin-areas-1928-01-23-vector",
-    "admin-areas-1930-04-01-vector"
+    "britain-ireland-seas-vector",
+    "offaly-townlands-vector",
+    "laois-townlands-vector",
+    "eds-leinster-1957-vector",
+    "eds-leinster-1963-vector"
   ],
   "totals": {
-    "assets": 12,
-    "processed": 12,
-    "ok": 12,
+    "assets": 5,
+    "processed": 5,
+    "ok": 5,
     "failed": 0,
-    "bytes": 41957231
+    "bytes": 18679689
   },
   "results": [
     {
-      "layerId": "admin-areas-1930-04-01-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
+      "layerId": "britain-ireland-seas-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/britain-ireland-seas-vector.pmtiles",
       "ok": true,
       "status": "uploaded",
-      "bytes": 1589629
+      "bytes": 3206684
     },
     {
-      "layerId": "ded-1930-04-01-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
+      "layerId": "eds-leinster-1957-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
       "ok": true,
       "status": "uploaded",
-      "bytes": 5295190
+      "bytes": 5325929
     },
     {
-      "layerId": "ded-1925-06-24-alias",
-      "targetKey": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+      "layerId": "eds-leinster-1963-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
       "ok": true,
       "status": "uploaded",
-      "bytes": 5640356
+      "bytes": 5325871
     },
     {
-      "layerId": "deds-ni-1926-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
+      "layerId": "laois-townlands-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/laois-townlands-vector.pmtiles",
       "ok": true,
       "status": "uploaded",
-      "bytes": 5596497
+      "bytes": 2455097
     },
     {
-      "layerId": "admin-areas-1928-01-23-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+      "layerId": "offaly-townlands-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/offaly-townlands-vector.pmtiles",
       "ok": true,
       "status": "uploaded",
-      "bytes": 903590
-    },
-    {
-      "layerId": "admin-areas-1924-06-01-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
-      "ok": true,
-      "status": "uploaded",
-      "bytes": 903408
-    },
-    {
-      "layerId": "admin-areas-1921-05-03-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
-      "ok": true,
-      "status": "uploaded",
-      "bytes": 897178
-    },
-    {
-      "layerId": "county-ed-1924-06-20-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
-      "ok": true,
-      "status": "uploaded",
-      "bytes": 2672474
-    },
-    {
-      "layerId": "ded-1925-04-01-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
-      "ok": true,
-      "status": "uploaded",
-      "bytes": 5279661
-    },
-    {
-      "layerId": "ded-1924-06-20-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
-      "ok": true,
-      "status": "uploaded",
-      "bytes": 5279636
-    },
-    {
-      "layerId": "ded-1924-04-01-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
-      "ok": true,
-      "status": "uploaded",
-      "bytes": 5247138
-    },
-    {
-      "layerId": "county-ed-1924-04-01-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
-      "ok": true,
-      "status": "uploaded",
-      "bytes": 2652474
+      "bytes": 2366108
     }
   ]
 }

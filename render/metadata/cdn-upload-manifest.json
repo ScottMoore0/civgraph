@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T19:16:00.021Z",
+  "generatedAt": "2026-12-31T15:35:07.177Z",
   "cdnBase": "https://data.civgraph.net/data/maps/test",
   "r2Prefix": "data/maps/test",
   "assets": [
@@ -223,12 +223,11 @@
     {
       "layerId": "britain-ireland-seas-vector",
       "kind": "pmtiles",
-      "localPath": "render/pmtiles/generated/britain-ireland-seas-vector-test.pmtiles",
-      "targetKey": "data/maps/test/pmtiles/generated/britain-ireland-seas-vector-test.pmtiles",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/britain-ireland-seas-vector-test.pmtiles",
-      "bytes": 5579732,
-      "exists": false,
-      "remoteVerified": true
+      "localPath": "render/pmtiles/generated/britain-ireland-seas-vector.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/britain-ireland-seas-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/britain-ireland-seas-vector.pmtiles",
+      "bytes": 3206684,
+      "exists": true
     },
     {
       "layerId": "carlow-townlands-vector",
@@ -2776,7 +2775,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1931-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1931-vector-2026-12-28.pmtiles",
       "bytes": 5325261,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:29.636Z"
     },
     {
       "layerId": "eds-leinster-1936-vector",
@@ -2785,7 +2786,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1936-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1936-vector-2026-12-28.pmtiles",
       "bytes": 5322994,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:30.870Z"
     },
     {
       "layerId": "eds-leinster-1941-vector",
@@ -2794,7 +2797,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1941-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1941-vector-2026-12-28.pmtiles",
       "bytes": 5323653,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:31.728Z"
     },
     {
       "layerId": "eds-leinster-1942-vector",
@@ -2803,7 +2808,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1942-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1942-vector-2026-12-28.pmtiles",
       "bytes": 5323449,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:32.193Z"
     },
     {
       "layerId": "eds-leinster-1943-vector",
@@ -2812,7 +2819,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1943-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1943-vector-2026-12-28.pmtiles",
       "bytes": 5323561,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:32.579Z"
     },
     {
       "layerId": "eds-leinster-1946-vector",
@@ -2821,7 +2830,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1946-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1946-vector-2026-12-28.pmtiles",
       "bytes": 5313686,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:32.896Z"
     },
     {
       "layerId": "eds-leinster-1949-vector",
@@ -2830,7 +2841,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1949-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1949-vector-2026-12-28.pmtiles",
       "bytes": 5313704,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:33.161Z"
     },
     {
       "layerId": "eds-leinster-1953-vector",
@@ -2839,7 +2852,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1953-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1953-vector-2026-12-28.pmtiles",
       "bytes": 5328921,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:33.442Z"
     },
     {
       "layerId": "eds-leinster-1954-vector",
@@ -2848,24 +2863,26 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1954-vector-2026-12-28.pmtiles",
       "bytes": 5322817,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:33.691Z"
     },
     {
       "layerId": "eds-leinster-1957-vector",
       "kind": "pmtiles",
-      "localPath": "render/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles",
-      "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles",
-      "bytes": 5324831,
+      "localPath": "render/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
+      "bytes": 5325929,
       "exists": true
     },
     {
       "layerId": "eds-leinster-1963-vector",
       "kind": "pmtiles",
-      "localPath": "render/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
-      "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
-      "bytes": 5324765,
+      "localPath": "render/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
+      "bytes": 5325871,
       "exists": true
     },
     {
@@ -3028,7 +3045,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1957-vector-2026-12-28.pmtiles",
       "bytes": 7174391,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:35.004Z"
     },
     {
       "layerId": "eds-munster-1965-vector",
@@ -3338,7 +3357,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/elb-1973-vector-2026-12-28.pmtiles",
       "bytes": 625215,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T19:07:22.537Z"
     },
     {
       "layerId": "elb-1993-vector",
@@ -4210,12 +4231,11 @@
     {
       "layerId": "laois-townlands-vector",
       "kind": "pmtiles",
-      "localPath": "render/pmtiles/generated/laois-townlands-vector-test.pmtiles",
-      "targetKey": "data/maps/test/pmtiles/generated/laois-townlands-vector-test.pmtiles",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/laois-townlands-vector-test.pmtiles",
-      "bytes": 2468493,
-      "exists": false,
-      "remoteVerified": true
+      "localPath": "render/pmtiles/generated/laois-townlands-vector.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/laois-townlands-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/laois-townlands-vector.pmtiles",
+      "bytes": 2455097,
+      "exists": true
     },
     {
       "layerId": "leitrim-townlands-vector",
@@ -5999,12 +6019,11 @@
     {
       "layerId": "offaly-townlands-vector",
       "kind": "pmtiles",
-      "localPath": "render/pmtiles/generated/offaly-townlands-vector-test.pmtiles",
-      "targetKey": "data/maps/test/pmtiles/generated/offaly-townlands-vector-test.pmtiles",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/offaly-townlands-vector-test.pmtiles",
-      "bytes": 2382944,
-      "exists": false,
-      "remoteVerified": true
+      "localPath": "render/pmtiles/generated/offaly-townlands-vector.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/offaly-townlands-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/offaly-townlands-vector.pmtiles",
+      "bytes": 2366108,
+      "exists": true
     },
     {
       "layerId": "opw-coastal-flood-extents-2021-current-vector",
@@ -8551,7 +8570,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1910-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1910-vector-2026-12-28.pmtiles",
       "bytes": 5313058,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:35.188Z"
     },
     {
       "layerId": "eds-leinster-1919-vector",
@@ -8560,7 +8581,9 @@
       "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1919-vector-2026-12-28.pmtiles",
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1919-vector-2026-12-28.pmtiles",
       "bytes": 5312354,
-      "exists": true
+      "exists": false,
+      "remoteVerified": true,
+      "remoteVerifiedAt": "2026-12-28T16:15:35.377Z"
     },
     {
       "layerId": "eds-munster-1907-vector",
@@ -10180,5 +10203,11 @@
       "remoteVerifiedAt": "2026-12-26T19:18:28.152Z"
     }
   ],
-  "commands": []
+  "commands": [
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/britain-ireland-seas-vector.pmtiles --file render/pmtiles/generated/britain-ireland-seas-vector.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-leinster-1957-vector.pmtiles --file render/pmtiles/generated/eds-leinster-1957-vector.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles --file render/pmtiles/generated/eds-leinster-1963-vector.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/laois-townlands-vector.pmtiles --file render/pmtiles/generated/laois-townlands-vector.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/offaly-townlands-vector.pmtiles --file render/pmtiles/generated/offaly-townlands-vector.pmtiles --remote --content-type application/octet-stream"
+  ]
 }

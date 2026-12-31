@@ -2313,12 +2313,12 @@
       "aliasTargetLayerId": null,
       "bounds": [
         [
-          46.5005658,
-          -16.0954192
+          46.501,
+          -16.095
         ],
         [
-          61.6447265,
-          12.0059423
+          61.645,
+          -0.883
         ]
       ],
       "style": {
@@ -10498,7 +10498,7 @@
       "sourceMapId": "stormont-1969",
       "cloneOf": null,
       "parentId": null,
-      "name": "1969 NI Parliament",
+      "name": "1968 NI Parliament",
       "category": "Devolved Constituencies",
       "categoryId": "devolved",
       "group": "Elections and Government",
@@ -11360,6 +11360,10 @@
         {
           "label": "Adrian Kavanagh, 'All Changed, Changed Utterly? Irish General Election Boundary Amendments and the 2012 Constituency Commission Report', Irish Political Studies 29(2) (2014), pp. 215-235",
           "url": "https://doi.org/10.1080/07907184.2013.827667"
+        },
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
         }
       ],
       "sourceDownloads": [],
@@ -12307,7 +12311,7 @@
       "sourceMapId": "elb-1984",
       "cloneOf": null,
       "parentId": null,
-      "name": "Education and Library Boards 1984",
+      "name": "Education and Library Boards 1985",
       "category": "Education and Library Boards",
       "categoryId": "education",
       "group": "Public Services",
@@ -12349,7 +12353,7 @@
       ],
       "references": [
         {
-          "label": "Education and Library Boards 1984",
+          "label": "Education and Library Boards 1985",
           "url": null
         },
         {
@@ -14731,7 +14735,12 @@
         "weight": 2
       },
       "sourceFiles": [],
-      "references": [],
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 5,
       "unsupportedReason": null
@@ -14780,7 +14789,12 @@
           "file": "https://data.civgraph.net/data/maps/electoral-divisions/2006_CSO_EDs_Connacht.fgb"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 5,
       "unsupportedReason": null
@@ -14829,7 +14843,12 @@
           "file": "https://data.civgraph.net/data/maps/electoral-divisions/2006_CSO_EDs_Leinster.fgb"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 5,
       "unsupportedReason": null
@@ -14878,7 +14897,12 @@
           "file": "https://data.civgraph.net/data/maps/electoral-divisions/2006_CSO_EDs_Munster.fgb"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 5,
       "unsupportedReason": null
@@ -14927,7 +14951,12 @@
           "file": "https://data.civgraph.net/data/maps/electoral-divisions/2006_CSO_EDs_Ulster.fgb"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 5,
       "unsupportedReason": null
@@ -14976,7 +15005,12 @@
           "file": "https://data.civgraph.net/data/maps/electoral-divisions/ROI_EDs_Census_2011.fgb"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 5,
       "unsupportedReason": null
@@ -17080,11 +17114,11 @@
       "sourceMapId": "eds-1916-01-26",
       "cloneOf": null,
       "parentId": null,
-      "name": "District Electoral Divisions/Wards 1 Apr 1916",
+      "name": "District Electoral Divisions/Wards 26 Jan 1916",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": "1916-04-01",
+      "date": "1916-01-26",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -17171,11 +17205,11 @@
       "sourceMapId": "eds-1916-01-26-connacht",
       "cloneOf": "eds-connacht-1907",
       "parentId": "eds-1916-01-26",
-      "name": "District Electoral Divisions/Wards 1 Apr 1916",
+      "name": "District Electoral Divisions/Wards 26 Jan 1916",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": "1916-04-01",
+      "date": "1916-01-26",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -17267,11 +17301,11 @@
       "sourceMapId": "eds-1916-01-26-leinster",
       "cloneOf": "eds-leinster-1910",
       "parentId": "eds-1916-01-26",
-      "name": "District Electoral Divisions/Wards 1 Apr 1916",
+      "name": "District Electoral Divisions/Wards 26 Jan 1916",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": "1916-04-01",
+      "date": "1916-01-26",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -17363,11 +17397,11 @@
       "sourceMapId": "eds-1916-01-26-munster",
       "cloneOf": "eds-munster-1907",
       "parentId": "eds-1916-01-26",
-      "name": "District Electoral Divisions/Wards 1 Apr 1916",
+      "name": "District Electoral Divisions/Wards 26 Jan 1916",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": "1916-04-01",
+      "date": "1916-01-26",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -17459,11 +17493,11 @@
       "sourceMapId": "eds-1916-01-26-ulster",
       "cloneOf": "eds-ulster-1916",
       "parentId": "eds-1916-01-26",
-      "name": "District Electoral Divisions/Wards 1 Apr 1916",
+      "name": "District Electoral Divisions/Wards 26 Jan 1916",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": "1916-04-01",
+      "date": "1916-01-26",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -20814,7 +20848,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1957_2026-12-28.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1957_2026-12-31.fgb"
         }
       ],
       "references": [
@@ -21153,7 +21187,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-28.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-31.fgb"
         }
       ],
       "references": [
@@ -21452,7 +21486,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-28.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-31.fgb"
         }
       ],
       "references": [
@@ -21775,7 +21809,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-28.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-31.fgb"
         }
       ],
       "references": [
@@ -41186,7 +41220,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1957_2026-12-28.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1957_2026-12-31.fgb"
         }
       ],
       "references": [],
@@ -52945,8 +52979,8 @@
       "cloneOf": null,
       "parentId": null,
       "name": "Groundwater Flooding — Low Probability (ROI)",
-      "category": "Geology and Geophysics",
-      "categoryId": "geology-geophysics",
+      "category": "Physical Geography",
+      "categoryId": "physical-geography",
       "group": "Physical Geography",
       "date": null,
       "dateAdded": null,
@@ -52999,8 +53033,8 @@
       "cloneOf": null,
       "parentId": null,
       "name": "Groundwater Flooding — Medium Probability (ROI)",
-      "category": "Geology and Geophysics",
-      "categoryId": "geology-geophysics",
+      "category": "Physical Geography",
+      "categoryId": "physical-geography",
       "group": "Physical Geography",
       "date": null,
       "dateAdded": null,
@@ -64922,6 +64956,10 @@
         {
           "label": "CSO local authority boundary source",
           "url": null
+        },
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
         }
       ],
       "sourceDownloads": [],
@@ -83309,7 +83347,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-28.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Leinster_1963_2026-12-31.fgb"
         }
       ],
       "references": [],

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T19:07:23.172Z",
+  "generatedAt": "2026-12-31T15:35:11.624Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,9 +10,13 @@
   },
   "scopedRun": {
     "ids": [
-      "elb-1973-vector"
+      "britain-ireland-seas-vector",
+      "offaly-townlands-vector",
+      "laois-townlands-vector",
+      "eds-leinster-1957-vector",
+      "eds-leinster-1963-vector"
     ],
-    "checked": 1
+    "checked": 5
   },
   "results": [
     {
@@ -296,16 +300,17 @@
     },
     {
       "layerId": "britain-ireland-seas-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/britain-ireland-seas-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/britain-ireland-seas-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5579732",
+      "contentRange": "bytes 0-15/3206684",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-31T15:35:10.221Z"
     },
     {
       "layerId": "carlow-townlands-vector",
@@ -3733,31 +3738,31 @@
     },
     {
       "layerId": "eds-leinster-1957-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5324831",
+      "contentRange": "bytes 0-15/5325929",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-28T16:15:34.123Z"
+      "checkedAt": "2026-12-31T15:35:10.471Z"
     },
     {
       "layerId": "eds-leinster-1963-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5324765",
+      "contentRange": "bytes 0-15/5325871",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-28T16:15:34.550Z"
+      "checkedAt": "2026-12-31T15:35:10.763Z"
     },
     {
       "layerId": "eds-leinster-1971-vector",
@@ -5486,16 +5491,17 @@
     },
     {
       "layerId": "laois-townlands-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/laois-townlands-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/laois-townlands-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/2468493",
+      "contentRange": "bytes 0-15/2455097",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-31T15:35:11.173Z"
     },
     {
       "layerId": "leitrim-townlands-vector",
@@ -7593,16 +7599,17 @@
     },
     {
       "layerId": "offaly-townlands-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/offaly-townlands-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/offaly-townlands-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/2382944",
+      "contentRange": "bytes 0-15/2366108",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-31T15:35:11.486Z"
     },
     {
       "layerId": "opw-coastal-flood-extents-2021-current-vector",

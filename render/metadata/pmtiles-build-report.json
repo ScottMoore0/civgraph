@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T23:42:46.141Z",
+  "generatedAt": "2026-12-31T15:35:04.120Z",
   "mode": "execute",
   "tools": {
     "ogr2ogr": "C:\\Program Files\\GDAL\\ogr2ogr.exe",
@@ -12,19 +12,19 @@
   "outputDirectory": "render/pmtiles/generated",
   "maxGithubBytes": 99614720,
   "totals": {
-    "candidates": 9,
-    "converted": 9,
+    "candidates": 5,
+    "converted": 5,
     "skipped": 0,
     "failed": 0,
-    "metadataPreferred": 9,
+    "metadataPreferred": 5,
     "oversizedArchives": 0
   },
   "converted": [
     {
-      "layerId": "nuts-1-2024-2027-vector",
-      "sourceMapId": "nuts-1-2024-2027",
-      "name": "NUTS 2024-27 Level 1",
-      "sourceType": "mvt",
+      "layerId": "britain-ireland-seas-vector",
+      "sourceMapId": "britain-ireland-seas",
+      "name": "Seas",
+      "sourceType": "pmtiles",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -33,15 +33,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/nuts-1-2024-2027-vector.pmtiles",
-      "bytes": 1078545,
+      "output": "render/pmtiles/generated/britain-ireland-seas-vector.pmtiles",
+      "bytes": 3206684,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "nuts-1-2003-2021-vector",
-      "sourceMapId": "nuts-1-2003-2021",
-      "name": "NUTS 2003-21 Level 1",
-      "sourceType": "mvt",
+      "layerId": "eds-leinster-1957-vector",
+      "sourceMapId": "eds-leinster-1957",
+      "name": "Leinster District Electoral Divisions/Wards 1957",
+      "sourceType": "pmtiles",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -50,15 +50,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/nuts-1-2003-2021-vector.pmtiles",
-      "bytes": 1429506,
+      "output": "render/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
+      "bytes": 5325929,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "nuts-1-1999-vector",
-      "sourceMapId": "nuts-1-1999",
-      "name": "NUTS 1999 Level 1",
-      "sourceType": "mvt",
+      "layerId": "eds-leinster-1963-vector",
+      "sourceMapId": "eds-leinster-1963",
+      "name": "Leinster District Electoral Divisions/Wards 1963",
+      "sourceType": "pmtiles",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -67,15 +67,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/nuts-1-1999-vector.pmtiles",
-      "bytes": 1424429,
+      "output": "render/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
+      "bytes": 5325871,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "nuts-1-1995-vector",
-      "sourceMapId": "nuts-1-1995",
-      "name": "NUTS 1995 Level 1",
-      "sourceType": "mvt",
+      "layerId": "laois-townlands-vector",
+      "sourceMapId": "laois-townlands",
+      "name": "Townlands 1844",
+      "sourceType": "pmtiles",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -84,15 +84,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/nuts-1-1995-vector.pmtiles",
-      "bytes": 1424638,
+      "output": "render/pmtiles/generated/laois-townlands-vector.pmtiles",
+      "bytes": 2455097,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "nuts-2-1995-vector",
-      "sourceMapId": "nuts-2-1995",
-      "name": "NUTS 1995 Level 2",
-      "sourceType": "mvt",
+      "layerId": "offaly-townlands-vector",
+      "sourceMapId": "offaly-townlands",
+      "name": "Townlands 1844",
+      "sourceType": "pmtiles",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -101,76 +101,8 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/nuts-2-1995-vector.pmtiles",
-      "bytes": 1461961,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "nuts-3-1995-vector",
-      "sourceMapId": "nuts-3-1995",
-      "name": "NUTS 1995 Level 3",
-      "sourceType": "mvt",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/nuts-3-1995-vector.pmtiles",
-      "bytes": 1780004,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "nuts-1-1981-1992-vector",
-      "sourceMapId": "nuts-1-1981-1992",
-      "name": "NUTS 1981-92 Level 1",
-      "sourceType": "mvt",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/nuts-1-1981-1992-vector.pmtiles",
-      "bytes": 1428371,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "nuts-2-1981-1992-vector",
-      "sourceMapId": "nuts-2-1981-1992",
-      "name": "NUTS 1981-92 Level 2",
-      "sourceType": "mvt",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/nuts-2-1981-1992-vector.pmtiles",
-      "bytes": 1469822,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "nuts-3-1981-1992-vector",
-      "sourceMapId": "nuts-3-1981-1992",
-      "name": "NUTS 1981-92 Level 3",
-      "sourceType": "mvt",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/nuts-3-1981-1992-vector.pmtiles",
-      "bytes": 1716095,
+      "output": "render/pmtiles/generated/offaly-townlands-vector.pmtiles",
+      "bytes": 2366108,
       "exceedsGithubBudget": false
     }
   ],

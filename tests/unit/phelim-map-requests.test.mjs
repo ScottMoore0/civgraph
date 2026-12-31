@@ -106,18 +106,21 @@ test('Rathcooney is two areas in 1955 and 1957, and the 1957 map keeps its row n
   assert.equal(count('eds-munster-1955-vector'), 1082);
 });
 
-test('Pembróc: thirteen Leinster files of 1910 to 1963, and no map is left on the ones before (Phelim Birch, 28 Dec 2026)', () => {
+test('Pembróc: thirteen Leinster files of 1910 to 1963, and no map is left on the ones before (Phelim Birch, 28 Dec 2026; 1957 & 1963 Rathmichael cut 31 Dec 2026)', () => {
   // 1985 is not one of them: its file has Peambróg, as those of 1971 to 1997 have.
   const years = [1910, 1919, 1931, 1936, 1941, 1942, 1943, 1946, 1949, 1953, 1954, 1957, 1963];
   const drawn = layers.filter((l) => years.some((y) => l.tileUrl?.includes(`/eds-leinster-${y}-vector`)));
   assert.equal(drawn.length, 13 + 25);
   for (const layer of drawn) {
-    assert.match(layer.tileUrl, /\/eds-leinster-19\d\d-vector-2026-12-28\.pmtiles$/, layer.id);
-    assert.match(String(layer.labelPointsUrl), /\/eds-leinster-19\d\d-vector-2026-12-28\.labels\.geojson$/, layer.id);
+    assert.match(layer.tileUrl, /\/eds-leinster-19\d\d-vector(?:-2026-12-(?:28|31))?\.pmtiles$/, layer.id);
+    assert.match(String(layer.labelPointsUrl), /\/eds-leinster-19\d\d-vector-2026-12-(28|31)\.labels\.geojson$/, layer.id);
   }
   const records = readFileSync(repoPath('data/database/maps.json'), 'utf8');
   assert.doesNotMatch(records, /Wards_DEDs_Leinster_\d{4}(?:_April_29)?_2026-11-23|Wards_DEDs_Munster_1957\.fgb/);
-  for (const y of years) assert.match(records, new RegExp(`Wards_DEDs_Leinster_${y}(?:_April_29)?_2026-12-28\\.fgb`), String(y));
+  for (const y of years) {
+    const stamp = (y === 1957 || y === 1963) ? '2026-12-31' : '2026-12-28';
+    assert.match(records, new RegExp(`Wards_DEDs_Leinster_${y}(?:_April_29)?_${stamp}\\.fgb`), String(y));
+  }
 });
 
 test('Buncrana, Bundoran and Howth were divided in anticipation of their urban districts, in his new words, also in the older descriptions (28 Dec 2026)', () => {

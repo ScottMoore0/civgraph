@@ -8601,18 +8601,18 @@
         ],
         [
           61.6447265,
-          12.0059423
+          -0.883
         ]
       ],
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "britain_ireland_seas",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/britain-ireland-seas-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/britain-ireland-seas-vector.pmtiles",
       "tiles": "/render/tiles/generated/britain-ireland-seas/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/britain-ireland-seas/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/britain-ireland-seas-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/britain-ireland-seas-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/britain-ireland-seas/metadata.json",
       "style": {
@@ -42313,12 +42313,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1957",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1957/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1957/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1957-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1957/metadata.json",
       "style": {
@@ -42348,9 +42348,9 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1957-2026-12-28.fgb",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1957-2026-12-31.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1957",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1957-vector-2026-12-28.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1957-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -42425,12 +42425,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1963",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1963/metadata.json",
       "style": {
@@ -42460,10 +42460,10 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1963-2026-12-28.fgb",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1963-2026-12-31.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1963",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-leinster-1963-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-28.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -51912,12 +51912,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1957",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1957/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1957/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1957-vector-2026-12-28.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1957-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1957/metadata.json",
       "style": {
@@ -51949,7 +51949,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-leinster-1957-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1957",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1957-vector-2026-12-28.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1957-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -52421,12 +52421,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1963",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1963/metadata.json",
       "style": {
@@ -52459,7 +52459,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-leinster-1963-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1963",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-leinster-1963-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-28.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -52935,12 +52935,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1963",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1963/metadata.json",
       "style": {
@@ -52973,7 +52973,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-leinster-1963-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1963",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-leinster-1963-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-28.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -53449,12 +53449,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1963",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1963/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector-2026-12-28.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1963-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1963/metadata.json",
       "style": {
@@ -53487,7 +53487,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-leinster-1963-2026-12-28.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Leinster_1963",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-leinster-1963-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-28.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1963-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -66140,12 +66140,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "laois_townlands",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/laois-townlands-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/laois-townlands-vector.pmtiles",
       "tiles": "/render/tiles/generated/laois-townlands/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/laois-townlands/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/laois-townlands-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/laois-townlands-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/laois-townlands/metadata.json",
       "style": {
@@ -66174,7 +66174,7 @@
       "idProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/laois-townlands.fgb",
       "sourceDatasetLayer": "laois-townlands",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/laois-townlands-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/laois-townlands-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "GMS_JOB_ID",
@@ -88794,12 +88794,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "offaly_townlands",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/offaly-townlands-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/offaly-townlands-vector.pmtiles",
       "tiles": "/render/tiles/generated/offaly-townlands/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/offaly-townlands/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/offaly-townlands-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/offaly-townlands-vector.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/offaly-townlands/metadata.json",
       "style": {
@@ -88828,7 +88828,7 @@
       "idProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/offaly-townlands.fgb",
       "sourceDatasetLayer": "offaly-townlands",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/offaly-townlands-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/offaly-townlands-vector-2026-12-31.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "GMS_JOB_ID",
