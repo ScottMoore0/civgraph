@@ -7,6 +7,28 @@
  * Pure: the Workers, the pages and Node use it.
  */
 
+/** Whether a townland's row has a figure of any year, or a page of its own. @param {Record<string, string>} row */
+const hasFigures = (row) => Object.entries(row).some(([column, value]) => value && (/_1[89]\d\d/.test(column) || column === 'Pages'));
+
+/**
+ * The rows of a townland table with the pieces' figures filled in. A townland the map draws in pieces is one line of the census:
+ * a piece's row names it (Part_of, "tl-dublin-50631") and gets its figures, under the piece's own id and name. A piece that shares
+ * the line in some of the books only has the figures of those books in its own row, which stays as it is.
+ * @template {Record<string, string>} R
+ * @param {R[]} rows one county's
+ * @returns {R[]}
+ */
+export function withPieces(rows) {
+  if (!rows.some((row) => row['Part_of'])) return rows;
+  const byId = new Map(rows.map((row) => [row['Id'], row]));
+  return rows.map((row) => {
+    const whole = row['Part_of'] ? byId.get(row['Part_of'].split('-').at(-1)) : undefined;
+    if (!whole || hasFigures(row)) return row;
+    const own = Object.fromEntries(['Id', 'Geography', 'Parish', 'Barony', 'Part_of', 'Shared_with'].filter((c) => c in row).map((c) => [c, row[c]]));
+    return /** @type {R} */ ({ ...whole, ...own });
+  });
+}
+
 /**
  * One CSV field.
  * @param {unknown} value

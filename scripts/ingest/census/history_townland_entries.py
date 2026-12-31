@@ -1,5 +1,5 @@
 """The statistics of the townland and civil parish tables (history_townlands.py, history_parish_religion.py):
-writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-3/index.json.
+writes data/database/data-entries/history-townlands.json and data/census/derived/townland-tables-8/index.json.
 
 CSO_REPORTS: the list of the CSO's scanned reports and their addresses (scrape-cso-historical-reports.mjs), not in git."""
 import csv
@@ -12,7 +12,7 @@ from history_entries import POPULATION, RELIGIONS, entry
 from history_lib import REPO
 
 OUT = REPO / 'data/database/data-entries/history-townlands.json'
-FOLDER = 'data/census/derived/townland-tables-3'
+FOLDER = 'data/census/derived/townland-tables-8'
 NI = ('antrim', 'armagh', 'down', 'fermanagh', 'londonderry', 'tyrone')
 COUNTIES = sorted((*NI, 'carlow', 'cavan', 'clare', 'cork', 'donegal', 'dublin', 'galway', 'kerry', 'kildare', 'kilkenny', 'laois', 'leitrim',
                    'limerick', 'longford', 'louth', 'mayo', 'meath', 'monaghan', 'offaly', 'roscommon', 'sligo', 'tipperary', 'waterford',
@@ -22,6 +22,10 @@ YEARS = (1841, 1851, 1861, 1871, 1881, 1891, 1901, 1911)
 BOOKS = (1851, 1891, 1901, 1911)
 # Two books the CSO's set lacks, in the University of Southampton's copies.
 ELSEWHERE = {('dublin', 1851): 'op1247341-1001', ('limerick', 1901): 'op1254512-1001'}
+# The Munster volume of 1891 in the University's copy: read where the CSO's lacks a page (Cork) or has it damaged (Clare, Limerick).
+SECOND_COPY = {('clare', 1891): 'op1252986-1001', ('cork', 1891): 'op1252986-1001', ('limerick', 1891): 'op1252986-1001'}
+# Two counties' books of 1851 are two files, a riding each: the tables cite a page of the second as 1851b (history_townlands.py, TWO_FILES).
+RIDINGS = {('cork', 1851): ('East', 'West'), ('tipperary', 1851): ('North', 'South')}
 ARCHIVE = 'https://archive.org/details/civgraph-cso-historical-reports'
 # Draft wording: data/owner-wording.json.
 # The notes under these maps (legendNote, noFigureNote) are written from the owner's approved patterns:
@@ -32,7 +36,7 @@ UNCLEAR_LABEL = {'Unclear': 'Figures not confirmed'}
 # The valuation maps' label, as the owner approved it (24 Dec 2026; data/owner-wording.json townland-valuation-label).
 VALUATION_LABEL = 'Rateable value, £ per acre a year'
 # The figures are the printed census's, published 1843 to 1913 under a Crown copyright long run out; only the figures are
-# taken from the scans of the books (the CSO's, CC BY 4.0, and the two Southampton copies in ELSEWHERE). So the census is
+# taken from the scans of the books (the CSO's, CC BY 4.0, and the Southampton copies in ELSEWHERE and SECOND_COPY). So the census is
 # the provider and the figures public domain, as the towns' figures (history_town_populations.py) and the Local Government Board's return of 1901 (w64-combined, 24 Dec 2026).
 # The licence's name as the owner approved it (24 Dec 2026, number 139): data/owner-wording.json (townland-licence).
 PROVIDER = 'Census of Ireland'
@@ -63,7 +67,8 @@ COUNTED_BLANK = ('ireland-1861-population-density-townland', 'ireland-1871-popul
 def with_blanks(made):
     for item in made:
         if item['id'] in COUNTED_BLANK:
-            figures = [row[item['valueColumn']] for part in item['parts'] for row in csv.DictReader((REPO / part['csv']).open(encoding='utf-8-sig', newline=''))]
+            # a place the map draws twice, or in pieces, is counted once, as the map's key does
+            figures = [row[item['valueColumn']] for part in item['parts'] for row in csv.DictReader((REPO / part['csv']).open(encoding='utf-8-sig', newline='')) if not row['Same_ground_as'] and not row['Part_of']]
             item['noteFields'] = [['blank', f"{sum(not f for f in figures):,} of {len(figures):,} townlands"]]
     return made
 
@@ -75,26 +80,26 @@ def townland_entries():
     for year in YEARS:
         out.append(entry(
             f'ireland-{year}-population-density-townland', f'Population density {year} (by townland)', value=f'People_per_km2_{year}', label='People per km²',
-            columns=['Parish', 'County', *counted, 'Unclear', f'People_per_km2_{year}'], keywords=['population', 'population density', 'townland', 'all-island', str(year)],
+            columns=['Parish', 'County', 'Shared_with', *counted, 'Unclear', f'People_per_km2_{year}'], keywords=['population', 'population density', 'townland', 'all-island', str(year)],
             source=source('population of each townland', [book(year)]), **people, year=year, topic='population-density-historic',
             topicLabel='Population density per km² (early censuses)', theme='population', table=f'{book(year)} townland table', unit='density', ramp='viridis',
             domain=[0.5, 5000], breaks=[5, 10, 20, 40, 80, 160, 500]))
     for a, b, books, extra in ((1841, 1851, [1851], ['famine']), (1841, 1911, [1851, 1911], [])):
         out.append(entry(
             f'ireland-{a}-{b}-population-change-townland', f'Population change {a} to {b} (by townland)', value=f'Change_{a}_{b}_pct', label=f'Change {a} to {b} (%)',
-            columns=['Parish', 'County', *counted, 'Unclear', f'Change_{a}_{b}_pct'], keywords=['population change', 'townland', 'all-island', str(a), str(b), *extra],
+            columns=['Parish', 'County', 'Shared_with', *counted, 'Unclear', f'Change_{a}_{b}_pct'], keywords=['population change', 'townland', 'all-island', str(a), str(b), *extra],
             source=source('population of each townland', books), **people, period=f'{a}–{b}', **{**POPULATION, 'domain': [-100, 200], 'breaks': [-75, -50, -25, -10, 0, 10, 50]},
             table='Townland tables'))
     for year in (1841, 1851, 1891, 1901, 1911):
         out.append(entry(
             f'ireland-{year}-people-per-house-townland', f'People per inhabited house {year} (by townland)', value=f'People_per_house_{year}', label='People per inhabited house',
-            columns=['Parish', 'County', f'Houses_{year}', f'Inhabited_{year}', 'Unclear', f'People_per_house_{year}'], keywords=['houses', 'housing', 'townland', 'all-island', str(year)],
+            columns=['Parish', 'County', 'Shared_with', f'Houses_{year}', f'Inhabited_{year}', 'Unclear', f'People_per_house_{year}'], keywords=['houses', 'housing', 'townland', 'all-island', str(year)],
             source=source('houses of each townland', [book(year)]), **houses, year=year, topic='people-per-house-historic', topicLabel='People per inhabited house (early censuses)',
             theme='housing', table=f'{book(year)} townland table', unit='ratio', ramp='viridis', domain=[1, 12], breaks=[3, 4, 5, 6, 7, 8]))
     for year in BOOKS:
         out.append(entry(
             f'ireland-{year}-valuation-per-acre-townland', f'Valuation per acre {year} (by townland)', value=f'Pounds_per_acre_{year}', label=VALUATION_LABEL,
-            columns=['Parish', 'County', f'Acres_{year}', f'Valuation_{year}', 'Unclear', f'Pounds_per_acre_{year}'], keywords=['valuation', 'land', 'townland', 'all-island', str(year)],
+            columns=['Parish', 'County', 'Shared_with', f'Acres_{year}', f'Valuation_{year}', 'Unclear', f'Pounds_per_acre_{year}'], keywords=['valuation', 'land', 'townland', 'all-island', str(year)],
             source=source('area and valuation of each townland', [year]), **land, year=year, topic='land-valuation-historic', topicLabel='Valuation per acre (early censuses)',
             theme='housing', table=f'{year} townland table', unit='pounds', ramp='viridis', domain=[0.01, 20], breaks=[0.1, 0.25, 0.5, 0.75, 1, 1.5, 3]))
     return out
@@ -146,8 +151,13 @@ def index():
             if (county, year) in ELSEWHERE:
                 item = ELSEWHERE[(county, year)]
                 url = f'https://archive.org/download/{item}/{item}.pdf'
-            # Cork and Tipperary are two books each in 1851, and King's and Queen's County were found elsewhere: no link.
+            # King's and Queen's County were found elsewhere: no link.
             mine[str(year)] = {'title': f'Census of Ireland {year}, {OLD_NAMES.get(county, "County " + name)}', **({'url': url} if url else {})}
+            for copy, riding in zip(('', 'b'), RIDINGS.get((county, year), ())):
+                mine[f'{year}{copy}'] = {'title': f'Census of Ireland {year}, County {name}, {riding} Riding', 'url': urls[(str(year), f'{county}{riding.lower()}riding')]}
+            if (county, year) in SECOND_COPY:
+                item = SECOND_COPY[(county, year)]
+                mine[f'{year}b'] = {'title': mine[str(year)]['title'], 'url': f'https://archive.org/download/{item}/{item}.pdf'}
         out[county] = {'name': name, 'map': f'{county}-townlands', 'books': mine}
     return out
 

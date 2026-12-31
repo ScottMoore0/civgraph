@@ -3,7 +3,7 @@
  *
  * A townland's key is tl-<county>-<id>: the id of the county's townland map (OBJECTID in the Republic,
  * TOWNLAND_ID in Northern Ireland), as the elections place lookup has it. Its figures are one row in each
- * of the county's tables, data/census/derived/townland-tables-3/<county>-people.csv, -houses.csv, -land.csv and -about.csv
+ * of the county's tables, data/census/derived/townland-tables-8/<county>-people.csv, -houses.csv, -land.csv and -about.csv
  * (scripts/ingest/census/history_townlands.py), fetched when the county is chosen.
  */
 
@@ -59,16 +59,17 @@ export function stateSearch({ county, id, q }) {
 export const foldName = (name) => name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /**
- * The townlands whose names begin with what was typed, then those that hold it.
+ * The townlands whose names begin with what was typed, then those that hold it. A place the map draws twice, or in pieces, is listed once.
  * @param {Row[]} rows @param {string} q
  * @returns {Row[]}
  */
 export function findTownlands(rows, q) {
   const wanted = foldName(q);
-  if (!wanted) return rows;
+  const places = rows.filter((row) => !row['Same_ground_as'] && !row['Part_of']);
+  if (!wanted) return places;
   const begin = [];
   const hold = [];
-  for (const row of rows) {
+  for (const row of places) {
     const name = foldName(row['Geography'] || '');
     if (name.startsWith(wanted)) begin.push(row);
     else if (name.includes(wanted)) hold.push(row);
@@ -122,15 +123,16 @@ export const change = (people, from, to) => cell(people, `Change_${from}_${to}_p
 
 /**
  * The books and pages a townland's figures are on: "1891:12+13", or "1891@galway:12" where the county boundary has moved
- * and the townland is in the other county's book.
+ * and the townland is in the other county's book, or "1891b:266" where it was read in a second copy of the book or is in the second of its two files.
  * @param {Row | undefined} row @param {County} county @param {Record<string, County>} [counties]
  * @returns {Array<{ book: string, title: string, pages: Array<{ page: string, url: string }> }>}
  */
 export function sourcePages(row, county, counties = {}) {
   return String(row?.['Pages'] || '').split(' ').filter(Boolean).map((part) => {
     const [printed = '', pages = ''] = part.split(':');
-    const [book = '', other = ''] = printed.split('@');
-    const source = (other ? counties[other] : county)?.books[book];
+    const [copy = '', other = ''] = printed.split('@');
+    const book = copy.replace(/b$/, '');
+    const source = (other ? counties[other] : county)?.books[copy];
     return {
       book: other ? TOWNLAND_TEXT.otherCounty.replace('{book}', book).replace('{county}', counties[other]?.name || other) : book, title: source?.title || '',
       pages: pages.split('+').map((page) => ({ page, url: source?.url ? `${source.url}#page=${page}` : '' }))

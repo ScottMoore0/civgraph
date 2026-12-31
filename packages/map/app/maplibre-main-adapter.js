@@ -16,6 +16,7 @@ import {
   OVERLAY_FILL_OPACITY,
   overlayClasses,
   overlayFigures,
+  overlayRows,
   overlayPartId,
   overlayParts,
   overlayRuntimeLayer,
@@ -1957,7 +1958,7 @@ export class Test2MapLibreMainAdapter {
       throw failure;
     }
     const licence = licenceFor(entry);
-    const areas = new Set(joins.flatMap(({ joined }) => [...joined.byTileValue.values()])).size;
+    const areas = overlayRows(joins.map(({ joined }) => joined)).length;
     if (entry.mode === 'most-common') {
       const { mostCommonFacts, mostCommonOverlay, stripesFilter } = await import('../src/most-common.mjs');
       const { parts: drawn, key, areaCount } = mostCommonOverlay(entry, joins.map(({ joined }) => joined));

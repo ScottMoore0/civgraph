@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { parseCsv } from '@civgraph/core/csv.mjs';
+import { parseCsv, withPieces } from '@civgraph/core/csv.mjs';
 import { REPO_ROOT } from '@civgraph/config/node';
 import {
   TABLES, YEARS, bookDifferences, censusLines, change, findTownlands, landLines, readState, readTownlandKey, sourcePages, stateSearch, townlandKey,
@@ -33,6 +33,13 @@ test('a name is found from its first letters, then from any of them', () => {
   assert.deepEqual(findTownlands(people, 'dree').map((row) => row.Geography), ['Ardree']);
   assert.equal(findTownlands(people, '').length, 3);
   assert.deepEqual(findTownlands(people, 'zz'), []);
+  const again = [...people, { ...people[0], Id: '99999', Same_ground_as: `tl-kildare-${people[0]?.Id}` }];
+  assert.equal(findTownlands(again, '').length, 3, 'a place the map draws twice is listed once');
+  const pieces = withPieces([...people, { ...Object.fromEntries(Object.keys(people[0] || {}).map((c) => [c, ''])), Id: '99998', Geography: 'Part of Ardree', Part_of: 'tl-kildare-5201', Shared_with: 'Ardree' }]);
+  assert.equal(findTownlands(pieces, '').length, 3, 'so is one it draws in pieces');
+  assert.deepEqual([of(pieces, '99998').Geography, of(pieces, '99998').Population_1891, of(pieces, '99998').Shared_with], ['Part of Ardree', of(people, '5201').Population_1891, 'Ardree']);
+  const some = withPieces([...people, { ...Object.fromEntries(Object.keys(people[0] || {}).map((c) => [c, ''])), Id: '99998', Population_1851: '7', Part_of: 'tl-kildare-5201' }]);
+  assert.deepEqual([of(some, '99998').Population_1851, of(some, '99998').Population_1891], ['7', ''], 'a piece with figures of its own keeps them, and only them');
 });
 
 test('figures no check confirms are marked, and no change is drawn from them', () => {
@@ -66,6 +73,13 @@ test('a townland whose county boundary has moved cites the other county\'s book'
   const [first, second] = sourcePages({ Pages: '1891:12 1891@galway:52+53' }, counties.clare, counties);
   assert.deepEqual([first.book, first.pages[0].url], ['1891', 'https://example.org/clare.pdf#page=12']);
   assert.deepEqual([second.book, second.pages.map((p) => p.url)], ['1891 (County Galway)', ['https://example.org/galway.pdf#page=52', 'https://example.org/galway.pdf#page=53']]);
+});
+
+test('a page read in a second copy of a book links to that copy', () => {
+  const county = { name: 'Cork', map: '', books: { 1891: { title: 'Census of Ireland 1891, County Cork', url: 'https://example.org/a.pdf' }, '1891b': { title: 'Census of Ireland 1891, County Cork', url: 'https://example.org/b.pdf' } } };
+  const [first, second] = sourcePages({ Pages: '1891:141 1891b:266' }, county);
+  assert.deepEqual([first.book, first.pages[0].url], ['1891', 'https://example.org/a.pdf#page=141']);
+  assert.deepEqual([second.book, second.title, second.pages], ['1891', 'Census of Ireland 1891, County Cork', [{ page: '266', url: 'https://example.org/b.pdf#page=266' }]]);
 });
 
 test('the years two census books print differently are named', () => {

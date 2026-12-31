@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   classCounts, classIndexFor, fillCellText, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
-  overlayClasses, overlayFigures, overlayPartId, overlayParts, parseCsv, parseOverlayPartId, statisticFor, statisticNotes, statisticUnit
+  overlayClasses, overlayFigures, overlayPartId, overlayParts, overlayRows, parseCsv, parseOverlayPartId, statisticFor, statisticNotes, statisticUnit
 } from '@civgraph/map/census-overlay.mjs';
 
 const entries = JSON.parse(readFileSync(new URL('../../data/database/data-entries.json', import.meta.url), 'utf8')).dataEntries;
@@ -139,6 +139,28 @@ test('a statistic on several boundary maps: one set of classes, each area counte
   assert.equal(overlayParts(byId('data-2021-no-car-lgd')).length, 1);
   assert.deepEqual(parseOverlayPartId(overlayPartId(entry.id, 'eds-munster-2022')), { entryId: entry.id, geography: 'eds-munster-2022' });
   assert.equal(parseOverlayPartId(entry.id), null);
+});
+
+test('a place the map draws twice: counted and coloured once, and its second shape still answers a click', () => {
+  const entry = { id: 'x', valueColumn: 'X', csvKeyColumn: 'Id', joinKey: 'OBJECTID', unit: 'count', domain: [0, 100], breaks: [10] };
+  const joined = joinRows(entry, parseCsv('Id,X,Same_ground_as\n1,5,\n2,50,\n9,50,tl-offaly-2\n').rows);
+  const figures = overlayFigures(entry, [joined]);
+  assert.deepEqual(figures, [5, 50]);
+  assert.equal(overlayRows([joined]).length, 2);
+  const fill = JSON.stringify(fillColorExpression(entry, joined, overlayClasses(entry, figures)));
+  assert.ok(fill.includes('["2"]') && !fill.includes('"9"'), fill);
+  assert.equal(joined.byTileValue.get('9').X, '50');
+});
+
+test('a townland the map draws in pieces: each piece coloured with the figure of its one line, counted once', () => {
+  const entry = { id: 'x', valueColumn: 'X', csvKeyColumn: 'Id', joinKey: 'OBJECTID', unit: 'count', domain: [0, 100], breaks: [10], tableColumns: ['Shared_with', 'X'] };
+  const joined = joinRows(entry, parseCsv('Id,Geography,X,Same_ground_as,Part_of,Shared_with\n2,Beggarsbush,50,,,Part of Beggarsbush\n9,Part of Beggarsbush,,,tl-dublin-2,Beggarsbush\n8,Part of Elsewhere,,,tl-dublin-7,Elsewhere\n').rows);
+  assert.deepEqual(overlayFigures(entry, [joined]), [50]);
+  assert.equal(overlayRows([joined]).length, 1);
+  assert.ok(JSON.stringify(fillColorExpression(entry, joined, overlayClasses(entry, [50]))).includes('["2","9"]'));
+  const piece = statisticFor(entry, joined.byTileValue.get('9'));
+  assert.deepEqual([piece.areaName, piece.value, piece.other], ['Part of Beggarsbush', 50, [{ column: 'Shared_with', label: 'Shared with', text: 'Beggarsbush' }]]);
+  assert.equal(statisticFor(entry, joined.byTileValue.get('2')).other[0].text, 'Part of Beggarsbush');
 });
 
 test('a class that holds zero is grey, not the near-white of an area with no figure', () => {

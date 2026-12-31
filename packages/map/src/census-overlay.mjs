@@ -27,6 +27,7 @@
  */
 import { CENSUS_NO_DATA_FILL, CENSUS_RAMPS, MAP_COLOURS } from './views/colours.mjs';
 
+import { withPieces } from '../../core/src/csv.mjs';
 import { siteNumber } from '../../core/src/format.js';
 export { parseCsv } from '../../core/src/csv.mjs';
 import { roundTo, statisticClasses } from './statistic-classes.mjs';
@@ -377,7 +378,7 @@ export function joinRows(entry, rows, crosswalk = null) {
   const byTileValue = new Map();
   /** @type {string[]} */
   const unmatched = [];
-  for (const row of rows) {
+  for (const row of withPieces(rows)) {
     const key = String(row[csvKey] ?? '').trim();
     if (!key) continue;
     const tileValue = crosswalk ? crosswalk.map?.[key] : key;
@@ -387,16 +388,26 @@ export function joinRows(entry, rows, crosswalk = null) {
   return { tileKey, byTileValue, unmatched };
 }
 
+/** Whether a row is of a second shape of a place: it answers a click with the place's figures, and is neither counted nor coloured. @param {CsvRow} row */
+const drawnAgain = (row) => Boolean(row['Same_ground_as']);
+
 /**
- * Every area's figure, once: parts that share a CSV share its rows.
+ * Every area's row, once: parts that share a CSV share its rows. A piece of a townland is coloured with it, and not counted again.
+ * @param {JoinedRows[]} joins  one a part
+ * @returns {CsvRow[]}
+ */
+export function overlayRows(joins) {
+  return [...new Set(joins.flatMap((joined) => [...joined.byTileValue.values()]))].filter((row) => !drawnAgain(row) && !row['Part_of']);
+}
+
+/**
+ * Every area's figure, once.
  * @param {CensusEntry} entry
  * @param {JoinedRows[]} joins  one a part
  * @returns {number[]}
  */
 export function overlayFigures(entry, joins) {
-  /** @type {Set<CsvRow>} */
-  const rows = new Set(joins.flatMap((joined) => [...joined.byTileValue.values()]));
-  return [...rows].map((row) => toNumber(row[entry.valueColumn])).filter(Number.isFinite);
+  return overlayRows(joins).map((row) => toNumber(row[entry.valueColumn])).filter(Number.isFinite);
 }
 
 /**
@@ -408,7 +419,7 @@ export function overlayFigures(entry, joins) {
 export function fillColorExpression(entry, joined, classes) {
   const groups = classes.map(() => /** @type {string[]} */ ([]));
   for (const [tileValue, row] of joined.byTileValue) {
-    const i = classIndexFor(classes, row[entry.valueColumn]);
+    const i = drawnAgain(row) ? -1 : classIndexFor(classes, row[entry.valueColumn]);
     if (i >= 0) /** @type {string[]} */ (groups[i]).push(tileValue);
   }
   const expr = ['match', ['to-string', ['get', joined.tileKey]]];
