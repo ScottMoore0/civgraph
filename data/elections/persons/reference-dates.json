@@ -543,23 +543,39 @@
   "7577": {
    "source": "elliott-flackes-1999",
    "entry": "Seán Neeson",
-   "born": "1946-02",
+   "born": "1946-02-06",
    "page": "365",
-   "checkedAgainst": {
-    "born": [
-     {
-      "title": "Wikipedia, \"Seán Neeson\"",
-      "url": "https://en.wikipedia.org/wiki/Se%C3%A1n_Neeson"
-     },
-     {
-      "title": "Wikidata, Q7459580",
-      "url": "https://www.wikidata.org/wiki/Q7459580"
-     }
-    ]
-   },
    "facts": [
     "dD-0166"
-   ]
+   ],
+   "also": {
+    "born": {
+     "source": "wikipedia-en",
+     "entry": "Seán Neeson",
+     "url": "https://en.wikipedia.org/wiki/Seán_Neeson",
+     "revision": 1378244958,
+     "facts": [
+      "wikipedia-dates@w82-one-source-dates"
+     ],
+     "page": "",
+     "first": {
+      "born": "1946-02",
+      "checkedAgainst": [
+       {
+        "title": "Wikipedia, \"Seán Neeson\"",
+        "url": "https://en.wikipedia.org/wiki/Se%C3%A1n_Neeson"
+       },
+       {
+        "title": "Wikidata, Q7459580",
+        "url": "https://www.wikidata.org/wiki/Q7459580"
+       }
+      ]
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1946-02-09; Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 gives 1946-02"
+   }
   },
   "8169": {
    "source": "elliott-flackes-1999",
@@ -4009,9 +4025,26 @@
   "100039": {
    "source": "boylan-1998",
    "born": "1894",
-   "died": "1969",
+   "died": "1969-05-29",
    "page": "38",
-   "entry": "Robert Briscoe"
+   "entry": "Robert Briscoe",
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Robert Emmet Briscoe",
+     "volume": 1,
+     "page": "843",
+     "facts": [
+      "dib-dates@w82-one-source-dates"
+     ],
+     "first": {
+      "died": "1969"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Wikidata gives 1969-03-11; Henry Boylan, A Dictionary of Irish Biography gives 1969"
+   }
   },
   "100044": {
    "source": "boylan-1998",
@@ -4287,10 +4320,35 @@
   },
   "100461": {
    "source": "boylan-1998",
-   "born": "1876-01-21",
+   "born": "1874-01-28",
    "died": "1947-01-30",
    "page": "215-216",
-   "entry": "James Larkin"
+   "entry": "James Larkin",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "James Larkin",
+     "volume": 5,
+     "page": "318",
+     "facts": [
+      "dib-dates@w82-one-source-dates"
+     ],
+     "first": {
+      "born": "1876-01-21"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1876-01-21; Henry Boylan, A Dictionary of Irish Biography gives 1876-01-21"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Donal Nevin, James Larkin: Lion of the Fold (2006), as Wikipedia cites it",
+      "url": "https://en.wikipedia.org/wiki/James_Larkin"
+     }
+    ]
+   }
   },
   "100478": {
    "source": "hiv-2016",
@@ -4556,10 +4614,28 @@
   },
   "101106": {
    "source": "boylan-1998",
-   "born": "1921",
+   "born": "1921-01-18",
    "died": "1968-03-10",
    "page": "339-340",
-   "entry": "Donogh Brendan O'Malley"
+   "entry": "Donogh Brendan O'Malley",
+   "also": {
+    "born": {
+     "source": "wikipedia-en",
+     "entry": "Donogh O'Malley",
+     "url": "https://en.wikipedia.org/wiki/Donogh_O'Malley",
+     "revision": 1385905970,
+     "facts": [
+      "wikipedia-dates@w82-one-source-dates"
+     ],
+     "page": "",
+     "first": {
+      "born": "1921"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1921-01; Henry Boylan, A Dictionary of Irish Biography gives 1921"
+   }
   },
   "101109": {
    "source": "boylan-1998",
@@ -4654,10 +4730,28 @@
   },
   "101188": {
    "source": "boylan-1998",
-   "born": "1878",
+   "born": "1878-08-04",
    "died": "1968-11-07",
    "page": "364",
-   "entry": "Margaret Pearse"
+   "entry": "Margaret Pearse",
+   "also": {
+    "born": {
+     "source": "wikipedia-en",
+     "entry": "Margaret Mary Pearse",
+     "url": "https://en.wikipedia.org/wiki/Margaret_Mary_Pearse",
+     "revision": 1347067510,
+     "facts": [
+      "wikipedia-dates@w82-one-source-dates"
+     ],
+     "page": "",
+     "first": {
+      "born": "1878"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1878-08-24; Henry Boylan, A Dictionary of Irish Biography gives 1878"
+   }
   },
   "101260": {
    "source": "boylan-1998",
@@ -7972,10 +8066,27 @@
   },
   "110755": {
    "source": "boylan-1998",
-   "born": "1879",
+   "born": "1879-03-28",
    "died": "1920",
    "page": "261-262",
-   "entry": "Terence MacSwiney"
+   "entry": "Terence MacSwiney",
+   "also": {
+    "born": {
+     "source": "dib-2009",
+     "entry": "Terence James MacSwiney",
+     "volume": 6,
+     "page": "197",
+     "facts": [
+      "dib-dates@w82-one-source-dates"
+     ],
+     "first": {
+      "born": "1879"
+     }
+    }
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1879-03-20; Henry Boylan, A Dictionary of Irish Biography gives 1879"
+   }
   },
   "110846": {
    "source": "dib-2009",
@@ -14220,7 +14331,7 @@
    "url": "https://en.wikipedia.org/wiki/Arthur_Cox_(lawyer)",
    "revision": 1366639492,
    "born": "1891-07-25",
-   "died": "1965-06",
+   "died": "1965-06-11",
    "checkedAgainst": {
     "born": [
      {
@@ -14230,16 +14341,32 @@
     ],
     "died": [
      {
-      "title": "Wikidata, Q16003811",
-      "url": "https://www.wikidata.org/wiki/Q16003811"
+      "title": "Wikipedia (English), Arthur Cox (lawyer)",
+      "url": "https://en.wikipedia.org/wiki/Arthur_Cox_(lawyer)"
      }
     ]
    },
    "matchedBy": "the office the source gives: Senator nominated by the Taoiseach",
-   "note": "died: sources differ (wikipedia 1965-06-11; wikidata 1965-06-12); the part they share is held.",
    "facts": [
     "officials-dates@w68-birth-dates"
-   ]
+   ],
+   "also": {
+    "died": {
+     "source": "dib-2009",
+     "entry": "Arthur Conor Joseph Cox",
+     "volume": 2,
+     "page": "933",
+     "facts": [
+      "dib-dates@w82-one-source-dates"
+     ],
+     "first": {
+      "died": "1965-06"
+     }
+    }
+   },
+   "preferOver": {
+    "died": "Wikidata gives 1965-06-12"
+   }
   },
   "900093": {
    "source": "wikipedia-en",
@@ -14749,6 +14876,7 @@
    "entry": "Chris Wall",
    "url": "https://en.wikipedia.org/wiki/Chris_Wall",
    "revision": 1347392462,
+   "born": "1942-12-23",
    "died": "2021-12-28",
    "checkedAgainst": {
     "died": [
@@ -14760,8 +14888,12 @@
    },
    "matchedBy": "the office the source gives: Senator nominated by the Taoiseach",
    "facts": [
-    "officials-dates@w68-birth-dates"
-   ]
+    "officials-dates@w68-birth-dates",
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1946-12-23"
+   }
   },
   "900119": {
    "source": "wikipedia-en",
@@ -15041,20 +15173,17 @@
    "entry": "Henry Greer (politician)",
    "url": "https://en.wikipedia.org/wiki/Henry_Greer_(politician)",
    "revision": 1384480489,
-   "born": "1855-02",
-   "checkedAgainst": {
-    "born": [
-     {
-      "title": "Wikidata, Q16029193",
-      "url": "https://www.wikidata.org/wiki/Q16029193"
-     }
-    ]
-   },
+   "born": "1855-02-09",
+   "died": "1934-08-25",
    "matchedBy": "the office the source gives: Senator nominated by the President of the Executive Council",
-   "note": "born: sources differ (wikipedia 1855-02-09; wikidata 1855-02-01); the part they share is held.",
    "facts": [
-    "officials-dates@w68-birth-dates"
-   ]
+    "officials-dates@w68-birth-dates",
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1855-02-01",
+    "died": "Wikidata gives 1933-08-25"
+   }
   },
   "900134": {
    "source": "wikipedia-en",
@@ -15231,6 +15360,7 @@
    "entry": "Martin Fitzgerald (politician)",
    "url": "https://en.wikipedia.org/wiki/Martin_Fitzgerald_(politician)",
    "revision": 1347037247,
+   "born": "1865-11-09",
    "died": "1927-03-09",
    "checkedAgainst": {
     "died": [
@@ -15242,8 +15372,12 @@
    },
    "matchedBy": "the office the source gives: Senator nominated by the President of the Executive Council",
    "facts": [
-    "officials-dates@w68-birth-dates"
-   ]
+    "officials-dates@w68-birth-dates",
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1867"
+   }
   },
   "900142": {
    "source": "hansard-1803-2005",
@@ -27166,7 +27300,1392 @@
     "two-sources@w81-disagreements"
    ],
    "preferOver": {
-    "died": "Wikidata gives 1994"
+    "died": "Wikidata gives 1994",
+    "born": "Wikidata gives 1933-06-29"
+   },
+   "born": "1929-06-29",
+   "also": {
+    "born": {
+     "source": "wikipedia-en",
+     "entry": "Michael Doherty (Irish politician)",
+     "url": "https://en.wikipedia.org/wiki/Michael_Doherty_(Irish_politician)",
+     "revision": 1355045763,
+     "facts": [
+      "wikipedia-dates@w82-one-source-dates"
+     ],
+     "page": ""
+    }
+   }
+  },
+  "100050": {
+   "source": "dib-2009",
+   "entry": "Sean Moylan",
+   "volume": 6,
+   "page": "726",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1889-11-19",
+   "preferOver": {
+    "born": "Wikidata gives 1888-11-19"
+   }
+  },
+  "101123": {
+   "source": "dib-2009",
+   "entry": "Frederick Hugh Crowley",
+   "volume": 2,
+   "page": "1051",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1890-12-31",
+   "preferOver": {
+    "born": "Wikidata gives 1880"
+   }
+  },
+  "100282": {
+   "source": "dib-2009",
+   "entry": "Bridget Mary Redmond",
+   "volume": 8,
+   "page": "409",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1904-10-30",
+   "preferOver": {
+    "born": "Wikidata gives 1905"
+   }
+  },
+  "100133": {
+   "source": "dib-2009",
+   "entry": "Daniel Spring",
+   "volume": 8,
+   "page": "1099",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1910-07-22",
+   "preferOver": {
+    "born": "Wikidata gives 1910-07-01",
+    "died": "Wikidata gives 1988-01-01"
+   },
+   "pages": {
+    "died": "1100"
+   },
+   "died": "1988-09-06"
+  },
+  "101216": {
+   "source": "dib-2009",
+   "entry": "Michael Patrick Colivet",
+   "volume": 2,
+   "page": "661",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1884-05-29",
+   "preferOver": {
+    "born": "Wikidata gives 1882-03-29"
+   }
+  },
+  "100060": {
+   "source": "dib-2009",
+   "entry": "James Coburn",
+   "volume": 2,
+   "page": "613",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1882-08-31",
+   "preferOver": {
+    "born": "Wikidata gives 1889-04-13"
+   }
+  },
+  "101922": {
+   "source": "dib-2009",
+   "entry": "Jeremiah Cronin",
+   "volume": 2,
+   "page": "1026",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1925-09-14",
+   "preferOver": {
+    "born": "Wikidata gives 1925-09-15"
+   }
+  },
+  "112714": {
+   "source": "dib-2009",
+   "entry": "James Lennon",
+   "volume": 5,
+   "page": "450",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1880-08-26",
+   "preferOver": {
+    "born": "Wikidata gives 1881"
+   }
+  },
+  "100288": {
+   "source": "dib-2009",
+   "entry": "Patrick McCartan",
+   "volume": 5,
+   "page": "773",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1878-05-13",
+   "preferOver": {
+    "born": "Wikidata gives 1878-03-13"
+   }
+  },
+  "110178": {
+   "source": "dib-2009",
+   "entry": "Eleanor Grace Butler",
+   "volume": 2,
+   "page": "117",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1914-09-07",
+   "preferOver": {
+    "born": "Wikidata gives 1915"
+   }
+  },
+  "100072": {
+   "source": "dib-2009",
+   "entry": "Richard Corish",
+   "volume": 2,
+   "page": "853",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1886-09-17",
+   "preferOver": {
+    "born": "Wikidata gives 1889-01-01"
+   }
+  },
+  "100217": {
+   "source": "dib-2009",
+   "entry": "Thomas Burke",
+   "volume": 2,
+   "page": "61",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1876",
+   "preferOver": {
+    "born": "Wikidata gives 1908-06-10"
+   }
+  },
+  "101108": {
+   "source": "dib-2009",
+   "entry": "Martin Brennan",
+   "volume": 1,
+   "page": "811",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1900-08-09",
+   "preferOver": {
+    "born": "Wikidata gives 1903-03-01"
+   }
+  },
+  "100096": {
+   "source": "dib-2009",
+   "entry": "Patrick Belton",
+   "volume": 1,
+   "page": "446",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1884-11-07",
+   "preferOver": {
+    "born": "Wikidata gives 1885"
+   }
+  },
+  "101079": {
+   "source": "dib-2009",
+   "entry": "Sydney Basil Minch",
+   "volume": 6,
+   "page": "518",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "died": "1970-03-25",
+   "preferOver": {
+    "died": "Wikidata gives 1970-03-12"
+   }
+  },
+  "100035": {
+   "source": "dib-2009",
+   "entry": "Daniel Morrissey",
+   "volume": 6,
+   "page": "703",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "died": "1981-11-04",
+   "preferOver": {
+    "died": "Wikidata gives 1981-01-01"
+   }
+  },
+  "158799": {
+   "source": "dib-2009",
+   "entry": "Frederic Gardner Orford Budd",
+   "volume": 1,
+   "page": "976",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1904-04-11",
+   "preferOver": {
+    "born": "Wikidata gives 1904-02-11"
+   }
+  },
+  "101102": {
+   "source": "dib-2009",
+   "entry": "Denis Cullen",
+   "volume": 2,
+   "page": "1067",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1886-08-19",
+   "preferOver": {
+    "born": "Wikidata gives 1878-09-23"
+   }
+  },
+  "100046": {
+   "source": "dib-2009",
+   "entry": "Michael John Keyes",
+   "volume": 5,
+   "page": "168",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1886-03-21",
+   "preferOver": {
+    "born": "Wikidata gives 1886-03-31"
+   }
+  },
+  "112683": {
+   "source": "dib-2009",
+   "entry": "Neal Blaney",
+   "volume": 1,
+   "page": "597",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1889-11-05",
+   "preferOver": {
+    "born": "Wikidata gives 1893-11-01"
+   }
+  },
+  "101114": {
+   "source": "dib-2009",
+   "entry": "Ernest Edmondson Benson",
+   "volume": 1,
+   "page": "458",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "died": "1975-03-15",
+   "preferOver": {
+    "died": "Wikidata gives 1975-03-17"
+   }
+  },
+  "113156": {
+   "source": "dib-2009",
+   "entry": "Hugh Alexander Law",
+   "volume": 5,
+   "page": "350",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "died": "1943-04-02",
+   "preferOver": {
+    "died": "Wikidata gives 1943-04-01"
+   }
+  },
+  "110118": {
+   "source": "dib-2009",
+   "entry": "Michael Lipper",
+   "volume": 5,
+   "page": "512",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1931-06-15",
+   "preferOver": {
+    "born": "Wikidata gives 1932-06-01"
+   }
+  },
+  "100324": {
+   "source": "dib-2009",
+   "entry": "Patrick Cogan",
+   "volume": 2,
+   "page": "631",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1902-01-02",
+   "preferOver": {
+    "born": "Wikidata gives 1903-10-23"
+   }
+  },
+  "158978": {
+   "source": "dib-2009",
+   "entry": "Kathleen Anne Browne",
+   "volume": 1,
+   "page": "917",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1878-10-01",
+   "preferOver": {
+    "born": "Wikidata gives 1876-10-01"
+   }
+  },
+  "101133": {
+   "source": "dib-2009",
+   "entry": "Hugh Colohan",
+   "volume": 2,
+   "page": "694",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1870",
+   "approx": {
+    "born": true
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1894-09-30"
+   }
+  },
+  "100059": {
+   "source": "dib-2009",
+   "entry": "Gerald Bartley",
+   "volume": 1,
+   "page": "355",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "died": "1975-04-18",
+   "preferOver": {
+    "died": "Wikidata gives 1974-05-10"
+   }
+  },
+  "158980": {
+   "source": "dib-2009",
+   "entry": "Samuel Lombard Brown",
+   "volume": 1,
+   "page": "896",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1856-01-10",
+   "preferOver": {
+    "born": "Wikidata gives 1858"
+   }
+  },
+  "100506": {
+   "source": "dib-2009",
+   "entry": "James Aloysius Burke",
+   "volume": 2,
+   "page": "34",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "born": "1893-06-15",
+   "preferOver": {
+    "born": "Wikidata gives 1893-06-14",
+    "died": "Wikidata gives 1967-01-01"
+   },
+   "pages": {
+    "died": "35"
+   },
+   "died": "1967-06-10"
+  },
+  "112715": {
+   "source": "wikipedia-en",
+   "entry": "Frank Fahy (politician)",
+   "url": "https://en.wikipedia.org/wiki/Frank_Fahy_(politician)",
+   "revision": 1365314601,
+   "born": "1879-05-23",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1880-01-12"
+   }
+  },
+  "94446": {
+   "source": "wikipedia-en",
+   "entry": "David Hilditch",
+   "url": "https://en.wikipedia.org/wiki/David_Hilditch",
+   "revision": 1347546555,
+   "born": "1963-07-23",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1963-12-11"
+   }
+  },
+  "128088": {
+   "source": "wikipedia-en",
+   "entry": "Martin O'Toole",
+   "url": "https://en.wikipedia.org/wiki/Martin_O'Toole",
+   "revision": 1346883901,
+   "born": "1925-05-27",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1925-06-27"
+   }
+  },
+  "111213": {
+   "source": "wikipedia-en",
+   "entry": "Seán Hayes (Tipperary politician)",
+   "url": "https://en.wikipedia.org/wiki/Seán_Hayes_(Tipperary_politician)",
+   "revision": 1347565282,
+   "died": "1968-01-04",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1968-02-16"
+   }
+  },
+  "103621": {
+   "source": "wikipedia-en",
+   "entry": "Pearse Wyse",
+   "url": "https://en.wikipedia.org/wiki/Pearse_Wyse",
+   "revision": 1379923091,
+   "born": "1923-03-02",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1928-03-02"
+   }
+  },
+  "108638": {
+   "source": "wikipedia-en",
+   "entry": "Andrew Boylan (politician)",
+   "url": "https://en.wikipedia.org/wiki/Andrew_Boylan_(politician)",
+   "revision": 1369590209,
+   "born": "1939-01-29",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1939-01-01"
+   }
+  },
+  "100155": {
+   "source": "wikipedia-en",
+   "entry": "Timothy O'Donovan",
+   "url": "https://en.wikipedia.org/wiki/Timothy_O'Donovan",
+   "revision": 1344618624,
+   "died": "1957-06-28",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1951"
+   }
+  },
+  "100103": {
+   "source": "wikipedia-en",
+   "entry": "Tadhg Crowley",
+   "url": "https://en.wikipedia.org/wiki/Tadhg_Crowley",
+   "revision": 1365961611,
+   "died": "1969-07-25",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1970-03-12"
+   }
+  },
+  "111165": {
+   "source": "wikipedia-en",
+   "entry": "Toddy O'Sullivan",
+   "url": "https://en.wikipedia.org/wiki/Toddy_O'Sullivan",
+   "revision": 1379920642,
+   "born": "1934-11-08",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1934-12-01"
+   }
+  },
+  "111152": {
+   "source": "wikipedia-en",
+   "entry": "Mervyn Taylor",
+   "url": "https://en.wikipedia.org/wiki/Mervyn_Taylor",
+   "revision": 1380758398,
+   "born": "1931-12-28",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1931-12-01"
+   }
+  },
+  "57390": {
+   "source": "wikipedia-en",
+   "entry": "Ken Robinson (Northern Ireland politician)",
+   "url": "https://en.wikipedia.org/wiki/Ken_Robinson_(Northern_Ireland_politician)",
+   "revision": 1378329251,
+   "born": "1942-06-02",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1942"
+   }
+  },
+  "100145": {
+   "source": "wikipedia-en",
+   "entry": "Michael Hilliard",
+   "url": "https://en.wikipedia.org/wiki/Michael_Hilliard",
+   "revision": 1384256300,
+   "died": "1982-08-03",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1982-01-01"
+   }
+  },
+  "100194": {
+   "source": "wikipedia-en",
+   "entry": "Thomas F. O'Higgins",
+   "url": "https://en.wikipedia.org/wiki/Thomas_F._O'Higgins",
+   "revision": 1389021088,
+   "born": "1890-11-20",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1890-04-08"
+   }
+  },
+  "103195": {
+   "source": "wikipedia-en",
+   "entry": "Denis Gallagher",
+   "url": "https://en.wikipedia.org/wiki/Denis_Gallagher",
+   "revision": 1392295278,
+   "born": "1922-12-29",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1922-11-23"
+   }
+  },
+  "109232": {
+   "source": "wikipedia-en",
+   "entry": "Fergus O'Brien",
+   "url": "https://en.wikipedia.org/wiki/Fergus_O'Brien",
+   "revision": 1379920878,
+   "died": "2016-10-19",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 2016-10-20"
+   }
+  },
+  "101261": {
+   "source": "wikipedia-en",
+   "entry": "Robert Lahiffe",
+   "url": "https://en.wikipedia.org/wiki/Robert_Lahiffe",
+   "revision": 1284936668,
+   "born": "1909-03-09",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1911"
+   }
+  },
+  "112290": {
+   "source": "wikipedia-en",
+   "entry": "Colm Hilliard",
+   "url": "https://en.wikipedia.org/wiki/Colm_Hilliard",
+   "revision": 1335829994,
+   "born": "1936-05-28",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1936-05-01"
+   }
+  },
+  "47958": {
+   "source": "wikipedia-en",
+   "entry": "Mary Bradley (politician)",
+   "url": "https://en.wikipedia.org/wiki/Mary_Bradley_(politician)",
+   "revision": 1350068893,
+   "died": "2025-12-30",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 2025-12-31"
+   }
+  },
+  "100432": {
+   "source": "wikipedia-en",
+   "entry": "Bridget Rice",
+   "url": "https://en.wikipedia.org/wiki/Bridget_Rice",
+   "revision": 1345678981,
+   "died": "1967-12-09",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1967-12-08"
+   }
+  },
+  "79858": {
+   "source": "wikipedia-en",
+   "entry": "Tommy Gallagher (politician)",
+   "url": "https://en.wikipedia.org/wiki/Tommy_Gallagher_(politician)",
+   "revision": 1378400983,
+   "died": "2025-07-17",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 2025-07"
+   }
+  },
+  "100139": {
+   "source": "wikipedia-en",
+   "entry": "James Dolan (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/James_Dolan_(Irish_politician)",
+   "revision": 1382050011,
+   "born": "1884-10-16",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1882-03-29"
+   }
+  },
+  "101149": {
+   "source": "wikipedia-en",
+   "entry": "Jim Gibbons (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/Jim_Gibbons_(Irish_politician)",
+   "revision": 1390897548,
+   "born": "1924-08-02",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1924-08-03"
+   }
+  },
+  "100201": {
+   "source": "wikipedia-en",
+   "entry": "Joseph Mongan",
+   "url": "https://en.wikipedia.org/wiki/Joseph_Mongan",
+   "revision": 1345192083,
+   "born": "1880-03-04",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1880-03-11"
+   }
+  },
+  "100190": {
+   "source": "wikipedia-en",
+   "entry": "Conn Ward",
+   "url": "https://en.wikipedia.org/wiki/Conn_Ward",
+   "revision": 1392422783,
+   "born": "1891-02-12",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1890-02-12"
+   }
+  },
+  "100453": {
+   "source": "wikipedia-en",
+   "entry": "Henry Morgan Dockrell",
+   "url": "https://en.wikipedia.org/wiki/Henry_Morgan_Dockrell",
+   "revision": 1365980491,
+   "born": "1880-04-17",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1880"
+   }
+  },
+  "112784": {
+   "source": "wikipedia-en",
+   "entry": "John Flynn (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/John_Flynn_(Irish_politician)",
+   "revision": 1381401440,
+   "died": "1968-08-23",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1968-08-22"
+   }
+  },
+  "102060": {
+   "source": "wikipedia-en",
+   "entry": "Patrick Hogan (Cumann na nGaedheal politician)",
+   "url": "https://en.wikipedia.org/wiki/Patrick_Hogan_(Cumann_na_nGaedheal_politician)",
+   "revision": 1374087287,
+   "born": "1891-05-30",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1891-05-13"
+   }
+  },
+  "100085": {
+   "source": "dib-2009",
+   "entry": "Christopher Michael Byrne",
+   "volume": 2,
+   "page": "203-204",
+   "died": "1958-04-12",
+   "facts": [
+    "dib-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1957-09-05"
+   }
+  },
+  "112630": {
+   "source": "wikipedia-en",
+   "entry": "Alexis FitzGerald Jnr",
+   "url": "https://en.wikipedia.org/wiki/Alexis_FitzGerald_Jnr",
+   "revision": 1332927518,
+   "died": "2015-07-15",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 2015-07-16"
+   }
+  },
+  "100515": {
+   "source": "wikipedia-en",
+   "entry": "Sir Anthony Esmonde, 15th Baronet",
+   "url": "https://en.wikipedia.org/wiki/Sir_Anthony_Esmonde,_15th_Baronet",
+   "revision": 1365957465,
+   "died": "1981-03-17",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1981-01-01"
+   }
+  },
+  "100296": {
+   "source": "wikipedia-en",
+   "entry": "James Crowley (politician)",
+   "url": "https://en.wikipedia.org/wiki/James_Crowley_(politician)",
+   "revision": 1365314228,
+   "born": "1879-10-16",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1880"
+   }
+  },
+  "112218": {
+   "source": "wikipedia-en",
+   "entry": "Alice Glenn",
+   "url": "https://en.wikipedia.org/wiki/Alice_Glenn",
+   "revision": 1346859225,
+   "born": "1921-12-17",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1927-12-17"
+   }
+  },
+  "103536": {
+   "source": "wikipedia-en",
+   "entry": "Monica Barnes",
+   "url": "https://en.wikipedia.org/wiki/Monica_Barnes",
+   "revision": 1379767205,
+   "died": "2018-05-02",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 2018-05-03"
+   }
+  },
+  "120838": {
+   "source": "wikipedia-en",
+   "entry": "Frank Prendergast",
+   "url": "https://en.wikipedia.org/wiki/Frank_Prendergast",
+   "revision": 1366384576,
+   "died": "2015-02-19",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 2015-02-20"
+   }
+  },
+  "101141": {
+   "source": "wikipedia-en",
+   "entry": "James Larkin Jnr",
+   "url": "https://en.wikipedia.org/wiki/James_Larkin_Jnr",
+   "revision": 1379484528,
+   "born": "1904-08-20",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1904"
+   }
+  },
+  "101201": {
+   "source": "wikipedia-en",
+   "entry": "Michael Colbert",
+   "url": "https://en.wikipedia.org/wiki/Michael_Colbert",
+   "revision": 1347552617,
+   "born": "1899-07-09",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1900"
+   }
+  },
+  "112100": {
+   "source": "wikipedia-en",
+   "entry": "Gerry O'Sullivan",
+   "url": "https://en.wikipedia.org/wiki/Gerry_O'Sullivan",
+   "revision": 1379920593,
+   "born": "1936-04-10",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1936-04-01"
+   }
+  },
+  "100690": {
+   "source": "wikipedia-en",
+   "entry": "Hugo Flinn",
+   "url": "https://en.wikipedia.org/wiki/Hugo_Flinn",
+   "revision": 1379916674,
+   "born": "1879-09-08",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1880"
+   }
+  },
+  "100460": {
+   "source": "wikipedia-en",
+   "entry": "J. J. Walsh",
+   "url": "https://en.wikipedia.org/wiki/J._J._Walsh",
+   "revision": 1384339707,
+   "died": "1948-02-03",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1948-11-30"
+   }
+  },
+  "100741": {
+   "source": "wikipedia-en",
+   "entry": "Michael Davern",
+   "url": "https://en.wikipedia.org/wiki/Michael_Davern",
+   "revision": 1346059653,
+   "born": "1900-07-23",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1900-07-22"
+   }
+  },
+  "100513": {
+   "source": "wikipedia-en",
+   "entry": "Seán Tubridy",
+   "url": "https://en.wikipedia.org/wiki/Seán_Tubridy",
+   "revision": 1381708376,
+   "born": "1896-08-08",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1897"
+   }
+  },
+  "111145": {
+   "source": "wikipedia-en",
+   "entry": "Thomas Walsh (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/Thomas_Walsh_(Irish_politician)",
+   "revision": 1366035869,
+   "born": "1901-12-08",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1901-12-18"
+   }
+  },
+  "100650": {
+   "source": "wikipedia-en",
+   "entry": "Brian O'Higgins",
+   "url": "https://en.wikipedia.org/wiki/Brian_O'Higgins",
+   "revision": 1363500483,
+   "died": "1963-03-10",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1963-03-03"
+   }
+  },
+  "100730": {
+   "source": "wikipedia-en",
+   "entry": "Margaret Collins-O'Driscoll",
+   "url": "https://en.wikipedia.org/wiki/Margaret_Collins-O'Driscoll",
+   "revision": 1344611485,
+   "born": "1876-08-18",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1878"
+   }
+  },
+  "127498": {
+   "source": "wikipedia-en",
+   "entry": "Martin O'Donoghue",
+   "url": "https://en.wikipedia.org/wiki/Martin_O'Donoghue",
+   "revision": 1366381597,
+   "born": "1933-05-19",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1933-05-13"
+   }
+  },
+  "113247": {
+   "source": "wikipedia-en",
+   "entry": "James O'Keeffe",
+   "url": "https://en.wikipedia.org/wiki/James_O'Keeffe",
+   "revision": 1361170235,
+   "died": "1986-05-20",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1986-05"
+   }
+  },
+  "100425": {
+   "source": "wikipedia-en",
+   "entry": "Alexander Haslett",
+   "url": "https://en.wikipedia.org/wiki/Alexander_Haslett",
+   "revision": 1341114994,
+   "born": "1883-07-24",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1883-09-02"
+   }
+  },
+  "102034": {
+   "source": "wikipedia-en",
+   "entry": "Nicky McFadden",
+   "url": "https://en.wikipedia.org/wiki/Nicky_McFadden",
+   "revision": 1366546936,
+   "born": "1962-12-06",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1962-12-25"
+   }
+  },
+  "75402": {
+   "source": "wikipedia-en",
+   "entry": "Francie Brolly",
+   "url": "https://en.wikipedia.org/wiki/Francie_Brolly",
+   "revision": 1349876358,
+   "born": "1938-01-13",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1938-01-12"
+   }
+  },
+  "101265": {
+   "source": "wikipedia-en",
+   "entry": "John J. O'Kelly",
+   "url": "https://en.wikipedia.org/wiki/John_J._O'Kelly",
+   "revision": 1372724834,
+   "born": "1872-07-07",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1872"
+   }
+  },
+  "101172": {
+   "source": "wikipedia-en",
+   "entry": "Joseph Hannigan",
+   "url": "https://en.wikipedia.org/wiki/Joseph_Hannigan",
+   "revision": 1345379457,
+   "born": "1904-07-05",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1904",
+    "died": "Wikidata gives 1944"
+   },
+   "died": "1957-04-14"
+  },
+  "108790": {
+   "source": "wikipedia-en",
+   "entry": "Brian O'Rourke (politician)",
+   "url": "https://en.wikipedia.org/wiki/Brian_O'Rourke_(politician)",
+   "revision": 1382363231,
+   "born": "1874-11-03",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1873"
+   }
+  },
+  "103219": {
+   "source": "wikipedia-en",
+   "entry": "Bryan Cusack",
+   "url": "https://en.wikipedia.org/wiki/Bryan_Cusack",
+   "revision": 1378884897,
+   "born": "1881-08-02",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1882-08-02"
+   }
+  },
+  "103446": {
+   "source": "wikipedia-en",
+   "entry": "Laurence O'Neill",
+   "url": "https://en.wikipedia.org/wiki/Laurence_O'Neill",
+   "revision": 1379554613,
+   "born": "1864-03-04",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1874"
+   }
+  },
+  "101886": {
+   "source": "wikipedia-en",
+   "entry": "George Wolfe (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/George_Wolfe_(Irish_politician)",
+   "revision": 1365942249,
+   "born": "1859-12-16",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1860"
+   }
+  },
+  "103665": {
+   "source": "wikipedia-en",
+   "entry": "Samuel Holt (politician)",
+   "url": "https://en.wikipedia.org/wiki/Samuel_Holt_(politician)",
+   "revision": 1355215263,
+   "born": "1880-09-03",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1887"
+   }
+  },
+  "101288": {
+   "source": "wikipedia-en",
+   "entry": "Thomas O'Donoghue",
+   "url": "https://en.wikipedia.org/wiki/Thomas_O'Donoghue",
+   "revision": 1368418603,
+   "born": "1889-10-07",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1890"
+   }
+  },
+  "101070": {
+   "source": "wikipedia-en",
+   "entry": "Art O'Connor",
+   "url": "https://en.wikipedia.org/wiki/Art_O'Connor",
+   "revision": 1386287669,
+   "born": "1888-05-18",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1888"
+   }
+  },
+  "101193": {
+   "source": "wikipedia-en",
+   "entry": "Martin Sexton (politician)",
+   "url": "https://en.wikipedia.org/wiki/Martin_Sexton_(politician)",
+   "revision": 1345192935,
+   "died": "1966-02-24",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1966-02-01"
+   }
+  },
+  "100780": {
+   "source": "wikipedia-en",
+   "entry": "Seán French (1889–1937)",
+   "url": "https://en.wikipedia.org/wiki/Seán_French_(1889–1937)",
+   "revision": 1344977398,
+   "born": "1889-05-29",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1890-05-29"
+   }
+  },
+  "103270": {
+   "source": "wikipedia-en",
+   "entry": "Francis McGuinness",
+   "url": "https://en.wikipedia.org/wiki/Francis_McGuinness",
+   "revision": 1353366407,
+   "born": "1867-02-23",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1868"
+   }
+  },
+  "112720": {
+   "source": "wikipedia-en",
+   "entry": "Jack Finlay",
+   "url": "https://en.wikipedia.org/wiki/Jack_Finlay",
+   "revision": 1383221015,
+   "born": "1889-06-10",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1890"
+   }
+  },
+  "102137": {
+   "source": "wikipedia-en",
+   "entry": "Thomas Hunter (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/Thomas_Hunter_(Irish_politician)",
+   "revision": 1388296347,
+   "born": "1883-11-10",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1885"
+   }
+  },
+  "104567": {
+   "source": "wikipedia-en",
+   "entry": "Seán O'Mahony",
+   "url": "https://en.wikipedia.org/wiki/Seán_O'Mahony",
+   "revision": 1363832112,
+   "born": "1872-10-20",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1864"
+   }
+  },
+  "102155": {
+   "source": "wikipedia-en",
+   "entry": "William O'Leary (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/William_O'Leary_(Irish_politician)",
+   "revision": 1344987604,
+   "died": "1955-11-27",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1955"
+   }
+  },
+  "103312": {
+   "source": "wikipedia-en",
+   "entry": "Henry Johnston (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/Henry_Johnston_(Irish_politician)",
+   "revision": 1346212334,
+   "died": "1977-01-09",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "died": "Wikidata gives 1991"
+   }
+  },
+  "112785": {
+   "source": "wikipedia-en",
+   "entry": "Thomas Mullen",
+   "url": "https://en.wikipedia.org/wiki/Thomas_Mullen",
+   "revision": 1365990161,
+   "born": "1896-06-20",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1897"
+   }
+  },
+  "113221": {
+   "source": "wikipedia-en",
+   "entry": "William Dwyer (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/William_Dwyer_(Irish_politician)",
+   "revision": 1354464918,
+   "born": "1887-05-09",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1887-05-10"
+   }
+  },
+  "103393": {
+   "source": "wikipedia-en",
+   "entry": "John Jinks (politician)",
+   "url": "https://en.wikipedia.org/wiki/John_Jinks_(politician)",
+   "revision": 1351678369,
+   "born": "1871-05-04",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1872"
+   }
+  },
+  "103397": {
+   "source": "wikipedia-en",
+   "entry": "John Kiersey",
+   "url": "https://en.wikipedia.org/wiki/John_Kiersey",
+   "revision": 1344414801,
+   "born": "1875-10-25",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1895-10-23"
+   }
+  },
+  "103581": {
+   "source": "wikipedia-en",
+   "entry": "Patrick Egan (Irish politician)",
+   "url": "https://en.wikipedia.org/wiki/Patrick_Egan_(Irish_politician)",
+   "revision": 1334577924,
+   "born": "1876-06-14",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1891"
+   }
+  },
+  "103653": {
+   "source": "wikipedia-en",
+   "entry": "Robert Day (Irish politician, born 1884)",
+   "url": "https://en.wikipedia.org/wiki/Robert_Day_(Irish_politician,_born_1884)",
+   "revision": 1344605988,
+   "born": "1884-11-22",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1885",
+    "died": "Wikidata gives 1949"
+   },
+   "died": "1949-05-01"
+  },
+  "103742": {
+   "source": "wikipedia-en",
+   "entry": "Thomas Tynan",
+   "url": "https://en.wikipedia.org/wiki/Thomas_Tynan",
+   "revision": 1334577730,
+   "born": "1871-03-17",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1859",
+    "died": "Wikidata gives 1953-09-24"
+   },
+   "died": "1953-09-29"
+  },
+  "159135": {
+   "source": "wikipedia-en",
+   "entry": "Séamus Ryan",
+   "url": "https://en.wikipedia.org/wiki/Séamus_Ryan",
+   "revision": 1359363649,
+   "born": "1893-12-02",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1895-12-06"
+   }
+  },
+  "158798": {
+   "source": "wikipedia-en",
+   "entry": "William McMullen (politician)",
+   "url": "https://en.wikipedia.org/wiki/William_McMullen_(politician)",
+   "revision": 1344433114,
+   "born": "1888-07-22",
+   "facts": [
+    "wikipedia-dates@w82-one-source-dates"
+   ],
+   "preferOver": {
+    "born": "Wikidata gives 1888"
    }
   },
   "103915": {
