@@ -3,14 +3,14 @@
   "source": "data/database/maps.json",
   "testMetadata": "render/metadata/maps-test.json",
   "totals": {
-    "total": 1405,
-    "converted": 1357,
-    "convertedDirect": 1093,
+    "total": 1379,
+    "converted": 1345,
+    "convertedDirect": 1081,
     "convertedComposite": 37,
     "convertedAlias": 227,
     "needsVectorTileConversion": 0,
     "needsRasterStrategy": 0,
-    "metadataOnly": 48,
+    "metadataOnly": 34,
     "needsMapLibreSourceMapping": 0
   },
   "rows": [
@@ -2168,7 +2168,12 @@
           "file": "https://data.civgraph.net/data/maps/physical/Uninhabited_Highlands.fgb"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "NASA Shuttle Radar Topography Mission (SRTM) Global 90m (SRTM GL3), via OpenTopography",
+          "url": "https://doi.org/10.5069/G9445JDF"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -5790,2071 +5795,7 @@
         }
       ],
       "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-antrim-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-antrim-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.4211511,
-          -6.5754986
-        ],
-        [
-          54.9067745,
-          -5.4985558
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-antrim-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-ards-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-ards-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.2797038,
-          -5.9928267
-        ],
-        [
-          54.7590401,
-          -4.9134636
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-ards-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-armagh-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-armagh-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.0935726,
-          -6.9961214
-        ],
-        [
-          54.5709256,
-          -5.9294341
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-armagh-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-ballymena-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-ballymena-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.6721586,
-          -6.6313233
-        ],
-        [
-          55.1499396,
-          -5.5428967
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-ballymena-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-ballymoney-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-ballymoney-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.7390517,
-          -7.1579855
-        ],
-        [
-          55.2140068,
-          -6.0831699
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-ballymoney.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-banbridge-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-banbridge-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.0460652,
-          -6.448658
-        ],
-        [
-          54.5164595,
-          -5.3929128
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-banbridge.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-belfast-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-belfast-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.5050674,
-          -6.1003075
-        ],
-        [
-          54.6913881,
-          -5.6749064
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-belfast-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-carrickfergus-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-carrickfergus-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.628775,
-          -6.3861043
-        ],
-        [
-          55.1344828,
-          -5.2554387
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-carrickfergus.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-coleraine-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-coleraine-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.8500099,
-          -7.3824917
-        ],
-        [
-          55.3336341,
-          -6.284418
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-coleraine-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-cookstown-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-cookstown-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.5140796,
-          -7.1045336
-        ],
-        [
-          54.9812735,
-          -6.0484486
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-cookstown.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-craigavon-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-craigavon-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.3269737,
-          -6.6379171
-        ],
-        [
-          54.801694,
-          -5.5753738
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-craigavon-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-derry-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-derry-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.6443513,
-          -8.0267713
-        ],
-        [
-          55.1088569,
-          -6.9566841
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-derry-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-down-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-down-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.0924288,
-          -6.146709
-        ],
-        [
-          54.5612821,
-          -5.0938454
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-down-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-dungannon-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-dungannon-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.2868331,
-          -7.4806797
-        ],
-        [
-          54.7542902,
-          -6.428066
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-dungannon-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-larne-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-larne-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.6240291,
-          -6.1993427
-        ],
-        [
-          55.1104303,
-          -5.096187
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-larne.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-limavady-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-limavady-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.7824786,
-          -7.2328399
-        ],
-        [
-          55.2454981,
-          -6.1643734
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-limavady.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-lisburn-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-lisburn-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.1923701,
-          -6.381608
-        ],
-        [
-          54.6777444,
-          -5.2874457
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-lisburn-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-magherafelt-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-magherafelt-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.5189732,
-          -7.1130735
-        ],
-        [
-          54.9820037,
-          -6.0445819
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-magherafelt.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-moyle-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-moyle-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.8765234,
-          -6.6542635
-        ],
-        [
-          55.3512076,
-          -5.5432312
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-moyle.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-newry-mourne-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-newry-mourne-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          53.9940399,
-          -6.7497884
-        ],
-        [
-          54.4707093,
-          -5.6752491
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-newry-mourne-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-newtownabbey-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-newtownabbey-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.4676592,
-          -6.2283031
-        ],
-        [
-          54.9467225,
-          -5.1333014
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-newtownabbey-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-north-down-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-north-down-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.3297404,
-          -6.5759459
-        ],
-        [
-          54.8011217,
-          -5.4930643
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-north-down-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-omagh-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-omagh-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.3676273,
-          -7.7576029
-        ],
-        [
-          54.8278536,
-          -6.69198
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-omagh-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1984-wards85-strabane-1-raster",
-      "cloneOf": null,
-      "parentId": "wards-1984",
-      "name": "Wards 1984",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1985-05-15",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1984-wards85-strabane-1-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.5476185,
-          -7.9570603
-        ],
-        [
-          55.0091276,
-          -6.8573854
-        ]
-      ],
-      "style": {
-        "color": "#FF6347",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards85-strabane-1.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/208/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
-          "url": "https://www.legislation.gov.uk/nisr/1984/209"
-        },
-        {
-          "label": "Internet Archive — 1985 electoral wards (scans)",
-          "url": "https://archive.org/details/1985-electoral-wards"
-        },
-        {
-          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
-          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
-        },
-        {
-          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OpenStreetMap contributors (ODbL)",
-          "url": "https://www.openstreetmap.org/copyright"
-        },
-        {
-          "label": "Parlconst.org",
-          "url": null
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 24,
+      "variants": 0,
       "unsupportedReason": null
     },
     {
@@ -7940,179 +5881,7 @@
         }
       ],
       "sourceDownloads": [],
-      "variants": 2,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1972-wards73-belfast-raster",
-      "cloneOf": null,
-      "parentId": "wards-1972",
-      "name": "Wards 1972",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1972-07-17",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1972-wards73-belfast-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.514191,
-          -6.134575
-        ],
-        [
-          54.6864559,
-          -5.7408266
-        ]
-      ],
-      "style": {
-        "color": "#00B1C8",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards73-belfast.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government Boundaries Commission for Northern Ireland: Provisional Recommendations (1971)",
-          "url": null
-        },
-        {
-          "label": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972)",
-          "url": null
-        },
-        {
-          "label": "Ordnance Survey of Northern Ireland: Local Government District maps showing wards and townlands (Belfast, 1974)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — 1:50,000 Transport — Transport lines",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-transport-transport-lines"
-        },
-        {
-          "label": "NIEA: Northern Ireland River Segments",
-          "url": "https://admin.opendatani.gov.uk/dataset/https-www-daera-ni-gov-uk-sites-default-files-publications-doe-riversegmentgml-zip"
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
-          "url": "https://www.legislation.gov.uk/nisro/1972/131/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) Act (Northern Ireland) 1971 (1971 c. 9)",
-          "url": "https://www.legislation.gov.uk/apni/1971/9"
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 2,
-      "unsupportedReason": null
-    },
-    {
-      "sourceMapId": "wards-1972-wards73-strabane-raster",
-      "cloneOf": null,
-      "parentId": "wards-1972",
-      "name": "Wards 1972",
-      "category": "Electoral Areas",
-      "categoryId": "wards",
-      "group": "Elections and Government",
-      "date": "1972-07-17",
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Scott Moore"
-      ],
-      "description": "OSNI scanned raster map",
-      "sourceCredits": [
-        "Scott Moore"
-      ],
-      "conversionStatus": "converted",
-      "recommendedTarget": "maplibre-raster-or-image-source",
-      "testLayerId": "wards-1972-wards73-strabane-raster-image",
-      "aliasTargetLayerId": null,
-      "bounds": [
-        [
-          54.5681504,
-          -7.9598153
-        ],
-        [
-          55.0100852,
-          -6.8580715
-        ]
-      ],
-      "style": {
-        "color": "#00B1C8",
-        "fillColor": null,
-        "fillOpacity": null,
-        "weight": 2
-      },
-      "sourceFiles": [
-        {
-          "kind": "image",
-          "file": "data/maps/raster/wards73-strabane.png"
-        }
-      ],
-      "references": [
-        {
-          "label": "Local Government Boundaries Commission for Northern Ireland: Provisional Recommendations (1971)",
-          "url": null
-        },
-        {
-          "label": "Local Government Boundaries: Final Recommendations by the Local Government Boundaries Commissioner, F. A. L. Harrison (Belfast: HMSO, 1972)",
-          "url": null
-        },
-        {
-          "label": "Ordnance Survey of Northern Ireland: Local Government District maps showing wards and townlands (Belfast, 1974)",
-          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
-        },
-        {
-          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993"
-        },
-        {
-          "label": "OSNI Open Data — 1:50,000 Transport — Transport lines",
-          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50k-transport-transport-lines"
-        },
-        {
-          "label": "NIEA: Northern Ireland River Segments",
-          "url": "https://admin.opendatani.gov.uk/dataset/https-www-daera-ni-gov-uk-sites-default-files-publications-doe-riversegmentgml-zip"
-        },
-        {
-          "label": "Local Government (Boundaries) Order (Northern Ireland) 1972 (S.R. & O. 1972 No. 131)",
-          "url": "https://www.legislation.gov.uk/nisro/1972/131/contents/made"
-        },
-        {
-          "label": "Local Government (Boundaries) Act (Northern Ireland) 1971 (1971 c. 9)",
-          "url": "https://www.legislation.gov.uk/apni/1971/9"
-        }
-      ],
-      "sourceDownloads": [],
-      "variants": 2,
+      "variants": 0,
       "unsupportedReason": null
     },
     {
@@ -28245,7 +26014,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1969-04-02_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1969-04-02_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28260,6 +26029,22 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
+        },
+        {
+          "label": "Administrative Areas 2 Apr 1969 (admin-areas-1969-04-02)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -28307,7 +26092,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1969-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1969-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28326,6 +26111,22 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1969 (admin-areas-1969-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28373,7 +26174,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1968-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1968-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28400,6 +26201,22 @@
         {
           "label": "Belfast Gazette issue 2469 (Newtownabbey Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2469/page/71"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1968 (admin-areas-1968-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28447,7 +26264,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1967-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1967-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28474,6 +26291,22 @@
         {
           "label": "Map of the Borough of Bangor as extended by the Bangor Borough (Extension) Order (Northern Ireland) 1966 (PRONI VAL/8/283)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1967 (admin-areas-1967-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28521,7 +26354,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1966-07-04_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1966-07-04_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28532,6 +26365,22 @@
         {
           "label": "Belfast Gazette, issue 2305, 21 May 1965, pp. 175-177",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2305/page/176"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas Administrative Areas 4 Jul 1966 (admin-areas-1966-07-04)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28579,7 +26428,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1965-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1965-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28594,6 +26443,22 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1965 (admin-areas-1965-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28641,13 +26506,29 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1964-06-02_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1964-06-02_v3_partial.fgb"
         }
       ],
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 2 Jun 1964 (admin-areas-1964-06-02)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28695,7 +26576,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1964-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1964-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28714,6 +26595,22 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1964 (admin-areas-1964-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28761,7 +26658,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1963-09-13_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1963-09-13_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28780,6 +26677,22 @@
         {
           "label": "Belfast Gazette, issue 2198, 12 July 1963, pp. 246-247",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2198/page/246"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 13 Sep 1963 (admin-areas-1963-09-13)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -28827,7 +26740,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1962-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1962-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28842,6 +26755,26 @@
         {
           "label": "Belfast Gazette, issue 2198, 12 July 1963, pp. 246–247",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2198/page/246"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1963 (admin-areas-1963-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
+        },
+        {
+          "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311"
         }
       ],
       "sourceDownloads": [],
@@ -28889,7 +26822,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1962-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1962-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28908,6 +26841,26 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1962 (admin-areas-1962-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
+        },
+        {
+          "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311"
         }
       ],
       "sourceDownloads": [],
@@ -28955,7 +26908,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1962-01-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1962-01-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -28966,6 +26919,26 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Jan 1962 (admin-areas-1962-01-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
+        },
+        {
+          "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311"
         }
       ],
       "sourceDownloads": [],
@@ -29013,7 +26986,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1958-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1958-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29052,6 +27025,22 @@
         {
           "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1958 (admin-areas-1958-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29099,7 +27088,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1957-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1957-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29110,6 +27099,22 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County of Armagh",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1957 (admin-areas-1957-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -29157,7 +27162,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1956-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1956-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29172,6 +27177,22 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1956 (admin-areas-1956-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -29219,7 +27240,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1955-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1955-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29238,6 +27259,22 @@
         {
           "label": "Belfast Gazette issue 1746 (Lisburn Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1746/page/318"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1955 (admin-areas-1955-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -29285,7 +27322,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1954-08-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1954-08-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29296,6 +27333,22 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Aug 1954 (admin-areas-1954-08-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -29343,7 +27396,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1950-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1950-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29362,6 +27415,22 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County of Down",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1950 (admin-areas-1950-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29409,13 +27478,29 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-07-07_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-07-07_v3_partial.fgb"
         }
       ],
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 7 Jul 1949 (admin-areas-1949-07-07)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -29463,13 +27548,29 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-07-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-07-01_v3_partial.fgb"
         }
       ],
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Jul 1949 (admin-areas-1949-07-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -29517,13 +27618,29 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-05-30_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-05-30_v3_partial.fgb"
         }
       ],
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 30 May 1949 (admin-areas-1949-05-30)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "Belfast Gazette issue 1424 (Rural District of Dungannon (DEDs after 1948 UD alteration))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1424/page/245"
         }
       ],
       "sourceDownloads": [],
@@ -29571,7 +27688,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1949-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29590,6 +27707,18 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1949 (admin-areas-1949-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29637,7 +27766,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1948-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1948-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29660,6 +27789,18 @@
         {
           "label": "Belfast Gazette, issue 1379, 28 November 1947, p. 295",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1379/page/295"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1948 (admin-areas-1948-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29707,13 +27848,25 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1947-10-02_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1947-10-02_v3_partial.fgb"
         }
       ],
       "references": [
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 2 Oct 1947 (admin-areas-1947-10-02)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29761,7 +27914,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1947-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1947-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29812,6 +27965,18 @@
         {
           "label": "Belfast Gazette issue 1335 (Enniskillen Urban District (Alteration) Order, 1946)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1335/page/18"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1947 (admin-areas-1947-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29859,7 +28024,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1946-06-11_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1946-06-11_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29882,6 +28047,18 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 11 Jun 1946 (admin-areas-1946-06-11)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29929,7 +28106,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1946-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1946-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -29952,6 +28129,18 @@
         {
           "label": "Belfast Gazette issue 1270 (Carrickfergus Urban District (Extension) Order, 1945 (confirmation))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1270/page/248"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1946 (admin-areas-1946-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -29999,7 +28188,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1945-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1945-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30030,6 +28219,18 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1945 (admin-areas-1945-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -30077,7 +28278,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1939-05-23_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1939-05-23_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30088,6 +28289,18 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 23 May 1939 (admin-areas-1939-05-23)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -30135,7 +28348,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1939-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1939-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30154,6 +28367,18 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1939 (admin-areas-1939-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -30201,7 +28426,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1938-05-23_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1938-05-23_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30212,6 +28437,18 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 23 May 1938 (admin-areas-1938-05-23)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -30259,7 +28496,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1938-05-15_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1938-05-15_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30278,6 +28515,18 @@
         {
           "label": "Belfast Gazette issue 808 (Alteration of boundaries of wards: County Borough of Londonderry)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/808/page/473"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 15 May 1938 (admin-areas-1938-05-15)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -30325,7 +28574,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1938-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1938-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30336,6 +28585,18 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1938 (admin-areas-1938-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -30383,7 +28644,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1937-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1937-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30406,6 +28667,18 @@
         {
           "label": "Belfast Gazette issue 803 (Kilkeel Urban District Order, 1936: taking effect)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/803/page/415"
+        },
+        {
+          "label": "Belfast Gazette issue 809 (Rural District of Kilkeel (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/809/page/486"
+        },
+        {
+          "label": "Administrative Areas 1 Apr 1937 (admin-areas-1937-04-01)",
+          "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -30453,7 +28726,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1935-06-26_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1935-06-26_v3_partial.fgb"
         }
       ],
       "references": [
@@ -30511,7 +28784,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1935-06-26_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1935-06-26_v3_partial.fgb"
         }
       ],
       "references": [
@@ -31311,7 +29584,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1925-04-01_v3_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1925-04-01_v4.fgb"
         }
       ],
       "references": [
@@ -31338,6 +29611,14 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 105 (Rural District of Larne (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/288"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -31385,7 +29666,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1924-06-20_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1924-06-20_v3.fgb"
         }
       ],
       "references": [
@@ -31400,6 +29681,14 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 105 (Rural District of Larne (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/288"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -31447,7 +29736,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1924-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1924-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -31466,6 +29755,14 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "url": null
+        },
+        {
+          "label": "Belfast Gazette issue 105 (Rural District of Larne (district electoral divisions))",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/105/page/288"
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -31513,7 +29810,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1924-04-01_v2_partial.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/NI_DEDs_1924-04-01_v3_partial.fgb"
         }
       ],
       "references": [
@@ -31720,6 +30017,10 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "url": null
+        },
+        {
+          "label": "OSNI Open Data - Largescale Boundaries - Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
         }
       ],
       "sourceDownloads": [],
@@ -41830,16 +40131,20 @@
       "sourceMapId": "wards-1984-wards85-antrim-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Antrim Wards 1985 (Sheet 1) (Raster)",
+      "name": "Antrim Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-antrim-1-raster-image",
@@ -41866,7 +40171,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-antrim-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Antrim ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/61-adminlgd-84-antsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -41875,16 +40185,20 @@
       "sourceMapId": "wards-1984-wards85-ards-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Ards Wards 1985 (Sheet 1) (Raster)",
+      "name": "Ards Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-ards-1-raster-image",
@@ -41911,7 +40225,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-ards-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Ards ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/63-adminlgd-84-ardsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -41920,16 +40239,20 @@
       "sourceMapId": "wards-1984-wards85-armagh-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Armagh Wards 1985 (Sheet 1) (Raster)",
+      "name": "Armagh Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-armagh-1-raster-image",
@@ -41956,7 +40279,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-armagh-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Armagh ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/65-adminlgd-84-armsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -41965,16 +40293,20 @@
       "sourceMapId": "wards-1984-wards85-ballymena-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Ballymena Wards 1985 (Sheet 1) (Raster)",
+      "name": "Ballymena Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-ballymena-1-raster-image",
@@ -42001,7 +40333,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-ballymena-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Ballymena ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/67-adminlgd-84-bmenash-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42010,16 +40347,20 @@
       "sourceMapId": "wards-1984-wards85-ballymoney-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Ballymoney Wards 1985 (Raster)",
+      "name": "Ballymoney Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-ballymoney-raster-image",
@@ -42046,7 +40387,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-ballymoney.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Ballymoney ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/69-adminlgd-84-bmoneysh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42055,16 +40401,20 @@
       "sourceMapId": "wards-1984-wards85-banbridge-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Banbridge Wards 1985 (Raster)",
+      "name": "Banbridge Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-banbridge-raster-image",
@@ -42091,7 +40441,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-banbridge.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Banbridge ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/70-adminlgd-84-bansh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42100,16 +40455,20 @@
       "sourceMapId": "wards-1984-wards85-belfast-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Belfast Wards 1985 (Sheet 1) (Raster)",
+      "name": "Belfast Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-belfast-1-raster-image",
@@ -42136,7 +40495,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-belfast-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Belfast ward boundaries 1985 (sheet 1 of 6) (Internet Archive)",
+          "url": "https://archive.org/details/71-adminlgd-84-belsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42145,16 +40509,20 @@
       "sourceMapId": "wards-1984-wards85-carrickfergus-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Carrickfergus Wards 1985 (Raster)",
+      "name": "Carrickfergus Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-carrickfergus-raster-image",
@@ -42181,7 +40549,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-carrickfergus.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Carrickfergus ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/77-adminlgd-84-carsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42190,16 +40563,20 @@
       "sourceMapId": "wards-1984-wards85-coleraine-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Coleraine Wards 1985 (Sheet 1) (Raster)",
+      "name": "Coleraine Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-coleraine-1-raster-image",
@@ -42226,7 +40603,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-coleraine-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Coleraine ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/81-adminlgd-84-colsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42235,16 +40617,20 @@
       "sourceMapId": "wards-1984-wards85-cookstown-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Cookstown Wards 1985 (Raster)",
+      "name": "Cookstown Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-cookstown-raster-image",
@@ -42271,7 +40657,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-cookstown.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Cookstown ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/83-adminlgd-84-coosh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42280,16 +40671,20 @@
       "sourceMapId": "wards-1984-wards85-craigavon-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Craigavon Wards 1985 (Sheet 1) (Raster)",
+      "name": "Craigavon Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-craigavon-1-raster-image",
@@ -42316,7 +40711,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-craigavon-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Craigavon ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/84-adminlgd-84-crash-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42325,16 +40725,20 @@
       "sourceMapId": "wards-1984-wards85-derry-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Derry Wards 1985 (Sheet 1) (Raster)",
+      "name": "Derry Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-derry-1-raster-image",
@@ -42361,7 +40765,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-derry-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Derry City ward boundaries (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/86-adminlgd-84-dersh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42370,16 +40779,20 @@
       "sourceMapId": "wards-1984-wards85-down-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Down Wards 1985 (Sheet 1) (Raster)",
+      "name": "Down Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-down-1-raster-image",
@@ -42406,7 +40819,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-down-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Down ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/88-adminlgd-84-dowsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42415,16 +40833,20 @@
       "sourceMapId": "wards-1984-wards85-dungannon-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Dungannon Wards 1985 (Sheet 1) (Raster)",
+      "name": "Dungannon Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-dungannon-1-raster-image",
@@ -42451,7 +40873,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-dungannon-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Dungannon ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/90-adminlgd-84-dunsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42460,16 +40887,20 @@
       "sourceMapId": "wards-1984-wards85-larne-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Larne Wards 1985 (Raster)",
+      "name": "Larne Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-larne-raster-image",
@@ -42496,7 +40927,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-larne.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Larne ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/95-adminlgd-84-larsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42505,16 +40941,20 @@
       "sourceMapId": "wards-1984-wards85-limavady-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Limavady Wards 1985 (Raster)",
+      "name": "Limavady Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-limavady-raster-image",
@@ -42541,7 +40981,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-limavady.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Limavady ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/96-adminlgd-84-limsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42550,16 +40995,20 @@
       "sourceMapId": "wards-1984-wards85-lisburn-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Lisburn Wards 1985 (Sheet 1) (Raster)",
+      "name": "Lisburn Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-lisburn-1-raster-image",
@@ -42586,7 +41035,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-lisburn-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Lisburn ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/97-adminlgd-84-lissh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42595,16 +41049,20 @@
       "sourceMapId": "wards-1984-wards85-magherafelt-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Magherafelt Wards 1985 (Raster)",
+      "name": "Magherafelt Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-magherafelt-raster-image",
@@ -42631,7 +41089,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-magherafelt.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Magherafelt ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/99-adminlgd-84-magsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42640,16 +41103,20 @@
       "sourceMapId": "wards-1984-wards85-moyle-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Moyle Wards 1985 (Raster)",
+      "name": "Moyle Wards 1985",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-moyle-raster-image",
@@ -42676,7 +41143,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-moyle.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Moyle ward boundaries 1985 (Ballycastle) (Internet Archive)",
+          "url": "https://archive.org/details/100-adminlgd-84-moysh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42685,16 +41157,20 @@
       "sourceMapId": "wards-1984-wards85-newry-mourne-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Newry & Mourne Wards 1985 (Sheet 1) (Raster)",
+      "name": "Newry & Mourne Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-newry-mourne-1-raster-image",
@@ -42721,7 +41197,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-newry-mourne-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Newry and Mourne ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/101-adminlgd-84-newmoush-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42730,16 +41211,20 @@
       "sourceMapId": "wards-1984-wards85-newtownabbey-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Newtownabbey Wards 1985 (Sheet 1) (Raster)",
+      "name": "Newtownabbey Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-newtownabbey-1-raster-image",
@@ -42766,7 +41251,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-newtownabbey-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Newtownabbey ward boundaries 1985 (sheet 1 of 2) (Internet Archive)",
+          "url": "https://archive.org/details/103-adminlgd-84-newabbsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42775,16 +41265,20 @@
       "sourceMapId": "wards-1984-wards85-north-down-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "North Down Wards 1985 (Sheet 1) (Raster)",
+      "name": "North Down Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-north-down-1-raster-image",
@@ -42811,7 +41305,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-north-down-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "North Down ward boundaries 1985 (sheet 1 of 3) (Internet Archive)",
+          "url": "https://archive.org/details/105-adminlgd-84-nordowsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42820,16 +41319,20 @@
       "sourceMapId": "wards-1984-wards85-omagh-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Omagh Wards 1985 (Sheet 1) (Raster)",
+      "name": "Omagh Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-omagh-1-raster-image",
@@ -42856,7 +41359,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-omagh-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Omagh district ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/108-adminlgd-84-omash-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42865,16 +41373,20 @@
       "sourceMapId": "wards-1984-wards85-strabane-1-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Strabane Wards 1985 (Sheet 1) (Raster)",
+      "name": "Strabane Wards 1985 (Sheet 1)",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1984,
+      "date": 1985,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1984-wards85-strabane-1-raster-image",
@@ -42901,7 +41413,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards85-strabane-1.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Strabane ward boundaries 1985 (Internet Archive)",
+          "url": "https://archive.org/details/110-adminlgd-84-strsh-1"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42910,16 +41427,20 @@
       "sourceMapId": "wards-1972-wards73-belfast-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Belfast Wards 1973 (Raster)",
+      "name": "Belfast Wards 1973",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1972,
+      "date": 1973,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1972-wards73-belfast-raster-image",
@@ -42946,7 +41467,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards73-belfast.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI map of Belfast wards 1973 (Internet Archive)",
+          "url": "https://archive.org/details/116-adminlgd-74-bel"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -42955,16 +41481,20 @@
       "sourceMapId": "wards-1972-wards73-strabane-raster",
       "cloneOf": null,
       "parentId": null,
-      "name": "Strabane Wards 1973 (Raster)",
+      "name": "Strabane Wards 1973",
       "category": "Electoral Areas",
       "categoryId": "wards",
       "group": "Elections and Government",
-      "date": 1972,
+      "date": 1973,
       "dateAdded": null,
       "dateEffective": null,
-      "provider": null,
+      "provider": [
+        "Land & Property Services (OSNI)"
+      ],
       "description": null,
-      "sourceCredits": [],
+      "sourceCredits": [
+        "Land & Property Services (OSNI)"
+      ],
       "conversionStatus": "converted",
       "recommendedTarget": "maplibre-raster-or-image-source",
       "testLayerId": "wards-1972-wards73-strabane-raster-image",
@@ -42991,7 +41521,12 @@
           "file": "https://data.civgraph.net/data/maps/raster/wards73-strabane.png"
         }
       ],
-      "references": [],
+      "references": [
+        {
+          "label": "Strabane ward boundaries 1973 (Internet Archive)",
+          "url": "https://archive.org/details/126-adminlgd-74-str"
+        }
+      ],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
@@ -84068,15 +82603,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1911-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -84097,7 +82634,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1911_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1911_2026-12-26.fgb"
         }
       ],
       "references": [
@@ -84142,15 +82679,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1901-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -84171,7 +82710,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1901_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1901_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
@@ -84198,6 +82737,34 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "url": null
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 20th report (1892), pp. 15 and 57-72",
+          "url": "https://archive.org/details/op1252907-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -84216,14 +82783,16 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "conversionStatus": "converted",
-      "recommendedTarget": "catalogue-metadata",
+      "recommendedTarget": "mvt-or-pmtiles",
       "testLayerId": "plu-1881-vector",
       "aliasTargetLayerId": null,
       "bounds": [
@@ -84245,17 +82814,13 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1881.fgb?v=804598b5746eda7d2bc6377d9aa6c5c8-2"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1881_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
         {
           "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
           "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/"
-        },
-        {
-          "label": "Census of Ireland 1891, Area, houses and population, Vols I-IV, Table VI",
-          "url": "https://www.cso.ie/en/statistics/historicalreports/census1891/"
         },
         {
           "label": "The Census of Ireland for the year 1851, Part I, King's County: 'Poor Law Unions and Electoral Divisions'",
@@ -84288,6 +82853,38 @@
         {
           "label": "Civgraph map: Poor Law Unions 30 Mar 1851 (plu-1851)",
           "url": null
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Census of Ireland 1861, Mayo, Poor Law Unions and Electoral Divisions, p. 174",
+          "url": "https://archive.org/details/op1248751-1001"
+        },
+        {
+          "label": "Return of Poor Law Unions and Electoral Divisions, 1872 (HC 399)",
+          "url": "https://archive.org/details/op1249892-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -84306,14 +82903,16 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "conversionStatus": "converted",
-      "recommendedTarget": "catalogue-metadata",
+      "recommendedTarget": "mvt-or-pmtiles",
       "testLayerId": "plu-1871-vector",
       "aliasTargetLayerId": null,
       "bounds": [
@@ -84335,17 +82934,13 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1871.fgb?v=a6af5ddeaa85c6fa0c7bab11a515ae30-2"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1871_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
         {
           "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
           "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/"
-        },
-        {
-          "label": "Census of Ireland 1891, Area, houses and population, Vols I-IV, Table VI",
-          "url": "https://www.cso.ie/en/statistics/historicalreports/census1891/"
         },
         {
           "label": "The Census of Ireland for the year 1851, Part I, King's County: 'Poor Law Unions and Electoral Divisions'",
@@ -84382,6 +82977,38 @@
         {
           "label": "Civgraph townlands (Tailte Éireann, CC BY 4.0; OSNI, Open Government Licence)",
           "url": null
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Census of Ireland 1861, Mayo, Poor Law Unions and Electoral Divisions, p. 174",
+          "url": "https://archive.org/details/op1248751-1001"
+        },
+        {
+          "label": "Return of Poor Law Unions and Electoral Divisions, 1872 (HC 399)",
+          "url": "https://archive.org/details/op1249892-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -84400,15 +83027,17 @@
       "dateAdded": null,
       "dateEffective": "1850-08-11",
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1851-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -84429,17 +83058,13 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1851.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1851_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
         {
           "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
           "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/"
-        },
-        {
-          "label": "Census of Ireland 1891, Area, houses and population, Vols I-IV, Table VI",
-          "url": "https://www.cso.ie/en/statistics/historicalreports/census1891/"
         },
         {
           "label": "Census of Ireland 1911, General Report (Cd. 6663), Table 51",
@@ -84488,6 +83113,42 @@
         {
           "label": "Civgraph townlands (Tailte Éireann, CC BY 4.0; OSNI, Open Government Licence)",
           "url": null
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Armagh, sheets 9 and 10",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-armagh"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Londonderry, sheet 35",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-derry-londonderry"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Down, sheet 22",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-down"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheets 19 and 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -84848,15 +83509,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1885-09-30-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -84877,7 +83540,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1885-09-30.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1885-09-30_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
@@ -84916,6 +83579,38 @@
         {
           "label": "Census of Ireland 1881, Part I, Vol. IV, Province of Connaught, Table VI notes: Mayo pp. 283-284, Roscommon p. 428",
           "url": "https://pdf.library.soton.ac.uk/EPPI/8246-3.pdf"
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Census of Ireland 1861, Mayo, Poor Law Unions and Electoral Divisions, p. 174",
+          "url": "https://archive.org/details/op1248751-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 14th report (1886), pp. 13-14 and 50-52",
+          "url": "https://archive.org/details/op1251950-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -84934,15 +83629,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1886-09-30-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -84963,7 +83660,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1886-09-30.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1886-09-30_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
@@ -84990,6 +83687,38 @@
         {
           "label": "Census of Ireland 1891, Area, houses and population, Vol. I, Queen's County, Table VI, note (a) p. 781",
           "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Queen%27s_County.pdf"
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 14th report (1886), pp. 13-14 and 50-52",
+          "url": "https://archive.org/details/op1251950-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 15th report (1887), pp. 14 and 55-70",
+          "url": "https://archive.org/details/op1252104-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -85008,15 +83737,17 @@
       "dateAdded": null,
       "dateEffective": "1889-03-26",
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1891-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85037,7 +83768,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1891.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1891_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
@@ -85068,6 +83799,38 @@
         {
           "label": "Census of Ireland 1891, Area, houses and population, Vol. III, Tyrone, Table VI, note (e)",
           "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Tyrone.pdf"
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 14th report (1886), pp. 13-14 and 50-52",
+          "url": "https://archive.org/details/op1251950-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 15th report (1887), pp. 14 and 55-70",
+          "url": "https://archive.org/details/op1252104-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -85086,15 +83849,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1891-09-30-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85115,7 +83880,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1891-09-30.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1891-09-30_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
@@ -85146,6 +83911,34 @@
         {
           "label": "Census of Ireland 1891, Area, houses and population, Vol. I, Queen's County, Table VI",
           "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Queen%27s_County.pdf"
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 20th report (1892), pp. 15 and 57-72",
+          "url": "https://archive.org/details/op1252907-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -85164,15 +83957,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-1921-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85193,7 +83988,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1921_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_1921_2026-12-26.fgb"
         }
       ],
       "references": [
@@ -85262,15 +84057,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-parts-1911-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85291,7 +84088,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Union_Parts_1911_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Union_Parts_1911_2026-12-26.fgb"
         }
       ],
       "references": [
@@ -85320,15 +84117,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-parts-1901-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85349,7 +84148,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Union_Parts_1901_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Union_Parts_1901_2026-12-27_partial-traced.fgb"
         }
       ],
       "references": [
@@ -85360,6 +84159,34 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "url": null
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/"
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001"
+        },
+        {
+          "label": "Local Government Board for Ireland, 20th report (1892), pp. 15 and 57-72",
+          "url": "https://archive.org/details/op1252907-1001"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim"
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down"
         }
       ],
       "sourceDownloads": [],
@@ -85378,15 +84205,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-parts-1921-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85407,7 +84236,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Union_Parts_1921_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Union_Parts_1921_2026-12-26.fgb"
         }
       ],
       "references": [
@@ -85436,15 +84265,15 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-ni-1924-04-01-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85465,7 +84294,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_NI_1924-04-01_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_NI_1924-04-01_2026-12-26.fgb"
         }
       ],
       "references": [
@@ -85518,15 +84347,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
+      "conversionStatus": "converted",
       "recommendedTarget": "mvt-or-pmtiles",
-      "testLayerId": null,
+      "testLayerId": "plu-ni-1921-04-01-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85547,7 +84378,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_NI_1921-04-01_v2.fgb"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_NI_1921-04-01_2026-12-26.fgb"
         }
       ],
       "references": [
@@ -85588,15 +84419,17 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": null,
       "sourceCredits": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
-      "conversionStatus": "metadataOnly",
-      "recommendedTarget": "catalogue-metadata",
-      "testLayerId": null,
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "plu-roi-1921-04-01-vector",
       "aliasTargetLayerId": null,
       "bounds": [
         [
@@ -85617,7 +84450,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_ROI_1921-04-01.fgb?v=e524288dd59bdc1b9f7f842f50c56c3f-5"
+          "file": "https://data.civgraph.net/data/maps/local-government/Poor_Law_Unions_ROI_1921-04-01_2026-12-26.fgb"
         }
       ],
       "references": [
