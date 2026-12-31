@@ -5,8 +5,8 @@
  */
 import { electionShelfColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 
-/** The brand navy used where a body has no shelf of its own. */
-const FALLBACK = '#1a365d';
+/** The brand navy token used where a body has no shelf of its own. */
+const FALLBACK = 'var(--color-primary)';
 
 /** @type {[RegExp, string][]} */
 const SHELF_PATTERNS = [
@@ -17,6 +17,7 @@ const SHELF_PATTERNS = [
   [/^(european-parliament|ireland-european)$/, 'european'],
   [/referendum|recall/, 'referendum'],
   [/^ireland-president$/, 'presidential'],
+  // arch-ok R6: slug-pattern fragments mapped to the local election shelf, not a registry list of council bodies
   [/council|borough|district|commissioners|corporation|guardians|^local-government$|^ireland-local$|^udaras|^limerick-mayor$/, 'irish-local']
 ];
 

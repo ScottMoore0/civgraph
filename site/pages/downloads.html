@@ -2474,15 +2474,9 @@
 <tr><td><a href="https://archive.org/details/civgraph-qub-library-catalogue-csv">QUB Library catalogue</a></td><td>1 file</td><td>CSV (gzip)</td><td class="num">523 MB</td><td>QUB’s metadata reuse policy: not-for-profit, with a link back to each record</td><td class="date">27 November 2026</td></tr>
 <tr><td><a href="/browse/sources/council-minute-books">Council minute books</a></td><td>43 volumes</td><td>PDF</td><td class="num">2,251 MB</td><td>Published with the permission of the archive that holds it.</td><td class="date"></td></tr>
 </tbody></table></div>
-</section>
-<!-- /downloads:body -->
-<section id="database">
-<h2>The records database</h2>
 <p id="database-copy">The database is a copy of the one the site answers from, with one column added: one SQLite file holding every election, contest, candidacy and count, the people and parties linked to them, offices, parliamentary divisions and votes, registers of members' interests, the map catalogue, the source catalogue with its citations, and the linked-data graph.</p>
-<p>Unzip it and open it with any SQLite tool, for example <code>sqlite3 civgraph-records-latest.sqlite</code> or DB Browser for SQLite. The <code>dataset</code> table holds its version. Each record cites its source in the <code>citations</code> and provenance tables.</p>
-<p id="database-excluded-shown-at">The added column, <code>excluded_shown_at</code> in <code>candidacies</code>, is the stage or count the site shows for an excluded candidate. <code>excluded_at</code> is the one at whose end they were lowest.</p>
-<p>The <a href="/pages/api">API page</a> and its machine-readable description, <a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a>, describe the records the API answers with, the same records the database holds. The database's tables are defined in <a href="https://github.com/ScottMoore0/civgraph/tree/main/packages/schema/migrations" rel="noopener noreferrer" target="_blank"><code>packages/schema/migrations/</code></a> in the code repository.</p>
-</section>
+<p id="database-excluded-shown-at">The added column, <code>excluded_shown_at</code> in <code>candidacies</code>, is the stage or count the site shows for an excluded candidate. <code>excluded_at</code> is the one at whose end they were lowest.</p></section>
+<!-- /downloads:body -->
 </div>
 </main>
 <!-- site:footer -->

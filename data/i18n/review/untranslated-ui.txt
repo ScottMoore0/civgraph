@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 224, prose 78, code 105, part 0, later 0.
+# Counts: interface 0, data 224, prose 78, code 106, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -26,6 +26,7 @@ data	app	packages/map/src/entity-detail-data.mjs	(counties)
 prose	pages	site/pages/about.html	(the order refers to a series of maps, which Scott was able to obtain from the Ordnance Survey of Northern Ireland).
 code	pages	scripts/build/build-status.mjs	{x} map shelves ({x} known editions)
 code	chrome,search	packages/ui/src/templates/shell.js,packages/api/src/handlers/proni/shell.js,packages/api/src/handlers/qub/page.js,packages/api/src/handlers/libraries/page.js	@civgraph/config
+code	pages	scripts/build/downloads/page.mjs	@civgraph/config/node
 code	pages	site/assets/pages/js/07-fallback-stats.js	0 people
 code	browse	site/browse/party.js	0) ? renderPartyBarChart(series, colour,
 prose	pages	site/apps/index.html	A fast way to search for items relating to Irish civic history held in Queen’s University Belfast Library.
@@ -76,7 +77,7 @@ data	app	packages/map/src/ui/flat-view-render.js	Carriageway and Footway Surface
 data	pages	site/pages/townlands.html	CC BY 4.0
 data	app	packages/map/src/views/election-renderer.mjs	CC BY-SA 4.0
 data	app	packages/map/src/ui/flat-view-render.js	Census Grid (2021) (Northern Ireland)
-data	chrome,pages,catalogue,app,search	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/townlands.html,site/pages/census-answers.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/pages/ulster-year-book-1962.html,site/pages/ulster-year-book-1973.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/catalogue/index.js,packages/map/src/app/url-state.js,site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	Civgraph
+data	chrome,pages,catalogue,app,search	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/townlands.html,site/pages/census-answers.html,site/pages/status.html,site/pages/api.html,site/pages/downloads.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/pages/ulster-year-book-1962.html,site/pages/ulster-year-book-1973.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/catalogue/index.js,packages/map/src/app/url-state.js,site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	Civgraph
 prose	pages	site/index.html	Civgraph showing the 1984 Northern Ireland ward boundaries: 552 named wards outlined in red across the province, with a date slider reading 1984, and a search panel listing related layers for 1972, 1993, 2012 and 2023.
 prose	search	site/apps/proni-search/index.html	Civgraph, and this app which it runs, are independent of, unassociated with, and not endorsed by the Public Record Office of Northern Ireland. This app is not an official PRONI service.
 prose	search	site/apps/library-search/index.html	Civgraph, and this app, are independent of the universities. Every record links back to its record in its library’s catalogue. “Within Civgraph scope” is Civgraph’s own label, made by rules and review.
@@ -323,7 +324,7 @@ code	app	packages/map/src/app/performance.js	Runtime
 code	app	packages/map/src/entity-detail-data.mjs	Rural District
 code	catalogue	packages/map/src/catalogue/view-maps.js	s here
 data	app	packages/map/src/ui/flat-view-render.js	Scotland Hills and Mountains
-data	chrome,pages,app	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/townlands.html,site/pages/census-answers.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/pages/ulster-year-book-1962.html,site/pages/ulster-year-book-1973.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui/catalogue-filters.js	Scott Moore
+data	chrome,pages,app	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/townlands.html,site/pages/census-answers.html,site/pages/status.html,site/pages/api.html,site/pages/downloads.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/pages/ulster-year-book-1962.html,site/pages/ulster-year-book-1973.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui/catalogue-filters.js	Scott Moore
 data	catalogue	packages/map/src/catalogue/search.js	Seanad Senate senator Oireachtas
 code	app	packages/map/app/app.js	search worker ready
 data	app	packages/map/src/ui/flat-view-render.js	Seas (2023) (These islands)

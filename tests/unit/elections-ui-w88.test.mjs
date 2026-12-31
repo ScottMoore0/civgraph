@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { icon } from '../../site/apps/elections/lib/icons.js';
 import { chamberColour, chamberShelf } from '../../site/apps/elections/lib/chambers.js';
-import { electionShelfColours, chamberBodyColours } from '../../packages/registries/src/browser/colour-palettes.mjs';
+import { electionShelfColours, chamberBodyColours } from '@civgraph/registries/browser/colour-palettes.mjs';
 
 const template = readFileSync(new URL('../../site/apps/elections/index.template.html', import.meta.url), 'utf8');
 
@@ -49,5 +49,5 @@ test('chambers: party-neutral chamber colours come from the election shelves pal
   assert.equal(chamberColour('ireland-president'), electionShelfColours.presidential);
   assert.equal(chamberShelf('northern-ireland-assembly'), 'ni-devolved');
   assert.equal(chamberShelf('some-unknown-body'), '');
-  assert.equal(chamberColour('some-unknown-body'), '#1a365d', 'the brand navy is the fallback');
+  assert.equal(chamberColour('some-unknown-body'), 'var(--color-primary)', 'the brand navy token is the fallback');
 });

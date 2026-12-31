@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T16:45:38.711Z",
+  "generatedAt": "2026-12-31T14:50:11.795Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2184,11 +2184,11 @@
         "id": "land-divisions",
         "name": "Historic Geographies",
         "totals": {
-          "known": 16,
-          "complete": 16,
+          "known": 11,
+          "complete": 11,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 6
+          "versions": 11
         },
         "series": [
           {
@@ -2207,30 +2207,6 @@
             "versions": 0
           },
           {
-            "id": "civil-parishes-baronies",
-            "name": "Baronies",
-            "scope": "Ireland",
-            "shelf": "land-divisions",
-            "years": null,
-            "known": 4,
-            "complete": 4,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "civil-parishes-civil-parishes",
-            "name": "Civil Parishes",
-            "scope": "Ireland",
-            "shelf": "land-divisions",
-            "years": null,
-            "known": 3,
-            "complete": 3,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "counties-provinces",
             "name": "Provinces",
             "scope": "Ireland",
@@ -2244,6 +2220,30 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
+          },
+          {
+            "id": "civil-parishes-baronies",
+            "name": "Baronies",
+            "scope": "Ireland",
+            "shelf": "land-divisions",
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 3
+          },
+          {
+            "id": "civil-parishes-civil-parishes",
+            "name": "Civil Parishes",
+            "scope": "Ireland",
+            "shelf": "land-divisions",
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 2
           },
           {
             "id": "townlands-townlands",
@@ -2793,8 +2793,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 2815,
-          "complete": 2815,
+          "known": 2820,
+          "complete": 2820,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
@@ -3121,6 +3121,18 @@
               2013,
               2017
             ],
+            "known": 5,
+            "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "noise-and-air-quality-environmental-noise",
+            "name": "Environmental Noise",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": null,
             "known": 5,
             "complete": 5,
             "partial": 0,
@@ -4578,8 +4590,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 58,
-          "complete": 58,
+          "known": 51,
+          "complete": 51,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4603,8 +4615,8 @@
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 13,
-            "complete": 13,
+            "known": 12,
+            "complete": 12,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4625,33 +4637,9 @@
             "versions": 0
           },
           {
-            "id": "noise-and-air-quality-environmental-noise",
-            "name": "Environmental Noise",
-            "scope": "Ireland",
-            "shelf": "environment-and-land-use",
-            "years": null,
-            "known": 5,
-            "complete": 5,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "energy-and-climate-energy-infrastructure",
             "name": "Energy Infrastructure",
             "scope": "Republic of Ireland",
-            "shelf": "environment-and-land-use",
-            "years": null,
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "land-cover-and-land-use-land-cover",
-            "name": "Land Cover",
-            "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
             "known": 2,
@@ -4695,6 +4683,21 @@
             "years": [
               2025,
               2025
+            ],
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "land-cover-and-land-use-land-cover",
+            "name": "Land Cover",
+            "scope": "Ireland",
+            "shelf": "environment-and-land-use",
+            "years": [
+              2018,
+              2018
             ],
             "known": 1,
             "complete": 1,

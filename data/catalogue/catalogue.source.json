@@ -218,7 +218,6 @@
     "nature-habitats-and-designated-sites-designated-and-protected-sites",
     "land-cover-and-land-use-land-cover",
     "energy-and-climate-energy-infrastructure--boundaries",
-    "noise-and-air-quality-environmental-noise",
     "nature-habitats-and-designated-sites-wetlands-survey",
     "trees-hedgerows-and-woodland-trees-woodlands-and-tpos",
     "land-cover-and-land-use-land-use",
@@ -630,9 +629,7 @@
    "id": "noise-and-air-quality",
    "name": "Noise & Air Quality",
    "kind": "Dataset",
-   "series": [
-    "noise-and-air-quality-environmental-noise"
-   ],
+   "series": [],
    "toBeAdded": []
   },
   {
@@ -752,7 +749,8 @@
     "municipal-services-and-utilities-authorised-waste-sites",
     "water-quality-river-water-quality",
     "water-quality-river-water-quality-south-dublin",
-    "flooding-and-coastal-risk-extreme-sea-levels"
+    "flooding-and-coastal-risk-extreme-sea-levels",
+    "noise-and-air-quality-environmental-noise"
    ],
    "toBeAdded": [],
    "themes": [
@@ -1488,6 +1486,20 @@
        "name": "Road Traffic Collisions",
        "rows": [
         "roads-and-traffic-psni-road-traffic-collisions"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-environmental-noise",
+     "category": "other",
+     "name": "Environmental Noise",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Environmental Noise",
+       "rows": [
+        "noise-and-air-quality-environmental-noise"
        ]
       }
      ]
@@ -4870,7 +4882,7 @@
   {
    "id": "noise-and-air-quality-environmental-noise",
    "name": "Environmental Noise",
-   "subject": "noise-and-air-quality",
+   "subject": "census-statistics",
    "scope": "Ireland",
    "arrangement": "set",
    "members": [

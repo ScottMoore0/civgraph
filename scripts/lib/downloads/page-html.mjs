@@ -203,7 +203,8 @@ export function downloadsBody(data) {
       ...(mapList ? [{ name: w('map_files'), href: bucketUrl(`${BUNDLE_PREFIX}${mapList.name}`), holds: count(mapList.files, 'files', w), format: 'CSV', bytes: mapList.bytes, licences: [CC_BY], date: mapList.date }] : []),
       ...listRows('maps', files, w),
     ], w)}${mapGroups(data)}`],
-    ['catalogues', table(catalogueRows({ ...data, catalogue }), w)],
+    ['catalogues', html`${table(catalogueRows({ ...data, catalogue }), w)}<p id="database-copy">The database is a copy of the one the site answers from, with one column added: one SQLite file holding every election, contest, candidacy and count, the people and parties linked to them, offices, parliamentary divisions and votes, registers of members' interests, the map catalogue, the source catalogue with its citations, and the linked-data graph.</p>
+<p id="database-excluded-shown-at">The added column, <code>excluded_shown_at</code> in <code>candidacies</code>, is the stage or count the site shows for an excluded candidate. <code>excluded_at</code> is the one at whose end they were lowest.</p>`],
   ];
   return toHtmlString(html`<nav class="info-toc" aria-label="${w('contents')}">${parts.map(([id]) => html`<a href="#${id}">${w(/** @type {string} */ (id))}</a>
 `)}</nav>
