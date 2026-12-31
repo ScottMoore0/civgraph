@@ -49,7 +49,7 @@ test('nobody is joined on the name alone, and everybody registered holds an offi
   assert.deepEqual(persons.map((p) => p.personId), Object.values(register).map(String).filter((id) => !retired[id]).sort((a, b) => a - b));
   for (const [id, held] of Object.entries(retired)) {
     assert.ok(Object.values(register).map(String).includes(id), id);
-    assert.ok(rows.joinedAs[held], `${id}: ${held}`);
+    assert.ok(rows.joinedAs[held] || persons.some((p) => p.personId === held), `${id}: ${held}`);
   }
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
@@ -73,15 +73,18 @@ test('a person held already has the surname and a forename the notice prints', (
   }
 });
 
-// Decision rule M: a person who may be living is joined only when a source other than the Gazette names him in the post, or
-// the notice itself says who he is. The rest are known to have died, or were of age so early that they must have.
-test('each person joined is known dead, or is named in the post by a source that says who he is', () => {
+// Decision rule M: a person who may be living is joined only when a source other than the Gazette names him in the post,
+// the notice itself says who he is, or the owner explicitly approves the join (board-people-2026-12-29.html, 31 Dec 2026).
+// The rest are known to have died, or would now be over 105 with no later sign of life (owner approval, 31 Dec 2026:
+// born <= 1920, or of age 21 by <= 1941).
+test('each person joined is known dead, over 105, named in the post by another source, or owner-approved', () => {
   assert.deepEqual(Object.keys(rows.joinedOn).sort(), Object.keys(rows.joinedAs).sort());
   for (const [id, j] of Object.entries(rows.joinedOn)) {
     assert.ok(j.source, id);
     if (j.rule === 'died') assert.match(j.died, /^(19|20)\d\d/, id);
-    else if (j.rule === 'born') assert.ok(Number(j.born.slice(0, 4)) <= 1915, id);
-    else if (j.rule === 'of-age-by') assert.ok(j.year <= 1936, id);
+    else if (j.rule === 'born') assert.ok(Number(j.born.slice(0, 4)) <= 1920, id);
+    else if (j.rule === 'of-age-by') assert.ok(j.year <= 1941, id);
+    else if (j.rule === 'owner') assert.match(j.approved, /^202\d-\d\d-\d\d$/, id);
     else {
       assert.ok(['M', 'notice'].includes(j.rule), id);
       if (j.rule === 'M') assert.doesNotMatch(j.source, /Gazette/, id);
@@ -119,7 +122,7 @@ test('the public boards, 1931 to 2001', () => {
   const boards = tenures.filter((t) => /^(chair|member)-|-vice-chair$|^police-authority-ni-chair$/.test(t.officeId));
   assert.equal(boards.length, 541);
   assert.equal(new Set(boards.map((t) => t.officeId)).size, 34);
-  assert.equal(boards.filter((t) => !mine(t.personId)).length, 80);
+  assert.equal(boards.filter((t) => !mine(t.personId)).length, 129);
   // a term runs on while each appointment follows the last: the Housing Trust's first chair, appointed in 1945, 1950 and 1955
   const [obrien] = of('chair-ni-housing-trust').filter((t) => t.start === '1945-02-14');
   assert.deepEqual([obrien.stillInPostOn, obrien.citations.length], ['1955-02-25', 3]);

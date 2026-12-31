@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Holders of public offices of Northern Ireland printed in the Belfast Gazette, each notice read by eye on the page: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette-bodies loads. Resident magistrates 1922 to 2007 and, by the name the office has now, District Judges (Magistrates' Courts) to 2025, with their deputies and temporary magistrates; the notices hold no complete list, and none of 1985 to 1990 is held. The chairs, vice-chairs and members of fourteen public boards, 1931 to 2001 (General Health Services Board, Hospitals Authority, Tourist Board, Housing Trust, Housing Executive, the development commissions of Antrim and Ballymena, Craigavon and Londonderry, Road Transport Board, Ulster Transport Authority, the Northern Ireland members of the Great Northern Railway Board, Transport Holding Company, Electricity Board, National Assistance Board) and the first chair of the Police Authority: a term runs on while each appointment follows the last within 45 days, a break is a notice the file does not hold or a real gap, and the day an appointment was to run out is not taken as an end; an end is given only where a later notice says that the holder resigned or died. A start is the day of the warrant, the day the notice says it takes effect or the day of the oath; startBy is the date of the notice where it prints none; stillInPostOn is the last notice that has the person in the post. joinedAs is the name the notice prints of each person Civgraph held already, and joinedOn what lets him be joined: known dead or of age so early that he must be, a source other than the Gazette naming him in the post (decision rule M), or a notice that itself says who he is. No addresses. Edit the rows here (w80-gazette).",
+ "description": "Holders of public offices of Northern Ireland printed in the Belfast Gazette, each notice read by eye on the page: the rows scripts/ingest/facts/import_books_offices.py --set belfast-gazette-bodies loads. Resident magistrates 1922 to 2007 and, by the name the office has now, District Judges (Magistrates' Courts) to 2025, with their deputies and temporary magistrates; the notices hold no complete list, and none of 1985 to 1990 is held. The chairs, vice-chairs and members of fourteen public boards, 1931 to 2001 (General Health Services Board, Hospitals Authority, Tourist Board, Housing Trust, Housing Executive, the development commissions of Antrim and Ballymena, Craigavon and Londonderry, Road Transport Board, Ulster Transport Authority, the Northern Ireland members of the Great Northern Railway Board, Transport Holding Company, Electricity Board, National Assistance Board) and the first chair of the Police Authority: a term runs on while each appointment follows the last within 45 days, a break is a notice the file does not hold or a real gap, and the day an appointment was to run out is not taken as an end; an end is given only where a later notice says that the holder resigned or died. A start is the day of the warrant, the day the notice says it takes effect or the day of the oath; startBy is the date of the notice where it prints none; stillInPostOn is the last notice that has the person in the post. joinedAs is the name the notice prints of each person Civgraph held already, and joinedOn what lets him be joined: known dead or of age so early that he must be (over 105 with no later sign of life, owner approval 31 Dec 2026), a source other than the Gazette naming him in the post (decision rule M), a notice that itself says who he is, or owner approval (board-people-2026-12-29.html). No addresses. Edit the rows here (w80-gazette).",
  "institutions": [
   {
    "id": "ni-general-health-services-board",
@@ -518,15 +518,6 @@
    "citation": "bg-2126-p105"
   },
   {
-   "key": "albert james walmsley (magistrate)",
-   "name": "Albert James Walmsley",
-   "aliases": [],
-   "basis": [
-    "ni-resident-magistrate"
-   ],
-   "citation": "bg-2256-p239"
-  },
-  {
    "key": "henry garrett mcgrath",
    "name": "Henry Garrett McGrath",
    "aliases": [],
@@ -788,15 +779,6 @@
    "citation": "bg-6472-p847"
   },
   {
-   "key": "fiona eleanor elizabeth bagnall (magistrate)",
-   "name": "Fiona Eleanor Elizabeth Bagnall",
-   "aliases": [],
-   "basis": [
-    "ni-resident-magistrate"
-   ],
-   "citation": "bg-6472-p847"
-  },
-  {
    "key": "patrick eamon king",
    "name": "Patrick Eamon King",
    "aliases": [],
@@ -1019,15 +1001,6 @@
    "citation": "bg-7308-p394"
   },
   {
-   "key": "laura ievers",
-   "name": "Laura Ievers",
-   "aliases": [],
-   "basis": [
-    "ni-deputy-district-judge-magistrates-courts"
-   ],
-   "citation": "bg-7529-p501"
-  },
-  {
    "key": "john gerard joseph connolly",
    "name": "John Gerard Joseph Connolly",
    "aliases": [],
@@ -1116,15 +1089,6 @@
     "ni-district-judge-magistrates-courts"
    ],
    "citation": "bg-8114-p978"
-  },
-  {
-   "key": "mark patrick mcgarrity (magistrate)",
-   "name": "Mark Patrick McGarrity",
-   "aliases": [],
-   "basis": [
-    "ni-district-judge-magistrates-courts"
-   ],
-   "citation": "bg-8142-p246"
   },
   {
    "key": "alana mary mcsorley",
@@ -1241,15 +1205,6 @@
    "basis": [
     "member-ni-general-health-services-board",
     "member-ni-hospitals-authority"
-   ],
-   "citation": "bg-1501-p73"
-  },
-  {
-   "key": "george leyburn (public board)",
-   "name": "George Leyburn",
-   "aliases": [],
-   "basis": [
-    "member-ni-general-health-services-board"
    ],
    "citation": "bg-1501-p73"
   },
@@ -1432,16 +1387,6 @@
    "citation": "bg-1789-p282"
   },
   {
-   "key": "hugh gray campbell (public board)",
-   "name": "Hugh Gray Campbell",
-   "aliases": [],
-   "basis": [
-    "member-ni-general-health-services-board",
-    "member-ni-hospitals-authority"
-   ],
-   "citation": "bg-1789-p282"
-  },
-  {
    "key": "james sloan mckelvey",
    "name": "James Sloan McKelvey",
    "aliases": [],
@@ -1535,10 +1480,14 @@
   {
    "key": "henry john curlis",
    "name": "Henry John Curlis",
-   "aliases": [],
+   "aliases": [
+    "Henry J. Curlis",
+    "H. J. Curlis"
+   ],
    "basis": [
     "member-ni-general-health-services-board",
-    "member-ni-hospitals-authority"
+    "member-ni-hospitals-authority",
+    "member-ni-tourist-board"
    ],
    "citation": "bg-1997-p349"
   },
@@ -1956,15 +1905,6 @@
    "citation": "bg-1789-p279"
   },
   {
-   "key": "frederick norman lawson bell (public board)",
-   "name": "Frederick Norman Lawson Bell",
-   "aliases": [],
-   "basis": [
-    "member-ni-hospitals-authority"
-   ],
-   "citation": "bg-1789-p279"
-  },
-  {
    "key": "james frederick bereen",
    "name": "James Frederick Bereen",
    "aliases": [],
@@ -2007,15 +1947,6 @@
    "basis": [
     "member-ni-hospitals-authority",
     "member-ni-tourist-board"
-   ],
-   "citation": "bg-1789-p279"
-  },
-  {
-   "key": "james anderson piggot (public board)",
-   "name": "James Anderson Piggot",
-   "aliases": [],
-   "basis": [
-    "member-ni-hospitals-authority"
    ],
    "citation": "bg-1789-p279"
   },
@@ -2146,26 +2077,8 @@
    "citation": "bg-2101-p349"
   },
   {
-   "key": "thomas stevenson hoey",
-   "name": "Thomas Stevenson Hoey",
-   "aliases": [],
-   "basis": [
-    "member-ni-hospitals-authority"
-   ],
-   "citation": "bg-2101-p350"
-  },
-  {
    "key": "norman calvert cooper",
    "name": "Norman Calvert Cooper",
-   "aliases": [],
-   "basis": [
-    "member-ni-hospitals-authority"
-   ],
-   "citation": "bg-2154-p362"
-  },
-  {
-   "key": "james taylor nimmons (public board)",
-   "name": "James Taylor Nimmons",
    "aliases": [],
    "basis": [
     "member-ni-hospitals-authority"
@@ -2292,15 +2205,6 @@
     "member-ni-hospitals-authority",
     "member-ni-ulster-transport-authority",
     "member-great-northern-railway-board"
-   ],
-   "citation": "bg-2442-p334"
-  },
-  {
-   "key": "robert mcmurtry",
-   "name": "Robert McMurtry",
-   "aliases": [],
-   "basis": [
-    "member-ni-hospitals-authority"
    ],
    "citation": "bg-2442-p334"
   },
@@ -2541,15 +2445,6 @@
    "citation": "bg-1841-p263"
   },
   {
-   "key": "samuel sydney dowds",
-   "name": "Samuel Sydney Dowds",
-   "aliases": [],
-   "basis": [
-    "member-ni-tourist-board"
-   ],
-   "citation": "bg-1945-p303"
-  },
-  {
    "key": "james edward sloan",
    "name": "James Edward Sloan",
    "aliases": [],
@@ -2566,15 +2461,6 @@
     "member-ni-tourist-board"
    ],
    "citation": "bg-2048-p343"
-  },
-  {
-   "key": "daniel j. christie",
-   "name": "Daniel J. Christie",
-   "aliases": [],
-   "basis": [
-    "member-ni-tourist-board"
-   ],
-   "citation": "bg-2154-p362"
   },
   {
    "key": "henry toner",
@@ -2611,15 +2497,6 @@
     "member-ni-tourist-board"
    ],
    "citation": "bg-2191-p195"
-  },
-  {
-   "key": "william l. stephens (public board)",
-   "name": "William L. Stephens",
-   "aliases": [],
-   "basis": [
-    "chair-ni-tourist-board"
-   ],
-   "citation": "bg-2269-p339"
   },
   {
    "key": "frank e. benner",
@@ -2774,17 +2651,6 @@
    "key": "moira o'neill",
    "name": "Moira O'Neill",
    "aliases": [],
-   "basis": [
-    "member-ni-tourist-board"
-   ],
-   "citation": "bg-3467-p756"
-  },
-  {
-   "key": "henry j. curlis",
-   "name": "Henry J. Curlis",
-   "aliases": [
-    "H. J. Curlis"
-   ],
    "basis": [
     "member-ni-tourist-board"
    ],
@@ -3002,15 +2868,6 @@
    "citation": "bg-2719-p374"
   },
   {
-   "key": "h. r. brown",
-   "name": "H. R. Brown",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-2719-p374"
-  },
-  {
    "key": "james donnelly",
    "name": "James Donnelly",
    "aliases": [],
@@ -3158,33 +3015,6 @@
    "citation": "bg-3393-p243"
   },
   {
-   "key": "john w. cushnahan",
-   "name": "John W. Cushnahan",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-3627-p1000"
-  },
-  {
-   "key": "edward k. mcgrady",
-   "name": "Edward K. McGrady",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-3627-p1000"
-  },
-  {
-   "key": "w. g. bleakes",
-   "name": "W. G. Bleakes",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-3738-p856"
-  },
-  {
    "key": "d. r. g. green",
    "name": "D. R. G. Green",
    "aliases": [],
@@ -3203,35 +3033,6 @@
     "member-ni-housing-executive"
    ],
    "citation": "bg-3847-p664"
-  },
-  {
-   "key": "sandy spence",
-   "name": "Sandy Spence",
-   "aliases": [
-    "A. Spence"
-   ],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-4178-p1067"
-  },
-  {
-   "key": "w. cecil noble",
-   "name": "W. Cecil Noble",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-4178-p1067"
-  },
-  {
-   "key": "a. price mcconaghy",
-   "name": "A. Price McConaghy",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-4178-p1067"
   },
   {
    "key": "john mcevoy",
@@ -3295,33 +3096,11 @@
    "citation": "bg-4628-p923"
   },
   {
-   "key": "edward turner",
-   "name": "Edward Turner",
-   "aliases": [
-    "Eddie Turner"
-   ],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-5176-p43"
-  },
-  {
    "key": "william carson",
    "name": "William Carson",
    "aliases": [],
    "basis": [
     "ni-housing-executive-vice-chair"
-   ],
-   "citation": "bg-5247-p951"
-  },
-  {
-   "key": "jack allen",
-   "name": "Jack Allen",
-   "aliases": [
-    "J. Allen"
-   ],
-   "basis": [
-    "member-ni-housing-executive"
    ],
    "citation": "bg-5247-p951"
   },
@@ -3401,35 +3180,8 @@
    "citation": "bg-5672-p985"
   },
   {
-   "key": "g. kane",
-   "name": "G. Kane",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-5672-p985"
-  },
-  {
-   "key": "d. lowry",
-   "name": "D. Lowry",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-5672-p985"
-  },
-  {
    "key": "j. dobson",
    "name": "J. Dobson",
-   "aliases": [],
-   "basis": [
-    "member-ni-housing-executive"
-   ],
-   "citation": "bg-5769-p979"
-  },
-  {
-   "key": "p. armitage",
-   "name": "P. Armitage",
    "aliases": [],
    "basis": [
     "member-ni-housing-executive"
@@ -3455,15 +3207,6 @@
    "citation": "bg-2394-p467"
   },
   {
-   "key": "robert moore",
-   "name": "Robert Moore",
-   "aliases": [],
-   "basis": [
-    "ni-antrim-and-ballymena-development-commission-vice-chair"
-   ],
-   "citation": "bg-2394-p467"
-  },
-  {
    "key": "rosemary sweetnam",
    "name": "Rosemary Sweetnam",
    "aliases": [],
@@ -3482,42 +3225,6 @@
    "citation": "bg-2440-p322"
   },
   {
-   "key": "james donaldson henry (public board)",
-   "name": "James Donaldson Henry",
-   "aliases": [],
-   "basis": [
-    "member-ni-antrim-and-ballymena-development-commission"
-   ],
-   "citation": "bg-2440-p322"
-  },
-  {
-   "key": "robert bruce morton (public board)",
-   "name": "Robert Bruce Morton",
-   "aliases": [],
-   "basis": [
-    "member-ni-antrim-and-ballymena-development-commission"
-   ],
-   "citation": "bg-2440-p322"
-  },
-  {
-   "key": "george swann (public board)",
-   "name": "George Swann",
-   "aliases": [],
-   "basis": [
-    "member-ni-antrim-and-ballymena-development-commission"
-   ],
-   "citation": "bg-2440-p322"
-  },
-  {
-   "key": "james d. loughridge (public board)",
-   "name": "James D. Loughridge",
-   "aliases": [],
-   "basis": [
-    "member-ni-antrim-and-ballymena-development-commission"
-   ],
-   "citation": "bg-2588-p465"
-  },
-  {
    "key": "samuel j. mcmahon",
    "name": "Samuel J. McMahon",
    "aliases": [],
@@ -3529,15 +3236,6 @@
   {
    "key": "elizabeth gilpin",
    "name": "Elizabeth Gilpin",
-   "aliases": [],
-   "basis": [
-    "member-ni-craigavon-development-commission"
-   ],
-   "citation": "bg-2328-p356"
-  },
-  {
-   "key": "francis g. guckian (public board)",
-   "name": "Francis G. Guckian",
    "aliases": [],
    "basis": [
     "member-ni-craigavon-development-commission"
@@ -3581,24 +3279,6 @@
    "citation": "bg-2328-p356"
   },
   {
-   "key": "joseph twyble (public board)",
-   "name": "Joseph Twyble",
-   "aliases": [],
-   "basis": [
-    "member-ni-craigavon-development-commission"
-   ],
-   "citation": "bg-2328-p356"
-  },
-  {
-   "key": "william c. mccollum",
-   "name": "William C. McCollum",
-   "aliases": [],
-   "basis": [
-    "member-ni-craigavon-development-commission"
-   ],
-   "citation": "bg-2510-p352"
-  },
-  {
    "key": "brian morton",
    "name": "Brian Morton",
    "aliases": [],
@@ -3618,15 +3298,6 @@
    "citation": "bg-2536-p77"
   },
   {
-   "key": "alexander h. c. greer (public board)",
-   "name": "Alexander H. C. Greer",
-   "aliases": [],
-   "basis": [
-    "member-ni-craigavon-development-commission"
-   ],
-   "citation": "bg-2738-p502"
-  },
-  {
    "key": "james crew",
    "name": "James Crew",
    "aliases": [],
@@ -3638,15 +3309,6 @@
   {
    "key": "jeffrey s. agate",
    "name": "Jeffrey S. Agate",
-   "aliases": [],
-   "basis": [
-    "member-ni-londonderry-development-commission"
-   ],
-   "citation": "bg-2764-p49"
-  },
-  {
-   "key": "james t. eaton (public board)",
-   "name": "James T. Eaton",
    "aliases": [],
    "basis": [
     "member-ni-londonderry-development-commission"
@@ -3776,18 +3438,6 @@
    "basis": [
     "chair-ni-ulster-transport-authority",
     "member-great-northern-railway-board"
-   ],
-   "citation": "bg-1656-p71"
-  },
-  {
-   "key": "arthur george algeo",
-   "name": "Arthur George Algeo",
-   "aliases": [],
-   "basis": [
-    "member-ni-ulster-transport-authority",
-    "chair-ni-ulster-transport-authority",
-    "member-great-northern-railway-board",
-    "member-ni-electricity-board"
    ],
    "citation": "bg-1656-p71"
   },
@@ -3997,15 +3647,6 @@
    "citation": "bg-1116-p291"
   },
   {
-   "key": "william alexander mullen (public board)",
-   "name": "William Alexander Mullen",
-   "aliases": [],
-   "basis": [
-    "member-ni-electricity-board"
-   ],
-   "citation": "bg-1429-p271"
-  },
-  {
    "key": "archibald shiells",
    "name": "Archibald Shiells",
    "aliases": [],
@@ -4134,227 +3775,208 @@
   }
  ],
  "joinedAs": {
-  "905005": "A. Henderson",
-  "100565": "A. McAleenan",
-  "950605": "Algernon William John Clotworthy Skeffington, Viscount Massereene and Ferrard",
-  "60097": "C. Noble",
-  "145421": "Charles Adam Murray Alexander",
-  "57333": "Charles H. G. Kinahan",
-  "106042": "Charles Heron Mullan",
-  "105142": "Charles Stewart",
-  "137985": "Daniel Hall Christie",
-  "916297": "David Mitchell Anderson",
-  "950045": "David Wilson Smyth",
-  "950223": "E. D. R. Shearer",
-  "134167": "Frederick Robert Armstrong Hynds",
-  "104272": "George Boyle Hanna",
-  "77039": "H. Smyth",
-  "139352": "Henry Fair",
-  "145835": "Henry John Cromie",
-  "146018": "James Patterson Duff",
-  "104189": "John Fawcett Gordon",
-  "103895": "John Martin Mark",
-  "73790": "John R. Gorman",
-  "146042": "John Wilfrid Haughton",
-  "103894": "Joseph Francis Stewart",
-  "11362": "Lord Dunleath",
-  "950500": "Lord O'Neill",
-  "134317": "Martin Wallace",
-  "63202": "Michael H. Armstrong",
-  "950139": "Michael William McCorkell",
-  "137227": "Noel S. Smith",
-  "950622": "Norman Kennedy",
-  "24471": "P. J. Devlin",
-  "139055": "Percival Brown",
+  "100248": "Sandy Spence",
   "100374": "R. McKee",
-  "48872": "R. T. William McCrea",
+  "100565": "A. McAleenan",
+  "101657": "D. Lowry",
+  "103894": "Joseph Francis Stewart",
+  "103895": "John Martin Mark",
+  "104020": "Roderick Hugh O'Connor",
+  "104063": "Robert Getgood",
+  "104066": "Thomas Lyons",
+  "104131": "Robin George Caldwell Kinahan",
+  "104181": "William Frederick McCoy",
+  "104189": "John Fawcett Gordon",
+  "104272": "George Boyle Hanna",
+  "105142": "Charles Stewart",
+  "105733": "Samuel G. Haughton",
+  "105739": "Samuel Thompson Irwin",
+  "106042": "Charles Heron Mullan",
+  "11362": "Lord Dunleath",
+  "12605": "P. Armitage",
+  "134167": "Frederick Robert Armstrong Hynds",
+  "134192": "H. R. Brown",
+  "134317": "Martin Wallace",
   "134367": "Raymond Evelyn Myles Humphreys",
   "134369": "Robert Armstrong",
-  "104063": "Robert Getgood",
-  "30698": "Robert Lloyd Hall-Thompson",
-  "104131": "Robin George Caldwell Kinahan",
-  "104020": "Roderick Hugh O'Connor",
-  "76185": "S. Gardiner",
-  "142282": "S. Wallace Kennedy",
-  "139605": "Samuel Fawcett",
-  "105733": "Samuel G. Haughton",
+  "134482": "William Jenkins",
+  "135568": "George Leyburn",
+  "136560": "Frederick Norman Lawson Bell",
+  "137131": "Joseph Twyble",
+  "137227": "Noel S. Smith",
+  "137531": "Thomas Stevenson Hoey",
+  "137985": "Daniel Hall Christie",
+  "138951": "Daniel J. Christie",
+  "138980": "Hugh Gray Campbell",
+  "139055": "Percival Brown",
+  "139352": "Henry Fair",
   "139602": "Samuel Reginald Cochrane",
-  "105739": "Samuel Thompson Irwin",
-  "910228": "Sidney McDowell",
+  "139605": "Samuel Fawcett",
+  "140222": "Arthur George Algeo",
+  "141484": "James Taylor Nimmons",
+  "142275": "Samuel Sydney Dowds",
+  "142282": "S. Wallace Kennedy",
   "142381": "Thomas Brice Smyth",
-  "104066": "Thomas Lyons",
-  "950620": "Victor Alexander Cooke",
-  "43879": "William Basil McIvor",
-  "950603": "William Dalgliesh Scott",
   "142811": "William Ernest George Johnston",
-  "104181": "William Frederick McCoy",
+  "143604": "Alexander H. C. Greer",
+  "143799": "William C. McCollum",
+  "143825": "Jack Allen",
+  "143962": "Robert Moore",
+  "144531": "James D. Loughridge",
+  "145421": "Charles Adam Murray Alexander",
+  "145835": "Henry John Cromie",
+  "146018": "James Patterson Duff",
+  "146042": "John Wilfrid Haughton",
+  "146880": "Robert McMurtry",
+  "148735": "James Donaldson Henry",
+  "149048": "Robert Bruce Morton",
+  "17395": "Edward K. McGrady",
+  "24471": "P. J. Devlin",
+  "30698": "Robert Lloyd Hall-Thompson",
+  "31603": "G. Kane",
+  "34716": "John W. Cushnahan",
+  "43879": "William Basil McIvor",
+  "46274": "W. G. Bleakes",
+  "47335": "George Swann",
+  "48872": "R. T. William McCrea",
+  "57333": "Charles H. G. Kinahan",
+  "60097": "C. Noble",
+  "63202": "Michael H. Armstrong",
+  "6991": "A. Price McConaghy",
+  "73790": "John R. Gorman",
+  "76185": "S. Gardiner",
+  "77039": "H. Smyth",
+  "83607": "Edward Turner",
+  "905005": "A. Henderson",
+  "910228": "Sidney McDowell",
+  "916297": "David Mitchell Anderson",
   "950015": "William Gordon Nixon",
-  "134482": "William Jenkins"
+  "950045": "David Wilson Smyth",
+  "950108": "William Alexander Mullen",
+  "950131": "James Anderson Piggot",
+  "950139": "Michael William McCorkell",
+  "950191": "William L. Stephens",
+  "950223": "E. D. R. Shearer",
+  "950244": "James T. Eaton",
+  "950500": "Lord O'Neill",
+  "950590": "Fiona Eleanor Elizabeth Bagnall",
+  "950594": "Mark Patrick McGarrity",
+  "950596": "Laura Ievers",
+  "950603": "William Dalgliesh Scott",
+  "950605": "Algernon William John Clotworthy Skeffington, Viscount Massereene and Ferrard",
+  "950619": "Albert James Walmsley",
+  "950620": "Victor Alexander Cooke",
+  "950622": "Norman Kennedy",
+  "950626": "Francis G. Guckian"
  },
  "joinedOn": {
-  "905005": {
-   "rule": "M",
-   "source": "Wikipedia, Anne Henderson (public servant): on the Housing Executive board; Northern Ireland Yearbook 2004, p. 302: member of the board"
-  },
-  "100565": {
-   "rule": "M",
-   "source": "Northern Ireland Yearbook 2004, p. 302: member of the Housing Executive board, and councillor of Down"
-  },
-  "950605": {
-   "rule": "of-age-by",
-   "year": 1925,
-   "source": "Belfast Gazette, issue 212, senator of Northern Ireland"
-  },
-  "60097": {
-   "rule": "M",
-   "source": "Northern Ireland Yearbook 2004, p. 302: member of the Housing Executive board, and p. 63, councillor of Fermanagh"
-  },
-  "145421": {
-   "rule": "of-age-by",
-   "year": 1936,
-   "source": "Belfast Gazette, issue 759, High Sheriff of County Tyrone"
-  },
-  "57333": {
-   "rule": "died",
-   "died": "1995-08-16",
-   "source": "Elliott and Flackes, Northern Ireland: A Political Directory, p. 307"
-  },
-  "106042": {
-   "rule": "died",
-   "died": "1996-10-26",
-   "source": "Wikidata, Q5079014"
-  },
-  "105142": {
-   "rule": "died",
-   "died": "1985",
-   "source": "Wikipedia, Charles Stewart (Northern Ireland politician)"
-  },
-  "137985": {
-   "rule": "died",
-   "died": "1965",
-   "source": "Wikipedia, Daniel Hall Christie"
-  },
-  "916297": {
-   "rule": "born",
-   "born": "1892-02-02",
-   "source": "Who's Who, What's What and Where in Ireland (1973), p. 540"
-  },
-  "950045": {
-   "rule": "of-age-by",
-   "year": 1935,
-   "source": "Belfast Gazette, issue 707, High Sheriff of County Down"
-  },
-  "950223": {
-   "rule": "died",
-   "died": "1999-07-09",
-   "source": "Dictionary of Irish Biography, volume 8"
-  },
-  "134167": {
-   "rule": "notice",
-   "source": "Belfast Gazette, issue 2215: Councillor Major Frederick Robert Armstrong Hynds"
-  },
-  "104272": {
-   "rule": "died",
-   "died": "1964",
-   "source": "Wikidata, Q5540214"
-  },
-  "77039": {
-   "rule": "died",
-   "died": "2014-05-12",
-   "source": "Wikidata, Q5932726"
-  },
-  "139352": {
-   "rule": "died",
-   "died": "1958-05",
-   "source": "Belfast News-Letter, 27 May 1958, p. 6, as the record of the Victoria ward election of 19 June 1958 cites it"
-  },
-  "145835": {
-   "rule": "born",
-   "born": "1897-12-19",
-   "source": "Who's Who, What's What and Where in Ireland (1973), p. 556, which also names him in the post"
-  },
-  "146018": {
-   "rule": "born",
-   "born": "1906-01-03",
-   "source": "Who's Who, What's What and Where in Ireland (1973), p. 560, which also names him in both posts"
-  },
-  "104189": {
-   "rule": "died",
-   "died": "1965-06-21",
-   "source": "Wikipedia, John Fawcett Gordon, which also names him as chairman of the Board"
-  },
-  "103895": {
-   "rule": "died",
-   "died": "1948-01-05",
-   "source": "Wikidata, Q66724751"
-  },
-  "73790": {
-   "rule": "died",
-   "died": "2014-05-26",
-   "source": "Wikidata, Q6235810"
-  },
-  "146042": {
-   "rule": "died",
-   "died": "1973 or before",
-   "source": "Who's Who, What's What and Where in Ireland (1973), entry of May Haughton"
-  },
-  "103894": {
-   "rule": "died",
-   "died": "1964-05-06",
-   "source": "Wikidata, Q6283202"
-  },
-  "11362": {
-   "rule": "died",
-   "died": "1993-01-09",
-   "source": "Elliott and Flackes, p. 242, and Wikidata, Q5081144"
-  },
-  "950500": {
-   "rule": "M",
-   "source": "Wikipedia, Raymond O'Neill, 4th Baron O'Neill: chairman of the Northern Ireland Tourist Board"
-  },
-  "134317": {
-   "rule": "died",
-   "died": "1978-02-12",
-   "source": "Wikidata, Q6775868"
-  },
-  "63202": {
-   "rule": "died",
-   "died": "1982",
-   "source": "Elliott and Flackes, p. 172"
-  },
-  "950139": {
-   "rule": "died",
-   "died": "2006-11-13",
-   "source": "Wikidata, Q16016217"
-  },
-  "137227": {
-   "rule": "of-age-by",
-   "year": 1931,
-   "source": "Belfast Gazette, issue 497, High Sheriff of County Armagh"
-  },
-  "950622": {
-   "rule": "died",
-   "died": "1983",
-   "source": "Wikidata, Q7052440"
-  },
-  "24471": {
-   "rule": "died",
-   "died": "1999-08-15",
-   "source": "Elliott and Flackes, p. 231"
-  },
-  "139055": {
-   "rule": "died",
-   "died": "1962-10-04",
-   "source": "Wikipedia, Percival Brown, and Belfast Gazette, issue 2159"
+  "100248": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "M.B.E., J.P. in the notice of 1994; Sandy Spence (DUP) was elected to Ballymena council between 1973 and 1997, and the one-year seats go to councillors (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   },
   "100374": {
    "rule": "died",
    "died": "2021-01-24",
    "source": "Wikidata, Q16732330"
   },
-  "48872": {
+  "100565": {
    "rule": "M",
-   "source": "Elliott and Flackes, p. 327: member of the Housing Executive Board, 1979-80"
+   "source": "Northern Ireland Yearbook 2004, p. 302: member of the Housing Executive board, and councillor of Down"
+  },
+  "101657": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "Desmond Lowry (SDLP) sat on Limavady council 1993-2005; the seat of 1995 was one of the one-year councillor seats (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "103894": {
+   "rule": "died",
+   "died": "1964-05-06",
+   "source": "Wikidata, Q6283202"
+  },
+  "103895": {
+   "rule": "died",
+   "died": "1948-01-05",
+   "source": "Wikidata, Q66724751"
+  },
+  "104020": {
+   "rule": "died",
+   "died": "2000-01-23",
+   "source": "Wikidata, Q7356662"
+  },
+  "104063": {
+   "rule": "died",
+   "died": "1964-11-30",
+   "source": "Wikidata, Q7344744 and Belfast Gazette, issue 2282"
+  },
+  "104066": {
+   "rule": "died",
+   "died": "1985-05-16",
+   "source": "Wikidata, Q7792013"
+  },
+  "104131": {
+   "rule": "died",
+   "died": "1997-05-02",
+   "source": "Dictionary of Irish Biography, volume 5, p. 194"
+  },
+  "104181": {
+   "rule": "died",
+   "died": "1976-12-04",
+   "source": "Wikidata, Q7945527"
+  },
+  "104189": {
+   "rule": "died",
+   "died": "1965-06-21",
+   "source": "Wikipedia, John Fawcett Gordon, which also names him as chairman of the Board"
+  },
+  "104272": {
+   "rule": "died",
+   "died": "1964",
+   "source": "Wikidata, Q5540214"
+  },
+  "105142": {
+   "rule": "died",
+   "died": "1985",
+   "source": "Wikipedia, Charles Stewart (Northern Ireland politician)"
+  },
+  "105733": {
+   "rule": "died",
+   "died": "1959-05-19",
+   "source": "Wikidata, Q15999315"
+  },
+  "105739": {
+   "rule": "died",
+   "died": "1961-06-21",
+   "source": "Wikidata, Q7411782 and Belfast Gazette, issue 2110"
+  },
+  "106042": {
+   "rule": "died",
+   "died": "1996-10-26",
+   "source": "Wikidata, Q5079014"
+  },
+  "11362": {
+   "rule": "died",
+   "died": "1993-01-09",
+   "source": "Elliott and Flackes, p. 242, and Wikidata, Q5081144"
+  },
+  "12605": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "Alderman P. Armitage (Mrs.), 1996-98; Pauline Armitage was a councillor of Coleraine from 1985, and Alderman P. E. A. Armitage of Coleraine is on the Housing Council in the Northern Ireland Yearbook 2004 (p. 302) (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "134167": {
+   "rule": "notice",
+   "source": "Belfast Gazette, issue 2215: Councillor Major Frederick Robert Armstrong Hynds"
+  },
+  "134192": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "M.Com.Sc., J.P.; Hugh Robert Brown sat for Windsor on Belfast Corporation 1958-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "134317": {
+   "rule": "died",
+   "died": "1978-02-12",
+   "source": "Wikidata, Q6775868"
   },
   "134367": {
    "rule": "died",
@@ -4366,117 +3988,397 @@
    "died": "1961",
    "source": "Wikidata, Q7341590"
   },
-  "104063": {
+  "134482": {
    "rule": "died",
-   "died": "1964-11-30",
-   "source": "Wikidata, Q7344744 and Belfast Gazette, issue 2282"
+   "died": "1983-01",
+   "source": "Wikidata, Q8013541"
   },
-  "30698": {
-   "rule": "died",
-   "died": "1992-05-20",
-   "source": "Elliott and Flackes, p. 270, and Wikidata, Q6662459"
+  "135568": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "M.B.E., J.P., of Armagh on the notices of 1946 to 1950; councillor of Armagh Urban District and County Armagh 1946-55 under the same name (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   },
-  "104131": {
-   "rule": "died",
-   "died": "1997-05-02",
-   "source": "Dictionary of Irish Biography, volume 5, p. 194"
+  "136560": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "of Bessbrook in 1955; Frederick N. L. Bell sat for Bessbrook on Newry No. 2 Rural District and County Armagh councils 1946-58 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   },
-  "104020": {
-   "rule": "died",
-   "died": "2000-01-23",
-   "source": "Wikidata, Q7356662"
+  "137131": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "D.L., J.P., of Lurgan; a notice of 1950 calls the man of the same road Alderman Joseph Twyble, and the councillor sat for Lurgan 1946-52 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   },
-  "76185": {
-   "rule": "died",
-   "died": "2022-11-08",
-   "source": "Wikidata, Q7407495"
-  },
-  "142282": {
+  "137227": {
    "rule": "of-age-by",
-   "year": 1925,
-   "source": "Belfast Gazette, issue 202, a manufacturer of Londonderry"
+   "year": 1931,
+   "source": "Belfast Gazette, issue 497, High Sheriff of County Armagh"
+  },
+  "137531": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "J.P. of Ahorey on both notices (1961, 1963); Thomas Stevenson Hoey sat for Aghory on Armagh Rural District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "137985": {
+   "rule": "died",
+   "died": "1965",
+   "source": "Wikipedia, Daniel Hall Christie"
+  },
+  "138951": {
+   "rule": "of-age-by",
+   "year": 1939,
+   "source": "Coleraine Borough Council, 1939 (at least 108 in 2026; over-105 rule, owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "138980": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "pharmacist of Ballymoney on every notice 1955-73; H. G. Campbell sat on Ballymoney Urban District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "139055": {
+   "rule": "died",
+   "died": "1962-10-04",
+   "source": "Wikipedia, Percival Brown, and Belfast Gazette, issue 2159"
+  },
+  "139352": {
+   "rule": "died",
+   "died": "1958-05",
+   "source": "Belfast News-Letter, 27 May 1958, p. 6, as the record of the Victoria ward election of 19 June 1958 cites it"
+  },
+  "139602": {
+   "rule": "notice",
+   "source": "Belfast Gazette, issue 2006: Councillor Samuel Reginald Cochrane"
   },
   "139605": {
    "rule": "died",
    "died": "1956-06 or before",
    "source": "Belfast Gazette, issue 1824"
   },
-  "105733": {
-   "rule": "died",
-   "died": "1959-05-19",
-   "source": "Wikidata, Q15999315"
+  "140222": {
+   "rule": "of-age-by",
+   "year": 1939,
+   "source": "Ballymoney Urban District Council, 1939 (at least 108 in 2026; over-105 rule, owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   },
-  "139602": {
-   "rule": "notice",
-   "source": "Belfast Gazette, issue 2006: Councillor Samuel Reginald Cochrane"
+  "141484": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "of north Belfast in 1962 and 1965; James T. Nimmons was elected for Clifton ward, north Belfast, in 1946 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   },
-  "105739": {
-   "rule": "died",
-   "died": "1961-06-21",
-   "source": "Wikidata, Q7411782 and Belfast Gazette, issue 2110"
+  "142275": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "the same three names, elected to Londonderry Borough Council in 1946 and 1952; a notice of the same day (issue 1946) names Councillor S. S. Dowds, C.B.E., J.P., for that council (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   },
-  "910228": {
-   "rule": "M",
-   "source": "Northern Ireland Yearbook 2003, p. 282: chairman of the Housing Executive"
+  "142282": {
+   "rule": "of-age-by",
+   "year": 1925,
+   "source": "Belfast Gazette, issue 202, a manufacturer of Londonderry"
   },
   "142381": {
    "rule": "notice",
    "source": "Belfast Gazette, issue 1531: Councillor T. Brice Smyth, of Bangor"
-  },
-  "104066": {
-   "rule": "died",
-   "died": "1985-05-16",
-   "source": "Wikidata, Q7792013"
-  },
-  "950620": {
-   "rule": "died",
-   "died": "2007-11-13",
-   "source": "Wikidata, Q4714103"
-  },
-  "43879": {
-   "rule": "died",
-   "died": "2004-11-05",
-   "source": "Wikidata, Q4867217"
-  },
-  "950603": {
-   "rule": "of-age-by",
-   "year": 1931,
-   "source": "Belfast Gazette, issue 521, Secretary to the Ministry of Commerce"
   },
   "142811": {
    "rule": "died",
    "died": "1951-10-26",
    "source": "Wikidata, Q8008635, and the register remarks of the by-election of 29 November 1951"
   },
-  "104181": {
+  "143604": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "T.D., F.C.A., J.P., of Lurgan in 1971; A. H. C. Greer sat on Lurgan Borough Council 1958-64 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "143799": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "of Portadown on the notices of 1968 and 1971; W. C. McCollum was elected to Portadown Borough Council in 1967 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "143825": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "Mr. Jack Allen, O.B.E., 1991-94; Jack Allen (UUP), Mayor of Derry and Assembly member, born in 1941 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "143962": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "J.P. of Randalstown, vice-chairman 1966; Robert Moore sat on Antrim Rural District Council and Antrim County Council 1958-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "144531": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "of Cullybackey in 1969; James Doole Loughridge sat for Dunminning, the division of Cullybackey, 1961-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "145421": {
+   "rule": "of-age-by",
+   "year": 1936,
+   "source": "Belfast Gazette, issue 759, High Sheriff of County Tyrone"
+  },
+  "145835": {
+   "rule": "born",
+   "born": "1897-12-19",
+   "source": "Who's Who, What's What and Where in Ireland (1973), p. 556, which also names him in the post"
+  },
+  "146018": {
+   "rule": "born",
+   "born": "1906-01-03",
+   "source": "Who's Who, What's What and Where in Ireland (1973), p. 560, which also names him in both posts"
+  },
+  "146042": {
    "rule": "died",
-   "died": "1976-12-04",
-   "source": "Wikidata, Q7945527"
+   "died": "1973 or before",
+   "source": "Who's Who, What's What and Where in Ireland (1973), entry of May Haughton"
+  },
+  "146880": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "of Newtownabbey on the notices of 1967 and 1971; Robert McMurtry (NI Labour) stood for Newtownabbey on Antrim County Council in 1964 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "148735": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "O.B.E. of 1965 as Alderman and Mayor of Ballymena; the commission notice of 1967 has the O.B.E., J.P., of Ballymena (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "149048": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "three names, of Broughshane near Ballymena on the notices of 1967 and 1969; elected to Ballymena Borough Council in 1967 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "17395": {
+   "rule": "died",
+   "died": "2013-11-11",
+   "source": "Wikidata, Q333784; owner approval of 31 Dec 2026 (board-people-2026-12-29.html)"
+  },
+  "24471": {
+   "rule": "died",
+   "died": "1999-08-15",
+   "source": "Elliott and Flackes, p. 231"
+  },
+  "30698": {
+   "rule": "died",
+   "died": "1992-05-20",
+   "source": "Elliott and Flackes, p. 270, and Wikidata, Q6662459"
+  },
+  "31603": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "Gardiner Kane (DUP) sat on Moyle council 1985-2002; the seat of 1995 was one of the one-year councillor seats (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "34716": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "John Walls Cushnahan, Alliance councillor of Belfast from 1977 (Wikipedia) (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "43879": {
+   "rule": "died",
+   "died": "2004-11-05",
+   "source": "Wikidata, Q4867217"
+  },
+  "46274": {
+   "rule": "died",
+   "died": "2021",
+   "source": "Wikidata, Q8005630; owner approval of 31 Dec 2026 (board-people-2026-12-29.html)"
+  },
+  "47335": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "of Templepatrick on both notices; councillor of Antrim Rural District, where Templepatrick is, from 1958; the Association of Rural District Councils named the same man a museum trustee in 1966 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "48872": {
+   "rule": "M",
+   "source": "Elliott and Flackes, p. 327: member of the Housing Executive Board, 1979-80"
+  },
+  "57333": {
+   "rule": "died",
+   "died": "1995-08-16",
+   "source": "Elliott and Flackes, Northern Ireland: A Political Directory, p. 307"
+  },
+  "60097": {
+   "rule": "M",
+   "source": "Northern Ireland Yearbook 2004, p. 302: member of the Housing Executive board, and p. 63, councillor of Fermanagh"
+  },
+  "63202": {
+   "rule": "died",
+   "died": "1982",
+   "source": "Elliott and Flackes, p. 172"
+  },
+  "6991": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "Price McConaghy, councillor of Moyle 1973-2005; Andrew Price McConaghy (173354) sat on Ballycastle Rural District Council 1958-64 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "73790": {
+   "rule": "died",
+   "died": "2014-05-26",
+   "source": "Wikidata, Q6235810"
+  },
+  "76185": {
+   "rule": "died",
+   "died": "2022-11-08",
+   "source": "Wikidata, Q7407495"
+  },
+  "77039": {
+   "rule": "died",
+   "died": "2014-05-12",
+   "source": "Wikidata, Q5932726"
+  },
+  "83607": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "Councillor E. Turner, M.B.E., in 1996; Edward Turner (UUP) sat on Strabane council 1977-2001 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "905005": {
+   "rule": "M",
+   "source": "Wikipedia, Anne Henderson (public servant): on the Housing Executive board; Northern Ireland Yearbook 2004, p. 302: member of the board"
+  },
+  "910228": {
+   "rule": "M",
+   "source": "Northern Ireland Yearbook 2003, p. 282: chairman of the Housing Executive"
+  },
+  "916297": {
+   "rule": "born",
+   "born": "1892-02-02",
+   "source": "Who's Who, What's What and Where in Ireland (1973), p. 540"
   },
   "950015": {
    "rule": "of-age-by",
    "year": 1925,
    "source": "Belfast Gazette, issue 232, Deputy Lieutenant"
   },
-  "134482": {
+  "950045": {
+   "rule": "of-age-by",
+   "year": 1935,
+   "source": "Belfast Gazette, issue 707, High Sheriff of County Down"
+  },
+  "950108": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "three names and D.L. on the notices of 1948-55 and on that of the High Sheriff of County Armagh 1954, while he was on the Board (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950131": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "O.B.E., J.P., with the same home as the High Sheriff of Londonderry City of 1959 and 1960; a J.P. by 1948 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950139": {
    "rule": "died",
-   "died": "1983-01",
-   "source": "Wikidata, Q8013541"
+   "died": "2006-11-13",
+   "source": "Wikidata, Q16016217"
+  },
+  "950191": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "commander, D.S.C., D.L. on both sets of notices; the High Sheriff of County Down 1973 has all three in full (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950223": {
+   "rule": "died",
+   "died": "1999-07-09",
+   "source": "Dictionary of Irish Biography, volume 8"
+  },
+  "950244": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "T.D., J.P., with the same home as James Thompson Eaton, High Sheriff of County Londonderry 1982 and later Lord Lieutenant of the city (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950500": {
+   "rule": "M",
+   "source": "Wikipedia, Raymond O'Neill, 4th Baron O'Neill: chairman of the Northern Ireland Tourist Board"
+  },
+  "950590": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "four names the same, magistrate from 2003 and County Court judge from 2021 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950594": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "three names the same, District Judge from 2019 and County Court judge from 2022 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950596": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "deputy district judge 2013; Laura Ievers became a county court judge in 2025 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950603": {
+   "rule": "of-age-by",
+   "year": 1931,
+   "source": "Belfast Gazette, issue 521, Secretary to the Ministry of Commerce"
+  },
+  "950605": {
+   "rule": "of-age-by",
+   "year": 1925,
+   "source": "Belfast Gazette, issue 212, senator of Northern Ireland"
+  },
+  "950619": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "three names the same; the senator of 1957 left the Senate three months after the magistrate was appointed; Wikipedia calls him a judge and politician (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
+  },
+  "950620": {
+   "rule": "died",
+   "died": "2007-11-13",
+   "source": "Wikidata, Q4714103"
+  },
+  "950622": {
+   "rule": "died",
+   "died": "1983",
+   "source": "Wikidata, Q7052440"
+  },
+  "950626": {
+   "rule": "owner",
+   "approved": "2026-12-31",
+   "source": "J.P. with the same home as Francis Gerard Guckian, High Sheriff of Londonderry City 1976 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))"
   }
  },
  "retiredIds": {
-  "958333": "905005",
-  "958336": "100565",
-  "958335": "60097",
-  "958324": "77039",
-  "958395": "145835",
-  "958302": "73790",
-  "958361": "137227",
-  "958332": "100374",
+  "958075": "950596",
   "958094": "104063",
+  "958194": "137531",
+  "958209": "146880",
+  "958235": "142275",
+  "958238": "138951",
+  "958260": "958129",
+  "958283": "134192",
+  "958300": "34716",
+  "958301": "17395",
+  "958302": "73790",
+  "958303": "46274",
+  "958306": "100248",
+  "958307": "60097",
+  "958308": "6991",
+  "958315": "83607",
+  "958317": "143825",
+  "958324": "77039",
+  "958327": "31603",
+  "958328": "101657",
+  "958330": "12605",
+  "958332": "100374",
+  "958333": "905005",
   "958334": "76185",
+  "958335": "60097",
+  "958336": "100565",
+  "958338": "143962",
+  "958347": "143799",
+  "958355": "105733",
   "958358": "142282",
-  "958355": "105733"
+  "958361": "137227",
+  "958368": "140222",
+  "958395": "145835",
+  "958398": "950619",
+  "958399": "950590",
+  "958400": "950594",
+  "958401": "135568",
+  "958402": "138980",
+  "958403": "136560",
+  "958404": "950131",
+  "958405": "141484",
+  "958406": "950191",
+  "958407": "148735",
+  "958408": "149048",
+  "958409": "47335",
+  "958410": "144531",
+  "958411": "950626",
+  "958412": "137131",
+  "958413": "143604",
+  "958414": "950244",
+  "958415": "950108"
  },
  "tenures": [
   {
@@ -4819,8 +4721,8 @@
    ]
   },
   {
-   "person": "+albert james walmsley (magistrate)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950619",
+   "matchedBy": "the person Civgraph holds: three names the same; the senator of 1957 left the Senate three months after the magistrate was appointed; Wikipedia calls him a judge and politician (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "ni-resident-magistrate",
    "startBy": "1964-07-17",
    "began": "appointed",
@@ -5209,8 +5111,8 @@
    ]
   },
   {
-   "person": "+fiona eleanor elizabeth bagnall (magistrate)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950590",
+   "matchedBy": "the person Civgraph holds: four names the same, magistrate from 2003 and County Court judge from 2021 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "ni-resident-magistrate",
    "start": "2003-07-04",
    "startPrecision": "day",
@@ -5703,8 +5605,8 @@
    ]
   },
   {
-   "person": "+laura ievers",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950596",
+   "matchedBy": "the person Civgraph holds: deputy district judge 2013; Laura Ievers became a county court judge in 2025 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "ni-deputy-district-judge-magistrates-courts",
    "start": "2013-06-28",
    "startPrecision": "day",
@@ -5871,8 +5773,8 @@
    ]
   },
   {
-   "person": "+mark patrick mcgarrity (magistrate)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950594",
+   "matchedBy": "the person Civgraph holds: three names the same, District Judge from 2019 and County Court judge from 2022 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "ni-district-judge-magistrates-courts",
    "start": "2019-03-28",
    "startPrecision": "day",
@@ -6250,8 +6152,8 @@
    ]
   },
   {
-   "person": "+george leyburn (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "135568",
+   "matchedBy": "the person Civgraph holds: M.B.E., J.P., of Armagh on the notices of 1946 to 1950; councillor of Armagh Urban District and County Armagh 1946-55 under the same name (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-general-health-services-board",
    "start": "1950-03-24",
    "startPrecision": "day",
@@ -6667,8 +6569,8 @@
    ]
   },
   {
-   "person": "+hugh gray campbell (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "138980",
+   "matchedBy": "the person Civgraph holds: pharmacist of Ballymoney on every notice 1955-73; H. G. Campbell sat on Ballymoney Urban District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-general-health-services-board",
    "start": "1955-10-01",
    "startPrecision": "day",
@@ -6681,8 +6583,8 @@
    ]
   },
   {
-   "person": "+hugh gray campbell (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "138980",
+   "matchedBy": "the person Civgraph holds: pharmacist of Ballymoney on every notice 1955-73; H. G. Campbell sat on Ballymoney Urban District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-general-health-services-board",
    "start": "1962-10-01",
    "startPrecision": "day",
@@ -6694,8 +6596,8 @@
    ]
   },
   {
-   "person": "+hugh gray campbell (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "138980",
+   "matchedBy": "the person Civgraph holds: pharmacist of Ballymoney on every notice 1955-73; H. G. Campbell sat on Ballymoney Urban District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-general-health-services-board",
    "startBy": "1971-07-02",
    "began": "appointed",
@@ -7710,8 +7612,8 @@
    ]
   },
   {
-   "person": "+frederick norman lawson bell (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "136560",
+   "matchedBy": "the person Civgraph holds: of Bessbrook in 1955; Frederick N. L. Bell sat for Bessbrook on Newry No. 2 Rural District and County Armagh councils 1946-58 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "start": "1955-10-01",
    "startPrecision": "day",
@@ -7860,8 +7762,8 @@
    ]
   },
   {
-   "person": "+james anderson piggot (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950131",
+   "matchedBy": "the person Civgraph holds: O.B.E., J.P., with the same home as the High Sheriff of Londonderry City of 1959 and 1960; a J.P. by 1948 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "start": "1955-10-01",
    "startPrecision": "day",
@@ -8196,8 +8098,8 @@
    ]
   },
   {
-   "person": "+thomas stevenson hoey",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "137531",
+   "matchedBy": "the person Civgraph holds: J.P. of Ahorey on both notices (1961, 1963); Thomas Stevenson Hoey sat for Aghory on Armagh Rural District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "start": "1961-09-19",
    "startPrecision": "day",
@@ -8224,8 +8126,8 @@
    ]
   },
   {
-   "person": "+james taylor nimmons (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "141484",
+   "matchedBy": "the person Civgraph holds: of north Belfast in 1962 and 1965; James T. Nimmons was elected for Clifton ward, north Belfast, in 1946 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "start": "1962-10-01",
    "startPrecision": "day",
@@ -8437,8 +8339,8 @@
    ]
   },
   {
-   "person": "+hugh gray campbell (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "138980",
+   "matchedBy": "the person Civgraph holds: pharmacist of Ballymoney on every notice 1955-73; H. G. Campbell sat on Ballymoney Urban District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "start": "1966-10-01",
    "startPrecision": "day",
@@ -8451,8 +8353,8 @@
    ]
   },
   {
-   "person": "+hugh gray campbell (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "138980",
+   "matchedBy": "the person Civgraph holds: pharmacist of Ballymoney on every notice 1955-73; H. G. Campbell sat on Ballymoney Urban District Council 1946-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "startBy": "1973-03-30",
    "began": "appointed",
@@ -8625,8 +8527,8 @@
    ]
   },
   {
-   "person": "+robert mcmurtry",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "146880",
+   "matchedBy": "the person Civgraph holds: of Newtownabbey on the notices of 1967 and 1971; Robert McMurtry (NI Labour) stood for Newtownabbey on Antrim County Council in 1964 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "start": "1967-10-01",
    "startPrecision": "day",
@@ -8637,8 +8539,8 @@
    ]
   },
   {
-   "person": "+robert mcmurtry",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "146880",
+   "matchedBy": "the person Civgraph holds: of Newtownabbey on the notices of 1967 and 1971; Robert McMurtry (NI Labour) stood for Newtownabbey on Antrim County Council in 1964 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-hospitals-authority",
    "start": "1971-04-01",
    "startPrecision": "day",
@@ -9218,8 +9120,8 @@
    ]
   },
   {
-   "person": "+samuel sydney dowds",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "142275",
+   "matchedBy": "the person Civgraph holds: the same three names, elected to Londonderry Borough Council in 1946 and 1952; a notice of the same day (issue 1946) names Councillor S. S. Dowds, C.B.E., J.P., for that council (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-tourist-board",
    "start": "1958-10-01",
    "startPrecision": "day",
@@ -9319,8 +9221,8 @@
    ]
   },
   {
-   "person": "+daniel j. christie",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "138951",
+   "matchedBy": "the person Civgraph holds: Lt.-Col., C.B.E.; D. Jackson Christie sat on Coleraine Borough Council from 1939 and was Lieut.-Col. D. J. Christie, alderman, in 1958; Major Daniel Jackson Christie of Coleraine was High Sheriff of County Londonderry in 1953 (issue 1645) (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-tourist-board",
    "start": "1962-10-01",
    "startPrecision": "day",
@@ -9450,8 +9352,8 @@
    ]
   },
   {
-   "person": "+william l. stephens (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950191",
+   "matchedBy": "the person Civgraph holds: commander, D.S.C., D.L. on both sets of notices; the High Sheriff of County Down 1973 has all three in full (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "chair-ni-tourist-board",
    "start": "1964-10-01",
    "startPrecision": "day",
@@ -9974,7 +9876,7 @@
    ]
   },
   {
-   "person": "+henry j. curlis",
+   "person": "+henry john curlis",
    "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
    "officeId": "member-ni-tourist-board",
    "start": "1977-10-01",
@@ -10412,8 +10314,8 @@
    ]
   },
   {
-   "person": "+h. r. brown",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "134192",
+   "matchedBy": "the person Civgraph holds: M.Com.Sc., J.P.; Hugh Robert Brown sat for Windsor on Belfast Corporation 1958-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "startBy": "1971-07-09",
    "began": "appointed",
@@ -10705,8 +10607,8 @@
    ]
   },
   {
-   "person": "+john w. cushnahan",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "34716",
+   "matchedBy": "the person Civgraph holds: John Walls Cushnahan, Alliance councillor of Belfast from 1977 (Wikipedia) (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1979-01-01",
    "startPrecision": "day",
@@ -10717,8 +10619,8 @@
    ]
   },
   {
-   "person": "+edward k. mcgrady",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "17395",
+   "matchedBy": "the person Civgraph holds: Eddie McGrady M.P. (Edward Kevin, died 2013), a Down councillor in 1979; the notice has only the name (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1979-01-01",
    "startPrecision": "day",
@@ -10755,8 +10657,8 @@
    ]
   },
   {
-   "person": "+w. g. bleakes",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "46274",
+   "matchedBy": "the person Civgraph holds: William George Bleakes, councillor of Lisburn 1977-2001, died in 2021 (Wikidata, Q8005630); the seats of 1979 and 1980 were for one year, as those the Housing Council fills with councillors are (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1979-11-05",
    "startPrecision": "day",
@@ -10831,8 +10733,8 @@
    ]
   },
   {
-   "person": "+sandy spence",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "100248",
+   "matchedBy": "the person Civgraph holds: M.B.E., J.P. in the notice of 1994; Sandy Spence (DUP) was elected to Ballymena council between 1973 and 1997, and the one-year seats go to councillors (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1982-11-24",
    "startPrecision": "day",
@@ -10844,8 +10746,8 @@
    ]
   },
   {
-   "person": "+sandy spence",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "100248",
+   "matchedBy": "the person Civgraph holds: M.B.E., J.P. in the notice of 1994; Sandy Spence (DUP) was elected to Ballymena council between 1973 and 1997, and the one-year seats go to councillors (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1985-11-05",
    "startPrecision": "day",
@@ -10856,8 +10758,8 @@
    ]
   },
   {
-   "person": "+sandy spence",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "100248",
+   "matchedBy": "the person Civgraph holds: M.B.E., J.P. in the notice of 1994; Sandy Spence (DUP) was elected to Ballymena council between 1973 and 1997, and the one-year seats go to councillors (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1991-10-02",
    "startPrecision": "day",
@@ -10868,8 +10770,8 @@
    ]
   },
   {
-   "person": "+sandy spence",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "100248",
+   "matchedBy": "the person Civgraph holds: M.B.E., J.P. in the notice of 1994; Sandy Spence (DUP) was elected to Ballymena council between 1973 and 1997, and the one-year seats go to councillors (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1993-10-02",
    "startPrecision": "day",
@@ -10882,8 +10784,8 @@
    ]
   },
   {
-   "person": "+w. cecil noble",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "60097",
+   "matchedBy": "the person Civgraph holds: Cecil Noble of Fermanagh, councillor 1961-2001, now joined to the term of 1998; this is the one-year councillor seat of 1982 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1982-11-24",
    "startPrecision": "day",
@@ -10895,8 +10797,8 @@
    ]
   },
   {
-   "person": "+a. price mcconaghy",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "6991",
+   "matchedBy": "the person Civgraph holds: Price McConaghy, councillor of Moyle 1973-2005; Andrew Price McConaghy (173354) sat on Ballycastle Rural District Council 1958-64 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1982-11-24",
    "startPrecision": "day",
@@ -11047,8 +10949,8 @@
    ]
   },
   {
-   "person": "+edward turner",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "83607",
+   "matchedBy": "the person Civgraph holds: Councillor E. Turner, M.B.E., in 1996; Edward Turner (UUP) sat on Strabane council 1977-2001 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1991-01-11",
    "startPrecision": "day",
@@ -11061,8 +10963,8 @@
    ]
   },
   {
-   "person": "+edward turner",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "83607",
+   "matchedBy": "the person Civgraph holds: Councillor E. Turner, M.B.E., in 1996; Edward Turner (UUP) sat on Strabane council 1977-2001 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1993-10-02",
    "startPrecision": "day",
@@ -11105,8 +11007,8 @@
    ]
   },
   {
-   "person": "+jack allen",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "143825",
+   "matchedBy": "the person Civgraph holds: Mr. Jack Allen, O.B.E., 1991-94; Jack Allen (UUP), Mayor of Derry and Assembly member, born in 1941 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1991-10-02",
    "startPrecision": "day",
@@ -11117,8 +11019,8 @@
    ]
   },
   {
-   "person": "+jack allen",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "143825",
+   "matchedBy": "the person Civgraph holds: Mr. Jack Allen, O.B.E., 1991-94; Jack Allen (UUP), Mayor of Derry and Assembly member, born in 1941 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1993-10-02",
    "startPrecision": "day",
@@ -11310,8 +11212,8 @@
    ]
   },
   {
-   "person": "+g. kane",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "31603",
+   "matchedBy": "the person Civgraph holds: Gardiner Kane (DUP) sat on Moyle council 1985-2002; the seat of 1995 was one of the one-year councillor seats (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1995-10-02",
    "startPrecision": "day",
@@ -11323,8 +11225,8 @@
    ]
   },
   {
-   "person": "+d. lowry",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "101657",
+   "matchedBy": "the person Civgraph holds: Desmond Lowry (SDLP) sat on Limavady council 1993-2005; the seat of 1995 was one of the one-year councillor seats (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1995-10-02",
    "startPrecision": "day",
@@ -11348,8 +11250,8 @@
    ]
   },
   {
-   "person": "+p. armitage",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "12605",
+   "matchedBy": "the person Civgraph holds: Alderman P. Armitage (Mrs.), 1996-98; Pauline Armitage was a councillor of Coleraine from 1985, and Alderman P. E. A. Armitage of Coleraine is on the Housing Council in the Northern Ireland Yearbook 2004 (p. 302) (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-housing-executive",
    "start": "1996-11-05",
    "startPrecision": "day",
@@ -11473,8 +11375,8 @@
    ]
   },
   {
-   "person": "+robert moore",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "143962",
+   "matchedBy": "the person Civgraph holds: J.P. of Randalstown, vice-chairman 1966; Robert Moore sat on Antrim Rural District Council and Antrim County Council 1958-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "ni-antrim-and-ballymena-development-commission-vice-chair",
    "start": "1966-12-01",
    "startPrecision": "day",
@@ -11546,8 +11448,8 @@
    ]
   },
   {
-   "person": "+james donaldson henry (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "148735",
+   "matchedBy": "the person Civgraph holds: O.B.E. of 1965 as Alderman and Mayor of Ballymena; the commission notice of 1967 has the O.B.E., J.P., of Ballymena (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-antrim-and-ballymena-development-commission",
    "start": "1967-09-08",
    "startPrecision": "day",
@@ -11559,8 +11461,8 @@
    ]
   },
   {
-   "person": "+robert bruce morton (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "149048",
+   "matchedBy": "the person Civgraph holds: three names, of Broughshane near Ballymena on the notices of 1967 and 1969; elected to Ballymena Borough Council in 1967 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-antrim-and-ballymena-development-commission",
    "start": "1967-09-08",
    "startPrecision": "day",
@@ -11573,8 +11475,8 @@
    ]
   },
   {
-   "person": "+george swann (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "47335",
+   "matchedBy": "the person Civgraph holds: of Templepatrick on both notices; councillor of Antrim Rural District, where Templepatrick is, from 1958; the Association of Rural District Councils named the same man a museum trustee in 1966 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-antrim-and-ballymena-development-commission",
    "start": "1967-09-08",
    "startPrecision": "day",
@@ -11587,8 +11489,8 @@
    ]
   },
   {
-   "person": "+james d. loughridge (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "144531",
+   "matchedBy": "the person Civgraph holds: of Cullybackey in 1969; James Doole Loughridge sat for Dunminning, the division of Cullybackey, 1961-67 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-antrim-and-ballymena-development-commission",
    "start": "1969-12-01",
    "startPrecision": "day",
@@ -11658,8 +11560,8 @@
    ]
   },
   {
-   "person": "+francis g. guckian (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950626",
+   "matchedBy": "the person Civgraph holds: J.P. with the same home as Francis Gerard Guckian, High Sheriff of Londonderry City 1976 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-craigavon-development-commission",
    "start": "1965-10-14",
    "startPrecision": "day",
@@ -11727,8 +11629,8 @@
    ]
   },
   {
-   "person": "+joseph twyble (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "137131",
+   "matchedBy": "the person Civgraph holds: D.L., J.P., of Lurgan; a notice of 1950 calls the man of the same road Alderman Joseph Twyble, and the councillor sat for Lurgan 1946-52 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-craigavon-development-commission",
    "start": "1965-10-14",
    "startPrecision": "day",
@@ -11742,8 +11644,8 @@
    ]
   },
   {
-   "person": "+william c. mccollum",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "143799",
+   "matchedBy": "the person Civgraph holds: of Portadown on the notices of 1968 and 1971; W. C. McCollum was elected to Portadown Borough Council in 1967 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-craigavon-development-commission",
    "start": "1968-10-13",
    "startPrecision": "day",
@@ -11783,8 +11685,8 @@
    ]
   },
   {
-   "person": "+alexander h. c. greer (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "143604",
+   "matchedBy": "the person Civgraph holds: T.D., F.C.A., J.P., of Lurgan in 1971; A. H. C. Greer sat on Lurgan Borough Council 1958-64 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-craigavon-development-commission",
    "start": "1971-10-13",
    "startPrecision": "day",
@@ -11839,8 +11741,8 @@
    ]
   },
   {
-   "person": "+james t. eaton (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950244",
+   "matchedBy": "the person Civgraph holds: T.D., J.P., with the same home as James Thompson Eaton, High Sheriff of County Londonderry 1982 and later Lord Lieutenant of the city (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-londonderry-development-commission",
    "start": "1972-02-05",
    "startPrecision": "day",
@@ -12259,8 +12161,8 @@
    ]
   },
   {
-   "person": "+arthur george algeo",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "140222",
+   "matchedBy": "the person Civgraph holds: C.B.E. of Ballymoney in the honours list (issue 1459); Arthur G. Algeo sat on Ballymoney Urban District Council 1939-49 and Arthur George Algeo stood for Ballymoney on Antrim County Council in 1961 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-ulster-transport-authority",
    "start": "1953-04-01",
    "startPrecision": "day",
@@ -12421,8 +12323,8 @@
    ]
   },
   {
-   "person": "+arthur george algeo",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "140222",
+   "matchedBy": "the person Civgraph holds: C.B.E. of Ballymoney in the honours list (issue 1459); Arthur G. Algeo sat on Ballymoney Urban District Council 1939-49 and Arthur George Algeo stood for Ballymoney on Antrim County Council in 1961 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "chair-ni-ulster-transport-authority",
    "start": "1963-10-01",
    "startPrecision": "day",
@@ -12434,8 +12336,8 @@
    ]
   },
   {
-   "person": "+arthur george algeo",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "140222",
+   "matchedBy": "the person Civgraph holds: C.B.E. of Ballymoney in the honours list (issue 1459); Arthur G. Algeo sat on Ballymoney Urban District Council 1939-49 and Arthur George Algeo stood for Ballymoney on Antrim County Council in 1961 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "chair-ni-ulster-transport-authority",
    "start": "1967-10-01",
    "startPrecision": "day",
@@ -12561,8 +12463,8 @@
    ]
   },
   {
-   "person": "+arthur george algeo",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "140222",
+   "matchedBy": "the person Civgraph holds: C.B.E. of Ballymoney in the honours list (issue 1459); Arthur G. Algeo sat on Ballymoney Urban District Council 1939-49 and Arthur George Algeo stood for Ballymoney on Antrim County Council in 1961 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-great-northern-railway-board",
    "start": "1953-09-01",
    "startPrecision": "day",
@@ -12918,8 +12820,8 @@
    ]
   },
   {
-   "person": "+arthur george algeo",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "140222",
+   "matchedBy": "the person Civgraph holds: C.B.E. of Ballymoney in the honours list (issue 1459); Arthur G. Algeo sat on Ballymoney Urban District Council 1939-49 and Arthur George Algeo stood for Ballymoney on Antrim County Council in 1961 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-electricity-board",
    "start": "1948-11-10",
    "startPrecision": "day",
@@ -12934,8 +12836,8 @@
    ]
   },
   {
-   "person": "+arthur george algeo",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "140222",
+   "matchedBy": "the person Civgraph holds: C.B.E. of Ballymoney in the honours list (issue 1459); Arthur G. Algeo sat on Ballymoney Urban District Council 1939-49 and Arthur George Algeo stood for Ballymoney on Antrim County Council in 1961 (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-electricity-board",
    "start": "1959-01-01",
    "startPrecision": "day",
@@ -12950,8 +12852,8 @@
    ]
   },
   {
-   "person": "+william alexander mullen (public board)",
-   "matchedBy": "registered by this step: no person Civgraph holds is shown to be this man or woman by two facts besides the name",
+   "person": "950108",
+   "matchedBy": "the person Civgraph holds: three names and D.L. on the notices of 1948-55 and on that of the High Sheriff of County Armagh 1954, while he was on the Board (owner approval of 31 Dec 2026 (board-people-2026-12-29.html))",
    "officeId": "member-ni-electricity-board",
    "start": "1948-11-10",
    "startPrecision": "day",
