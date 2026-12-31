@@ -137,7 +137,9 @@
     "council-later-stages-2026-12-29": "Stages the Electoral Office's count sheets of 1973 to 2005 print for a candidate and the import left out, with the stage of election that follows from them (the first stage at or over the quota, or the last stage for a seat filled without it).",
     "council-stage-totals-misprints-2026-12-29": "Stage figures the Electoral Office's count sheet itself misprints. Each is corrected only where the sum of the sheet's column and the candidate's next stage both give the same single figure; the printed figure is kept in the note.",
     "w69-eoni-sheets-2026-12-26": "The Electoral Office for Northern Ireland's scanned result sheets, read twice against the site: Northern Ireland Assembly 1998, one missing count row and six misspelt candidate names; Northern Ireland Forum 1996, the ten regional-list seats shown under the names at the top of each list; council elections of 1973, the votes polled, valid or invalid votes or electorate of three areas; council elections of 1981, the valid votes of three areas and the votes polled and invalid votes of a fourth; council elections of 1985, the valid votes of one area; council elections of 1989, the invalid votes of one area; council elections of 1993, the invalid votes of one area; council elections of 1997, the valid and invalid votes of two areas. Each agrees with ARK's own pages, except the invalid votes of Belfast Castle in 1997, which ARK does not print.",
-    "council-electorate-and-name-2026-12-29": "Two council contests: the electorate of Belfast Area A in 1977, which the Electoral Office's result sheet and ARK's result spreadsheet both print, and the name of one candidate in Ballymena in 2019, from the result sheet and ARK's page."
+    "council-electorate-and-name-2026-12-29": "Two council contests: the electorate of Belfast Area A in 1977, which the Electoral Office's result sheet and ARK's result spreadsheet both print, and the name of one candidate in Ballymena in 2019, from the result sheet and ARK's page.",
+    "local-1945-volume-2026-12-29": "The parties of 26 candidates of the 1945 Irish local elections, taken from IrelandElection.com, set to those noted by hand in the Department's volume of the results where the two differ.",
+    "early-parties-2026-12-29": "Five candidates shown under a party before it was founded or named: three Irish Unionists of 1886, Patrick Baxter in the Seanad election of 1938 and Cian Prendiville in that of 2016."
   },
   "records": [
     {
@@ -497240,6 +497242,548 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "182"
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/galway.json",
+      "source": {
+        "title": "1945 Local Election Results, page 3 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=3",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "T. Feeney: Fianna Fáil, not Clann na Talmhan (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "T. Feeney",
+          "set": {
+            "party": "Fianna Fáil"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/oughterard.json",
+      "source": {
+        "title": "1945 Local Election Results, page 4 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=4",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Tobias Joyce: Independent Farmer, not Independent (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Tobias Joyce",
+          "set": {
+            "party": "Independent Farmer"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/ballinamore.json",
+      "source": {
+        "title": "1945 Local Election Results, page 12 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=12",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Patrick Doherty: Independent Farmer, not Independent (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Doherty",
+          "set": {
+            "party": "Independent Farmer"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/carrick-on-shannon.json",
+      "source": {
+        "title": "1945 Local Election Results, page 12 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=12",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Peter Lynch: Irish Labour, not Natural Law (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Peter Lynch",
+          "set": {
+            "party": "Irish Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/dromahair.json",
+      "source": {
+        "title": "1945 Local Election Results, page 13 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=13",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Michael Dolan: Farmers, not Fine Gael; John McHugh: Independent, not Fine Gael (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Dolan",
+          "set": {
+            "party": "Farmers"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John McHugh",
+          "set": {
+            "party": "Independent"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/navan.json",
+      "source": {
+        "title": "1945 Local Election Results, page 27 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=27",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Sean Doyle: Independent Labour, not Independent (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Sean Doyle",
+          "set": {
+            "party": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/dunshaughlin.json",
+      "source": {
+        "title": "1945 Local Election Results, page 27 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=27",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Thomas Corcoran: Independent Farmer, not Fine Gael; Patrick Ward: Independent Labour, not Independent (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Thomas Corcoran",
+          "set": {
+            "party": "Independent Farmer"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Ward",
+          "set": {
+            "party": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/trim.json",
+      "source": {
+        "title": "1945 Local Election Results, page 29 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=29",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Patrick Bligh, Michael Bracken and Duke De Stacpoole: Independent, not Clann na Talmhan (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Bligh",
+          "set": {
+            "party": "Independent"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Bracken",
+          "set": {
+            "party": "Independent"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Duke De Stacpoole",
+          "set": {
+            "party": "Independent"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/monaghan.json",
+      "source": {
+        "title": "1945 Local Election Results, page 30 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=30",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Peter McKenna: Independent Farmer, not Independent (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Peter McKenna",
+          "set": {
+            "party": "Independent Farmer"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/castleblayney.json",
+      "source": {
+        "title": "1945 Local Election Results, page 31 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=31",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Patrick Keenan: Farmers, not Independent (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Keenan",
+          "set": {
+            "party": "Farmers"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/cavan.json",
+      "source": {
+        "title": "1945 Local Election Results, page 35 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=35",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "John C. Cole: Independent Farmer, not Independent (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John C. Cole",
+          "set": {
+            "party": "Independent Farmer"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/ballymote.json",
+      "source": {
+        "title": "1945 Local Election Results, page 82 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=82",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Michael Henry: Farmers, not Fine Gael; Michael F. Regan: Farmers, not Fianna Fáil (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Henry",
+          "set": {
+            "party": "Farmers"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael F. Regan",
+          "set": {
+            "party": "Farmers"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/dromore.json",
+      "source": {
+        "title": "1945 Local Election Results, page 82 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=82",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Martin Henry: Farmers, not Clann na Talmhan; Roger O’Connell and Patrick O’Neill: Farmers, not Fine Gael (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Martin Henry",
+          "set": {
+            "party": "Farmers"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Roger O’Connell",
+          "set": {
+            "party": "Farmers"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick O’Neill",
+          "set": {
+            "party": "Farmers"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/tubbercurry.json",
+      "source": {
+        "title": "1945 Local Election Results, page 83 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=83",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "William Donoghue: Farmers, not Fine Gael; Francis Gannon and Michael E. O’Hara: Farmers, not Clann na Talmhan; Frank Haran: Clann na Talmhan, not Fianna Fáil; Patrick O’Hara: Clann na Talmhan, not Fine Gael (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Donoghue",
+          "set": {
+            "party": "Farmers"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Francis Gannon",
+          "set": {
+            "party": "Farmers"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Frank Haran",
+          "set": {
+            "party": "Clann na Talmhan"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael E. O’Hara",
+          "set": {
+            "party": "Farmers"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick O’Hara",
+          "set": {
+            "party": "Clann na Talmhan"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/kilbeggan.json",
+      "source": {
+        "title": "1945 Local Election Results, page 93 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=93",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Patrick Clarke: Independent, not Irish Labour (the first written by hand in the Department's volume, the second from IrelandElection.com).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Clarke",
+          "set": {
+            "party": "Independent"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "early-parties-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1886-07-01/dublin-university.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, p. 138",
+        "publisher": "Brian M. Walker (ed.), Royal Irish Academy, 1978",
+        "url": null,
+        "accessed": "2026-12-29"
+      },
+      "additionalSources": [
+        {
+          "title": "Dublin University (constituency)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dublin_University_(constituency)",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "reason": "David Robert Plunket and Hugh Holmes: Irish Unionist, not Irish Unionist Alliance, which was founded in 1891. Walker prints \"U\".",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "David Robert Plunket",
+          "set": {
+            "Party_Name": "Irish Unionist",
+            "Party_Colour": ""
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Hugh Holmes",
+          "set": {
+            "Party_Name": "Irish Unionist",
+            "Party_Colour": ""
+          }
+        }
+      ]
+    },
+    {
+      "batch": "early-parties-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1886-07-01/tyrone-n.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, p. 141",
+        "publisher": "Brian M. Walker (ed.), Royal Irish Academy, 1978",
+        "url": null,
+        "accessed": "2026-12-29"
+      },
+      "additionalSources": [
+        {
+          "title": "North Tyrone (UK Parliament constituency)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/North_Tyrone_(UK_Parliament_constituency)",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "reason": "Ernest Hamilton: Irish Unionist, not Irish Unionist Alliance, which was founded in 1891. Walker prints \"U\".",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Ernest Hamilton",
+          "set": {
+            "Party_Name": "Irish Unionist",
+            "Party_Colour": ""
+          }
+        }
+      ]
+    },
+    {
+      "batch": "early-parties-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1938-09-07/agricultural-panel.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-29"
+      },
+      "additionalSources": [],
+      "reason": "Patrick Baxter: Fine Gael, not Clann na Talmhan, which was founded in 1939. He was a Fine Gael senator from 1934 and its candidate for the Dáil in Cavan in 1943.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Baxter",
+          "set": {
+            "Party_Name": "Fine Gael",
+            "Party_Colour": ""
+          }
+        }
+      ]
+    },
+    {
+      "batch": "early-parties-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2016-04-25/labour-panel.json",
+      "source": {
+        "title": "General Election 2016, constituency details: Limerick City",
+        "publisher": "Houses of the Oireachtas",
+        "url": null,
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "additionalSources": [],
+      "reason": "Cian Prendiville: Anti-Austerity Alliance, not Solidarity, the name it took in 2017. He stood for it in the Dáil election two months before.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Cian Prendiville",
+          "set": {
+            "Party_Name": "Anti-Austerity Alliance",
+            "Party_Colour": ""
+          }
+        }
+      ]
+    },
+    {
+      "batch": "local-1945-volume-2026-12-29",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1945-06-14/castlebar.json",
+      "source": {
+        "title": "1945 Local Election Results, page 24 of the file",
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "url": "https://opendata.housing.gov.ie/dataset/a8f25da2-31ac-40d8-ab79-3cec4418d4c5/resource/478aeda9-e838-44d1-a233-52365116bece/download/1945-local-election-results.pdf#page=24",
+        "kind": "official",
+        "accessed": "2026-12-29"
+      },
+      "reason": "Quota added: 1,550, as the volume prints it.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1550
         }
       ]
     }

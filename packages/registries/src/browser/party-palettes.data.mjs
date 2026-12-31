@@ -2289,7 +2289,6 @@ export default {
   "National Party",
   "Nationalist Party",
   "Republican",
-  "United Unionist Coalition",
   "Ecology",
   "Green / Ecology",
   "Protestant Unionist",
@@ -2298,9 +2297,6 @@ export default {
   "G.P.",
   "Irish Workers' League",
   "United Unionist",
-  "United Unionist Assembly Party",
-  "United Unioinst",
-  "United Unionist Coalition, Farmer",
   "Green Alliance/Comhaontas Glas",
   "Ecology Party Ireland",
   "green party",
@@ -2354,6 +2350,10 @@ export default {
   [
    "UUP - (U.D.P.)",
    "#000000"
+  ],
+  [
+   "United Unionist (1973)",
+   "#7078ec"
   ],
   [
    "Communist (Marxist-Leninist)",
@@ -3394,6 +3394,10 @@ export default {
    "#a068d4"
   ],
   [
+   "united-unionist-1973",
+   "#7078ec"
+  ],
+  [
    "united-unionist-coalition",
    "#888888"
   ],
@@ -3472,8 +3476,7 @@ export default {
  ],
  "electionsByIdVaries": [
   "green",
-  "loyalist",
-  "united-unionist-coalition"
+  "loyalist"
  ],
  "mapLocal": [
   [
