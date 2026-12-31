@@ -204,8 +204,8 @@ test('ELTAB-16 the years a register covers, who could vote, and what a slip of t
   const of = (/** @type {number} */ year) => dataEntries.find((/** @type {{ id: string }} */ e) => new RegExp(`^ireland-${year}-(registered-freeholders|parliamentary-electors)-county$`).test(e.id));
   assert.match(of(1844).valueLabel, /registered from 1 February 1836 to 1 February 1844$/);
   assert.match(of(1835).valueLabel, /registered up to 1 February 1835$/);
-  assert.match(of(1842).valueLabel, /registered and entitled to vote, 1842-43$/);
-  // The page has "in January, 1842"; the label waits for the owner, the rows do not.
+  assert.match(of(1842).valueLabel, /registered and entitled to vote, January 1842$/);
+  // The page has "in January, 1842" (owner approved 31 Dec 2026, item #16).
   assert.deepEqual(['1842-electors-counties', '1842-electors-boroughs', '1842-electors-barony'].map((name) => table(name).basis), Array(3).fill('registered and entitled to vote, January 1842'));
   // H.C. 1844 (435) prints the counties of 1837 and 1844 on p. 4, their cities on p. 6, and the boroughs of 1837 on p. 7 and of 1844 on p. 8.
   const pages = (/** @type {string} */ name) => ['Mayo county', 'Cork city', 'Armagh borough'].map((area) => table(name).lines.find((l) => l.area === area)?.page);
