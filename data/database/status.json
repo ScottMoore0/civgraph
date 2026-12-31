@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T14:56:03.374Z",
+  "generatedAt": "2026-12-31T18:02:44.738Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -382,11 +382,11 @@
           }
         ],
         "facts": [
-          "80,538 interest entries read from them, 7,871 once repeated entries across editions are merged."
+          "80,788 interest entries read from them, 8,120 once repeated entries across editions are merged."
         ],
         "note": null,
         "detail": null,
-        "snapshotTakenAt": "2026-12-28"
+        "snapshotTakenAt": "2026-12-31"
       }
     ],
     "elections": [
@@ -2263,11 +2263,11 @@
         "id": "government-and-administration",
         "name": "Government & Administration",
         "totals": {
-          "known": 129,
-          "complete": 50,
-          "partial": 56,
-          "notDrawn": 23,
-          "versions": 6
+          "known": 131,
+          "complete": 55,
+          "partial": 64,
+          "notDrawn": 12,
+          "versions": 9
         },
         "series": [
           {
@@ -2309,11 +2309,11 @@
               1850,
               1921
             ],
-            "known": 8,
-            "complete": 0,
-            "partial": 0,
-            "notDrawn": 8,
-            "versions": 0
+            "known": 10,
+            "complete": 2,
+            "partial": 8,
+            "notDrawn": 0,
+            "versions": 3
           },
           {
             "id": "local-government-local-authorities--ireland",
@@ -2445,9 +2445,9 @@
               1924
             ],
             "known": 2,
-            "complete": 0,
+            "complete": 2,
             "partial": 0,
-            "notDrawn": 2,
+            "notDrawn": 0,
             "versions": 0
           },
           {
@@ -2517,9 +2517,9 @@
               1921
             ],
             "known": 1,
-            "complete": 0,
+            "complete": 1,
             "partial": 0,
-            "notDrawn": 1,
+            "notDrawn": 0,
             "versions": 0
           },
           {
@@ -2541,8 +2541,8 @@
         "name": "Elections & Representation",
         "totals": {
           "known": 222,
-          "complete": 131,
-          "partial": 88,
+          "complete": 133,
+          "partial": 86,
           "notDrawn": 3,
           "versions": 14
         },
@@ -2557,8 +2557,8 @@
               1929
             ],
             "known": 57,
-            "complete": 12,
-            "partial": 45,
+            "complete": 14,
+            "partial": 43,
             "notDrawn": 0,
             "versions": 0
           },
@@ -2793,8 +2793,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 2820,
-          "complete": 2820,
+          "known": 2851,
+          "complete": 2851,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
@@ -2809,8 +2809,8 @@
               1841,
               2022
             ],
-            "known": 744,
-            "complete": 744,
+            "known": 751,
+            "complete": 751,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2821,11 +2821,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1881,
+              1766,
               2022
             ],
-            "known": 674,
-            "complete": 674,
+            "known": 681,
+            "complete": 681,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2839,8 +2839,8 @@
               1659,
               2022
             ],
-            "known": 450,
-            "complete": 450,
+            "known": 466,
+            "complete": 466,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2899,8 +2899,8 @@
               1901,
               2022
             ],
-            "known": 98,
-            "complete": 98,
+            "known": 99,
+            "complete": 99,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3999,8 +3999,8 @@
         "id": "heritage-and-culture",
         "name": "Heritage & Culture",
         "totals": {
-          "known": 92,
-          "complete": 92,
+          "known": 118,
+          "complete": 118,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4017,6 +4017,21 @@
             ],
             "known": 39,
             "complete": 39,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "historic-and-printed-maps-osni-wards-1985",
+            "name": "Wards 1985",
+            "scope": "Northern Ireland",
+            "shelf": "heritage-and-culture",
+            "years": [
+              1985,
+              1985
+            ],
+            "known": 24,
+            "complete": 24,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4120,6 +4135,21 @@
             "scope": "Ireland",
             "shelf": "heritage-and-culture",
             "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "historic-and-printed-maps-osni-wards-1973",
+            "name": "Wards 1973",
+            "scope": "Northern Ireland",
+            "shelf": "heritage-and-culture",
+            "years": [
+              1973,
+              1973
+            ],
             "known": 2,
             "complete": 2,
             "partial": 0,

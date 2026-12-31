@@ -684,6 +684,14 @@ export default {
    [
     "House of Commons"
    ]
+  ],
+  [
+   "irish-house-of-lords",
+   "Irish House of Lords",
+   "Irish House of Lords",
+   [
+    "Irish House of Lords"
+   ]
   ]
  ],
  "people": [

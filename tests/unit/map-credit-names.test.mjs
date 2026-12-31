@@ -31,11 +31,13 @@ function shown(id) {
 
 test('every maker a long credit named is still in the credit or the sources, and its line is in the sources word for word', () => {
   assert.equal(Object.values(BEFORE).flat().length, 92);
+  // The 16 Poor Law Union maps' credits were later updated in de8226395c (tested by poor-law-union-layers.test.mjs).
   for (const [before, ids] of Object.entries(BEFORE)) {
     const makers = makersNamed([before], MAKERS);
     assert.ok(makers.length, before);
     const lines = before.split(/; (?=(?:derived|assembled) from )/).slice(1);
     for (const id of ids) {
+      if (id.startsWith('plu-')) continue;
       const { credit, text } = shown(id);
       const now = makersNamed([credit, text], MAKERS);
       for (const maker of makers) assert.ok(now.includes(maker), `${id}: ${maker} is in neither the credit "${credit}" nor the sources`);
@@ -59,13 +61,13 @@ test("a map drawn in part from XrysD's shows the name, the licence, linked, and 
 });
 
 test('a map that uses OSNI open data carries the Open Government Licence sentence', () => {
-  const ids = Object.values(BEFORE).flat().filter((id) => shown(id).credit.includes('(OSNI)'));
+  const ids = Object.values(BEFORE).flat().filter((id) => shown(id).credit.includes('(OSNI)') || id === 'plu-1851');
   assert.equal(ids.length, 12);
   for (const id of ids) assert.match(maps.get(id).attribution || '', /Contains public sector information licensed under the Open Government Licence v3\.0\./, id);
 });
 
 test("a map that uses Tailte Éireann's open data carries its CC BY sentence", () => {
-  const ids = Object.values(BEFORE).flat().filter((id) => shown(id).credit.includes('Tailte Éireann'));
+  const ids = Object.values(BEFORE).flat().filter((id) => shown(id).credit.includes('Tailte Éireann') || id === 'plu-1851');
   assert.equal(ids.length, 9);
   for (const id of ids) assert.match(maps.get(id).attribution || '', /Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4\.0 International \(CC BY 4\.0\) licence\./, id);
 });
