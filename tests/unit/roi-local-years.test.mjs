@@ -14,10 +14,10 @@ import { buildPreviousElectionKeyLookup } from '../../scripts/build/election-man
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-test('the staggered years are 1928, 1934, 1955 and 1960', () => {
-  assert.deepEqual([...ROI_STAGGERED_LOCAL_YEARS], [1928, 1934, 1955, 1960]);
-  for (const y of [1928, '1934', '1955-06-23', 1960]) assert.ok(isRoiStaggeredLocalYear(y), String(y));
-  for (const y of [1942, 1945, 1950, 1967, 1974, 2024]) assert.ok(!isRoiStaggeredLocalYear(y), String(y));
+test('the staggered years are 1920, 1928, 1934, 1955 and 1960', () => {
+  assert.deepEqual([...ROI_STAGGERED_LOCAL_YEARS], [1920, 1928, 1934, 1955, 1960]);
+  for (const y of [1920, 1928, '1934', '1955-06-23', 1960]) assert.ok(isRoiStaggeredLocalYear(y), String(y));
+  for (const y of [1919, 1925, 1942, 1945, 1950, 1967, 1974, 2024]) assert.ok(!isRoiStaggeredLocalYear(y), String(y));
 });
 
 test('only the staggered years may hold more than one ireland-local poll date', () => {

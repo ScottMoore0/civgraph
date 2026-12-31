@@ -1,8 +1,8 @@
 /**
  * Republic of Ireland local election years whose councils polled on different days.
  *
- * In 1928, 1934, 1955 and 1960 the county and city councils did not all poll on one day. Each
- * council's contests are filed under its own poll date (data/elections-source/data/elections/
+ * In 1920, 1928, 1934, 1955 and 1960 the councils did not all poll on one day (in 1920 municipal
+ * councils polled on 15 January and county and rural councils in early June). Each council's contests are filed under its own poll date (data/elections-source/data/elections/
  * ireland-local/<YYYY-MM-DD>/), as by-elections and every other round are filed by poll date
  * (owner, 13 Nov 2026, OT28). The year's dates are listed as one election year: the year entry
  * `roi-local__1955`, "1955 Irish local elections", holds the year's rounds, and each round keeps
@@ -14,7 +14,7 @@
 import { dateText } from './format.js';
 
 /** The years whose councils polled on different days. */
-export const ROI_STAGGERED_LOCAL_YEARS = Object.freeze([1928, 1934, 1955, 1960]);
+export const ROI_STAGGERED_LOCAL_YEARS = Object.freeze([1920, 1928, 1934, 1955, 1960]);
 
 export const ROI_LOCAL_BODY_SLUG = 'ireland-local';
 export const ROI_LOCAL_YEAR_PREFIX = 'roi-local__';
