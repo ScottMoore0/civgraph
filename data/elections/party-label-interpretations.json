@@ -18,6 +18,16 @@
   },
   "rules": [
     {
+      "whenParty": ["Ulster Democratic Party"],
+      "party": "New Ulster Political Research Group",
+      "bodies": ["local-government"],
+      "from": "1981-05-20",
+      "until": "1981-05-21",
+      "candidates": ["Louis Scott", "Samuel Doyle", "Samuel Millar"],
+      "override": true,
+      "evidence": "Belfast Areas B, E and G, 20 May 1981: the declaration sheets print 'Indp. New Ulster Political research group', 'Indp.(Research Group)' and 'Ind. New Ulster Pol. Research P' (Electoral Office for Northern Ireland, Local Government Election Results 1981, PDF pp. 146, 152 and 156). The Ulster Loyalist Democratic Party, later the Ulster Democratic Party, replaced the group in June 1981 (Wikipedia, Ulster Democratic Party and New Ulster Political Research Group)."
+    },
+    {
       "printed": ["Lab."],
       "party": "Irish Labour",
       "bodies": ["warrenpoint-urban-district-council"],
@@ -649,6 +659,14 @@
       "until": "2016-04-26",
       "override": true,
       "evidence": "Seanad general election 2016, filed under 25 April 2016 (owner's decision, 14 November 2026): its two Independent Alliance candidates, Deirdre O'Donovan (Industrial and Commercial Panel) and Carol Hunt (National University of Ireland), are shown as Independent, as the grouping's Dáil candidates of 2016 are. IrelandElection.com labels them Independent Alliance; each contest's source note (source-checked-fixes batch independent-alliance-seanad-2016-2026-11-14) names the member of the grouping."
+    },
+    {
+      "whenParty": ["UUP"],
+      "party": "Irish Unionist",
+      "region": "ni",
+      "until": "1905-03-03",
+      "override": true,
+      "evidence": "The Ulster Unionist Council, from which the site dates the Ulster Unionist Party, was founded on 3 March 1905 (party_registry.json). Councillors printed 'U.' or 'Unionist' before that day (1899 to January 1905) are Irish Unionists, as the site names the Westminster candidates of the same years. The printed label stays."
     }
   ]
 }
