@@ -536,9 +536,10 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}, wit
     else lifeCitationCounts.unreferenced += 1;
     return { [`${field}Source`]: lifeCitationText(citation), [`${field}Citation`]: citation };
   };
-  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, overHop?: boolean, approx?: boolean, approxTo?: string | undefined, source: string, sourceLink?: { text: string, url: string } } | null} */ reference, /** @type {string} */ field) => {
+  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, withheld?: boolean, overHop?: boolean, approx?: boolean, approxTo?: string | undefined, source: string, sourceLink?: { text: string, url: string } } | null} */ reference, /** @type {string} */ field) => {
     // History of Parliament's date stands, unless a reference date settled against it replaces it.
     if (hop.length && !reference?.overHop) return {};
+    if (reference?.withheld) return {};
     const wikidata = official.life?.[field];
     if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source, ...(reference.sourceLink ? { [`${field}SourceLink`]: reference.sourceLink } : {}), ...(reference.approx ? { [`${field}Approx`]: true } : {}), ...(reference.approxTo ? { [`${field}ApproxTo`]: reference.approxTo } : {}) };
     // wikidata was read from official.life; a date given there with its own source keeps it.

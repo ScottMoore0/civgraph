@@ -120,18 +120,20 @@ test('dates of death where the site had none: two independent sources each, both
   const TAG = 'deaths-two-sources@w81-disagreements';
   const mine = Object.entries(/** @type {Record<string, any>} */ (dates.people))
     .filter(([, e]) => [e, ...Object.values(e.also || {})].some((a) => a.facts?.includes(TAG)));
-  assert.equal(mine.length, 153);
+  assert.equal(mine.length, 151);   // 153 until two of them were joined to the records they belong to
   const exact = { 4: 0, 7: 0, 10: 0 };
   for (const [id, e] of mine) {
-    const d = referenceDate(dates, id, 'died');
-    assert.match(String(d?.value), /^\d{4}(-\d\d(-\d\d)?)?$/, id);
-    assert.match(String(d?.source), /^Wikipedia \(English\), .+?; (Belfast Gazette|Belfast Corporation|House of (?:Commons|Lords)|The Irish (?:Times|News)|Irish Examiner|The Echo|Mourne Observer|Agriland|Armagh I|RTÉ News|4NI|Kilkenny Now|Slugger|Republican News|CAIN|The Independent|Traditional Unionist Voice|Workers' Party|Communist Party|Lisburn|Dictionary of Ulster|Tim Cadogan|John S\. Crone|Henry Boylan|Dictionary of Irish|B\. M\. Walker|Joseph Haydn|Thom's|Houses of|Seanad|Dáil|Northern Ireland Assembly)/, id);
-    exact[/** @type {4 | 7 | 10} */ (e.died.length)] += 1;
+    // where one source alone gives the day (w82-one-source-dates), `first` keeps what the two gave
+    const two = e.also?.died?.first ?? { died: e.died, checkedAgainst: e.checkedAgainst?.died };
+    assert.match(two.died, /^\d{4}(-\d\d(-\d\d)?)?$/, id);
+    assert.ok(e.died.startsWith(two.died), id);
+    assert.match(two.checkedAgainst?.[0]?.title, /^(Belfast Gazette|Belfast Corporation|House of (?:Commons|Lords)|The Irish (?:Times|News)|Irish Examiner|The Echo|Mourne Observer|Agriland|Armagh I|RTÉ News|4NI|Kilkenny Now|Slugger|Republican News|CAIN|The Independent|Traditional Unionist Voice|Workers' Party|Communist Party|Lisburn|Dictionary of Ulster|Tim Cadogan|John S\. Crone|Henry Boylan|Dictionary of Irish|B\. M\. Walker|Joseph Haydn|Thom's|Houses of|Seanad|Dáil|Northern Ireland Assembly)/, id);
+    exact[/** @type {4 | 7 | 10} */ (two.died.length)] += 1;
     if (e.born) assert.ok(Number(e.died.slice(0, 4)) - Number(e.born.slice(0, 4)) > 20, id);
   }
-  assert.deepEqual(exact, { 4: 36, 7: 26, 10: 91 });
+  assert.deepEqual(exact, { 4: 36, 7: 25, 10: 90 });
   // TheyWorkForYou does not say where its dates come from, so it is no second source
-  assert.ok(!mine.some(([, e]) => e.checkedAgainst?.died?.some((/** @type {{ title: string }} */ s) => /TheyWorkForYou/.test(s.title))));
+  assert.ok(!mine.some(([, e]) => (e.also?.died?.first ?? { checkedAgainst: e.checkedAgainst?.died }).checkedAgainst?.some((/** @type {{ title: string }} */ s) => /TheyWorkForYou/.test(s.title))));
   // what is left where it was the only support: the year a by-election or writ gives, or nothing (a vacancy filled early in a year may date from the year before)
   assert.deepEqual(['122801', '123787', '122838'].map((id) => dates.people[id].died.slice(0, 4)), ['1910', '1876', '1909']);
   assert.equal(shown('8169', 'died')?.[0], '2026', 'Anne Dickson: Wikipedia gives the day of her funeral');

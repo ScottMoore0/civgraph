@@ -106,6 +106,8 @@ export function referenceDate(doc, personId, field) {
   const entry = doc?.people?.[personId];
   // a date another work gives has its own citation in the entry's also (import_reference_dates.py)
   const r = entry?.also?.[field] ? { ...entry, pages: null, ...entry.also[field] } : entry;
+  // A living person whose public sources contradict each other completely has the date withheld (owner, 31 Dec 2026).
+  if (r?.withheld?.[field]) return { value: null, preferred: true, withheld: true, source: '' };
   const work = r && doc?.sources?.[r.source];
   if (!r?.[field] || !work) return null;
   const page = String(r.pages?.[field] || r.page || '');
