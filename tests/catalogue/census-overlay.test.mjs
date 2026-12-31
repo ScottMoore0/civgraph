@@ -94,7 +94,8 @@ test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures 
   // CSO's scans, facts only (w64-townlands and w64-combined; the same). And the returns of about 1659, facts only from the
   // Commission's edition of 1939 (w68-census-1659; the same). And the return of electors and houses by constituency,
   // a parliamentary paper of 1894 (w67-census-seats; the same).
-  const publicDomain = new Set(['Local Government Board for Ireland', 'Local Government Boundaries Commissioner for Northern Ireland', 'Census of Ireland', 'Irish Manuscripts Commission', 'House of Commons']);
+  // And the returns of families by religion of 1766, facts only from the articles that print them (w80-gaps).
+  const publicDomain = new Set(['Local Government Board for Ireland', 'Local Government Boundaries Commissioner for Northern Ireland', 'Census of Ireland', 'Irish Manuscripts Commission', 'House of Commons', 'Irish House of Lords']);
   for (const e of entries) {
     const providers = [e.provider].flat();
     assert.equal(licenceFor(e).short, providers.some((p) => publicDomain.has(p)) ? 'Public domain' : providers.some((p) => ccby.has(p)) ? 'CC BY 4.0' : 'OGL v3.0', e.id);
