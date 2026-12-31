@@ -109,7 +109,7 @@ export function renamePmtilesKey(keyOrUrl) {
   // rebuild uploaded under a dated name beside its old key (eds-leinster-1910-vector-2026-11-23
   // .pmtiles), which keeps its name.
   const renamed = renameLayerId(stem);
-  if (renamed === stem && !/-(vector|raster|alias)(-\d{4}-\d{2}-\d{2})?$/.test(stem)) return null;
+  if (renamed === stem && !/-(vector|raster|alias)(-\d{4}-\d{2}-\d{2}[a-z]?)?$/.test(stem)) return null;
   return { from: key, to: `${NEW_PMTILES_PREFIX}${renamed}.pmtiles` };
 }
 

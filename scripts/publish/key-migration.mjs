@@ -79,8 +79,8 @@ export function stateFromVerify(status) {
  */
 export function pairShapeProblem({ from, to }) {
   // A rebuild uploaded under a dated name beside its old key (x-vector-2026-11-23.pmtiles) is
-  // named by the same id.
-  const stem = (/** @type {string} */ key) => key.slice(key.lastIndexOf('/') + 1).replace(/\.pmtiles$/, '').replace(/-\d{4}-\d{2}-\d{2}$/, '');
+  // named by the same id; a letter marks a second one that day (x-vector-2026-12-26b.pmtiles).
+  const stem = (/** @type {string} */ key) => key.slice(key.lastIndexOf('/') + 1).replace(/\.pmtiles$/, '').replace(/-\d{4}-\d{2}-\d{2}[a-z]?$/, '');
   if (layerIdForm(stem(to)) !== 'current') return `${to} is not named by a renamed (-vector, -raster, -alias) id`;
   if (layerIdForm(stem(from)) === 'other') return `${from} is not named by a layer id on either side of the rename`;
   return null;

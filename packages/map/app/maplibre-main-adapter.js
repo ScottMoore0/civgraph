@@ -1594,9 +1594,14 @@ export class Test2MapLibreMainAdapter {
       state = /** @type {MainLayerState} */ (await this.loadLayer(mapConfig, { fit: false, partial: true }));
     }
     this.ensurePartialFeatureState(state);
-    const properties = { name: featureName || featureId };
-    // A retired id (an area joined into another) is read as the id it became.
+    // A retired id (an area joined into another, or renamed) is read as the id it became, and the
+    // link's name, as old as its id, gives way to the area's own.
     const requestedId = currentFeatureId(this.renderer?.layers.get(state.testLayerId)?.config, featureId);
+    if (requestedId !== normalizeFeatureId(featureId)) {
+      featureId = requestedId;
+      featureName = null;
+    }
+    const properties = { name: featureName || featureId };
     let existing = this.findRenderedFeature(mainId, requestedId, featureName);
     const id = requestedId || normalizeFeatureId(existing?.id) || normalizeFeatureId(featureName);
     if (existing?.properties) Object.assign(properties, existing.properties);
@@ -1634,6 +1639,7 @@ export class Test2MapLibreMainAdapter {
       if (existing?.properties) Object.assign(properties, existing.properties);
       if (existing?.geometry) state.featureGeometry.set(id, existing.geometry);
       state.featureProperties.set(id, properties);
+      if (!featureName && existing?.featureName && state.featureNames.has(id)) state.featureNames.set(id, existing.featureName);
     }
     // The feature found on the map, by its own id: a search result may name it by another (its
     // spatial-index id, a ward's WARD93_ID), which the map's feature state does not know.

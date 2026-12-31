@@ -43,6 +43,8 @@ test('PMTiles keys and CDN URLs map to the new prefix; anything else is not cove
     { from: `${LEGACY_DIR}wards-1984-vector-test.pmtiles`, to: 'data/maps/pmtiles/wards-1984-vector.pmtiles' });
   assert.deepEqual(renamePmtilesKey(`${LEGACY_DIR}eds-leinster-1910-vector-2026-11-23.pmtiles`),
     { from: `${LEGACY_DIR}eds-leinster-1910-vector-2026-11-23.pmtiles`, to: 'data/maps/pmtiles/eds-leinster-1910-vector-2026-11-23.pmtiles' });
+  // A second build on the same day carries a letter.
+  assert.equal(renamePmtilesKey(`${LEGACY_DIR}local-authorities-1957-vector-2026-12-26b.pmtiles`)?.to, 'data/maps/pmtiles/local-authorities-1957-vector-2026-12-26b.pmtiles');
   assert.equal(renamePmtilesKey(`${LEGACY_DIR}x-2026-11-23.pmtiles`), null);
   assert.equal(renamePmtilesKey('/render/pmtiles/generated/wards-1984-vector-test.pmtiles'), null);
   assert.equal(renamePmtilesKey(`${LEGACY_DIR}sub/x-vector-test.pmtiles`), null);

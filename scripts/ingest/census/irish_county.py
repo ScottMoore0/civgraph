@@ -120,6 +120,9 @@ def roi_rows(county, part=''):
     return [f'{name} ({part})' if part else name]
 
 
+# The data store never overwrites a file, so changed rows take a new date (26 Dec 2026: Leix on the maps up to 1957).
+ROI_TABLE = 'irish-speakers-roi-1926-2022-2026-12-26.csv'
+
 # ---- the maps ----------------------------------------------------------------------------------------------
 
 def county_code(county):
@@ -152,7 +155,7 @@ def edition_names(edition):
                       ['TIPPERARY (NORTH RIDING) COUNTY COUNCIL', 'TIPPERARY (SOUTH RIDING) COUNTY COUNCIL'])
         else:
             if county == 'Laois':
-                up = 'LEIX' if edition < 1931 else 'LAOIGHIS' if edition < 2002 else 'LAOIS'
+                up = 'LEIX' if edition <= 1957 else 'LAOIGHIS' if edition < 2002 else 'LAOIS'
             if county == 'Donegal' and edition < 1931:
                 up = 'TIRCONAILL'
             names.append(f'{up} COUNTY COUNCIL')
@@ -230,7 +233,7 @@ def main(path):
         return ROI_SHEET, rows, rows[0]
     roi_table = table(figures, 'Authority', authorities, list(EDITIONS), roi)
     check_totals('roi', figures, roi_table, list(EDITIONS), [(ROI_SHEET, 'Republic of Ireland')])
-    write_csv('irish-speakers-roi-1926-2022.csv', roi_table)
+    write_csv(ROI_TABLE, roi_table)
 
     ni = table(figures, 'CountyName', list(NI_COUNTIES), NI_YEARS, lambda code, year: (NI_SHEET, [NI_COUNTIES[code]], NI_COUNTIES[code]))
     check_totals('ni', figures, ni, NI_YEARS, [(NI_SHEET, 'Northern Ireland')])
@@ -273,7 +276,7 @@ def entries():
         key = 'ENG_NAME_VALUE' if edition == 2024 else 'ENGLISH'
         by = 'by county or county borough' if edition < 2002 else 'by county or city'
         notes = ([ANSWERED] if year >= 1996 else []) + ([DUBLIN] if edition >= 1994 else [])
-        add('roi', year, f'local-authorities-{edition}', 'irish-speakers-roi-1926-2022.csv', key, AREA_TYPE[edition], 'roi', by,
+        add('roi', year, f'local-authorities-{edition}', ROI_TABLE, key, AREA_TYPE[edition], 'roi', by,
             'people aged 3 and over', notes)
         out[-1]['csvKeyColumn'] = 'Authority'
     for year in NI_YEARS:

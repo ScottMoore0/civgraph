@@ -5,6 +5,7 @@
  * installMethods: `this` is the controller.
  */
 
+import { searchableName } from '../../../core/src/county-spellings.mjs';
 import dataService from '../data-service.js';
 import featureLoader from '../feature-loader.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -185,8 +186,7 @@ export class FeatureSearchMethods {
             }
             candidates = [];
             for (const feature of (featureLoader.spatialIndex || [])) {
-                const name = (feature.name || '').toLowerCase();
-                if (name.includes(probe)) {
+                if (searchableName(feature.name).includes(probe)) {
                     candidates.push({
                         id: feature.id,
                         name: feature.name,
@@ -266,8 +266,7 @@ export class FeatureSearchMethods {
                 catch { perMap = null; }
                 if (!perMap) continue;
                 for (const f of perMap) {
-                    const name = (f.name || '').toLowerCase();
-                    if (!name.includes(probe)) continue;
+                    if (!searchableName(f.name).includes(probe)) continue;
                     const k = `${f.mapId || m.id}::${f.id ?? f.name}`;
                     if (seen.has(k)) continue;
                     seen.add(k);
@@ -287,16 +286,17 @@ export class FeatureSearchMethods {
         const scored = [];
         for (const c of candidates) {
             const name = (c.name || '').toLowerCase();
+            const searched = searchableName(name);
 
             // All feature-tokens must appear in the name; otherwise drop.
             let allMatch = true;
             let nameScore = 0;
             for (const ft of featureTokens) {
-                if (!name.includes(ft)) { allMatch = false; break; }
+                if (!searched.includes(ft)) { allMatch = false; break; }
                 nameScore += 1;
                 if (name.startsWith(ft)) nameScore += 1;
                 // Whole-word bonus
-                if (new RegExp(`\\b${ft.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(name)) nameScore += 1;
+                if (new RegExp(`\\b${ft.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(searched)) nameScore += 1;
             }
             if (!allMatch) continue;
 

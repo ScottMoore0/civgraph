@@ -27,6 +27,8 @@ CC_BY = {'name': 'Creative Commons Attribution 4.0 International', 'short': 'CC 
 YEARS = (1901, 1911, 1926, 1936, 1946, 1961, 1966, 1971, 1981, 1986, 1991, 2002, 2006, 2011, 2016)
 # In the CSVs' names: the data store never overwrites a file, so a change of figures takes a new date.
 BUILT = '2026-12-16'
+# The maps whose rows changed since: Leix, not Laoighis, up to 1957 (Phelim Birch's spelling, owner, 26 Dec 2026).
+REBUILT = {1931: '2026-12-26', 1944: '2026-12-26', 1957: '2026-12-26'}
 MAPS = {**EDITIONS, 1901: 1915, 1911: 1915, 1966: 1966}
 # The map of 1915 is the only edition with the names of before 1922.
 OLD_NAMES = {'TIRCONAILL': 'DONEGAL', 'LEIX': "QUEEN'S", 'OFFALY': "KING'S"}
@@ -81,7 +83,7 @@ def read():
 
 
 def csv_name(edition):
-    return f'roi-one-room-dwellings-{edition}-map-{BUILT}.csv'
+    return f'roi-one-room-dwellings-{edition}-map-{REBUILT.get(edition, BUILT)}.csv'
 
 
 def table(figures, edition):
