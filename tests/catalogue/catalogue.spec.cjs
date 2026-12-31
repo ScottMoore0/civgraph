@@ -654,16 +654,22 @@ test('N15b a row whose maps are all still to be added says so, lists them on req
   await open(page);
   await pane(page).locator('[data-cn-act="filters"]').click();
   await pane(page).locator('[data-cn-without-maps]').check();
-  for (const id of ['local-government-poor-law-unions--roi', 'local-government-poor-law-unions--ireland', 'local-government-towns-improvement-act-towns']) {
-    const r = row(page, id);
-    await expect(r.locator('.cn-badge--todo')).toHaveText('To be added');
-    await expect(r.locator('[data-cn-toggle]')).toHaveCount(0);
-    await expect(r.locator('[data-cn-expand]')).toHaveCount(0);
+  const r = row(page, 'local-government-towns-improvement-act-towns');
+  await expect(r.locator('.cn-badge--todo')).toHaveText('To be added');
+  await expect(r.locator('[data-cn-toggle]')).toHaveCount(0);
+  await expect(r.locator('[data-cn-expand]')).toHaveCount(0);
+  await r.locator('[data-cn-todo]').click();
+  await expect(r.locator('.cn-chip--todo').first()).toBeVisible();
+});
+
+test('the Poor Law Unions are shown again (27 Dec 2026): no edition is to be added, and those of 1851 to 1901 say Incomplete', async ({ page }) => {
+  await open(page);
+  for (const id of ['local-government-poor-law-unions--roi', 'local-government-poor-law-unions', 'local-government-poor-law-unions--ireland']) {
+    await expect(row(page, id).locator('.cn-badge--todo')).toHaveCount(0);
   }
-  const plu = row(page, 'local-government-poor-law-unions--ireland');
-  await plu.locator('[data-cn-todo]').click();
-  await expect(plu.locator('.cn-chip--todo')).toHaveCount(8);
-  await expect(plu.locator('.cn-chip--todo').first()).toContainText('1921');
+  const { maps } = JSON.parse(require('node:fs').readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  for (const id of ['1851', '1871', '1881', '1885-09-30', '1886-09-30', '1891', '1891-09-30', '1901']) expect(maps[`plu-${id}`].status, id).toBe('incomplete');
+  for (const id of ['1911', '1921']) expect(maps[`plu-${id}`].status, id).toBe('ready');
 });
 
 test('W63a categories with no maps are left out until asked for; the choice is kept, and is not a filter', async ({ page }) => {

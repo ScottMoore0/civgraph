@@ -265896,6 +265896,4083 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/county-ed-1924-06-20-vector-2026-12-12.labels.geojson"
     },
     {
+      "id": "plu-1911-vector",
+      "sourceMapId": "plu-1911",
+      "name": "Poor Law Unions 2 Apr 1911",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1911-04-02",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1911/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1911/metadata.json",
+      "sourceLayer": "plu_1911",
+      "promoteId": "union_printed",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1911, General Report (Cd. 6663), Table 51: area, houses and population of each Poor Law Union, and Table 147",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The union acreage (census_acres) and population (census_pop) of each union; 158 unions and 3,673 DEDs."
+        },
+        {
+          "label": "Census of Ireland 1911, Area, houses and population (county volumes), Tables VI and VII",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "Table VI lists each county district with its DEDs, their Table VII numbers, areas and populations; Table VII lists the townlands by union, registrar's district and DED. Table VI of every held volume was transcribed from the page images; the DED-to-union lookup is a download of this map."
+        },
+        {
+          "label": "Census of Ireland 1911, Area, houses and population, King's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_King%27s_County.pdf",
+          "note": "Each county district of King's County with its DEDs, areas and populations, transcribed from the page images; the DEDs reconcile exactly with the printed totals (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Freeman's Journal, 9 Nov 1907, p. 8; Kerry Weekly Reporter, 16 Nov 1907, p. 9 (Irish Newspaper Archives)",
+          "note": "The Local Government Board's inquiry at Tulla workhouse, by Inspector C. H. O'Conor, into converting the workhouse to an auxiliary asylum and amalgamating Tulla Union with Ennis and Scarriff. The 1911 census puts the whole of Tulla's area in Scarriff Union."
+        },
+        {
+          "label": "Dáil Éireann debates, 28 May 1925",
+          "url": "https://www.oireachtas.ie/en/debates/debate/dail/1925-05-28/7/",
+          "note": "The Tulla workhouse premises were transferred to Clare County Council by the Local Government Board on 15 Jul 1909."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1911.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1911",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 2 Apr 1911",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-1911.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1911_2026-12-26",
+      "idProperty": "union_printed",
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct",
+        "printed_ed_sum_vs_table51_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year"
+      ],
+      "categoricalValues": {
+        "union_printed": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Birr",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill"
+        ],
+        "union_norm": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan"
+        ],
+        "counties": [
+          "Antrim",
+          "Armagh",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Louth",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim; Armagh; Down",
+          "Antrim; Down",
+          "Armagh; Down",
+          "Armagh; Monaghan",
+          "Carlow; Kildare; Wicklow",
+          "Carlow; Kilkenny; Wexford",
+          "Carlow; Queen's County",
+          "Cavan; Fermanagh",
+          "Cavan; Leitrim",
+          "Cavan; Longford; Westmeath"
+        ],
+        "census_acres_source": [
+          "1911 General Report Table 51"
+        ],
+        "census_pop_year": [
+          "1911"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1911.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1911.fgb",
+        "bytes": 12487092,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 96983
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1911/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles",
+        "bytes": 8192450,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-27T20:31:34.648Z",
+        "fallback": "/render/tiles/generated/plu-1911/{z}/{x}/{y}.pbf",
+        "sourceSha256": "300d88bdfb37f4f01becd6bfbfcd3b2383bf6da224ea21e667d7de4fd2179f3c",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles"
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1911-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1911-vector-2026-12-27.labels.geojson"
+    },
+    {
+      "id": "plu-1901-vector",
+      "sourceMapId": "plu-1901",
+      "name": "Poor Law Unions 31 Mar 1901",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1901-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1901/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1901/metadata.json",
+      "sourceLayer": "plu_1901",
+      "promoteId": "union_printed",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1901, county volumes (Report), Tables VI and VII",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "Each county district with its DEDs, areas and populations (Table VI), and the townlands by union (Table VII). Transcribed from the page images."
+        },
+        {
+          "label": "Census of Ireland 1911, County of Clare, notes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "Tulla Union amalgamated with Scarriff after 1901."
+        },
+        {
+          "label": "workhouses.org.uk — Glin Union",
+          "url": "https://www.workhouses.org.uk/Glin/",
+          "note": "Union dissolved 30 Sep 1891; its divisions went to Listowel and Rathkeale."
+        },
+        {
+          "label": "Census of Ireland 1901, King's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/445_Report_Of_Ireland_Ireland_1901_King%27s_County.pdf",
+          "note": "Each county district of King's County with its DEDs, areas and populations, transcribed from the page images (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1901, Queen's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1901/446_Report_Of_Ireland_Ireland_1901_Queen%27s_County.pdf",
+          "note": "Each county district of Queen's County with its DEDs, areas and populations, transcribed from the page images (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Local Government Board for Ireland, 20th report (1892), pp. 15 and 57-72",
+          "url": "https://archive.org/details/op1252907-1001",
+          "note": "The orders that dissolved Glin Union on 30 Sep 1891."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1901.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1901",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 31 Mar 1901",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-1901.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1901_2026-12-27_partial-traced",
+      "idProperty": "union_printed",
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year"
+      ],
+      "categoricalValues": {
+        "union_printed": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Birr",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill"
+        ],
+        "union_norm": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan"
+        ],
+        "counties": [
+          "Antrim",
+          "Armagh",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Louth",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim; Armagh; Down",
+          "Antrim; Down",
+          "Armagh; Down",
+          "Armagh; Monaghan",
+          "Carlow; Kildare; Wicklow",
+          "Carlow; Kilkenny; Wexford",
+          "Carlow; Queen's County",
+          "Cavan; Fermanagh",
+          "Cavan; Leitrim",
+          "Cavan; Longford; Westmeath"
+        ],
+        "census_acres_source": [
+          "sum of 1901 Table VI DED areas",
+          "sum of 1901 Table VI DED areas; parts in King's/Queen's County/Limerick (1901 volumes not held) use map area"
+        ],
+        "census_pop_year": [
+          "1901"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1901.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1901.fgb",
+        "bytes": 12438919,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 97545
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1901/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles",
+        "bytes": 8283372,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T17:27:06.000Z",
+        "fallback": "/render/tiles/generated/plu-1901/{z}/{x}/{y}.pbf",
+        "sourceSha256": "5b78b530c79b1c951d2cf4e6b5f5c826fe19864096fdb61e94492289f8670837",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles"
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1901-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1901-vector-2026-12-28.labels.geojson"
+    },
+    {
+      "id": "plu-1921-vector",
+      "sourceMapId": "plu-1921",
+      "name": "Poor Law Unions 31 Mar 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1921-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1921/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1921/metadata.json",
+      "sourceLayer": "plu_1921",
+      "promoteId": "union_printed",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1911, General Report (Cd. 6663), Table 51: area, houses and population of each Poor Law Union, and Table 147",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The union acreage (census_acres) and population (census_pop) of each union; 158 unions and 3,673 DEDs."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926, General Report, pp. xvii-xviii",
+          "note": "Changes since 1911: the Portrush extension of 1 Apr 1915 (Local Government Board (Ireland) Provisional Order Confirmation (No. 3) Act 1914), and the cross-border reorganisation of 1 Apr 1921, items (i)-(q)."
+        },
+        {
+          "label": "Census of Ireland 1911, Area, houses and population, King's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/releasespublications/documents/ep/storiesfromcensus1911/census1911originalreports/455_Area_Houses_and_population_Leinster_Ireland_1911_King%27s_County.pdf",
+          "note": "Each county district of King's County with its DEDs, areas and populations, transcribed from the page images; the DEDs reconcile exactly with the printed totals (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "HC Deb 15 Feb 1917 vol 90 c768: Local Government Board (Ireland) orders",
+          "url": "https://api.parliament.uk/historic-hansard/commons/1917/feb/15/local-government-board-ireland",
+          "note": "Orders laid under the Poor Relief (Ireland) Acts, \"(1) dissolving the Mitchelstown Union and adding the several townlands thereof to the Fermoy Union\". The sealed order is dated 14 Oct 1916 and took effect from 1 Nov 1916 (Cork City and County Archives, Fermoy Board of Guardians minutes, IE CCCA/BG/89, item 35)."
+        },
+        {
+          "label": "Cork City and County Archives, Fermoy Board of Guardians, IE CCCA/BG/89",
+          "url": "https://publications.corkarchives.ie/view/1035908386/9/",
+          "note": "Item 35 (1 Apr 1916 - 24 Mar 1917): the Local Government Board's sealed order of 14 Oct 1916 dissolving Mitchelstown Union as from 1 Nov 1916, its area to form part of Fermoy Union."
+        },
+        {
+          "label": "Cootehill Union dissolved (1 Apr 1917): Freeman's Journal, 15 Jan 1917, p. 3, and 9 Mar 1917, p. 6; Northern Standard, 10 Mar 1917, p. 3; Anglo-Celt, 23 Dec 1916, p. 7 (Irish Newspaper Archives)",
+          "note": "The Local Government Board's sealed order dissolving Cootehill Union as from 1 Apr 1917: the electoral divisions of Cootehill No. 2 Rural District (Co. Monaghan: Aghabog, Anny, Cormeen, Dawsongrove, Drum, Killynenagh, Lisnaveane) to Clones Union, and the Co. Cavan part to Cavan Union."
+        },
+        {
+          "label": "Annual Report of the Local Government Board for Ireland for the year ended 31 Mar 1917 [Cd. 8765], p. xxix, \"Amalgamation of Unions\"",
+          "url": "https://archive.org/details/op1256592-1001",
+          "note": "The Board's orders under seal, issued in the year to 31 Mar 1917, dissolving the Cootehill, Killala and Mitchelstown Unions: Cootehill was amalgamated with the Clones and Cavan Unions, Cootehill No. 1 Rural District with Cavan Rural District and Cootehill No. 2 with Clones No. 1; Killala with Ballina (and Killala Rural District with Ballina's); Mitchelstown with Fermoy, its two rural districts kept separate. The Cootehill order reached the Clones guardians on 9 Mar 1917 (Northern Standard, 10 Mar 1917, p. 3)."
+        },
+        {
+          "label": "Cavan County Archives, Cootehill Rural District Council minute books, RDC1/7 (11 Feb 1916 - 23 Mar 1917), and Cootehill Board of Guardians minute books, BG68 (to 30 Mar 1917)",
+          "url": "https://www.cavanlibrary.ie/media/sizn1e1j/rural-district-councils.pdf",
+          "note": "The archive's description of the minutes of 9 Feb 1917: the Local Government Board intended to dissolve Cootehill Poor Law Union and add it to Cavan Poor Law Union, and to amalgamate Cootehill No. 1 Rural District with Cavan Rural District. Both series end in March 1917."
+        },
+        {
+          "label": "Killala Union dissolved (1 Apr 1917): Western People, 6 Jan 1917, p. 9, and 24 Feb 1917, pp. 5 and 7; Connaught Telegraph, 24 Feb 1917, p. 3 (Irish Newspaper Archives)",
+          "note": "The Local Government Board's sealed order of Feb 1917 dissolving Killala Union and amalgamating it with Ballina Union as from 1 Apr 1917; all eight Killala DEDs went to Ballina."
+        },
+        {
+          "label": "Dublin Union formed (1918): Irish Independent, 8 Aug 1918, p. 3; Evening Telegraph, 25 Sep 1918, p. 1, and 2 Oct 1918, p. 1 (Irish Newspaper Archives); National Archives of Ireland, Poor Law records guide",
+          "url": "https://nationalarchives.ie/help-with-research/research-guides/poor-law-records/",
+          "note": "The North Dublin and South Dublin boards agreed the Local Government Board's amalgamation scheme on 7 Aug 1918 (the North Dublin workhouse having been taken by the military); both boards still met separately on 25 Sep 1918, and the board of the Dublin Union met on 2 Oct 1918. The order (a sealed order under the Poor Relief Acts) has not been seen; it probably took effect on 1 Oct 1918. The National Archives: the two unions' minute books were united into one series after the amalgamation of 1918."
+        },
+        {
+          "label": "Poor Relief (Ireland) Act 1838 (1 & 2 Vict. c. 56), s. 16",
+          "url": "https://www.irishstatutebook.ie/eli/1838/act/56/section/16/enacted/en/html",
+          "note": "The Poor Law Commissioners' (later the Local Government Board's) power to dissolve a union and add its townlands to another by sealed order. Every union change of 1916-1921 was made by such an order."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1921.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland 1911 and the Local Government Board's orders to 1921",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1921",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "1916",
+        "1917",
+        "1918",
+        "Dublin Union",
+        "Poor Law Unions 31 Mar 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1921-vector.json",
+      "sourceFile": "render/source-cache/vector-intake/plu-1921.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1921_2026-12-26",
+      "idProperty": "union_printed",
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct",
+        "changes_since_1911"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year",
+        "changes_since_1911"
+      ],
+      "categoricalValues": {
+        "union_printed": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Ballina",
+          "Bawnboy",
+          "Belfast",
+          "Birr",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dublin",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan"
+        ],
+        "union_norm": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Ballina",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dublin",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford"
+        ],
+        "counties": [
+          "Antrim",
+          "Armagh",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Louth",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim; Armagh; Down",
+          "Antrim; Down",
+          "Armagh; Down",
+          "Armagh; Monaghan",
+          "Carlow; Kildare; Wicklow",
+          "Carlow; Kilkenny; Wexford",
+          "Carlow; Queen's County",
+          "Cavan; Fermanagh",
+          "Cavan; Leitrim",
+          "Cavan; Longford; Westmeath"
+        ],
+        "census_acres_source": [
+          "1911 General Report Table 51 (1911 extent; see changeNote)",
+          "1911 General Report Table 51 for Cavan Union, plus the 1911 Table VI figures of the 13 Co. Cavan DEDs of Cootehill Union",
+          "1911 General Report Table 51 for Clones Union, plus the 1911 Table VI figures of the 7 Co. Monaghan DEDs of Cootehill Union",
+          "1911 General Report Table 51: Ballina and Killala Unions added together",
+          "1911 General Report Table 51: Fermoy and Mitchelstown Unions added together",
+          "1911 General Report Table 51: North Dublin and South Dublin Unions added together"
+        ],
+        "census_pop_year": [
+          "1911"
+        ],
+        "changes_since_1911": [
+          "",
+          "Cootehill Union dissolved from 1 Apr 1917 (LGB sealed order); its Co. Cavan DEDs (Cootehill No. 1 RD and Cootehill UD) added to Cavan Union",
+          "Cootehill Union dissolved from 1 Apr 1917 (LGB sealed order); its Co. Monaghan DEDs (Cootehill No. 2 RD) added to Clones Union",
+          "Enlarged 1 Apr 1915 by the part of Ballylagan DED taken into Portrush Urban District (drawn whole)",
+          "Killala Union dissolved from 1 Apr 1917 (LGB sealed order of Feb 1917) and added to Ballina Union",
+          "Mitchelstown Union dissolved from 1 Nov 1916 (LGB sealed order of 14 Oct 1916) and its townlands added to Fermoy Union",
+          "North Dublin and South Dublin Unions amalgamated as the Dublin Union in 1918 (LGB sealed order; in effect by 2 Oct 1918, probably from 1 Oct 1918)",
+          "Reduced 1 Apr 1915 by the part of Ballylagan DED taken into Portrush Urban District (drawn whole)"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1921.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1921.fgb",
+        "bytes": 12585465,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 97245
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1921/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles",
+        "bytes": 8265690,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-27T20:31:34.648Z",
+        "fallback": "/render/tiles/generated/plu-1921/{z}/{x}/{y}.pbf",
+        "sourceSha256": "78c19940b05fb16b763c3c14ecfdf69c6426c8cae65fb63bc7f95c9ee2893614",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1921-vector-2026-12-27.labels.geojson"
+    },
+    {
+      "id": "plu-parts-1911-vector",
+      "sourceMapId": "plu-parts-1911",
+      "name": "Poor Law Unions by county 2 Apr 1911",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1911-04-02",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-parts-1911/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-parts-1911/metadata.json",
+      "sourceLayer": "plu_parts_1911",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#9C7BC4",
+        "fillColor": "#9C7BC4",
+        "fillOpacity": 0.18,
+        "weight": 1.5
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1911, county volumes, Table VI",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The county district (and so the union and county) of each DED; see the whole-union map (Poor Law Unions 2 Apr 1911) for the full method and sources."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-parts-1911.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "county part",
+        "1911",
+        "before partition",
+        "ireland",
+        "Poor Law Unions by county 2 Apr 1911",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C7BC4",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-parts-1911.fgb",
+      "sourceDatasetLayer": "Poor_Law_Union_Parts_1911_2026-12-26",
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "county",
+        "ed_count",
+        "area_km2"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "county"
+      ],
+      "categoricalValues": {
+        "union_printed": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Birr",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill"
+        ],
+        "union_norm": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan"
+        ],
+        "county": [
+          "Antrim",
+          "Armagh",
+          "Carlow",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kildare",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Louth",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Fermanagh",
+          "King's County",
+          "Londonderry",
+          "Queen's County",
+          "Roscommon",
+          "Tipperary",
+          "Waterford",
+          "Westmeath"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-parts-1911.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-parts-1911.fgb",
+        "bytes": 12189027,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 100724
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-parts-1911/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles",
+        "url": "/render/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles",
+        "bytes": 8111010,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-27T20:31:34.648Z",
+        "fallback": "/render/tiles/generated/plu-parts-1911/{z}/{x}/{y}.pbf",
+        "sourceSha256": "fcbebead44058db6fdde3b90d3c90521dcb264f68ee303220b8e650b083d1dd8",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles"
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "featureIndexIdFromFid": true,
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-parts-1911-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-parts-1911-vector-2026-12-27.labels.geojson"
+    },
+    {
+      "id": "plu-parts-1901-vector",
+      "sourceMapId": "plu-parts-1901",
+      "name": "Poor Law Unions by county 31 Mar 1901",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1901-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-parts-1901/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-parts-1901/metadata.json",
+      "sourceLayer": "plu_parts_1901",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#9C7BC4",
+        "fillColor": "#9C7BC4",
+        "fillOpacity": 0.18,
+        "weight": 1.5
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1901, county volumes, Table VI",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The county district (and so the union and county) of each DED; see the whole-union map (Poor Law Unions 31 Mar 1901) for the full method and sources."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Local Government Board for Ireland, 20th report (1892), pp. 15 and 57-72",
+          "url": "https://archive.org/details/op1252907-1001",
+          "note": "The orders that dissolved Glin Union on 30 Sep 1891."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-parts-1901.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "county part",
+        "1901",
+        "before partition",
+        "ireland",
+        "Poor Law Unions by county 31 Mar 1901",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C7BC4",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-parts-1901.fgb",
+      "sourceDatasetLayer": "Poor_Law_Union_Parts_1901_2026-12-27_partial-traced",
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "county",
+        "ed_count",
+        "area_km2"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "county"
+      ],
+      "categoricalValues": {
+        "union_printed": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Birr",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill"
+        ],
+        "union_norm": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan"
+        ],
+        "county": [
+          "Antrim",
+          "Armagh",
+          "Carlow",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kildare",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Louth",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Fermanagh",
+          "King's County",
+          "Londonderry",
+          "Queen's County",
+          "Roscommon",
+          "Tipperary",
+          "Waterford",
+          "Westmeath"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-parts-1901.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-parts-1901.fgb",
+        "bytes": 12209373,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 101040
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-parts-1901/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles",
+        "bytes": 8248397,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T17:29:15.000Z",
+        "fallback": "/render/tiles/generated/plu-parts-1901/{z}/{x}/{y}.pbf",
+        "sourceSha256": "ec912da8c63bae2af0a70d9660338e77ae50303303e30ed8a1a493c91c5dbd48",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles"
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "featureIndexIdFromFid": true,
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-parts-1901-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-parts-1901-vector-2026-12-28.labels.geojson"
+    },
+    {
+      "id": "plu-parts-1921-vector",
+      "sourceMapId": "plu-parts-1921",
+      "name": "Poor Law Unions by county 31 Mar 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1921-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-parts-1921/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-parts-1921/metadata.json",
+      "sourceLayer": "plu_parts_1921",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#9C7BC4",
+        "fillColor": "#9C7BC4",
+        "fillOpacity": 0.18,
+        "weight": 1.5
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1911, county volumes, Table VI",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The county district (and so the union and county) of each DED; see the whole-union map (Poor Law Unions 31 Mar 1921) for the full method, the 1915-1918 union changes and sources."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-parts-1921.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland 1911 and the Local Government Board's orders to 1921",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "county part",
+        "1921",
+        "before partition",
+        "ireland",
+        "Poor Law Unions by county 31 Mar 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C7BC4",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-parts-1921.fgb",
+      "sourceDatasetLayer": "Poor_Law_Union_Parts_1921_2026-12-26",
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "county",
+        "ed_count",
+        "area_km2"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "county"
+      ],
+      "categoricalValues": {
+        "union_printed": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Birr",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dublin",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford"
+        ],
+        "union_norm": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Delvin",
+          "Drogheda",
+          "Dublin",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill"
+        ],
+        "county": [
+          "Antrim",
+          "Armagh",
+          "Carlow",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kildare",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Louth",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Fermanagh",
+          "King's County",
+          "Londonderry",
+          "Queen's County",
+          "Roscommon",
+          "Tipperary",
+          "Waterford",
+          "Westmeath"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-parts-1921.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-parts-1921.fgb",
+        "bytes": 12109592,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 99414
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-parts-1921/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles",
+        "url": "/render/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles",
+        "bytes": 8050310,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-27T20:31:34.648Z",
+        "fallback": "/render/tiles/generated/plu-parts-1921/{z}/{x}/{y}.pbf",
+        "sourceSha256": "52c8e39b835907bd56c91567d3489a35d4bc4e7623d8570957dfe95ec5fd5d01",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles"
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "featureIndexIdFromFid": true,
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-parts-1921-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-parts-1921-vector-2026-12-27.labels.geojson"
+    },
+    {
+      "id": "plu-ni-1924-04-01-vector",
+      "sourceMapId": "plu-ni-1924-04-01",
+      "name": "Poor Law Unions 1 Apr 1924",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1924-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-ni-1924-04-01/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-ni-1924-04-01/metadata.json",
+      "sourceLayer": "plu_ni_1924_04_01",
+      "promoteId": "union",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          54.0227248,
+          -8.17744
+        ],
+        [
+          55.3129847,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B4E9B",
+        "fillColor": "#6B4E9B",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Belfast Gazette issue 105 (Downpatrick and Newtownards Unions)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/105/data.pdf",
+          "note": "29 Jun 1923, pp. 300, 316-317. Ministry of Home Affairs orders of 16 Jun 1923: the townlands of the Ardkeen, Portaferry and Quintin electoral divisions separated from Downpatrick Union and added to Newtownards Union, in force 1 Apr 1924 (townland schedules printed)."
+        },
+        {
+          "label": "Belfast Gazette issue 144 (Superintendent Registrars' Districts of Downpatrick and Newtownards)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/144/data.pdf",
+          "note": "28 Mar 1924, p. 678. Registrar-General's order of 18 Mar 1924 making the same change to the registration districts from 1 Apr 1924."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926: General Report",
+          "note": "Administrative divisions pp. xvii-xviii (27 unions; change (r): part of Downpatrick RD and Union to Newtownards, 1 Apr 1924); Table 4, Poor Law Unions (areas and populations)."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
+          "note": "Index 2 (unions by county), Index 3 (county districts with their union) and Index 7 (DEDs, with the union noted where it differs from the rural district)."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1937: Preliminary Report",
+          "note": "Supplement to the 1926 index, p. 10: no changes to Poor Law Unions 1926-1937. Table 6, Poor-Law Unions (areas and populations, 1937)."
+        },
+        {
+          "label": "Public Health and Local Government (Abolition of Boards of Guardians) Order (Northern Ireland) 1948 (S.R. & O. 1948 No. 187)",
+          "url": "https://www.legislation.gov.uk/nisro/1948/187/contents/made",
+          "note": "Made 5 Jul 1948 under ss. 8 and 28 of the Public Health and Local Government (Administrative Provisions) Act (NI) 1946. Remaining functions transferred on the appointed day, 5 Jul 1948; each board abolished on a date the Ministry fixed, no later than 31 Oct 1948."
+        },
+        {
+          "label": "Public Health and Local Government (Abolition of Boards of Guardians) (No. 2) Order (Northern Ireland) 1948 (S.R. & O. 1948 No. 281)",
+          "url": "https://www.legislation.gov.uk/nisro/1948/281/contents/made",
+          "note": "Made 30 Sep 1948. Substitutes Article 7 of the 1948 order (No. 187): every board of guardians abolished on 30 Sep 1948. Notice in Belfast Gazette 1424, 8 Oct 1948."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-ni-1924-04-01.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Northern Ireland 1926 and the orders of 1921 and 1924"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1924",
+        "1926",
+        "1937",
+        "northern ireland",
+        "Poor Law Unions 1 Apr 1924",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B4E9B",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-ni-1924-04-01.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_NI_1924-04-01_2026-12-26",
+      "idProperty": "union",
+      "popupProperties": [
+        "union",
+        "counties",
+        "deds",
+        "census_acres",
+        "population_1926",
+        "population_1937",
+        "census_acres_1937",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est"
+      ],
+      "numericProperties": [
+        "deds",
+        "census_acres",
+        "population_1926",
+        "population_1937",
+        "census_acres_1937",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est",
+        "census_area_km2",
+        "land_vs_census_pct"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "edition",
+        "valid_from",
+        "valid_to"
+      ],
+      "categoricalValues": {
+        "union": [
+          "Antrim",
+          "Armagh",
+          "Belfast",
+          "Clogher",
+          "Kilkeel",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lurgan",
+          "Newry",
+          "Omagh",
+          "Strabane",
+          "Ballycastle",
+          "Ballymena",
+          "Ballymoney",
+          "Banbridge",
+          "Castlederg",
+          "Coleraine",
+          "Cookstown",
+          "Downpatrick",
+          "Dungannon",
+          "Enniskillen",
+          "Irvinestown",
+          "Lisnaskea",
+          "Londonderry",
+          "Magherafelt",
+          "Newtownards"
+        ],
+        "counties": [
+          "Antrim",
+          "Armagh",
+          "Down",
+          "Tyrone",
+          "Antrim; Armagh; Down",
+          "Antrim; Down",
+          "Antrim; Down; Belfast C.B.",
+          "Armagh; Down",
+          "Fermanagh",
+          "Fermanagh; Tyrone",
+          "Londonderry",
+          "Londonderry; Londonderry C.B."
+        ],
+        "edition": [
+          "plu-ni-1924-04-01"
+        ],
+        "valid_from": [
+          "1924-04-01"
+        ],
+        "valid_to": [
+          "1948-07-04"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-ni-1924-04-01.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-ni-1924-04-01.fgb",
+        "bytes": 2518548,
+        "files": 759,
+        "pbfFiles": 758,
+        "maxTileBytes": 30922
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-ni-1924-04-01/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles",
+        "url": "/render/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles",
+        "bytes": 1492730,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-27T20:31:34.648Z",
+        "fallback": "/render/tiles/generated/plu-ni-1924-04-01/{z}/{x}/{y}.pbf",
+        "sourceSha256": "baa2d1fb62b8d5edd9f55b4f7604d6ef6ed23bf90aa00ced243fe32c57121d55",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles"
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-ni-1924-04-01-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-ni-1924-04-01-vector-2026-12-27.labels.geojson"
+    },
+    {
+      "id": "plu-ni-1921-04-01-vector",
+      "sourceMapId": "plu-ni-1921-04-01",
+      "name": "Poor Law Unions 1 Apr 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1921-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-ni-1921-04-01/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-ni-1921-04-01/metadata.json",
+      "sourceLayer": "plu_ni_1921_04_01",
+      "promoteId": "union",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          54.0227248,
+          -8.17744
+        ],
+        [
+          55.3129847,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B4E9B",
+        "fillColor": "#6B4E9B",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Census of Population of Northern Ireland 1926: General Report",
+          "note": "Administrative divisions p. xviii, changes (i)-(q) dated 1 Apr 1921; Table 4 notes (c)-(h)."
+        },
+        {
+          "label": "Belfast Gazette issue 43 (Newry Union)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/43/data.pdf",
+          "note": "5 May 1922, p. 424. Recites the Local Government Board for Ireland order of 22 Mar 1921 transferring the townlands of Crossmaglen Rural District to Newry Union, and the LGB orders of 29 Nov 1921 to form a separate Crossmaglen Union from 1 Apr 1922, postponed by the Ministry of Home Affairs to 1 Apr 1923. No Crossmaglen Union existed at the 1926 Census."
+        },
+        {
+          "label": "Belfast Gazette issue 104 (Rural District of Omagh)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/104/data.pdf",
+          "note": "22 Jun 1923. Lists Omagh RD's 43 DEDs before 1924, including Drumharvey, Kilskeery, Moorfield and Trillick, which make up Irvinestown Union's Tyrone part."
+        },
+        {
+          "label": "Belfast Gazette issue 103 (Rural District of Lisburn)",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/103/data.pdf",
+          "note": "15 Jun 1923, p. 223. Lists Lisburn RD's 14 DEDs before 1924, including Aghagallon, Aghalee and Ballinderry, which make up Lurgan Union's Antrim part."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-ni-1921-04-01.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Northern Ireland 1926 and the orders of 1921 and 1924"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "partition",
+        "1921",
+        "northern ireland",
+        "Poor Law Unions 1 Apr 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B4E9B",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-ni-1921-04-01.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_NI_1921-04-01_2026-12-26",
+      "idProperty": "union",
+      "popupProperties": [
+        "union",
+        "counties",
+        "deds",
+        "census_acres",
+        "population_1926",
+        "population_1937",
+        "census_acres_1937",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est"
+      ],
+      "numericProperties": [
+        "deds",
+        "census_acres",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est",
+        "census_area_km2",
+        "land_vs_census_pct"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "edition",
+        "valid_from",
+        "valid_to"
+      ],
+      "categoricalValues": {
+        "union": [
+          "Antrim",
+          "Armagh",
+          "Belfast",
+          "Clogher",
+          "Kilkeel",
+          "Larne",
+          "Limavady",
+          "Lisburn",
+          "Lurgan",
+          "Newry",
+          "Omagh",
+          "Strabane",
+          "Ballycastle",
+          "Ballymena",
+          "Ballymoney",
+          "Banbridge",
+          "Castlederg",
+          "Coleraine",
+          "Cookstown",
+          "Downpatrick",
+          "Dungannon",
+          "Enniskillen",
+          "Irvinestown",
+          "Lisnaskea",
+          "Londonderry",
+          "Magherafelt",
+          "Newtownards"
+        ],
+        "counties": [
+          "Antrim",
+          "Armagh",
+          "Down",
+          "Tyrone",
+          "Antrim; Armagh; Down",
+          "Antrim; Down",
+          "Antrim; Down; Belfast C.B.",
+          "Armagh; Down",
+          "Fermanagh",
+          "Fermanagh; Tyrone",
+          "Londonderry",
+          "Londonderry; Londonderry C.B."
+        ],
+        "edition": [
+          "plu-ni-1921-04-01"
+        ],
+        "valid_from": [
+          "1921-04-01"
+        ],
+        "valid_to": [
+          "1924-03-31"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-ni-1921-04-01.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-ni-1921-04-01.fgb",
+        "bytes": 2420742,
+        "files": 759,
+        "pbfFiles": 758,
+        "maxTileBytes": 29647
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-ni-1921-04-01/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles",
+        "url": "/render/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles",
+        "bytes": 1440217,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-27T20:48:52.620Z",
+        "fallback": "/render/tiles/generated/plu-ni-1921-04-01/{z}/{x}/{y}.pbf",
+        "sourceSha256": "df03506562be1c3657ae4d4aed0cda7dc7a6e4d279e776f149605606f52c2515",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles"
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-ni-1921-04-01-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-ni-1921-04-01-vector-2026-12-27.labels.geojson"
+    },
+    {
+      "id": "plu-1851-vector",
+      "sourceMapId": "plu-1851",
+      "name": "Poor Law Unions 30 Mar 1851",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1851-03-30",
+      "dateAdded": null,
+      "dateEffective": "1850-08-11",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1851/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1851/metadata.json",
+      "sourceLayer": "plu_1851",
+      "promoteId": "union",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
+          "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/",
+          "note": "Each division's area by union, transcribed from the page images. The Queen's County section is the CSO file labelled 1851 Dublin (pp. 28-30); the Dublin section is from the University of Southampton scan (pp. 46-47)."
+        },
+        {
+          "label": "Census of Ireland 1911, General Report (Cd. 6663), Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The counties and 1911 areas of every union; used to check Carlow, Listowel and Rathkeale."
+        },
+        {
+          "label": "Civgraph District Electoral Divisions, 1907-12 (Connacht 1911 by Paddy Matthews; Leinster 29 Apr 1910 by Phelim Birch; Munster Apr 1907; Ulster 1912)",
+          "note": "Geometry source: each union is the dissolve of the 1907-12 divisions matched to its divisions in the census tables."
+        },
+        {
+          "label": "workhouses.org.uk — Castletowndelvin Union",
+          "url": "https://www.workhouses.org.uk/Castletowndelvin/"
+        },
+        {
+          "label": "Return of the arrangements made by the Commissioners for administering the Laws for Relief of the Poor in Ireland to carry out the recommendations of the Poor Law Boundary Commissioners (HC 1851 XLIX 465), Table I, p. 3",
+          "url": "https://archive.org/details/op1247151-1001",
+          "note": "The date on which the declaration of Castletowndelvin, the last of the new unions, took effect: 11 Aug 1850."
+        },
+        {
+          "label": "The Census of Ireland for the year 1851, Part I, King's County: 'Poor Law Unions and Electoral Divisions'",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_King%27s_County.pdf",
+          "note": "The King's County divisions of each union (pp. 25-27), transcribed from the page images (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "The Census of Ireland for the year 1851, Part I, Queen's County",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_Queen%27s_County.pdf",
+          "note": "The Queen's County report (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1851, General Alphabetical Index to the Townlands and Towns, Parishes and Baronies of Ireland (1861), p. 484",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8220-5.pdf",
+          "note": "Column 'Poor Law Union in 1857': Glendorragha, a townland of Glenhest division, was still in Castlebar Union in 1857."
+        },
+        {
+          "label": "Census of Ireland 1871, Alphabetical Index to the Townlands and Towns of Ireland (1877), Index to the Poor Law Unions, pp. 758-761",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8237-8.pdf",
+          "note": "The area of every union in each county in 1871 (EPPI, University of Southampton). Against the 1851 tables it dates Glenhest's move to Newport Union before 1871 and shows that no other division changed union in 1851-71."
+        },
+        {
+          "label": "Census of Ireland 1881, Supplement to the Alphabetical Index to the Townlands and Towns of Ireland (C.-3379, 1882), pp. 3-15",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8248.pdf",
+          "note": "Every townland, division and union altered between 1871 and 1881, with its union and division in 1881: the source for which townlands each county part of a division comprised."
+        },
+        {
+          "label": "Census of Ireland 1881, Part I, Vol. II, Province of Munster (C.-3148), Table VI notes: Clare pp. 10 and 14, Cork pp. 132-133, Limerick p. 547, Tipperary pp. 692 and 694, Waterford pp. 867-868",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8244-2.pdf",
+          "note": "The dates of the sealed orders: Ardskeagh 25 Mar 1872; Lismore's Cork part, the Clare part of Bunnahow and Longfordpass's South Riding part 29 Sep 1877; Ballinderreen's Clare part and Knockatooan's Limerick part Sep 1877 (the day is printed indistinctly). The Cashel and Clogheen transfers are dated only 1871-81. EPPI, University of Southampton (parts 8244-1 to 8244-9)."
+        },
+        {
+          "label": "Census of Ireland 1881, Part I, Vol. IV, Province of Connaught, Table VI notes: Mayo pp. 283-284, Roscommon p. 428",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8246-3.pdf",
+          "note": "Sealed orders effective 29 Sep 1877: Cloonbur's Mayo part to Ballinrobe; the Roscommon parts of Kilmovee and Ballymoe to Castlerea. Glenhest is noted as in Castlebar Union in 1841 and 1851. EPPI, University of Southampton (parts 8246-3 and 8246-5)."
+        },
+        {
+          "label": "Civgraph townlands (Tailte Éireann, CC BY 4.0; OSNI, Open Government Licence)",
+          "note": "The nineteen county parts of divisions that changed union in 1872-81 are cut out of their 1907-12 District Electoral Divisions along these townland boundaries."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Armagh, sheets 9 and 10",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-armagh",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Londonderry, sheet 35",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-derry-londonderry",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Down, sheet 22",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-down",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheets 19 and 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1851.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Parts of divisions cut along townland boundaries of Tailte Éireann (CC BY 4.0) and OSNI (OGL)",
+        "Older townland lines at seven places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1851",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Mar 1851",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-1851.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1851_2026-12-27_partial-traced",
+      "idProperty": "union",
+      "popupProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "confidence",
+        "edition"
+      ],
+      "categoricalValues": {
+        "union": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Gortin",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan",
+          "Naas"
+        ],
+        "counties": [
+          "Antrim",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Queen's",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim, Armagh, Down",
+          "Antrim, Down",
+          "Antrim, Londonderry",
+          "Armagh, Down",
+          "Armagh, Louth, Monaghan",
+          "Armagh, Monaghan",
+          "Armagh, Tyrone",
+          "Carlow, Kildare, Wicklow",
+          "Carlow, Kilkenny, Wexford",
+          "Carlow, Queen's",
+          "Carlow, Wexford",
+          "Carlow, Wexford, Wicklow"
+        ],
+        "counties_1910": [
+          "Antrim",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Queen's",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim, Armagh, Down",
+          "Antrim, Down",
+          "Antrim, Londonderry",
+          "Armagh, Down",
+          "Armagh, Louth, Monaghan",
+          "Armagh, Monaghan",
+          "Armagh, Tyrone",
+          "Carlow, Kildare, Wicklow",
+          "Carlow, Kilkenny, Wexford",
+          "Carlow, Queen's",
+          "Carlow, Wexford"
+        ],
+        "confidence": [
+          "high",
+          "low",
+          "medium",
+          "unchecked"
+        ],
+        "edition": [
+          "1851-03-30"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1851.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1851.fgb",
+        "bytes": 7794891,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 97715
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1851-vector.json",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1851/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles",
+        "bytes": 5953571,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T17:56:24.000Z",
+        "fallback": "/render/tiles/generated/plu-1851/{z}/{x}/{y}.pbf",
+        "sourceSha256": "7e42dad0b9fcb0a4ded14080483cbae102dc715a7ee198cb7bcd4be3ad1bc77e",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1851-vector-2026-12-28.labels.geojson"
+    },
+    {
+      "id": "plu-1885-09-30-vector",
+      "sourceMapId": "plu-1885-09-30",
+      "name": "Poor Law Unions 30 Sep 1885",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1885-09-30",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1885-09-30/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1885-09-30/metadata.json",
+      "sourceLayer": "plu_1885_09_30",
+      "promoteId": "union",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vols I-IV, Table VI",
+          "url": "https://www.cso.ie/en/statistics/historicalreports/census1891/",
+          "note": "All ten Newport divisions are in Westport Union in 1891."
+        },
+        {
+          "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
+          "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/",
+          "note": "The divisions of Gortin and Donaghmore Unions."
+        },
+        {
+          "label": "Civgraph District Electoral Divisions, 1907-12 (Connacht 1911 by Paddy Matthews; Leinster 29 Apr 1910 by Phelim Birch; Munster Apr 1907; Ulster 1912)",
+          "note": "Geometry source: each union is the dissolve of the 1907-12 divisions matched to its divisions in the census tables."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, King's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_King%27s_County.pdf",
+          "note": "The King's County divisions of each union (pp. 8-10), transcribed from the page images (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. IV, Mayo, Table VI, note (a)",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/443_Area,_houses,_and_population,_Vol._IV,_Ireland,_1891_Mayo.pdf",
+          "note": "Newport Union abolished by sealed order of the Local Government Board from 30 Sep 1885; its dispensary districts (Achill, Ballycroy, Newport) to Westport Union (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1871, Alphabetical Index to the Townlands and Towns of Ireland (1877), Index to the Poor Law Unions, pp. 758-761",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8237-8.pdf",
+          "note": "The area of every union in each county in 1871 (EPPI, University of Southampton). Against the 1851 tables it dates Glenhest's move to Newport Union before 1871 and shows that no other division changed union in 1851-71."
+        },
+        {
+          "label": "Census of Ireland 1881, Supplement to the Alphabetical Index to the Townlands and Towns of Ireland (C.-3379, 1882), pp. 3-15",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8248.pdf",
+          "note": "Every townland, division and union altered between 1871 and 1881, with its union and division in 1881: the source for which townlands each county part of a division comprised."
+        },
+        {
+          "label": "Census of Ireland 1881, Part I, Vol. II, Province of Munster (C.-3148), Table VI notes: Clare pp. 10 and 14, Cork pp. 132-133, Limerick p. 547, Tipperary pp. 692 and 694, Waterford pp. 867-868",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8244-2.pdf",
+          "note": "The dates of the sealed orders: Ardskeagh 25 Mar 1872; Lismore's Cork part, the Clare part of Bunnahow and Longfordpass's South Riding part 29 Sep 1877; Ballinderreen's Clare part and Knockatooan's Limerick part Sep 1877 (the day is printed indistinctly). The Cashel and Clogheen transfers are dated only 1871-81. EPPI, University of Southampton (parts 8244-1 to 8244-9)."
+        },
+        {
+          "label": "Census of Ireland 1881, Part I, Vol. IV, Province of Connaught, Table VI notes: Mayo pp. 283-284, Roscommon p. 428",
+          "url": "https://pdf.library.soton.ac.uk/EPPI/8246-3.pdf",
+          "note": "Sealed orders effective 29 Sep 1877: Cloonbur's Mayo part to Ballinrobe; the Roscommon parts of Kilmovee and Ballymoe to Castlerea. Glenhest is noted as in Castlebar Union in 1841 and 1851. EPPI, University of Southampton (parts 8246-3 and 8246-5)."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Census of Ireland 1861, Mayo, Poor Law Unions and Electoral Divisions, p. 174",
+          "url": "https://archive.org/details/op1248751-1001",
+          "note": "Glenhest \"has been transferred to the union of Newport since 1851\"."
+        },
+        {
+          "label": "Local Government Board for Ireland, 14th report (1886), pp. 13-14 and 50-52",
+          "url": "https://archive.org/details/op1251950-1001",
+          "note": "The order that dissolved Newport Union after 30 Sep 1885."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1885-09-30.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports and the Local Government Board's orders",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1885",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Sep 1885",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-1885-09-30.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1885-09-30_2026-12-27_partial-traced",
+      "idProperty": "union",
+      "popupProperties": [
+        "union",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "categoricalValues": {
+        "union": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Gortin",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan",
+          "Naas"
+        ],
+        "counties": [
+          "Antrim",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Queen's",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim, Armagh, Down",
+          "Antrim, Down",
+          "Antrim, Londonderry",
+          "Armagh, Down",
+          "Armagh, Louth, Monaghan",
+          "Armagh, Monaghan",
+          "Armagh, Tyrone",
+          "Carlow, Kildare, Wicklow",
+          "Carlow, Kilkenny, Wexford",
+          "Carlow, Queen's",
+          "Carlow, Wexford"
+        ],
+        "confidence": [
+          "derived",
+          "high",
+          "low",
+          "medium",
+          "unchecked"
+        ],
+        "edition": [
+          "1885-09-30"
+        ],
+        "note": [
+          "",
+          "Gortin and Donaghmore restored with their 1851 divisions"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1885-09-30.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1885-09-30.fgb",
+        "bytes": 7686970,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 96543
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1885-09-30-vector.json",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1885-09-30/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles",
+        "bytes": 5937689,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T17:41:00.000Z",
+        "fallback": "/render/tiles/generated/plu-1885-09-30/{z}/{x}/{y}.pbf",
+        "sourceSha256": "c9dd5a092c667f1c5c55c9b83709ba4b62ebd18d16f6132f1b4df94be3a5b9df",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1885-09-30-vector-2026-12-28.labels.geojson"
+    },
+    {
+      "id": "plu-1886-09-30-vector",
+      "sourceMapId": "plu-1886-09-30",
+      "name": "Poor Law Unions 30 Sep 1886",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1886-09-30",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1886-09-30/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1886-09-30/metadata.json",
+      "sourceLayer": "plu_1886_09_30",
+      "promoteId": "union",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "workhouses.org.uk — Donaghmore Union",
+          "url": "https://www.workhouses.org.uk/Donaghmore/"
+        },
+        {
+          "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
+          "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/",
+          "note": "The divisions of Gortin Union."
+        },
+        {
+          "label": "Civgraph District Electoral Divisions, 1907-12 (Connacht 1911 by Paddy Matthews; Leinster 29 Apr 1910 by Phelim Birch; Munster Apr 1907; Ulster 1912)",
+          "note": "Geometry source: each union is the dissolve of the 1907-12 divisions matched to its divisions in the census tables."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, Queen's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Queen%27s_County.pdf",
+          "note": "Table VI places the former Donaghmore divisions: Kyle South in Urlingford Union (p. 11), the rest in Abbeyleix and Roscrea."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, King's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_King%27s_County.pdf",
+          "note": "The King's County divisions of each union (pp. 8-10), transcribed from the page images (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, Queen's County, Table VI, note (a) p. 781",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Queen%27s_County.pdf",
+          "note": "Donaghmore Union abolished by sealed order of the Local Government Board from 30 Sep 1886: Borris-in-Ossory dispensary district to Roscrea Union, Rathdowney to Abbeyleix, Kyle to Johnstown in Urlingford Union (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Local Government Board for Ireland, 14th report (1886), pp. 13-14 and 50-52",
+          "url": "https://archive.org/details/op1251950-1001",
+          "note": "The order that dissolved Newport Union after 30 Sep 1885."
+        },
+        {
+          "label": "Local Government Board for Ireland, 15th report (1887), pp. 14 and 55-70",
+          "url": "https://archive.org/details/op1252104-1001",
+          "note": "The orders that dissolved Donaghmore Union after 30 Sep 1886."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1886-09-30.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports and the Local Government Board's orders",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1886",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Sep 1886",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-1886-09-30.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1886-09-30_2026-12-27_partial-traced",
+      "idProperty": "union",
+      "popupProperties": [
+        "union",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "categoricalValues": {
+        "union": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Gortin",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan",
+          "Naas"
+        ],
+        "counties": [
+          "Antrim",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Queen's",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim, Armagh, Down",
+          "Antrim, Down",
+          "Antrim, Londonderry",
+          "Armagh, Down",
+          "Armagh, Louth, Monaghan",
+          "Armagh, Monaghan",
+          "Armagh, Tyrone",
+          "Carlow, Kildare, Wicklow",
+          "Carlow, Kilkenny, Wexford",
+          "Carlow, Queen's",
+          "Carlow, Wexford"
+        ],
+        "confidence": [
+          "derived",
+          "high",
+          "low",
+          "medium",
+          "unchecked"
+        ],
+        "edition": [
+          "1886-09-30"
+        ],
+        "note": [
+          "",
+          "Gortin restored with its 1851 divisions (dissolved 1889)"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1886-09-30.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1886-09-30.fgb",
+        "bytes": 7672342,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 96251
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1886-09-30-vector.json",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1886-09-30/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles",
+        "bytes": 5922824,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T17:42:40.000Z",
+        "fallback": "/render/tiles/generated/plu-1886-09-30/{z}/{x}/{y}.pbf",
+        "sourceSha256": "df6290e475fd5519f0da8bf896efb914bd17d8451ae8819e7b5ce2709391e8ae",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1886-09-30-vector-2026-12-28.labels.geojson"
+    },
+    {
+      "id": "plu-1891-vector",
+      "sourceMapId": "plu-1891",
+      "name": "Poor Law Unions 5 Apr 1891",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1891-04-05",
+      "dateAdded": null,
+      "dateEffective": "1889-03-26",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1891/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1891/metadata.json",
+      "sourceLayer": "plu_1891",
+      "promoteId": "union",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vols I-IV, Table VI",
+          "url": "https://www.cso.ie/en/statistics/historicalreports/census1891/",
+          "note": "Each union, registrar's district and division with its area in statute acres, and the union-part totals; transcribed from the page images."
+        },
+        {
+          "label": "Census of Ireland 1911, General Report (Cd. 6663), Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The counties and 1911 areas of every union; used to check Carlow, Listowel and Rathkeale."
+        },
+        {
+          "label": "Civgraph District Electoral Divisions, 1907-12 (Connacht 1911 by Paddy Matthews; Leinster 29 Apr 1910 by Phelim Birch; Munster Apr 1907; Ulster 1912)",
+          "note": "Geometry source: each union is the dissolve of the 1907-12 divisions matched to its divisions in the census tables."
+        },
+        {
+          "label": "workhouses.org.uk — Gortin Union",
+          "url": "https://www.workhouses.org.uk/Gortin/"
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, King's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_King%27s_County.pdf",
+          "note": "The King's County divisions of each union (pp. 8-10), transcribed from the page images (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, Queen's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Queen%27s_County.pdf",
+          "note": "The Queen's County divisions of each union, transcribed from the page images (CSO, CC BY 4.0); it puts Kyle South in Urlingford Union (p. 11)."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. III, Tyrone, Table VI, note (e)",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/442_Area,_houses,_and_population,_Vol._III,_Ireland,_1891_Tyrone.pdf",
+          "note": "Gortin Union abolished by sealed order of the Local Government Board from 26 Mar 1889; the Gortin and Plumb Bridge dispensary districts to Omagh and Strabane Unions; the registrars' districts altered from 1 Apr 1889 (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Local Government Board for Ireland, 14th report (1886), pp. 13-14 and 50-52",
+          "url": "https://archive.org/details/op1251950-1001",
+          "note": "The order that dissolved Newport Union after 30 Sep 1885."
+        },
+        {
+          "label": "Local Government Board for Ireland, 15th report (1887), pp. 14 and 55-70",
+          "url": "https://archive.org/details/op1252104-1001",
+          "note": "The orders that dissolved Donaghmore Union after 30 Sep 1886."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1891.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1891",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 5 Apr 1891",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-1891.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1891_2026-12-27_partial-traced",
+      "idProperty": "union",
+      "popupProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "confidence",
+        "edition"
+      ],
+      "categoricalValues": {
+        "union": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan",
+          "Naas",
+          "Navan"
+        ],
+        "counties": [
+          "Antrim",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim, Armagh, Down",
+          "Antrim, Down",
+          "Antrim, Londonderry",
+          "Armagh, Down",
+          "Armagh, Louth, Monaghan",
+          "Armagh, Monaghan",
+          "Armagh, Tyrone",
+          "Carlow, Kildare, Wicklow",
+          "Carlow, Kilkenny, Wexford",
+          "Carlow, Queen's (1911 table)",
+          "Carlow, Wexford",
+          "Carlow, Wexford, Wicklow"
+        ],
+        "counties_1910": [
+          "Antrim",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Queen's",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim, Armagh, Down",
+          "Antrim, Down",
+          "Antrim, Londonderry",
+          "Armagh, Down",
+          "Armagh, Louth, Monaghan",
+          "Armagh, Monaghan",
+          "Armagh, Tyrone",
+          "Carlow, Kildare, Wicklow",
+          "Carlow, Kilkenny, Wexford",
+          "Carlow, Queen's",
+          "Carlow, Wexford"
+        ],
+        "confidence": [
+          "high",
+          "low",
+          "medium",
+          "unchecked"
+        ],
+        "edition": [
+          "1891-04-05"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1891.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1891.fgb",
+        "bytes": 7745111,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 96837
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1891-vector.json",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1891/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles",
+        "bytes": 5897899,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T17:58:57.000Z",
+        "fallback": "/render/tiles/generated/plu-1891/{z}/{x}/{y}.pbf",
+        "sourceSha256": "aa01cc1cdb9fd84d4c5047c0749921252e1bd9a652df12f932e5b7f0cb7873bb",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1891-vector-2026-12-28.labels.geojson"
+    },
+    {
+      "id": "plu-1891-09-30-vector",
+      "sourceMapId": "plu-1891-09-30",
+      "name": "Poor Law Unions 30 Sep 1891",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1891-09-30",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-1891-09-30/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-1891-09-30/metadata.json",
+      "sourceLayer": "plu_1891_09_30",
+      "promoteId": "union",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "workhouses.org.uk — Glin Union",
+          "url": "https://www.workhouses.org.uk/Glin/"
+        },
+        {
+          "label": "Hansard, 22 Mar 1901, Irish workhouse amalgamation",
+          "url": "https://api.parliament.uk/historic-hansard/commons/1901/mar/22/irish-workhouse-amalgamation",
+          "note": "Two unions dissolved since 1888: Gortin and Glin."
+        },
+        {
+          "label": "Census of Ireland 1911, County of Limerick, Table VI",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The Glin (formerly Listowel No. 2) and Rathkeale rural districts."
+        },
+        {
+          "label": "Census of Ireland 1911, General Report (Cd. 6663), Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The counties and 1911 areas of every union; used to check Carlow, Listowel and Rathkeale."
+        },
+        {
+          "label": "Civgraph District Electoral Divisions, 1907-12 (Connacht 1911 by Paddy Matthews; Leinster 29 Apr 1910 by Phelim Birch; Munster Apr 1907; Ulster 1912)",
+          "note": "Geometry source: each union is the dissolve of the 1907-12 divisions matched to its divisions in the census tables."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, King's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_King%27s_County.pdf",
+          "note": "The King's County divisions of each union (pp. 8-10), transcribed from the page images (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Census of Ireland 1891, Area, houses and population, Vol. I, Queen's County, Table VI",
+          "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area,_houses,_and_population,_Vol._I,_Ireland,_1891_Queen%27s_County.pdf",
+          "note": "The Queen's County divisions of each union, transcribed from the page images (CSO, CC BY 4.0); it puts Kyle South in Urlingford Union (p. 11)."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Local Government Board for Ireland, 20th report (1892), pp. 15 and 57-72",
+          "url": "https://archive.org/details/op1252907-1001",
+          "note": "The orders that dissolved Glin Union on 30 Sep 1891."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-1891-09-30.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports and the Local Government Board's orders",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1891",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Sep 1891",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-1891-09-30.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1891-09-30_2026-12-27_partial-traced",
+      "idProperty": "union",
+      "popupProperties": [
+        "union",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "categoricalValues": {
+        "union": [
+          "Antrim",
+          "Ardee",
+          "Armagh",
+          "Athlone",
+          "Athy",
+          "Bawnboy",
+          "Belfast",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clogheen",
+          "Clogher",
+          "Clones",
+          "Clonmel",
+          "Drogheda",
+          "Dundalk",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkeel",
+          "Kilkenny",
+          "Larne",
+          "Lisburn",
+          "Lismore",
+          "Longford",
+          "Lurgan",
+          "Milford",
+          "Mohill",
+          "Monaghan",
+          "Naas",
+          "Navan"
+        ],
+        "counties": [
+          "Antrim",
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Down",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Queen's",
+          "Sligo",
+          "Tyrone",
+          "Wexford",
+          "Wicklow",
+          "Antrim, Armagh, Down",
+          "Antrim, Down",
+          "Antrim, Londonderry",
+          "Armagh, Down",
+          "Armagh, Louth, Monaghan",
+          "Armagh, Monaghan",
+          "Armagh, Tyrone",
+          "Carlow, Kildare, Wicklow",
+          "Carlow, Kilkenny, Wexford",
+          "Carlow, Queen's",
+          "Carlow, Wexford"
+        ],
+        "confidence": [
+          "derived",
+          "high",
+          "low",
+          "medium",
+          "unchecked"
+        ],
+        "edition": [
+          "1891-09-30"
+        ],
+        "note": [
+          "",
+          "Glin's divisions shared between Listowel and Rathkeale"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1891-09-30.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1891-09-30.fgb",
+        "bytes": 7637975,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 95669
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1891-09-30-vector.json",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-1891-09-30/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles",
+        "bytes": 5891402,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-28T17:44:26.000Z",
+        "fallback": "/render/tiles/generated/plu-1891-09-30/{z}/{x}/{y}.pbf",
+        "sourceSha256": "eb9c10bb0db00bf25107b12e7fd3e969ccc74030336753d01d9dc301bbc9757d",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles"
+      },
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1891-09-30-vector-2026-12-28.labels.geojson"
+    },
+    {
+      "id": "plu-roi-1921-04-01-vector",
+      "sourceMapId": "plu-roi-1921-04-01",
+      "name": "Poor Law Unions 1 Apr 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "date": "1921-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/plu-roi-1921-04-01/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/plu-roi-1921-04-01/metadata.json",
+      "sourceLayer": "plu_roi_1921_04_01",
+      "promoteId": "union_printed",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.9962778
+        ]
+      ],
+      "style": {
+        "color": "#6B4E9B",
+        "fillColor": "#6B4E9B",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "Census of Population of Northern Ireland 1926, General Report, pp. xvii-xviii",
+          "note": "Changes since 1911: the Portrush extension of 1 Apr 1915 (Local Government Board (Ireland) Provisional Order Confirmation (No. 3) Act 1914), and the cross-border reorganisation of 1 Apr 1921, items (i)-(q)."
+        },
+        {
+          "label": "Fermanagh Herald, 30 Apr 1921, p. 4, and 24 Sep 1921, p. 4 (Irish Newspaper Archives)",
+          "note": "The Local Government Board's sealed order transferring the townlands of Belleek Rural District to Irvinestown Union as from 1 Apr 1921; and (Sep 1921) a proposal to incorporate the Cavan part of Enniskillen Union with Bawnboy Union."
+        },
+        {
+          "label": "Fermanagh Times, 27 Jan 1921, p. 2, 17 Feb 1921, p. 6, 1 Sep 1921, p. 6, and 27 Oct 1921, p. 2; Sligo Champion, 3 Sep 1921, p. 2, and 1 Oct 1921, p. 6; Sligo Independent, 19 Nov 1921, p. 1 (British Newspaper Archive)",
+          "note": "The Local Government Board's order excluding the Co. Cavan part of Enniskillen Union and adding it to Manorhamilton Union from 1 Apr 1921 (the Board could not, for geographical reasons, add it to a union in Co. Cavan); the Manorhamilton guardians' estimate for the Cavan portion; the Registrar-General's direction that its registers be searched through the superintendent registrar of Manorhamilton; and Dáil Éireann's Local Government Department rejecting the order and transferring the Dowra dispensary district to Bawnboy Union (Sep-Nov 1921)."
+        },
+        {
+          "label": "Strabane Chronicle, 30 Jul 1921, p. 2; Derry Journal, 8 Aug 1921, p. 4; Donegal News, 13 Aug and 22 Oct 1921 (Irish Newspaper Archives)",
+          "note": "The transfer of the former Strabane No. 2 Rural District from Strabane Union to Stranorlar Union, and a memorial asking for it to be made a separate union."
+        },
+        {
+          "label": "Donegal News, 5 Feb 1921, p. 3, and 9 Apr 1921, p. 1 (Irish Newspaper Archives)",
+          "note": "Letterkenny guardians on the cost of the poor to be transferred from Derry Union to Letterkenny Union."
+        },
+        {
+          "label": "Londonderry Sentinel, 24 Feb 1921, p. 2, 22 Mar 1921, p. 4, 16 Jun 1921, p. 2, 19 Jul 1921, p. 3, 26 Jul 1921, p. 4, and 2 Feb 1922, p. 2; Derry Journal, 16 Jan 1922, p. 4, and 19 May 1922, p. 7; Londonderry Standard, 3 Feb 1922, p. 2; Weekly Freeman's Journal, 21 Jan 1922, p. 6 (British Newspaper Archive)",
+          "note": "Londonderry No. 2 Rural District transferred to Letterkenny Union and its council amalgamated with Letterkenny Rural District from 1 Apr 1921; the Local Government Board's inquiry (May 1921) and its decision to make the area a separate union; the sealed order constituting Killea Union and rural district, issued in Jan 1922 (first meeting 12 Jan 1922), which Dáil Éireann's Local Government Department did not recognise, having put the union business with Inishowen; and the district's amalgamation with Inishowen Rural District (1922)."
+        },
+        {
+          "label": "Census of Population 1926 (Saorstát Éireann), Vol. I, Table 9 (footnote) and Table 10",
+          "url": "https://www.cso.ie/en/media/csoie/census/census1926results/volume1/C_1926_V1_T10_ocr.pdf",
+          "note": "Table 9: the rural districts as they stood when abolished in 1925, \"Inishowen R.D. includes the former Londonderry No. 2; Stranorlar R.D. includes the former Strabane No. 2\". Table 10: the nine Londonderry No. 2 DEDs (Burt, Kilderry and Killea dispensary districts) in Letterkenny superintendent registrar's district, and the eight Enniskillen No. 2 DEDs (Dowra dispensary district) in Bawnboy's (CSO, CC BY 4.0)."
+        },
+        {
+          "label": "Local Government (Temporary Provisions) Act 1923 (No. 9 of 1923), s. 7",
+          "url": "https://www.irishstatutebook.ie/eli/1923/act/9/section/7/enacted/en/html",
+          "note": "County schemes abolishing the boards of guardians and passing the relief of the poor to county boards of health and public assistance."
+        },
+        {
+          "label": "Adaptation (Vaccination (Ireland) Acts) Order 1925 (S.R. & O. No. 948 of 1925), recital",
+          "url": "https://www.irishstatutebook.ie/eli/1925/sro/948/made/en/print",
+          "note": "By 13 Feb 1925 every board of guardians in the Free State had been abolished except those of Balrothery, the Dublin Union and Rathdown (read through search extracts; the page could not be fetched)."
+        },
+        {
+          "label": "Dáil Éireann debates, 27 Apr 1926",
+          "url": "https://www.oireachtas.ie/en/debates/debate/dail/1926-04-27/29",
+          "note": "The Dublin Board of Guardians was dissolved on 21 Nov 1923 and the union run by commissioners."
+        },
+        {
+          "label": "Census of Ireland 1911, General Report (Cd. 6663), Table 51, and county volumes, Table VI",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
+          "note": "The 1911 acreage and population of each union, and of the DEDs of the parts that moved (CSO, CC BY 4.0)."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/plu-roi-1921-04-01.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland 1911 and the Local Government Board's orders to 1921",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)"
+      ],
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "partition",
+        "1921",
+        "southern ireland",
+        "irish free state",
+        "republic of ireland",
+        "Poor Law Unions 1 Apr 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B4E9B",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/plu-roi-1921-04-01.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_ROI_1921-04-01_2026-12-26",
+      "idProperty": "union_printed",
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct",
+        "changes_1_apr_1921"
+      ],
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year",
+        "changes_1_apr_1921",
+        "edition",
+        "valid_from"
+      ],
+      "categoricalValues": {
+        "union_printed": [
+          "Ardee",
+          "Athlone",
+          "Athy",
+          "Ballina",
+          "Bawnboy",
+          "Birr",
+          "Boyle",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clifden",
+          "Clogheen",
+          "Clones",
+          "Clonmel",
+          "Corrofin",
+          "Delvin",
+          "Donegal",
+          "Drogheda",
+          "Dublin",
+          "Dundalk",
+          "Fermoy",
+          "Galway",
+          "Glenties",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkenny",
+          "Kilrush",
+          "Lismore",
+          "Longford",
+          "Loughrea"
+        ],
+        "union_norm": [
+          "Ardee",
+          "Athlone",
+          "Athy",
+          "Ballina",
+          "Bawnboy",
+          "Boyle",
+          "Callan",
+          "Carlow",
+          "Cashel",
+          "Cavan",
+          "Clifden",
+          "Clogheen",
+          "Clones",
+          "Clonmel",
+          "Corofin",
+          "Delvin",
+          "Donegal",
+          "Drogheda",
+          "Dublin",
+          "Dundalk",
+          "Fermoy",
+          "Galway",
+          "Glenties",
+          "Gorey",
+          "Granard",
+          "Kells",
+          "Kilkenny",
+          "Kilrush",
+          "Lismore",
+          "Longford",
+          "Loughrea",
+          "Midleton"
+        ],
+        "counties": [
+          "Cavan",
+          "Clare",
+          "Cork",
+          "Donegal",
+          "Dublin",
+          "Galway",
+          "Kerry",
+          "Kilkenny",
+          "Leitrim",
+          "Limerick",
+          "Longford",
+          "Louth",
+          "Mayo",
+          "Meath",
+          "Monaghan",
+          "Sligo",
+          "Wexford",
+          "Wicklow",
+          "Carlow; Kildare; Wicklow",
+          "Carlow; Kilkenny; Wexford",
+          "Carlow; Queen's County",
+          "Cavan; Leitrim",
+          "Cavan; Longford; Westmeath",
+          "Cavan; Meath",
+          "Clare; Limerick",
+          "Cork; Limerick",
+          "Cork; Waterford",
+          "Donegal; Leitrim",
+          "Dublin; Kildare",
+          "Dublin; Wicklow",
+          "Galway; Roscommon",
+          "Kerry; Limerick"
+        ],
+        "census_acres_source": [
+          "1911 General Report Table 51 (1911 extent; see changeNote)",
+          "1911 General Report Table 51 for Cavan Union, plus the 1911 Table VI figures of the 13 Co. Cavan DEDs of Cootehill Union",
+          "1911 General Report Table 51 for Clones Union, plus the 1911 Table VI figures of the 7 Co. Monaghan DEDs of Cootehill Union, less the 1911 Table VI figures of its 10 Co. Fermanagh DEDs",
+          "1911 General Report Table 51, less the 1911 Table VI figures of its 8 Co. Fermanagh DEDs",
+          "1911 General Report Table 51, less the 1911 Table VI figures of its 9 Co. Armagh DEDs",
+          "1911 General Report Table 51, plus the 1911 Table VI figures of the 10 Co. Donegal DEDs of Strabane Union",
+          "1911 General Report Table 51, plus the 1911 Table VI figures of the 9 Co. Donegal DEDs of Londonderry Union",
+          "1911 General Report Table 51: Ballina and Killala Unions added together",
+          "1911 General Report Table 51: Fermoy and Mitchelstown Unions added together",
+          "1911 General Report Table 51: North Dublin and South Dublin Unions added together",
+          "1911 Table VI figures of the 8 Co. Cavan DEDs of Enniskillen Union (Enniskillen No. 2 RD)"
+        ],
+        "census_pop_year": [
+          "1911"
+        ],
+        "changes_1_apr_1921": [
+          "",
+          "Enlarged 1 Apr 1921 by the Co. Donegal part of Londonderry Union (Londonderry No. 2 RD), apparently; the order was not seen",
+          "Enlarged 1 Apr 1921 by the Co. Donegal part of Strabane Union (Strabane No. 2 RD)",
+          "Reduced 1 Apr 1921: its Co. Armagh part (Crossmaglen RD) went to Newry Union",
+          "Reduced 1 Apr 1921: its Co. Fermanagh part (Belleek RD) went to Irvinestown Union",
+          "Reduced 1 Apr 1921: its Co. Fermanagh part (Clones No. 2 RD) went to Lisnaskea Union",
+          "The Co. Cavan part of Enniskillen Union, excluded from that union on 1 Apr 1921. The union it then belonged to is not established: a proposal to join it to Bawnboy Union was made in Sep 1921, and it was in Bawnboy by 1936. Drawn on its own"
+        ],
+        "edition": [
+          "plu-roi-1921-04-01"
+        ],
+        "valid_from": [
+          "1921-04-01"
+        ]
+      },
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/plu-roi-1921-04-01.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-roi-1921-04-01.fgb",
+        "bytes": 10462087,
+        "files": 3329,
+        "pbfFiles": 3328,
+        "maxTileBytes": 79899
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles",
+      "tilesFallback": "/render/tiles/generated/plu-roi-1921-04-01/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles",
+        "url": "/render/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles",
+        "bytes": 7016366,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-27T20:31:34.648Z",
+        "fallback": "/render/tiles/generated/plu-roi-1921-04-01/{z}/{x}/{y}.pbf",
+        "sourceSha256": "ec1b3a0c9a549e51f2525785238f9faa1b14f52c0a76f037260b547cd4342f76",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles"
+      },
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-roi-1921-04-01-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-roi-1921-04-01-vector-2026-12-27.labels.geojson"
+    },
+    {
       "id": "plu-1881-vector",
       "sourceMapId": "plu-1881",
       "name": "Poor Law Unions 3 Apr 1881",
@@ -265905,7 +269982,8 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": "",
       "renderer": "maplibre",
@@ -265937,17 +270015,12 @@
         {
           "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
           "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/",
-          "note": "The divisions of each union, transcribed by hand from the page images; no division changed union in 1851-71 except Glenhest."
-        },
-        {
-          "label": "Census of Ireland 1891, Area, houses and population, Vols I-IV, Table VI",
-          "url": "https://www.cso.ie/en/statistics/historicalreports/census1891/",
-          "note": "The Dublin unions, for which no 1851 report is held."
+          "note": "The divisions of each union, transcribed from the page images; no division changed union in 1851-71 except Glenhest."
         },
         {
           "label": "The Census of Ireland for the year 1851, Part I, King's County: 'Poor Law Unions and Electoral Divisions'",
           "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_King%27s_County.pdf",
-          "note": "The King's County divisions of each union (pp. 25-27), transcribed by hand from the page images (CSO, CC BY 4.0)."
+          "note": "The King's County divisions of each union (pp. 25-27), transcribed from the page images (CSO, CC BY 4.0)."
         },
         {
           "label": "Civgraph District Electoral Divisions, 1907-12 (Connacht 1911 by Paddy Matthews; Leinster 29 Apr 1910 by Phelim Birch; Munster Apr 1907; Ulster 1912)",
@@ -265981,6 +270054,46 @@
         {
           "label": "Civgraph map: Poor Law Unions 30 Mar 1851 (plu-1851)",
           "note": "The unions of 1851, to which the dated moves are applied."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Census of Ireland 1861, Mayo, Poor Law Unions and Electoral Divisions, p. 174",
+          "url": "https://archive.org/details/op1248751-1001",
+          "note": "Glenhest \"has been transferred to the union of Newport since 1851\"."
+        },
+        {
+          "label": "Return of Poor Law Unions and Electoral Divisions, 1872 (HC 399)",
+          "url": "https://archive.org/details/op1249892-1001",
+          "note": "The unions that lay in more than one county, with the area of each part. They agree with the map, but for about 1,500 acres at Kilbride (Wicklow), which the censuses of 1871 and 1881 count in Rathdown Union, not Naas."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
         }
       ],
       "sourceDownloads": [
@@ -265990,8 +270103,10 @@
         }
       ],
       "sourceCredits": [
-        "Scott Moore",
-        "Derived from the 1907-12 District Electoral Division maps of Phelim Birch and Paddy Matthews"
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Three Donegal townlands from the townland boundaries of Tailte Éireann (CC BY 4.0)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
       ],
       "keywords": [
         "poor law union",
@@ -266008,7 +270123,8 @@
         "Local Government Districts",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "incomplete"
       ],
       "labelProperty": "union",
       "labelPropertyFallbacks": [],
@@ -266027,7 +270143,7 @@
         "lineHeight": 1.25
       },
       "sourceFile": "render/source-cache/vector-intake/plu-1881.fgb",
-      "sourceDatasetLayer": "plu-1881",
+      "sourceDatasetLayer": "Poor_Law_Unions_1881_2026-12-27_partial-traced",
       "idProperty": "union",
       "popupProperties": [
         "union",
@@ -266038,16 +270154,14 @@
         "land_acres",
         "census_acres",
         "pct_diff",
-        "confidence",
-        "n_manual"
+        "confidence"
       ],
       "numericProperties": [
         "ed_count",
         "area_km2",
         "land_acres",
         "census_acres",
-        "pct_diff",
-        "n_manual"
+        "pct_diff"
       ],
       "categoricalProperties": [
         "union",
@@ -266178,25 +270292,24 @@
         "pbfFiles": 3918,
         "maxTileBytes": 98045
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1881-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles",
       "tilesFallback": "/render/tiles/generated/plu-1881/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/plu-1881-vector.pmtiles",
-        "url": "/render/pmtiles/generated/plu-1881-vector.pmtiles",
-        "bytes": 6002154,
+        "localPath": "render/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles",
+        "bytes": 5962237,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-19T21:45:50.244Z",
+        "generatedAt": "2026-12-28T17:58:06.000Z",
         "fallback": "/render/tiles/generated/plu-1881/{z}/{x}/{y}.pbf",
-        "sourceSha256": "4a13c615a4c236b56a345cad16976814e26e8f4f6df72ce1a7aa11be56bfbdb7",
+        "sourceSha256": "a5cfa82c881ffdc3de2aec9cde8e8a5b1c4f58b62141627c2ef30ed9c73023e1",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1881-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/plu-1881-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/plu-1881-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-21T15:20:53.233Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/plu-1881-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1881-vector-2026-12-16.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1881-vector-2026-12-28.labels.geojson"
     },
     {
       "id": "plu-1871-vector",
@@ -266208,7 +270321,8 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "description": "",
       "renderer": "maplibre",
@@ -266240,17 +270354,12 @@
         {
           "label": "The Census of Ireland for the year 1851, Part I, county reports: 'Poor Law Unions and Electoral Divisions'",
           "url": "https://www.cso.ie/en/statistics/historicalreports/census1851/",
-          "note": "The divisions of each union, transcribed by hand from the page images; no division changed union in 1851-71 except Glenhest."
-        },
-        {
-          "label": "Census of Ireland 1891, Area, houses and population, Vols I-IV, Table VI",
-          "url": "https://www.cso.ie/en/statistics/historicalreports/census1891/",
-          "note": "The Dublin unions, for which no 1851 report is held."
+          "note": "The divisions of each union, transcribed from the page images; no division changed union in 1851-71 except Glenhest."
         },
         {
           "label": "The Census of Ireland for the year 1851, Part I, King's County: 'Poor Law Unions and Electoral Divisions'",
           "url": "https://www.cso.ie/en/media/csoie/statistics/archive/census1851/THE_CENSUS_OF_IRELAND_1851_-_King%27s_County.pdf",
-          "note": "The King's County divisions of each union (pp. 25-27), transcribed by hand from the page images (CSO, CC BY 4.0)."
+          "note": "The King's County divisions of each union (pp. 25-27), transcribed from the page images (CSO, CC BY 4.0)."
         },
         {
           "label": "Civgraph District Electoral Divisions, 1907-12 (Connacht 1911 by Paddy Matthews; Leinster 29 Apr 1910 by Phelim Birch; Munster Apr 1907; Ulster 1912)",
@@ -266288,6 +270397,46 @@
         {
           "label": "Civgraph townlands (Tailte Éireann, CC BY 4.0; OSNI, Open Government Licence)",
           "note": "The nineteen county parts of divisions that changed union in 1872-81 are cut out of their 1907-12 District Electoral Divisions along these townland boundaries."
+        },
+        {
+          "label": "Census of Ireland 1851, 1891, 1901 and 1911, townland acreage in the county volumes",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "The printed acres of the townlands beside each union line, compared year by year with the line on the map. Read from the page images."
+        },
+        {
+          "label": "Census of Ireland 1901 and 1911, General Report, Table 51",
+          "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/",
+          "note": "Each union's area. North Dublin falls by 115 acres between the two and South Dublin rises by 115."
+        },
+        {
+          "label": "Local Government Board for Ireland, 30th report (year to 31 Mar 1902), p. 72",
+          "url": "https://archive.org/details/op1254586-1001",
+          "note": "Order of 23 Apr 1901: Chapelizod, Conyngham Road and Longmeadows from North Dublin to South Dublin Union, from 1 Apr 1902."
+        },
+        {
+          "label": "Census of Ireland 1861, Mayo, Poor Law Unions and Electoral Divisions, p. 174",
+          "url": "https://archive.org/details/op1248751-1001",
+          "note": "Glenhest \"has been transferred to the union of Newport since 1851\"."
+        },
+        {
+          "label": "Return of Poor Law Unions and Electoral Divisions, 1872 (HC 399)",
+          "url": "https://archive.org/details/op1249892-1001",
+          "note": "The unions that lay in more than one county, with the area of each part. They agree with the map, but for about 1,500 acres at Kilbride (Wicklow), which the censuses of 1871 and 1881 count in Rathdown Union, not Naas."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Antrim, sheets 25 and 29",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 1 (1829-1835), County Antrim, sheet 24",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim",
+          "note": "The older townland line, traced with AI tools."
+        },
+        {
+          "label": "OSNI Open Data, six-inch map, Edition 2 (1838-1862), County Down, sheet 20",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-2-1838-1862-down",
+          "note": "The older townland line, traced with AI tools."
         }
       ],
       "sourceDownloads": [
@@ -266297,9 +270446,10 @@
         }
       ],
       "sourceCredits": [
-        "Scott Moore",
-        "Derived from the 1907-12 District Electoral Division maps of Phelim Birch and Paddy Matthews",
-        "Derived from the townland boundaries of Tailte Éireann (CC BY 4.0) and OSNI (OGL)"
+        "Boundary lines: Phelim Birch and Paddy Matthews (electoral division maps)",
+        "Union lists: Census of Ireland reports",
+        "Parts of divisions cut along townland boundaries of Tailte Éireann (CC BY 4.0) and OSNI (OGL)",
+        "Older townland lines at two places: traced with AI tools from the OSNI six-inch map, Editions 1 and 2 (Open Government Licence)"
       ],
       "keywords": [
         "poor law union",
@@ -266316,7 +270466,8 @@
         "Local Government Districts",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "incomplete"
       ],
       "labelProperty": "union",
       "labelPropertyFallbacks": [],
@@ -266335,7 +270486,7 @@
         "lineHeight": 1.25
       },
       "sourceFile": "render/source-cache/vector-intake/plu-1871.fgb",
-      "sourceDatasetLayer": "plu-1871",
+      "sourceDatasetLayer": "Poor_Law_Unions_1871_2026-12-27_partial-traced",
       "idProperty": "union",
       "popupProperties": [
         "union",
@@ -266346,16 +270497,14 @@
         "land_acres",
         "census_acres",
         "pct_diff",
-        "confidence",
-        "n_manual"
+        "confidence"
       ],
       "numericProperties": [
         "ed_count",
         "area_km2",
         "land_acres",
         "census_acres",
-        "pct_diff",
-        "n_manual"
+        "pct_diff"
       ],
       "categoricalProperties": [
         "union",
@@ -266486,25 +270635,24 @@
         "pbfFiles": 3918,
         "maxTileBytes": 98327
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1871-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles",
       "tilesFallback": "/render/tiles/generated/plu-1871/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/plu-1871-vector.pmtiles",
-        "url": "/render/pmtiles/generated/plu-1871-vector.pmtiles",
-        "bytes": 6033802,
+        "localPath": "render/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles",
+        "url": "/render/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles",
+        "bytes": 5978550,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-19T21:45:50.244Z",
+        "generatedAt": "2026-12-28T17:57:16.000Z",
         "fallback": "/render/tiles/generated/plu-1871/{z}/{x}/{y}.pbf",
-        "sourceSha256": "e73863640a9f372e10a35f03ce667486849072439c3eecb64fbbc708ac3161a2",
+        "sourceSha256": "d61f772d5c8ae7de5e419f5fb1e0851b4cc231cc03087a372308122717d4d972",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1871-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/plu-1871-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/plu-1871-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-21T15:20:53.233Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles",
+        "localUrl": "/render/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/plu-1871-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1871-vector-2026-12-16.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1871-vector-2026-12-28.labels.geojson"
     },
     {
       "id": "plu-1849-09-29-vector",

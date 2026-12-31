@@ -131987,13 +131987,1720 @@
       "detailUrl": "/render/metadata/layer-details-test2/county-ed-1925-04-01-alias.json"
     },
     {
+      "id": "plu-1911-vector",
+      "sourceMapId": "plu-1911",
+      "name": "Poor Law Unions 2 Apr 1911",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1911-04-02",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1911.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1911",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1911/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1911/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1911-vector-2026-12-27.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1911/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union_printed",
+      "idProperty": "union_printed",
+      "sourceFile": "render/source-cache/vector-intake/plu-1911.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1911_2026-12-26",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1911-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1911-vector-2026-12-27.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct",
+        "printed_ed_sum_vs_table51_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year"
+      ],
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1911.fgb",
+        "bytes": 12487092,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 96983
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1911",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 2 Apr 1911",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1911-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1911-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-1901-vector",
+      "sourceMapId": "plu-1901",
+      "name": "Poor Law Unions 31 Mar 1901",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1901-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1901.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1901",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1901/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1901/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1901-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1901/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union_printed",
+      "idProperty": "union_printed",
+      "sourceFile": "render/source-cache/vector-intake/plu-1901.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1901_2026-12-27_partial-traced",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1901-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1901-vector-2026-12-28.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year"
+      ],
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1901.fgb",
+        "bytes": 12438919,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 97545
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1901",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 31 Mar 1901",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1901-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1901-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-1921-vector",
+      "sourceMapId": "plu-1921",
+      "name": "Poor Law Unions 31 Mar 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1921-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1921.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1921",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1921/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1921/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1921-vector-2026-12-27.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1921/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union_printed",
+      "idProperty": "union_printed",
+      "sourceFile": "render/source-cache/vector-intake/plu-1921.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1921_2026-12-26",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1921-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1921-vector-2026-12-27.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year",
+        "changes_since_1911"
+      ],
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct",
+        "changes_since_1911"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1921.fgb",
+        "bytes": 12585465,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 97245
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1921",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "1916",
+        "1917",
+        "1918",
+        "Dublin Union",
+        "Poor Law Unions 31 Mar 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1921-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1921-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-parts-1911-vector",
+      "sourceMapId": "plu-parts-1911",
+      "name": "Poor Law Unions by county 2 Apr 1911",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1911-04-02",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-parts-1911.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_parts_1911",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles",
+      "tiles": "/render/tiles/generated/plu-parts-1911/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-parts-1911/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-parts-1911-vector-2026-12-27.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-parts-1911/metadata.json",
+      "style": {
+        "color": "#9C7BC4",
+        "fillColor": "#9C7BC4",
+        "fillOpacity": 0.18,
+        "weight": 1.5
+      },
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C7BC4",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "sourceFile": "render/source-cache/vector-intake/plu-parts-1911.fgb",
+      "sourceDatasetLayer": "Poor_Law_Union_Parts_1911_2026-12-26",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-parts-1911-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-parts-1911-vector-2026-12-27.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "county"
+      ],
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "county",
+        "ed_count",
+        "area_km2"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-parts-1911.fgb",
+        "bytes": 12189027,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 100724
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "county part",
+        "1911",
+        "before partition",
+        "ireland",
+        "Poor Law Unions by county 2 Apr 1911",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-parts-1911-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-parts-1911-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-parts-1901-vector",
+      "sourceMapId": "plu-parts-1901",
+      "name": "Poor Law Unions by county 31 Mar 1901",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1901-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-parts-1901.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_parts_1901",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/plu-parts-1901/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-parts-1901/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-parts-1901-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-parts-1901/metadata.json",
+      "style": {
+        "color": "#9C7BC4",
+        "fillColor": "#9C7BC4",
+        "fillOpacity": 0.18,
+        "weight": 1.5
+      },
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C7BC4",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "sourceFile": "render/source-cache/vector-intake/plu-parts-1901.fgb",
+      "sourceDatasetLayer": "Poor_Law_Union_Parts_1901_2026-12-27_partial-traced",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-parts-1901-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-parts-1901-vector-2026-12-28.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "county"
+      ],
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "county",
+        "ed_count",
+        "area_km2"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-parts-1901.fgb",
+        "bytes": 12209373,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 101040
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "county part",
+        "1901",
+        "before partition",
+        "ireland",
+        "Poor Law Unions by county 31 Mar 1901",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-parts-1901-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-parts-1901-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-parts-1921-vector",
+      "sourceMapId": "plu-parts-1921",
+      "name": "Poor Law Unions by county 31 Mar 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1921-03-31",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-parts-1921.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_parts_1921",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles",
+      "tiles": "/render/tiles/generated/plu-parts-1921/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-parts-1921/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-parts-1921-vector-2026-12-27.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-parts-1921/metadata.json",
+      "style": {
+        "color": "#9C7BC4",
+        "fillColor": "#9C7BC4",
+        "fillOpacity": 0.18,
+        "weight": 1.5
+      },
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C7BC4",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "sourceFile": "render/source-cache/vector-intake/plu-parts-1921.fgb",
+      "sourceDatasetLayer": "Poor_Law_Union_Parts_1921_2026-12-26",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-parts-1921-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-parts-1921-vector-2026-12-27.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "county"
+      ],
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "county",
+        "ed_count",
+        "area_km2"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-parts-1921.fgb",
+        "bytes": 12109592,
+        "files": 3917,
+        "pbfFiles": 3916,
+        "maxTileBytes": 99414
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "county part",
+        "1921",
+        "before partition",
+        "ireland",
+        "Poor Law Unions by county 31 Mar 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-parts-1921-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-parts-1921-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-ni-1924-04-01-vector",
+      "sourceMapId": "plu-ni-1924-04-01",
+      "name": "Poor Law Unions 1 Apr 1924",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Paddy Matthews"
+      ],
+      "date": "1924-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-ni-1924-04-01.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.0227248,
+          -8.17744
+        ],
+        [
+          55.3129847,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_ni_1924_04_01",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles",
+      "tiles": "/render/tiles/generated/plu-ni-1924-04-01/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-ni-1924-04-01/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-ni-1924-04-01-vector-2026-12-27.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-ni-1924-04-01/metadata.json",
+      "style": {
+        "color": "#6B4E9B",
+        "fillColor": "#6B4E9B",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B4E9B",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union",
+      "idProperty": "union",
+      "sourceFile": "render/source-cache/vector-intake/plu-ni-1924-04-01.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_NI_1924-04-01_2026-12-26",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-ni-1924-04-01-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-ni-1924-04-01-vector-2026-12-27.labels.geojson",
+      "numericProperties": [
+        "deds",
+        "census_acres",
+        "population_1926",
+        "population_1937",
+        "census_acres_1937",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est",
+        "census_area_km2",
+        "land_vs_census_pct"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "edition",
+        "valid_from",
+        "valid_to"
+      ],
+      "popupProperties": [
+        "union",
+        "counties",
+        "deds",
+        "census_acres",
+        "population_1926",
+        "population_1937",
+        "census_acres_1937",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-ni-1924-04-01.fgb",
+        "bytes": 2518548,
+        "files": 759,
+        "pbfFiles": 758,
+        "maxTileBytes": 30922
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "1924",
+        "1926",
+        "1937",
+        "northern ireland",
+        "Poor Law Unions 1 Apr 1924",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-ni-1924-04-01-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-ni-1924-04-01-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-ni-1921-04-01-vector",
+      "sourceMapId": "plu-ni-1921-04-01",
+      "name": "Poor Law Unions 1 Apr 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1921-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-ni-1921-04-01.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.0227248,
+          -8.17744
+        ],
+        [
+          55.3129847,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_ni_1921_04_01",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles",
+      "tiles": "/render/tiles/generated/plu-ni-1921-04-01/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-ni-1921-04-01/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-ni-1921-04-01-vector-2026-12-27.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-ni-1921-04-01/metadata.json",
+      "style": {
+        "color": "#6B4E9B",
+        "fillColor": "#6B4E9B",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B4E9B",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union",
+      "idProperty": "union",
+      "sourceFile": "render/source-cache/vector-intake/plu-ni-1921-04-01.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_NI_1921-04-01_2026-12-26",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-ni-1921-04-01-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-ni-1921-04-01-vector-2026-12-27.labels.geojson",
+      "numericProperties": [
+        "deds",
+        "census_acres",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est",
+        "census_area_km2",
+        "land_vs_census_pct"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "edition",
+        "valid_from",
+        "valid_to"
+      ],
+      "popupProperties": [
+        "union",
+        "counties",
+        "deds",
+        "census_acres",
+        "population_1926",
+        "population_1937",
+        "census_acres_1937",
+        "area_km2",
+        "land_area_km2",
+        "land_acres_est"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-ni-1921-04-01.fgb",
+        "bytes": 2420742,
+        "files": 759,
+        "pbfFiles": 758,
+        "maxTileBytes": 29647
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "partition",
+        "1921",
+        "northern ireland",
+        "Poor Law Unions 1 Apr 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-ni-1921-04-01-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-ni-1921-04-01-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-1851-vector",
+      "sourceMapId": "plu-1851",
+      "name": "Poor Law Unions 30 Mar 1851",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1851-03-30",
+      "dateAdded": null,
+      "dateEffective": "1850-08-11",
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1851.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1851",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1851/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1851/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1851-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1851/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union",
+      "idProperty": "union",
+      "sourceFile": "render/source-cache/vector-intake/plu-1851.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1851_2026-12-27_partial-traced",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1851-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1851-vector-2026-12-28.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "confidence",
+        "edition"
+      ],
+      "popupProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1851.fgb",
+        "bytes": 7794891,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 97715
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1851",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Mar 1851",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1851-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1851-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-1885-09-30-vector",
+      "sourceMapId": "plu-1885-09-30",
+      "name": "Poor Law Unions 30 Sep 1885",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1885-09-30",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1885-09-30.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1885_09_30",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1885-09-30/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1885-09-30/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1885-09-30-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1885-09-30/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union",
+      "idProperty": "union",
+      "sourceFile": "render/source-cache/vector-intake/plu-1885-09-30.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1885-09-30_2026-12-27_partial-traced",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1885-09-30-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1885-09-30-vector-2026-12-28.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "popupProperties": [
+        "union",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1885-09-30.fgb",
+        "bytes": 7686970,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 96543
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1885",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Sep 1885",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1885-09-30-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1885-09-30-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-1886-09-30-vector",
+      "sourceMapId": "plu-1886-09-30",
+      "name": "Poor Law Unions 30 Sep 1886",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1886-09-30",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1886-09-30.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1886_09_30",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1886-09-30/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1886-09-30/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1886-09-30-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1886-09-30/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union",
+      "idProperty": "union",
+      "sourceFile": "render/source-cache/vector-intake/plu-1886-09-30.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1886-09-30_2026-12-27_partial-traced",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1886-09-30-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1886-09-30-vector-2026-12-28.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "popupProperties": [
+        "union",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1886-09-30.fgb",
+        "bytes": 7672342,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 96251
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1886",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Sep 1886",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1886-09-30-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1886-09-30-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-1891-vector",
+      "sourceMapId": "plu-1891",
+      "name": "Poor Law Unions 5 Apr 1891",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1891-04-05",
+      "dateAdded": null,
+      "dateEffective": "1889-03-26",
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1891.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1891",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1891/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1891/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1891-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1891/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union",
+      "idProperty": "union",
+      "sourceFile": "render/source-cache/vector-intake/plu-1891.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1891_2026-12-27_partial-traced",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1891-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1891-vector-2026-12-28.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "confidence",
+        "edition"
+      ],
+      "popupProperties": [
+        "union",
+        "counties",
+        "counties_1910",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1891.fgb",
+        "bytes": 7745111,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 96837
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1891",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 5 Apr 1891",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1891-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1891-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-1891-09-30-vector",
+      "sourceMapId": "plu-1891-09-30",
+      "name": "Poor Law Unions 30 Sep 1891",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1891-09-30",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-1891-09-30.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465776,
+          -5.4267884
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_1891_09_30",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles",
+      "tiles": "/render/tiles/generated/plu-1891-09-30/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-1891-09-30/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-1891-09-30-vector-2026-12-28.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-1891-09-30/metadata.json",
+      "style": {
+        "color": "#6B3FA0",
+        "fillColor": "#6B3FA0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B3FA0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union",
+      "idProperty": "union",
+      "sourceFile": "render/source-cache/vector-intake/plu-1891-09-30.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_1891-09-30_2026-12-27_partial-traced",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-1891-09-30-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1891-09-30-vector-2026-12-28.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff"
+      ],
+      "categoricalProperties": [
+        "union",
+        "counties",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "popupProperties": [
+        "union",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "land_acres",
+        "census_acres",
+        "pct_diff",
+        "confidence",
+        "edition",
+        "note"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-1891-09-30.fgb",
+        "bytes": 7637975,
+        "files": 3919,
+        "pbfFiles": 3918,
+        "maxTileBytes": 95669
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "workhouse",
+        "1891",
+        "census",
+        "before partition",
+        "ireland",
+        "all-island",
+        "Poor Law Unions 30 Sep 1891",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles",
+        "incomplete"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-1891-09-30-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1891-09-30-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "plu-roi-1921-04-01-vector",
+      "sourceMapId": "plu-roi-1921-04-01",
+      "name": "Poor Law Unions 1 Apr 1921",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "Phelim Birch",
+        "Paddy Matthews"
+      ],
+      "date": "1921-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/plu-roi-1921-04-01.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198972,
+          -10.662971
+        ],
+        [
+          55.4465803,
+          -5.9962778
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "plu_roi_1921_04_01",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles",
+      "tiles": "/render/tiles/generated/plu-roi-1921-04-01/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/plu-roi-1921-04-01/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/plu-roi-1921-04-01-vector-2026-12-27.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/plu-roi-1921-04-01/metadata.json",
+      "style": {
+        "color": "#6B4E9B",
+        "fillColor": "#6B4E9B",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "union_printed",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6B4E9B",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "union_printed",
+      "idProperty": "union_printed",
+      "sourceFile": "render/source-cache/vector-intake/plu-roi-1921-04-01.fgb",
+      "sourceDatasetLayer": "Poor_Law_Unions_ROI_1921-04-01_2026-12-26",
+      "featureIndexUrl": "/render/metadata/feature-indexes/plu-roi-1921-04-01-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-roi-1921-04-01-vector-2026-12-27.labels.geojson",
+      "numericProperties": [
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_pop",
+        "map_vs_census_area_pct"
+      ],
+      "categoricalProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "census_acres_source",
+        "census_pop_year",
+        "changes_1_apr_1921",
+        "edition",
+        "valid_from"
+      ],
+      "popupProperties": [
+        "union_printed",
+        "union_norm",
+        "counties",
+        "ed_count",
+        "area_km2",
+        "census_acres",
+        "census_acres_source",
+        "census_pop",
+        "census_pop_year",
+        "map_vs_census_area_pct",
+        "changes_1_apr_1921"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/plu-roi-1921-04-01.fgb",
+        "bytes": 10462087,
+        "files": 3329,
+        "pbfFiles": 3328,
+        "maxTileBytes": 79899
+      },
+      "keywords": [
+        "poor law union",
+        "PLU",
+        "board of guardians",
+        "superintendent registrar's district",
+        "partition",
+        "1921",
+        "southern ireland",
+        "irish free state",
+        "republic of ireland",
+        "Poor Law Unions 1 Apr 1921",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/plu-roi-1921-04-01-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-roi-1921-04-01-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
       "id": "plu-1881-vector",
       "sourceMapId": "plu-1881",
       "name": "Poor Law Unions 3 Apr 1881",
       "category": "Local Government Districts",
       "group": "Elections and Government",
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "date": "1881-04-03",
       "dateAdded": null,
@@ -132017,12 +133724,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "plu_1881",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1881-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles",
       "tiles": "/render/tiles/generated/plu-1881/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/plu-1881/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/plu-1881-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/plu-1881-vector-2026-12-28.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/plu-1881/metadata.json",
       "style": {
@@ -132050,16 +133757,15 @@
       "promoteId": "union",
       "idProperty": "union",
       "sourceFile": "render/source-cache/vector-intake/plu-1881.fgb",
-      "sourceDatasetLayer": "plu-1881",
+      "sourceDatasetLayer": "Poor_Law_Unions_1881_2026-12-27_partial-traced",
       "featureIndexUrl": "/render/metadata/feature-indexes/plu-1881-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1881-vector-2026-12-16.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1881-vector-2026-12-28.labels.geojson",
       "numericProperties": [
         "ed_count",
         "area_km2",
         "land_acres",
         "census_acres",
-        "pct_diff",
-        "n_manual"
+        "pct_diff"
       ],
       "categoricalProperties": [
         "union",
@@ -132077,8 +133783,7 @@
         "land_acres",
         "census_acres",
         "pct_diff",
-        "confidence",
-        "n_manual"
+        "confidence"
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
@@ -132103,7 +133808,8 @@
         "Local Government Districts",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "incomplete"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/plu-1881-vector.json",
       "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1881-vector.json",
@@ -132117,7 +133823,8 @@
       "category": "Local Government Districts",
       "group": "Elections and Government",
       "provider": [
-        "Scott Moore"
+        "Phelim Birch",
+        "Paddy Matthews"
       ],
       "date": "1871-04-02",
       "dateAdded": null,
@@ -132141,12 +133848,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "plu_1871",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1871-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles",
       "tiles": "/render/tiles/generated/plu-1871/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/plu-1871/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/plu-1871-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/plu-1871-vector-2026-12-28.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/plu-1871/metadata.json",
       "style": {
@@ -132174,16 +133881,15 @@
       "promoteId": "union",
       "idProperty": "union",
       "sourceFile": "render/source-cache/vector-intake/plu-1871.fgb",
-      "sourceDatasetLayer": "plu-1871",
+      "sourceDatasetLayer": "Poor_Law_Unions_1871_2026-12-27_partial-traced",
       "featureIndexUrl": "/render/metadata/feature-indexes/plu-1871-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1871-vector-2026-12-16.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/plu-1871-vector-2026-12-28.labels.geojson",
       "numericProperties": [
         "ed_count",
         "area_km2",
         "land_acres",
         "census_acres",
-        "pct_diff",
-        "n_manual"
+        "pct_diff"
       ],
       "categoricalProperties": [
         "union",
@@ -132201,8 +133907,7 @@
         "land_acres",
         "census_acres",
         "pct_diff",
-        "confidence",
-        "n_manual"
+        "confidence"
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
@@ -132227,7 +133932,8 @@
         "Local Government Districts",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "incomplete"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/plu-1871-vector.json",
       "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/plu-1871-vector.json",
@@ -148198,5 +149904,5 @@
   "publicMapCount": 996,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1372
+  "detailLayerCount": 1386
 }

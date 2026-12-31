@@ -434,6 +434,70 @@
   "wq-rwq-soluble-phosphorus-vector": {
    "source": "1b8dba1571c2d5f6d79435843f1616b47a7af53d3f556bb4007b412246545610",
    "why": "The same sites, places and values as the download, in Irish Grid metres instead of degrees and in another order; src/tiles/source-srs.mjs gives the build the grid."
+  },
+  "plu-1851-vector": {
+   "source": "7e42dad0b9fcb0a4ded14080483cbae102dc715a7ee198cb7bcd4be3ad1bc77e",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1871-vector": {
+   "source": "d61f772d5c8ae7de5e419f5fb1e0851b4cc231cc03087a372308122717d4d972",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1881-vector": {
+   "source": "a5cfa82c881ffdc3de2aec9cde8e8a5b1c4f58b62141627c2ef30ed9c73023e1",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1885-09-30-vector": {
+   "source": "c9dd5a092c667f1c5c55c9b83709ba4b62ebd18d16f6132f1b4df94be3a5b9df",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1886-09-30-vector": {
+   "source": "df6290e475fd5519f0da8bf896efb914bd17d8451ae8819e7b5ce2709391e8ae",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1891-09-30-vector": {
+   "source": "eb9c10bb0db00bf25107b12e7fd3e969ccc74030336753d01d9dc301bbc9757d",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1891-vector": {
+   "source": "aa01cc1cdb9fd84d4c5047c0749921252e1bd9a652df12f932e5b7f0cb7873bb",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1901-vector": {
+   "source": "5b78b530c79b1c951d2cf4e6b5f5c826fe19864096fdb61e94492289f8670837",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1911-vector": {
+   "source": "300d88bdfb37f4f01becd6bfbfcd3b2383bf6da224ea21e667d7de4fd2179f3c",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-1921-vector": {
+   "source": "78c19940b05fb16b763c3c14ecfdf69c6426c8cae65fb63bc7f95c9ee2893614",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-ni-1921-04-01-vector": {
+   "source": "df03506562be1c3657ae4d4aed0cda7dc7a6e4d279e776f149605606f52c2515",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-ni-1924-04-01-vector": {
+   "source": "baa2d1fb62b8d5edd9f55b4f7604d6ef6ed23bf90aa00ced243fe32c57121d55",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-parts-1901-vector": {
+   "source": "ec912da8c63bae2af0a70d9660338e77ae50303303e30ed8a1a493c91c5dbd48",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-parts-1911-vector": {
+   "source": "fcbebead44058db6fdde3b90d3c90521dcb264f68ee303220b8e650b083d1dd8",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-parts-1921-vector": {
+   "source": "52c8e39b835907bd56c91567d3489a35d4bc4e7623d8570957dfe95ec5fd5d01",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
+  },
+  "plu-roi-1921-04-01-vector": {
+   "source": "ec1b3a0c9a549e51f2525785238f9faa1b14f52c0a76f037260b547cd4342f76",
+   "why": "No difference: this is the map's new download, byte for byte, which was not on R2 when its tiles were built. Take this off once it is uploaded and scripts/publish/download-checksums.mjs --write has recorded it."
   }
  }
 }

@@ -3495,7 +3495,10 @@
    "subject": "government-former",
    "scope": "Northern Ireland",
    "arrangement": "editions",
-   "members": [],
+   "members": [
+    "plu-ni-1924-04-01",
+    "plu-ni-1921-04-01"
+   ],
    "kind": "Boundary",
    "unit": "Poor Law Unions",
    "aliases": [
@@ -3505,11 +3508,7 @@
     "superintendent registrar's district",
     "board of guardians"
    ],
-   "description": "The 27 Poor Law Unions of Northern Ireland from the cross-border reorganisation of 1 Apr 1921 until the boards of guardians' functions passed to the welfare and health authorities in July 1948.",
-   "toBeAdded": [
-    "plu-ni-1924-04-01",
-    "plu-ni-1921-04-01"
-   ]
+   "description": "The 27 Poor Law Unions of Northern Ireland from the cross-border reorganisation of 1 Apr 1921 until the boards of guardians' functions passed to the welfare and health authorities in July 1948."
   },
   {
    "id": "local-government-poor-law-unions--roi",
@@ -3517,7 +3516,9 @@
    "subject": "government-former",
    "scope": "Republic of Ireland",
    "arrangement": "editions",
-   "members": [],
+   "members": [
+    "plu-roi-1921-04-01"
+   ],
    "kind": "Boundary",
    "unit": "Poor Law Unions",
    "aliases": [
@@ -3527,10 +3528,7 @@
     "superintendent registrar's district",
     "board of guardians"
    ],
-   "description": "The Poor Law Unions of the 26 counties from the cross-border reorganisation of 1 Apr 1921 until the Free State's county schemes abolished the boards of guardians in 1923-25 (the three Dublin unions lasted until 1930-31). The union areas lived on as the superintendent registrars' districts.",
-   "toBeAdded": [
-    "plu-roi-1921-04-01"
-   ]
+   "description": "The Poor Law Unions of the 26 counties from the cross-border reorganisation of 1 Apr 1921 until the Free State's county schemes abolished the boards of guardians in 1923-25 (the three Dublin unions lasted until 1930-31). The union areas lived on as the superintendent registrars' districts."
   },
   {
    "id": "local-government-towns-improvement-act-towns",
@@ -3562,24 +3560,7 @@
    "subject": "government-former",
    "scope": "Ireland",
    "arrangement": "editions",
-   "members": [],
-   "labels": {
-    "plu-1911": "Census 1911",
-    "plu-1901": "Census 1901",
-    "plu-1891": "Census 1891",
-    "plu-1851": "Census 1851"
-   },
-   "kind": "Boundary",
-   "unit": "Poor Law Unions",
-   "aliases": [
-    "PLU",
-    "poor law union",
-    "workhouse union",
-    "superintendent registrar's district",
-    "board of guardians"
-   ],
-   "description": "The unions of the Poor Relief (Ireland) Act 1838, each run by a board of guardians and a workhouse, drawn at the censuses of 1851, 1891, 1901 and 1911, after each union dissolved in 1885-91, and as they stood on 31 Mar 1921, the day before the unions that crossed the new border were reorganised, by grouping the District Electoral Divisions by the union the census reports put them in. The 1921 map follows the union changes of 1915-1918 (Mitchelstown, Cootehill and Killala dissolved; North and South Dublin amalgamated). From 1 Apr 1921 see the Northern Ireland and Republic of Ireland rows; in the Irish Free State the unions' names lived on in the superintendent registrars' districts, drawn at the censuses of 1926 to 1956 under Superintendent Registrars' Districts.",
-   "toBeAdded": [
+   "members": [
     "plu-1921",
     "plu-1911",
     "plu-1901",
@@ -3587,8 +3568,49 @@
     "plu-1891",
     "plu-1886-09-30",
     "plu-1885-09-30",
-    "plu-1851"
-   ]
+    "plu-1881",
+    "plu-1871",
+    "plu-1851",
+    "plu-parts-1921",
+    "plu-parts-1911",
+    "plu-parts-1901"
+   ],
+   "variantOf": {
+    "plu-parts-1921": "plu-1921",
+    "plu-parts-1911": "plu-1911",
+    "plu-parts-1901": "plu-1901"
+   },
+   "labels": {
+    "plu-parts-1921": "By county",
+    "plu-parts-1911": "By county",
+    "plu-parts-1901": "By county",
+    "plu-1911": "Census 1911",
+    "plu-1901": "Census 1901",
+    "plu-1891": "Census 1891",
+    "plu-1851": "Census 1851",
+    "plu-1881": "Census 1881",
+    "plu-1871": "Census 1871"
+   },
+   "kind": "Boundary",
+   "unit": "Poor Law Unions",
+   "units": {
+    "plu-parts-1921": "Union parts",
+    "plu-parts-1911": "Union parts",
+    "plu-parts-1901": "Union parts"
+   },
+   "aliases": [
+    "PLU",
+    "poor law union",
+    "workhouse union",
+    "superintendent registrar's district",
+    "board of guardians"
+   ],
+   "description": "The unions of the Poor Relief (Ireland) Act 1838, each run by a board of guardians and a workhouse, drawn at the censuses of 1851, 1871, 1881, 1891, 1901 and 1911, after each union dissolved in 1885-91, and as they stood on 31 Mar 1921, the day before the unions that crossed the new border were reorganised, by grouping the District Electoral Divisions by the union the census reports put them in. The 1921 map follows the union changes of 1915-1918 (Mitchelstown, Cootehill and Killala dissolved; North and South Dublin amalgamated). From 1 Apr 1921 see the Northern Ireland and Republic of Ireland rows; in the Irish Free State the unions' names lived on in the superintendent registrars' districts, drawn at the censuses of 1926 to 1956 under Superintendent Registrars' Districts.",
+   "versionLabels": {
+    "plu-1921": "Whole unions",
+    "plu-1911": "Whole unions",
+    "plu-1901": "Whole unions"
+   }
   },
   {
    "id": "public-service-areas-superintendent-registrars-districts",
@@ -8368,43 +8390,43 @@
   },
   {
    "id": "plu-1921",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-1911",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-1901",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-parts-1921",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-parts-1911",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-parts-1901",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-ni-1924-04-01",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-ni-1921-04-01",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "rural-urban-districts-1911",
@@ -8473,28 +8495,28 @@
   },
   {
    "id": "plu-1891-09-30",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-1891",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-1886-09-30",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-1885-09-30",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "plu-1851",
-   "by": "Scott Moore",
-   "date": "2026-11-01"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "nimdm-2017-soa",
@@ -8593,8 +8615,8 @@
   },
   {
    "id": "plu-roi-1921-04-01",
-   "by": "Scott Moore (approved in chat 15 Nov 2026: Poor Law Unions, the 26-county 1921-25 edition)",
-   "date": "2026-11-15"
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   },
   {
    "id": "itl-1-2021-2025",
@@ -10471,6 +10493,16 @@
    "id": "ireland-1881-methodist-westminster",
    "by": "Scott Moore (approved in the app, 29 Dec 2026: \"I approve B4, B7, B8, B9, B10 (whenever you can, not necessarily in a later update)\"; B7: the 25 maps from the parliamentary papers, with the labels Qualification, Not counted and Boundaries since changed, as on the sheet papers-maps-2026-12-28.pdf)",
    "date": "2026-12-29"
+  },
+  {
+   "id": "plu-1871",
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "plu-1881",
+   "by": "Scott Moore (approved 28 Dec 2026, of the 16 partial Poor Law Union maps: \"Publish them marked partial\")",
+   "date": "2026-12-28"
   }
  ],
  "electionsHidden": [

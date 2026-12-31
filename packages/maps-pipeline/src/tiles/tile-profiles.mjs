@@ -164,6 +164,20 @@ export function getTileProfile(id = '') {
       note: 'Dense DfI defect points: categorical fields only up to z9, the full record from z10; points at the grid origin (no location) left out.'
     };
   }
+  // The Poor Law Unions of 1851 to 1891. MEASURED 28 Dec 2026 on plu-1851: at the highest zoom, where nothing
+  // is simplified, GDAL left one tile of Loughrea Union out (25.7 km2; the line folds on itself once it is
+  // rounded to the tile's grid), a hole that opened only when zoomed in. Simplified by one unit of that grid
+  // (about 1.4 m) at the highest zoom too, every union is whole.
+  if (/^plu-18[5-9]/.test(key)) {
+    return {
+      maxSize: '10000000',
+      maxFeatures: '10000000',
+      simplification: '1',
+      simplificationMaxZoom: '1',
+      lowZoomAttributeCutoff,
+      note: 'One tile unit of simplification at the highest zoom, so that no tile of a union is left out.'
+    };
+  }
   // Two of DfI's 1,572 pedestrian crossings (both on roads in Newtownards) have no location: EASTING
   // and NORTHING 0, the Irish Grid's origin, in the sea off Kerry (Phelim Birch, 4 Dec 2026). They
   // stay in the download and leave the map, as the surface defects above do.

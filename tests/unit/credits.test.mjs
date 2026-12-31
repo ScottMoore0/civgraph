@@ -64,7 +64,8 @@ test('every map that credits its builder only and names its sources says what it
     if (catalogue.maps[m.id]) assert.deepEqual(catalogue.maps[m.id].derivedFrom, lines, `${m.id} catalogue derivedFrom`);
     assert.deepEqual(agentById.get(m.id)?.derivedFrom, lines, `${m.id} agent index derivedFrom`);
   }
-  assert.match(catalogue.maps['plu-roi-1921-04-01'].derivedFrom[0], /^Derived from .*Phelim Birch and Paddy Matthews$/);
+  // the Poor Law Union maps credit the line makers by name since 27 Dec 2026, so another derived map stands here
+  assert.match(catalogue.maps['admin-areas-1969-04-01'].derivedFrom[0], /^Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore/);
   assert.deepEqual(catalogue.maps['mep-2024'].derivedFrom, ['Assembled from Counties of Ireland by Tailte Éireann']);
 });
 
