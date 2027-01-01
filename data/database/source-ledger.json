@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-07",
+ "asOf": "2027-01-01",
  "description": "Civgraph source ledger: each source Civgraph holds or plans to hold, whether it is mirrored and where, what has been extracted from it, and what remains. Validated by npm run check:source-ledger; docs/source-ledger.md is generated from it.",
  "policy": "Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). An archive Civgraph only links to, and takes no facts from, is listed as such, with the date that listing was decided; a link to it is not a citation. Sources held or consulted under any other terms are tracked privately and are not listed here.",
  "liveStores": {
@@ -61,7 +61,7 @@
     "status": "partial",
     "what": "Every count of 644 of the 654 local election contests of 2004-2019 and of 22 European contests, and the presidential results by constituency; ROI local (1974-2024), referendum and Dáil official results imported as contests",
     "counts": {
-     "provenanceCitations": 4339
+     "provenanceCitations": 4927
     },
     "targets": [
      "data/elections-source/data/elections/",
@@ -110,7 +110,7 @@
    },
    "remaining": "Three sheets are misprinted, one is cut off in the scan and one page is missing; the volume with the 1998-99 by-elections is not held.",
    "nextStep": "Find another copy of the two damaged pages.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-28",
    "match": {
     "hosts": [
      "opac.oireachtas.ie"
@@ -138,7 +138,7 @@
     "status": "partial",
     "what": "NI council, Assembly, Westminster and European results checked against the sheets; 1,735 Civgraph areas audited for a sheet; a full Internet Archive sweep of every EONI domain (11 Nov 2026) recovered the old site's 2007 Assembly result slides, 2011 Assembly and council result sheets, the Westminster results pages of 2010-2019, the 2019 council sheets of Belfast, Derry City and Strabane, Ards and North Down, Lisburn and Castlereagh and Newry, Mourne and Down, and 1985-2007 by-election results; clear transcription errors recorded as source-checked fixes, and 161 contests compared figure by figure (web-checked batch eoni-ia-2026-11-11)",
     "counts": {
-     "provenanceCitations": 2132
+     "provenanceCitations": 2077
     },
     "targets": [
      "data/elections/corrections/source-checked-fixes.json",
@@ -308,7 +308,8 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "52.31 GB, 50,824 objects on R2 (data/sources/oireachtas-fulltext/)",
     "asOf": "2026-12-07"
@@ -346,7 +347,7 @@
     "status": "partial",
     "what": "Member ids used in person records",
     "counts": {
-     "provenanceCitations": 584
+     "provenanceCitations": 634
     },
     "targets": [
      "D1 civgraph-records"
@@ -392,7 +393,7 @@
    },
    "remaining": "Membership is held for 71 dates, not for every sitting; Hansard, plenary business and questions are not integrated; nothing after 8 August 2026.",
    "nextStep": "Build dated memberships from the role records.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-28",
    "match": {
     "hosts": [
      "niassembly.gov.uk",
@@ -460,7 +461,7 @@
    },
    "remaining": "The Gazette prints no council election returns, nominations or results, so it cannot fill council gaps: council members appear only when a later notice styles them Councillor or Alderman, which corroborates a membership but names no election.",
    "nextStep": "Use the Gazette's ward orders and election-postponement orders as dated citations on the council rounds they governed.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-28",
    "match": {
     "hosts": [
      "thegazette.co.uk"
@@ -645,7 +646,7 @@
    },
    "remaining": "Many tables are mirrored but not modelled.",
    "nextStep": "Prioritise NI small-area tables for the census explorer.",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "match": {
     "hosts": [
      "nisra.gov.uk"
@@ -734,7 +735,7 @@
    },
    "remaining": "None known.",
    "nextStep": "None.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
   },
   {
    "id": "ni-census-reports-1926-1966",
@@ -1054,7 +1055,7 @@
    },
    "remaining": "Twenty-five large zip files were cut short when downloaded; nothing after 17 June 2026; most datasets not modelled.",
    "nextStep": "Download the cut-short files again.",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "match": {
     "hosts": [
      "data.gov.ie"
@@ -1091,7 +1092,7 @@
    },
    "remaining": "IA upload is partial; gap report open.",
    "nextStep": "Resume the IA upload from the gap report.",
-   "lastChecked": "2026-12-27",
+   "lastChecked": "2026-12-28",
    "match": {
     "hosts": [
      "opendatani.gov.uk",
@@ -1167,7 +1168,8 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "48.48 GB, 1 objects on R2 (data/sources/tailte-national-land-cover-2018/)",
     "asOf": "2026-12-07"
@@ -1209,7 +1211,7 @@
    },
    "remaining": "None known.",
    "nextStep": "None.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
   },
   {
    "id": "os-code-point-open",
@@ -1261,7 +1263,7 @@
    },
    "remaining": "None (the 1:50k gazetteer is licensed, not open).",
    "nextStep": "None",
-   "lastChecked": "2026-12-09"
+   "lastChecked": "2026-12-28"
   },
   {
    "id": "open-library-works-dump",
@@ -1360,7 +1362,7 @@
     "status": "partial",
     "what": "Constituency boxes 1832-1922, cited sources harvested and compared",
     "counts": {
-     "provenanceCitations": 4215
+     "provenanceCitations": 4219
     },
     "targets": [
      "data/elections/",
@@ -1657,7 +1659,7 @@
     "status": "partial",
     "what": "Northern Ireland results 1973-2011 imported from its count spreadsheets; council, Assembly, Westminster and Forum results checked against its pages; gaps filled from it, each cited to its page",
     "counts": {
-     "provenanceCitations": 3602
+     "provenanceCitations": 3617
     },
     "targets": [
      "D1 civgraph-records"
@@ -1697,7 +1699,7 @@
     "status": "partial",
     "what": "Dáil, European, presidential and local results and its candidate ids imported; other results checked against it; gaps filled from it, each cited to its page",
     "counts": {
-     "provenanceCitations": 3205
+     "provenanceCitations": 3206
     },
     "targets": [
      "D1 civgraph-records"
@@ -1743,7 +1745,36 @@
    },
    "remaining": "Northern Ireland candidates only.",
    "nextStep": "Refresh after the next election.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
+  },
+  {
+   "id": "phelim-irish-speakers",
+   "name": "Irish speakers by county (Phelim Birch, irish.xlsx)",
+   "category": "census-statistics",
+   "publisher": "Phelim Birch",
+   "url": null,
+   "rights": "CC-BY-4.0",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "318 KB (contributed datasets)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "Contributed Irish-language speaker statistics published on the site under CC BY 4.0",
+    "counts": {},
+    "targets": [
+     "data/database/data-entries/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "None for current releases.",
+   "nextStep": "Ingest any further contributed editions from Phelim Birch.",
+   "lastChecked": "2027-01-01"
   },
   {
    "id": "uk-parliament-members-api",
@@ -1777,6 +1808,755 @@
      "members-api.parliament.uk"
     ]
    }
+  },
+  {
+   "id": "irish-almanacks-court-registers",
+   "name": "Irish almanacks and court registers",
+   "category": "reference",
+   "publisher": "Dublin, Cork and Belfast printers",
+   "url": "https://archive.org",
+   "rights": "public-domain",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "6.7 GB (1769-1832 Dublin, Cork and Belfast almanacks and court registers)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Historical civic office-holders, magistrates, corporations and parliamentary lists extracted for pre-1840 Ireland",
+    "counts": {},
+    "targets": [
+     "data/offices/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Additional annual editions remain unread.",
+   "nextStep": "Continue extracting municipal and parliamentary office-holder lists.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "irish-office-holder-books",
+   "name": "Printed lists of office-holders: Haydn, Who's Who 1923, Mountmorres, Hunt, inquisitions",
+   "category": "reference",
+   "publisher": "Various",
+   "url": "https://archive.org",
+   "rights": "public-domain",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "550 MB (out-of-copyright 18th- and 19th-century Irish office-holder reference works)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Historical office-holder tenures and biographical dates extracted and cited on the site",
+    "counts": {},
+    "targets": [
+     "data/offices/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Remaining volumes and lists to be cross-checked.",
+   "nextStep": "Verify additional pre-1922 office-holder tenures against these reference lists.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "irish-municipal-council-books",
+   "name": "Council Books of Cork and Youghal; Town Book of Belfast",
+   "category": "books-catalogues",
+   "publisher": "Various",
+   "url": "https://archive.org",
+   "rights": "public-domain",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "463 MB (out-of-copyright printed municipal council books)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Mayors, sovereigns, aldermen and corporation records extracted for historical Irish boroughs",
+    "counts": {},
+    "targets": [
+     "data/offices/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Additional council book volumes remain to be read.",
+   "nextStep": "Extract remaining historical borough office-holder lists.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "dublin-calendar-ancient-records",
+   "name": "Calendar of the Ancient Records of Dublin",
+   "category": "books-catalogues",
+   "publisher": "Dublin Corporation",
+   "url": "https://archive.org",
+   "rights": "public-domain",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "1.2 GB (Gilbert Calendar of Ancient Records of Dublin volumes)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Dublin Lord Mayors, sheriffs and aldermen extracted and verified against original records",
+    "counts": {},
+    "targets": [
+     "data/offices/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Later volumes remain to be read in full.",
+   "nextStep": "Continue verifying Dublin municipal office-holders across remaining volumes.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "parliamentary-gazetteer-ireland",
+   "name": "Parliamentary Gazetteer of Ireland",
+   "category": "place-names",
+   "publisher": "A. Fullarton",
+   "url": "https://archive.org",
+   "rights": "public-domain",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "690 MB (1844-1846 Parliamentary Gazetteer of Ireland volumes)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Stored and indexed for 1840s administrative, poor-law and electoral geography verification",
+    "counts": {},
+    "targets": []
+   },
+   "remaining": "Extract parish and poor-law union figures as needed.",
+   "nextStep": "Cross-check 1841-1851 union and parish boundary changes.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "lewis-topographical-dictionary-ireland",
+   "name": "Lewis, Topographical Dictionary of Ireland, with atlas",
+   "category": "place-names",
+   "publisher": "Samuel Lewis",
+   "url": "https://archive.org",
+   "rights": "public-domain",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "1.2 GB (1837 Topographical Dictionary of Ireland volumes)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "1832 parliamentary borough boundary descriptions and parish/barony cross-checks extracted",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Consult as needed for historical parish and townland boundary verification.",
+   "nextStep": "Use for ongoing 19th-century boundary verification.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "oireachtas-local-election-answers",
+   "name": "Dail questions and debates on local elections, 1922-1985",
+   "category": "parliaments",
+   "publisher": "Houses of the Oireachtas",
+   "url": "https://api.oireachtas.ie/v1/debates",
+   "rights": "PSI-open",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "6.7 MB (182 Oireachtas debate XML sections on local elections)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "1974 local electoral area seats and electorate tables extracted from official parliamentary answers",
+    "counts": {},
+    "targets": [
+     "data/elections/"
+    ]
+   },
+   "remaining": "Review remaining debate answers for pre-1974 local election statistics.",
+   "nextStep": "Extract additional historical local-election figures from parliamentary replies.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "umit-uk-commons-elections",
+   "name": "Elections to the House of Commons in the United Kingdom, 1832-2024",
+   "category": "elections",
+   "publisher": "Resul Umit (Harvard Dataverse)",
+   "url": "https://doi.org/10.7910/DVN/S83HOA",
+   "rights": "CC0",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "43 MB (Harvard Dataverse v14 release)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Cross-checked against Civgraph 1832-1918 Irish UK House of Commons election records",
+    "counts": {},
+    "targets": [
+     "data/elections/"
+    ]
+   },
+   "remaining": "Review remaining discrepancies against primary parliamentary returns.",
+   "nextStep": "Resolve remaining 1832-1918 Westminster discrepancy notes.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "zenodo-irish-constituencies-1885-1918",
+   "name": "UK Parliamentary constituency boundaries for the island of Ireland, 1885-1918",
+   "category": "boundaries-maps",
+   "publisher": "Charlton, Kavanagh and McLaughlin (Zenodo)",
+   "url": "https://zenodo.org/records/13993331",
+   "rights": "CC-BY-4.0",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "9.4 MB (Zenodo record 13993331)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "not-started",
+    "what": "Stored as a reference comparison dataset for 1885-1918 Irish parliamentary constituencies",
+    "counts": {},
+    "targets": []
+   },
+   "remaining": "Compare against Civgraph townland- and DED-exact 1885-1918 parliamentary boundary builds.",
+   "nextStep": "Use as an independent cross-check for historical constituency polygons.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "ni-boundaries-final-recommendations-1972",
+   "name": "Local Government Boundaries: Final Recommendations (F. A. L. Harrison, 1972)",
+   "category": "boundaries-maps",
+   "publisher": "Local Government Boundaries Commissioner for Northern Ireland (HMSO, Belfast)",
+   "url": null,
+   "rights": "crown-copyright-expired",
+   "rightsNote": "HMSO Belfast publication of 1972; 50-year Crown copyright expired 31 December 2022. Statutory Order S.R. & O. 1972 No. 131 is also OGL v3.0.",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "251 MB (344-page complete text volume)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Harrison Commission final recommendations and ward composition descriptions (526 wards across 26 districts) used to verify 1973 NI boundaries",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Verify remaining table transcriptions against page images where OCR is garbled.",
+   "nextStep": "Cross-check remaining 1973 ward boundary descriptions against page images.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "townland-census-series-1841-1911",
+   "name": "Townland figures of the printed censuses, 1841 to 1911 (our readings)",
+   "category": "census-statistics",
+   "publisher": "Civgraph, from the printed census volumes",
+   "url": null,
+   "rights": "own-work",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "14.2 GB (32-county 1841-1911 townland census transcription series)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "All-island 1841-1911 townland-level census population series live on the site (place totals only)",
+    "counts": {},
+    "targets": [
+     "data/database/data-entries/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Re-verify flagged anomalous figures against original census page images.",
+   "nextStep": "Resolve remaining marked transcription checks.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "ni-census-1991",
+   "name": "Northern Ireland Census 1991: Belfast ward report and Small Area Statistics",
+   "category": "census-statistics",
+   "publisher": "NISRA",
+   "url": "https://www.nisra.gov.uk",
+   "rights": "OGL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "r2",
+     "local"
+    ],
+    "approxSize": "21 MB (Belfast report PDFs and Small Area Statistics tables)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "1991 Northern Ireland Census ward and small-area demographic tables published on the site",
+    "counts": {},
+    "targets": [
+     "data/database/data-entries/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Additional 1991 topic tables remain to be ingested.",
+   "nextStep": "Extract remaining 1991 NI Census small-area tables as needed.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "nli-catholic-parishes",
+   "name": "Catholic parishes of Ireland (National Library of Ireland)",
+   "category": "boundaries-maps",
+   "publisher": "National Library of Ireland",
+   "url": null,
+   "rights": "CC-BY-4.0",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "35 MB (1,066 Catholic parish boundaries)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "National Library of Ireland Catholic parish boundaries published as a map layer",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "None for the boundary geometry.",
+   "nextStep": "Keep synced with any NLI parish boundary updates.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "hed-features-2026-12",
+   "name": "Historic Environment Division records, December 2026",
+   "category": "geodata",
+   "publisher": "Department for Communities, Historic Environment Division",
+   "url": "https://admin.opendatani.gov.uk/dataset/historic-environment-division-esri-rest-api",
+   "rights": "OGL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "73 MB (defence heritage, historic buildings, industrial heritage, scheduled zones, sites and monuments)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "Five Historic Environment Division heritage map layers live on the site",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Refresh periodically from OpenDataNI.",
+   "nextStep": "Check OpenDataNI for annual Historic Environment Division updates.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "ons-itl",
+   "name": "International Territorial Levels: names, codes and lookups (ONS Open Geography)",
+   "category": "boundaries-maps",
+   "publisher": "Office for National Statistics",
+   "url": "https://geoportal.statistics.gov.uk/datasets/6b9e75300d464335a4164b3da52f5ba1",
+   "rights": "OGL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "Northern Ireland rows of seven 2021 and 2025 ITL lookup and boundary tables",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Northern Ireland International Territorial Levels (ITL) boundaries and lookups live on the site",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Great Britain ITL areas outside Northern Ireland are out of scope.",
+   "nextStep": "Update when ONS revises ITL boundaries.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "eurostat-nuts",
+   "name": "NUTS regulations and unit lists, 2003 to 2021",
+   "category": "boundaries-maps",
+   "publisher": "European Union (EUR-Lex) and Eurostat (GISCO)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2003/1059/oj",
+   "rights": "open-other",
+   "rightsNote": "EUR-Lex legal texts (Decision 2011/833/EU) and Eurostat NUTS classification metadata (CC BY 4.0); non-commercial GISCO geometries are not used.",
+   "access": "open",
+   "mirrored": {
+    "status": "none",
+    "where": [],
+    "approxSize": null,
+    "asOf": null
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "Irish NUTS 1/2/3 codes, names and regional membership tables used to assemble NUTS layers from open national boundaries",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Check after the next Eurostat NUTS regulation revision.",
+   "nextStep": "Verify codes on the next NUTS revision cycle.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "corine-land-cover-2018",
+   "name": "CORINE Land Cover 2018",
+   "category": "geodata",
+   "publisher": "Copernicus Land Monitoring Service",
+   "url": "https://land.copernicus.eu/en/products/corine-land-cover",
+   "rights": "open-other",
+   "rightsNote": "Copernicus open data policy (Regulation (EU) 1159/2013): free and open access with source attribution.",
+   "access": "open",
+   "mirrored": {
+    "status": "none",
+    "where": [],
+    "approxSize": null,
+    "asOf": null
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "Ireland CORINE Land Cover 2018 derived map layer live on the site",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "None for 2018; check for newer Copernicus CORINE releases when available.",
+   "nextStep": "Review future Copernicus CORINE updates when published.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "uk-hansard",
+   "name": "Hansard: debates and members, 1803 to 2005",
+   "category": "parliaments",
+   "publisher": "UK Parliament",
+   "url": "https://hansard.millbanksystems.com",
+   "rights": "OPL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "historic Hansard 1803-2004 volumes and post-1919 debates XML",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Parliamentary debate word counts, writs, and verified dates of death for Irish MPs and peers",
+    "counts": {},
+    "targets": [
+     "data/elections/persons/",
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Additional biographical and electoral references remain to be cross-checked.",
+   "nextStep": "Continue using Hansard writs and debates to verify pre-1922 MP tenures and dates.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "marine-regions",
+   "name": "Marine Regions: exclusive economic zones and sea areas, version 5 (2024)",
+   "category": "boundaries-maps",
+   "publisher": "Flanders Marine Institute",
+   "url": "https://www.marineregions.org/downloads.php",
+   "rights": "CC-BY-4.0",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "19 MB (25-feature European and British-Irish seas subset of EEZ/IHO v5)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Maritime boundary layers for Ireland and surrounding seas (EEZ and IHO sea areas)",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Global dataset outside north-west Europe is not needed.",
+   "nextStep": "Update when Flanders Marine Institute publishes a new EEZ/IHO release.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "openstreetmap",
+   "name": "OpenStreetMap, read directly or through Townlands.ie downloads",
+   "category": "geodata",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "rights": "ODbL",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "81 MB (Ireland and Northern Ireland extracts)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Reference basemap and derived geographic features credited to OpenStreetMap contributors (ODbL)",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Refresh extracts when regenerating OSM-derived reference layers.",
+   "nextStep": "Keep ODbL attribution and periodic Geofabrik extract refreshes current.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "parlconst-org",
+   "name": "Parlconst.org: parliamentary constituency boundaries",
+   "category": "boundaries-maps",
+   "publisher": "Parlconst.org",
+   "url": null,
+   "rights": "CC-BY-SA",
+   "access": "open",
+   "mirrored": {
+    "status": "none",
+    "where": [],
+    "approxSize": null,
+    "asOf": null
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Historical UK parliamentary constituency reference layer (1920) credited under CC BY-SA 4.0",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Cross-check historical Irish constituency boundaries against statutory schedules.",
+   "nextStep": "Retain CC BY-SA 4.0 credit on derived parliamentary boundary layers.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "tailte-counties-2019",
+   "name": "Counties - National Statutory Boundaries - 2019",
+   "category": "boundaries-maps",
+   "publisher": "Tailte Éireann",
+   "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+   "rights": "CC-BY-4.0",
+   "access": "open",
+   "mirrored": {
+    "status": "none",
+    "where": [],
+    "approxSize": null,
+    "asOf": null
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "Tailte Éireann 2019 national statutory county boundaries live on the site",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "None for the 2019 release.",
+   "nextStep": "Monitor Tailte Éireann open data for newer statutory county releases.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "education-libraries-order-1972-schedule-1",
+   "name": "Education and Libraries (Northern Ireland) Order 1972, Schedule 1: areas of the five boards",
+   "category": "boundaries-maps",
+   "publisher": "HMSO",
+   "url": "https://www.legislation.gov.uk/nisi/1972/1263",
+   "rights": "OGL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "33 MB (S.I. 1972/1263 PDF)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "complete",
+    "what": "Schedule 1 district composition of the five Northern Ireland Education and Library Boards",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "None; Schedule 1 fully extracted.",
+   "nextStep": "Complete.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "srtm-gl3-dem",
+   "name": "NASA Shuttle Radar Topography Mission (SRTM) Global 90m (SRTM GL3), via OpenTopography",
+   "category": "geodata",
+   "publisher": "NASA / OpenTopography",
+   "url": "https://doi.org/10.5069/G9445JDF",
+   "rights": "public-domain",
+   "access": "open",
+   "mirrored": {
+    "status": "none",
+    "where": [],
+    "approxSize": null,
+    "asOf": null
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Derived uninhabited highlands elevation mask (Uninhabited_Highlands.fgb) from 3 arc-second SRTM GL3 DEM",
+    "counts": {},
+    "targets": [
+     "data/database/maps.json"
+    ]
+   },
+   "remaining": "Full raw elevation tiles are not mirrored locally.",
+   "nextStep": "No further extraction planned; keep derived highland mask aligned with elevation layers.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "ni-boundary-legislation-1923-1993",
+   "name": "Northern Ireland Local Government Boundary Composition Legislation (1923–1993) and FOI 1984 illustrative shapefiles",
+   "category": "boundaries-maps",
+   "publisher": "HM Stationery Office / UK Parliament / Department of Finance (OSNI)",
+   "url": "https://archive.org/details/civgraph-ni-local-government-boundary-legislation-1923-1993",
+   "rights": "OGL-3.0",
+   "rightsNote": "1973-1993 statutory orders under OGL v3.0; 1923 Belfast Gazette extract out of Crown copyright; FOI DOF 2025-0133 illustrative 1984 shapefiles.",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local",
+     "internet-archive"
+    ],
+    "approxSize": "65 MB (7 statutory PDFs and FOI 1984 illustrative shapefiles)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "not-started",
+    "what": "Statutory boundary legislation PDFs (1923, 1973, 1984, 1993) and illustrative 1984 shapefiles archived",
+    "counts": {},
+    "targets": []
+   },
+   "remaining": "Cross-check ward and DEA composition schedules against historical NI boundary layers.",
+   "nextStep": "Use statutory schedules to verify 1973-1993 NI local government boundaries.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "ni-peacelines-nio-nisra",
+   "name": "Peacelines Boundary in GIS format (Northern Ireland Office / NISRA)",
+   "category": "boundaries-maps",
+   "publisher": "Northern Ireland Office (NIO) / Northern Ireland Statistics and Research Agency (NISRA)",
+   "url": "https://www.nisra.gov.uk/publications/peacelines-boundary-gis-format",
+   "rights": "OGL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "94 KB (22 features, shapefile and MapInfo release)",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "not-started",
+    "what": "Official NISRA/NIO October 2006 peacelines release stored; not yet published as a map layer",
+    "counts": {},
+    "targets": []
+   },
+   "remaining": "Convert and publish as a curated interface-barriers map layer.",
+   "nextStep": "Review geometry and publish as an open map layer with OGL v3.0 attribution.",
+   "lastChecked": "2027-01-01"
+  },
+  {
+   "id": "legislation-gov-uk-ni",
+   "name": "Northern Ireland Legislation Corpus (legislation.gov.uk: nia, apni, mnia, nisi, aip, nisr, nisro)",
+   "category": "open-data",
+   "publisher": "The National Archives (legislation.gov.uk) / King's Printer for Northern Ireland",
+   "url": "https://www.legislation.gov.uk/ni",
+   "rights": "OGL-3.0",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "catalogued Atom feed index of 28,662 NI legislation items",
+    "asOf": "2027-01-01"
+   },
+   "extracted": {
+    "status": "not-started",
+    "what": "Official legislation.gov.uk NI Atom feed catalogue indexed for boundary and electoral orders",
+    "counts": {},
+    "targets": []
+   },
+   "remaining": "Complete harvest of full NI statutory texts and extract boundary-change citations.",
+   "nextStep": "Finish Atom feed harvest and link boundary orders to map editions.",
+   "lastChecked": "2027-01-01"
   }
  ]
 }
