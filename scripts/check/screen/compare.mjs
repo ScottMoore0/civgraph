@@ -156,7 +156,7 @@ const WORDS = { n: 'north', s: 'south', e: 'east', w: 'west', ne: 'north east', 
  */
 export function sameAreaName(a, b) {
   const office = (/** @type {string} */ n) => /\(\s*alderm[ae]n\s*\)/i.test(n);
-  const words = (/** @type {string} */ n) => plainName(n.replace(/\([^)]*\)/g, ' ').replace(/['’]/g, '').replace(/&/g, ' and ')).split(' ').flatMap((w) => (WORDS[w] || w).split(' ')).filter((w) => !['the', 'city', 'county', 'and'].includes(w)).sort().join(' ');
+  const words = (/** @type {string} */ n) => plainName(n.replace(/\([^)]*\)/g, ' ').replace(/['’]/g, '').replace(/&/g, ' and ')).split(' ').flatMap((w) => (WORDS[w] || w).split(' ')).filter((w) => !['the', 'city', 'county', 'borough', 'and'].includes(w)).sort().join(' ');
   return office(a) === office(b) && words(a) === words(b);
 }
 

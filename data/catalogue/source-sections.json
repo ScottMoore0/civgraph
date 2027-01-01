@@ -17,7 +17,7 @@
   ],
   "statistics": [
    { "to": "roads-and-traffic-psni-road-traffic-collisions", "title": "\\b(road (traffic )?(collision|casualt|deaths|safety)|traffic collision|killed and injured|road users? killed)" },
-   { "to": "census-statistics-ni-multiple-deprivation-measure", "title": "\\b(nimdm|deprivation (index|measure)|multiple deprivation|hp deprivation)" },
+   { "to": "statistics-other-multiple-deprivation-measure", "title": "\\b(nimdm|deprivation (index|measure)|multiple deprivation|hp deprivation)" },
    { "to": "census-statistics-life-expectancy", "title": "\\b(life expectanc|life tables?\\b|period life)" },
    { "to": "statistics-other-births-deaths", "title": "\\b(births?\\b|deaths?\\b|stillb|mortality|maternit|registrar general|fertility|marriages?\\b|civil partnership|divorce|suicide|bab(y|ies'?) names|vital statistics|infant|died\\b|v[as]\\d{3,4})", "not": "leave|cattle|calf|farm|enterprise|twin|benefit|weather|hospital|patients" },
    { "to": "statistics-other-mid-year-estimates", "title": "\\b(population (estimate|projection|and migration)|mid.?year|mye\\d*|projected population|migration (estimate|statistic)|household projection|estimated (population|immigration|emigration|migration)|international migration|annual population change|components of population)" },

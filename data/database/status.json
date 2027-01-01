@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T18:48:36.702Z",
+  "generatedAt": "2027-01-01T15:41:11.289Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2815,8 +2815,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 2851,
-          "complete": 2851,
+          "known": 2925,
+          "complete": 2925,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
@@ -2828,11 +2828,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1841,
+              1821,
               2022
             ],
-            "known": 751,
-            "complete": 751,
+            "known": 766,
+            "complete": 766,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2846,8 +2846,8 @@
               1766,
               2022
             ],
-            "known": 681,
-            "complete": 681,
+            "known": 694,
+            "complete": 694,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2861,8 +2861,8 @@
               1659,
               2022
             ],
-            "known": 466,
-            "complete": 466,
+            "known": 477,
+            "complete": 477,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2876,8 +2876,8 @@
               1901,
               2022
             ],
-            "known": 311,
-            "complete": 311,
+            "known": 320,
+            "complete": 320,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2891,8 +2891,8 @@
               1851,
               2022
             ],
-            "known": 186,
-            "complete": 186,
+            "known": 195,
+            "complete": 195,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2918,11 +2918,11 @@
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1901,
+              1885,
               2022
             ],
-            "known": 99,
-            "complete": 99,
+            "known": 107,
+            "complete": 107,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3075,6 +3075,21 @@
             "versions": 0
           },
           {
+            "id": "statistics-other-multiple-deprivation-measure",
+            "name": "Multiple Deprivation Measure",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2005,
+              2022
+            ],
+            "known": 9,
+            "complete": 9,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "roads-and-traffic-psni-road-traffic-collisions",
             "name": "Road Traffic Collisions",
             "scope": "Ireland",
@@ -3090,13 +3105,13 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-ni-multiple-deprivation-measure",
-            "name": "Multiple Deprivation Measure",
-            "scope": "Northern Ireland",
+            "id": "statistics-other",
+            "name": "Other statistics",
+            "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": [
-              2005,
-              2017
+              1991,
+              2020
             ],
             "known": 7,
             "complete": 7,

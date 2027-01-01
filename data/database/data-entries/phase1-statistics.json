@@ -1475,7 +1475,7 @@
    "areaType": "LGD 1984",
    "jurisdiction": "ni",
    "provider": "NISRA",
-   "table": "1971, 1981 & 1991 Religion Reports",
+   "table": "NI Census 1971 Religion Report; NI Census 1981 Religion Report; NI Census 1991 Religion Report",
    "unit": "change",
    "csvKeyColumn": "id",
    "period": "1971–1991",
@@ -1762,10 +1762,10 @@
    ]
   },
   {
-   "id": "pobal-hp-2022-ed",
+   "id": "roi-2022-pobal-hp-deprivation-ed",
    "type": "data-entry",
    "name": "Pobal HP Deprivation Index (2022, by Electoral Division)",
-   "slug": "pobal-hp-2022-ed",
+   "slug": "roi-2022-pobal-hp-deprivation-ed",
    "category": "data-population",
    "description": "",
    "geography": "eds-2022",
@@ -1854,10 +1854,10 @@
    "legendNote": "Pobal's relative score banded in tens around the national average (0). Relative within 2022 only: not comparable across years or with the NIMDM."
   },
   {
-   "id": "pobal-hp-2006-ed",
+   "id": "roi-2006-pobal-hp-deprivation-ed",
    "type": "data-entry",
    "name": "Pobal HP Deprivation Index (2006, by Electoral Division)",
-   "slug": "pobal-hp-2006-ed",
+   "slug": "roi-2006-pobal-hp-deprivation-ed",
    "category": "data-population",
    "description": "",
    "geography": "eds-census-2011",
@@ -3539,7 +3539,7 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
-   "topic": "roi-third-level-education-dail",
+   "topic": "roi-third-level-education",
    "topicLabel": "Third-level education (education ceased)",
    "theme": "education",
    "areaType": "Dáil constituency 2017",
@@ -3609,7 +3609,7 @@
      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
    },
-   "topic": "roi-third-level-education-county",
+   "topic": "roi-third-level-education",
    "topicLabel": "Third-level education (education ceased)",
    "theme": "education",
    "areaType": "County (ROI)",

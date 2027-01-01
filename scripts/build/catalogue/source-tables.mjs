@@ -93,7 +93,8 @@ export function sourceTables(entry) {
       else if (years.length === 1) tables.push(`${years[0]} ${code}`);
       else unknown.push(code);
     }
-    else if (/^(MS-)?[A-Z]+\d+[A-Z\d]*$|^COUNTY_NI$|^[A-Z]{5,}$/.test(code)) tables.push(code);
+    else if (/^(MS-)?[A-Z]+\d+[A-Za-z\d]*$|^COUNTY_NI$|^[A-Z]{5,}$/.test(code)) tables.push(code);
+    else if (/^Pobal HP \d{4}$|^NI Census \d{4} Religion Report$|^1991 Irish Language & Summary Reports$|^HC \d{4}$/.test(code)) tables.push(code);
     else unknown.push(code);
   }
   return { tables, unknown };

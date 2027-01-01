@@ -137,6 +137,7 @@ export const STATISTICS_ICONS = {
   'census-statistics-recorded-crimes': 'stat-recorded-crimes',
   'statistics-other-benefits': 'stat-benefits',
   'census-statistics-ni-multiple-deprivation-measure': 'stat-deprivation',
+  'statistics-other-multiple-deprivation-measure': 'stat-deprivation',
   'roads-and-traffic-psni-road-traffic-collisions': 'stat-road-collisions',
   // The seven rows of maps Phelim Birch moved here from other shelves (Dec 2026) have no drawing of
   // their own yet: each takes the icon of the shelf it came from.

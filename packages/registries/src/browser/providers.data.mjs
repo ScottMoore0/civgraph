@@ -692,6 +692,16 @@ export default {
    [
     "Irish House of Lords"
    ]
+  ],
+  [
+   "pobal",
+   "Pobal",
+   "Pobal",
+   [
+    "Pobal"
+   ],
+   "IE",
+   ""
   ]
  ],
  "people": [

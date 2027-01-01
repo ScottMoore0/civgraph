@@ -10,7 +10,7 @@
   "renderedAssetPublicBase": "assets/thumbnails/features",
   "renderedAssetRegistry": "data/database/feature-thumbnails/rendered-assets.json",
   "note": "Search uses rendered feature thumbnail URLs only when listed in this manifest. Otherwise it falls back to deterministic bbox locator SVGs, avoiding missing-thumbnail request churn and map-layer loads during typing.",
-  "totalFeatureRecords": 64563,
+  "totalFeatureRecords": 64560,
   "totalMaps": 121,
   "totalRenderedAssetCount": 47217,
   "maps": {
@@ -327,7 +327,7 @@
     "britain-ireland-seas": {
       "name": "Seas",
       "colour": "#0000FF",
-      "featureCount": 7,
+      "featureCount": 4,
       "renderedAssetBasePath": "https://data.civgraph.net/data/thumbnails/features/britain-ireland-seas/",
       "renderedAssetCount": 7,
       "renderedAssetExtension": "png",

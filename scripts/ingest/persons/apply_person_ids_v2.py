@@ -149,7 +149,7 @@ def main():
         # candidacy id, and the registry puts exactly those rows in the group keyed by the
         # name; an id-keyed entity of the same name (a 1992 Westminster Daniel O'Leary beside
         # a 1973 Dail one) is a different group and must not make the name look ambiguous.
-        if e.get('keyedBy') == 'name' and not (e.get('sourcePersonIds') or []):
+        if e.get('keyedBy') == 'name' and not e.get('localArea') and not (e.get('sourcePersonIds') or []):
             for m in e['matchKeys']:
                 without_source[m].add(e['personId'])
         # A name-keyed entity merge_person_ids.py joined to a sourced career (Dan Breen's
