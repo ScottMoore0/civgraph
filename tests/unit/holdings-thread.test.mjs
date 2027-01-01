@@ -57,7 +57,7 @@ test('a source is found by its own id and by its names elsewhere, each in its ow
   assert.deepEqual(unknownSourceIds(master, ['alpha', 'alpha-old', 'census', 'site:a.example', 'gamma']), ['site:a.example', 'gamma']);
 });
 
-const facts = { rights: 'public', replaceable: 'no', secondCopy: 'yes', extracted: 'all', download: { manifest: 'm' }, quality: { sample: 10, errors: 0 } };
+const facts = { rights: 'public', replaceable: 'no', secondCopy: 'yes', extracted: 'all', download: { manifest: 'm' }, quality: { sample: 100, errors: 0 } };
 const why = { by: 'session', proof: 'p' };
 
 test('every move the table does not list is refused, and every one it lists is allowed with its proof', () => {

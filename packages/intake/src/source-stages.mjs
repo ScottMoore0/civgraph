@@ -41,21 +41,69 @@ const ORDER = /** @type {readonly SourceStage[]} */ (['not-held', 'raw', 'stored
 
 /**
  * What a move is judged on: the row as it would be after it, and what is worked out beside it.
+ * @typedef {object} AuditQuality
+ * @property {number} sample
+ * @property {number} errors
+ * @property {number} [population]           total record count when < MIN_AUDIT_SAMPLE (full-population audit)
+ * @property {boolean} [fullPopulation]      explicit marker that every record in a <100 population was audited
+ * @property {string} [overrideReason]       owner-approved waiver reason when sample/rate gate is waived
+ * @property {string} [overrideBy]           must be 'owner' for an overrideReason to take effect
+ */
+
+/**
  * @typedef {object} StageFacts
  * @property {string} rights                 the row's rights.class
  * @property {string} replaceable
  * @property {string} secondCopy             worked out from its locations (second-copies.mjs)
  * @property {string} extracted              the row's stage.extracted
  * @property {{ manifest: string } | undefined} [download]
- * @property {{ sample: number, errors: number } | undefined} [quality]
+ * @property {AuditQuality | undefined} [quality]
  */
+
+/** Minimum measured sample size required for `checked` unless full population < 100 is audited. */
+export const MIN_AUDIT_SAMPLE = 100;
+/** Strict upper bound on measured error rate (`errors / sample < 0.005`, i.e. < 0.5%). */
+export const MAX_AUDIT_ERROR_RATE = 0.005;
+
+/**
+ * Judge whether a measured quality audit passes the `<0.5%` gate:
+ *   - `sample >= 100`, or full population audited when total population `< 100`;
+ *   - `errors / sample < 0.005` (strictly below 0.5%);
+ *   - unless an explicit owner-approved `overrideReason` is recorded (`overrideBy === 'owner'`,
+ *     or `moveBy === 'owner'`).
+ * @param {AuditQuality | undefined} quality
+ * @param {{ moveBy?: string, overrideReason?: string }} [ctx]
+ * @returns {string | null}
+ */
+export function auditGateError(quality, ctx = {}) {
+  if (!quality) return 'record its error rate first: the sample, the errors found and how';
+  const { sample, errors, population, fullPopulation } = quality;
+  if (!Number.isInteger(sample) || sample < 1) return `quality.sample (${String(sample)}) must be a positive integer`;
+  if (!Number.isInteger(errors) || errors < 0 || errors > sample) return `quality.errors (${String(errors)}) must be an integer between 0 and sample (${sample})`;
+
+  const overrideReason = (quality.overrideReason ?? ctx.overrideReason ?? '').trim();
+  const overrideApprovedByOwner = Boolean(overrideReason) && (quality.overrideBy === 'owner' || ctx.moveBy === 'owner');
+  if (overrideApprovedByOwner) return null;
+
+  const isFullPop = fullPopulation === true
+    || (typeof population === 'number' && Number.isInteger(population) && population > 0 && population < MIN_AUDIT_SAMPLE && sample >= population);
+  if (sample < MIN_AUDIT_SAMPLE && !isFullPop) {
+    return `sample of ${sample} is below the minimum ${MIN_AUDIT_SAMPLE} audit sample (audit the full population if <${MIN_AUDIT_SAMPLE}, or pass an owner-approved overrideReason)`;
+  }
+
+  const rate = errors / sample;
+  if (rate >= MAX_AUDIT_ERROR_RATE) {
+    return `measured error rate ${(rate * 100).toFixed(2)}% (${errors}/${sample}) fails the <0.5% audit gate (fix errors and re-audit, or pass an owner-approved overrideReason)`;
+  }
+  return null;
+}
 
 /** The proof each stage needs of the row itself: null when it is there. @type {Readonly<Partial<Record<SourceStage, (f: StageFacts) => string | null>>>} */
 export const STAGE_PROOFS = Object.freeze({
   raw: (/** @type {StageFacts} */ f) => (f.download ? null : 'record its download first: date, address, file list with checksums, licence as read'),
   stored: (/** @type {StageFacts} */ f) => (f.secondCopy === 'yes' || f.replaceable === 'yes' ? null : `it has ${f.secondCopy === 'part' ? 'a second copy of only part' : 'no second copy'} and cannot wholly be downloaded again`),
   extracted: (/** @type {StageFacts} */ f) => (['part', 'all'].includes(f.extracted) ? null : 'stage.extracted says nothing has been taken from it'),
-  checked: (/** @type {StageFacts} */ f) => (f.quality ? null : 'record its error rate first: the sample, the errors found and how'),
+  checked: (/** @type {StageFacts} */ f) => auditGateError(f.quality),
   live: (/** @type {StageFacts} */ f) => (f.rights === 'public' || f.rights === 'facts-only' ? null : `its rights are ${f.rights}`),
 });
 
@@ -63,10 +111,10 @@ export const STAGE_PROOFS = Object.freeze({
  * Whether a source may move: the table, who may make the move, a reason or proof in words, and the
  * proof the row itself must hold.
  * @param {string} from @param {string} to @param {StageFacts} facts
- * @param {{ by: string, proof: string }} move
+ * @param {{ by: string, proof: string, overrideReason?: string }} move
  * @returns {{ ok: true } | { ok: false, reason: string }}
  */
-export function checkSourceMove(from, to, facts, { by, proof }) {
+export function checkSourceMove(from, to, facts, { by, proof, overrideReason }) {
   const refuse = (/** @type {string} */ reason) => /** @type {const} */ ({ ok: false, reason: `${from} -> ${to}: ${reason}` });
   for (const s of [from, to]) if (!SOURCE_STAGE.states.includes(/** @type {SourceStage} */ (s))) return refuse(`"${s}" is not a stage (${SOURCE_STAGE.states.join(', ')})`);
   const [a, b] = /** @type {[SourceStage, SourceStage]} */ ([from, to]);
@@ -74,6 +122,8 @@ export function checkSourceMove(from, to, facts, { by, proof }) {
   if (!proof.trim()) return refuse('say what proves it, or why it goes back');
   if ((b === 'live') !== (by === 'publish')) return refuse(b === 'live' ? 'only a finished publish makes a source live' : 'a publish only makes sources live');
   if (a !== 'unknown' && ORDER.indexOf(b) < ORDER.indexOf(a)) return { ok: true };
-  const missing = STAGE_PROOFS[b]?.(facts);
+  const missing = b === 'checked'
+    ? auditGateError(facts.quality, { moveBy: by, ...(overrideReason !== undefined ? { overrideReason } : {}) })
+    : STAGE_PROOFS[b]?.(facts);
   return missing ? refuse(missing) : { ok: true };
 }

@@ -31,7 +31,7 @@ test('a source goes from a download to the site, one line of history a move', ()
   moveSource(master, 'alpha', move('raw', '2026-12-01', { row: { download } }), here);
   moveSource(master, 'alpha', move('stored', '2026-12-02'), here);
   moveSource(master, 'alpha', move('extracted', '2026-12-03', { row: { extracted: 'all' } }), here);
-  moveSource(master, 'alpha', move('checked', '2026-12-04', { row: { quality: { date: '2026-12-04', sample: 50, errors: 1, how: 'by eye' } } }), here);
+  moveSource(master, 'alpha', move('checked', '2026-12-04', { row: { quality: { date: '2026-12-04', sample: 250, errors: 1, how: 'by eye' } } }), here);
   assert.deepEqual(goLive(master, ['alpha'], { commit: 'abc1234', date: '2026-12-05' }, here), { moved: ['alpha'], left: [] });
   const [alpha] = master.sources;
   assert.deepEqual(alpha.history.map((m) => [m.stage, m.date, m.by]), [

@@ -186,6 +186,7 @@
     "check:viewer-parity": "node scripts/check/rules/election-viewer-package-parity.mjs",
     "check:r2-allowlist": "node scripts/check/rules/r2-allowlist.mjs",
     "check:source-ledger": "node scripts/check/rules/source-ledger.mjs",
+    "check:private-disclosure": "node scripts/check/rules/private-disclosure.mjs",
     "check:public-record-places": "node scripts/check/rules/public-record-places.mjs",
     "disagreements": "node scripts/build/disagreements.mjs",
     "disagreements:load": "node scripts/build/disagreements-load.mjs",
