@@ -13,10 +13,11 @@
  *
  * Usage: node scripts/build/agent-index.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { SITE } from '@civgraph/config/node';
 import { derivedFromLines } from '@civgraph/core/credits.mjs';
 import { AGENT_MAP_STATUSES, agentMapStatuses } from '@civgraph/core/agent-map-status.mjs';
+import { llmsTxtCountsFromIndex, syncLlmsTxt } from '../lib/llms-txt.mjs';
 
 const doc = JSON.parse(readFileSync('data/database/maps.json', 'utf8'));
 const catGroup = new Map((doc.categories || []).map((/** @type {{ id: string, group?: string }} */ c) => [c.id, c.group || '']));
@@ -95,3 +96,12 @@ const out = {
 mkdirSync('site/agent', { recursive: true });
 writeFileSync('site/agent/maps-index.json', JSON.stringify(out, null, 0) + '\n');
 console.log(`Wrote agent/maps-index.json: ${maps.length} maps (${out.withGeometry} with fetchable geometry).`);
+
+if (existsSync('site/llms.txt')) {
+  const prev = readFileSync('site/llms.txt', 'utf8');
+  const next = syncLlmsTxt(prev, llmsTxtCountsFromIndex(out));
+  if (next !== prev) {
+    writeFileSync('site/llms.txt', next);
+    console.log(`Updated site/llms.txt (${out.count} maps, ${out.withGeometry} with geometry, ${out.dataOverlayCount} overlays).`);
+  }
+}

@@ -4,12 +4,15 @@ This guide is for AI agents and scripts. It explains how to use Civgraph's data
 **without** driving the website UI, and gives a tested recipe for the common
 task: *determining which features on one map correspond to features on another.*
 
-## Why not scrape the site
+## Why not scrape `/maps/`
 
-`https://civgraph.net` is a MapLibre GL app — map features are rendered in
-**WebGL** (on the GPU), not as DOM elements. Scraping the page or clicking the
-map will not let you enumerate features. Use the data files below instead; they
-are static, unauthenticated HTTPS, and machine-readable.
+Civgraph is a multi-page site (maps, browseable records, election results,
+archival searches, bulk downloads, and a JSON API), and its interactive atlas at
+`https://civgraph.net/maps/` is a MapLibre GL app whose map features are
+rendered in **WebGL** (on the GPU), not as DOM elements. Scraping `/maps/` or
+clicking the map canvas will not let you enumerate features. Use the static,
+unauthenticated HTTPS data files below (or `/api/v1/` and `/pages/downloads` for
+records) instead.
 
 ## Data model
 
@@ -59,9 +62,10 @@ targets and their `geometry.url`:
 
 Read each entry's `geometry.url`. If `geometry` is `null`, the map is
 `to-be-added` or `retired`, or it is served as chunked FlatGeobuf (very large,
-see `geometry.chunkIndex` where given). About 800 of ~1,130 entries have a single
-fetchable `.fgb`, which covers the usual correspondence tasks. Use maps whose
-`status` is `ready` or `partial`.
+see `geometry.chunkIndex` where given). Most ready and partial entries have a
+single fetchable `.fgb` (see `withGeometry` and `count` in `maps-index.json`),
+which covers the usual correspondence tasks. Use maps whose `status` is `ready`
+or `partial`.
 
 ## Recipe: feature correspondence (spatial join)
 
