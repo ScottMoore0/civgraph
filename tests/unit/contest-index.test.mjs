@@ -70,4 +70,10 @@ test('a change is not counted from the other office of a ward, from half a count
   // Leitrim in 1918 is drawn from two areas of the map, one of them named as its southern division was.
   const leitrim = { constituency: 'Leitrim', matchName: 'Leitrim', featureNames: ['Leitrim', 'Leitrim S'], featureAliases: ['Leitrim', 'Leitrim S'] };
   assert.equal(at(leitrim, ['Leitrim N', 'Leitrim S'], [leitrim]), undefined);
+  // Multi-feature constituencies (1921/1922 on pc-1918-ireland) set matchName to featureNames[0]:
+  // neither direction may match a combined constituency to its first component division alone.
+  const carlowKilkenny = { constituency: 'Carlow Kilkenny', matchName: 'Carlow', featureNames: ['Carlow', 'Kilkenny N', 'Kilkenny S'], featureAliases: ['Carlow', 'Kilkenny N', 'Kilkenny S'] };
+  assert.equal(at(carlowKilkenny, ['Carlow', 'Kilkenny N', 'Kilkenny S'], [carlowKilkenny]), undefined);
+  const louthMeath = { constituency: 'Louth Meath', matchName: 'Louth', featureNames: ['Louth', 'Louth S', 'Meath N', 'Meath S'], featureAliases: ['Louth', 'Louth S', 'Meath N', 'Meath S'] };
+  assert.equal(at('Louth', [louthMeath], ['Louth']), undefined);
 });

@@ -77,8 +77,8 @@ export function rowForKey(rows, key) {
   return shared.length === 1 ? /** @type {R} */ (shared[0]) : null;
 }
 
-/** The names that are a contest's whole area: not those of the several areas that make it up (Leitrim's two divisions). @param {NamedContest} row */
-const wholeAreaKeys = (row) => ((row.featureNames || []).length > 1 ? [row.matchName, row.constituency].map(normalizeName).filter(Boolean) : resultKeys(row));
+/** The names that are a contest's whole area: not those of the several areas that make it up (Leitrim's two divisions, or matchName when it is only the first component feature). @param {NamedContest} row */
+const wholeAreaKeys = (row) => ((row.featureNames || []).length > 1 ? [row.constituency].map(normalizeName).filter(Boolean) : resultKeys(row));
 
 /** Whether a ward's contest is for its alderman alone, which is never its councillors' ("Harryville Ward (Alderman)"). @param {NamedContest} row */
 const forAldermen = (row) => /\(\s*alderm[ae]n\s*\)/i.test(String(row.constituency ?? ''));
