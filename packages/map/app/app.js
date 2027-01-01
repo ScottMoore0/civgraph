@@ -92,6 +92,8 @@ class Test2App {
     this.traversal = createTraversal();
     /** @type {string | null} */
     this.currentDetailMapId = null;
+    /** @type {string | null} */
+    this.fitTarget = null;
     // The id the last details request named, before a part was resolved to its map (ui-wiring.js).
     /** @type {string | null} */
     this.requestedDetailId = null;

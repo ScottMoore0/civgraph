@@ -355,11 +355,11 @@ export class Test2MapLibreMainAdapter {
     `;
     control.querySelector('.leaflet-control-zoom-in')?.addEventListener('click', (event) => {
       event.preventDefault();
-      map.zoomIn({ duration: motionDuration(150) });
+      map.zoomIn({ duration: motionDuration(150) }, { originalEvent: event });
     });
     control.querySelector('.leaflet-control-zoom-out')?.addEventListener('click', (event) => {
       event.preventDefault();
-      map.zoomOut({ duration: motionDuration(150) });
+      map.zoomOut({ duration: motionDuration(150) }, { originalEvent: event });
     });
     const compassButton = control.querySelector('.leaflet-control-compass');
     const compassIcon = /** @type {SVGElement | null} */ (control.querySelector('.test2-main-zoom-control__compass-icon'));

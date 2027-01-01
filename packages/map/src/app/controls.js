@@ -139,7 +139,13 @@ export class MapControlMethods {
       this.showMapError(new Error('Conditional styling controls use MapLibre expressions; this route currently supports base opacity, labels, and text scale.'));
     });
 
-    /** @type {import('./map-app').MapControllerView} */ (this.mapController).map?.on('moveend', () => this.updateURLState());
+    /** @type {import('./map-app').MapControllerView} */ (this.mapController).map?.on('moveend', (event) => {
+      if (event?.originalEvent) {
+        /** @type {string | null} */
+        this.fitTarget = null;
+      }
+      this.updateURLState();
+    });
 
     // HIG Wave 3: Full-Screen Map Focus Mode ('F' hotkey + toolbar button) and
     // Keyboard-Navigable "Features in view" accessible panel.

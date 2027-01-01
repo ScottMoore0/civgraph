@@ -277,9 +277,15 @@ export class UiWiringMethods {
     uiController.onRemoveAddressMarker = () => this.mapController.removeAddressMarker();
     uiController.onCheckIntersection = async (lat, lon) => this.mapController.queryFeaturesAtLngLat(lat, lon);
     uiController.onGetLoadedFeatures = () => this.mapController.getLoadedFeatures();
-    uiController.onZoomToBbox = (bounds, options) => this.mapController.fitToBounds(bounds, options);
+    uiController.onZoomToBbox = (bounds, options) => {
+      /** @type {string | null} */
+      this.fitTarget = null;
+      return this.mapController.fitToBounds(bounds, options);
+    };
     uiController.onHighlightFeature = (mapId, featureId, options) => this.mapController.highlightFeature(mapId, featureId, options);
     uiController.onLoadSingleFeature = async (mapId, featureId, featureName, bbox, options = {}) => {
+      /** @type {string | null} */
+      this.fitTarget = null;
       const mapConfig = dataService.getMapById(mapId);
       if (!mapConfig) return null;
       // A result with no box (the names index omits them) is still framed: the app looks the

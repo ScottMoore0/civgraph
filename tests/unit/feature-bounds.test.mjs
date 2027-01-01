@@ -9,9 +9,13 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import {
   bboxAround,
+  expandBbox,
   featureBoundsFromIndex,
   featureBoundsFromSpatial,
+  formatFitTarget,
+  parseFitTarget,
   sameFeature,
+  toBbox,
   validBbox,
 } from '@civgraph/map/src/app/feature-bounds.mjs';
 
@@ -73,4 +77,26 @@ test('validBbox refuses what fitBounds could not use', () => {
   assert.equal(validBbox([3, 2, 1, 4]), null);
   assert.equal(validBbox([1, 2, 3]), null);
   assert.equal(validBbox([1, 2, 3, Number.NaN]), null);
+});
+
+test('parseFitTarget and formatFitTarget handle <mapId>:<feature> and whole-layer <mapId>', () => {
+  assert.deepEqual(parseFitTarget('lgd-1966:Belfast County Borough'), { mapId: 'lgd-1966', feature: 'Belfast County Borough' });
+  assert.deepEqual(parseFitTarget('lgd-2012'), { mapId: 'lgd-2012', feature: '' });
+  assert.deepEqual(parseFitTarget('  pc-2023 : Belfast: West  '), { mapId: 'pc-2023', feature: 'Belfast: West' });
+  assert.equal(parseFitTarget(''), null);
+  assert.equal(parseFitTarget(':Belfast'), null);
+  assert.equal(formatFitTarget('lgd-1966', 'Belfast County Borough'), 'lgd-1966:Belfast County Borough');
+  assert.equal(formatFitTarget('lgd-2012'), 'lgd-2012');
+});
+
+test('toBbox and expandBbox accept flat bboxes and maps.json [[s,w],[n,e]] pairs with breathing room', () => {
+  assert.deepEqual(toBbox([[54.55, -6.00], [54.65, -5.83]]), [-6.00, 54.55, -5.83, 54.65]);
+  assert.deepEqual(toBbox([-6.00, 54.55, -5.83, 54.65]), [-6.00, 54.55, -5.83, 54.65]);
+  assert.equal(toBbox(null), null);
+  const expanded = expandBbox([-6.00, 54.55, -5.83, 54.65], 0.1);
+  assert.ok(expanded);
+  assert.ok(expanded[0] < -6.01 && expanded[2] > -5.82 && expanded[1] < 54.541 && expanded[3] > 54.659, JSON.stringify(expanded));
+  // Point bbox still gets a non-zero breathing margin.
+  const pt = expandBbox([-5.93, 54.60, -5.93, 54.60]);
+  assert.ok(pt && pt[2] - pt[0] >= 0.0019 && pt[3] - pt[1] >= 0.0019, JSON.stringify(pt));
 });

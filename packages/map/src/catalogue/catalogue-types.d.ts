@@ -412,6 +412,8 @@ export interface CatalogueApp {
   currentDetailMapId?: string | null;
   /** The id the last details request named, before a part was resolved to its map. */
   requestedDetailId?: string | null;
+  /** The `#fit=` geography target framing the map, cleared when the reader zooms elsewhere. */
+  fitTarget?: string | null;
   dismissMobileCatalogueAfterLoad?(label: string): void;
   buildLayerShareUrl?(mapId: string): string;
   getLoadedLayerIds?(): string[];

@@ -2323,7 +2323,9 @@ export class CatalogueNext {
 
   /** @param {string} id */
   zoom(id) {
-    const controller = app()?.mapController;
+    const host = app();
+    if (host) host.fitTarget = null;
+    const controller = host?.mapController;
     // A 3D map on the map is framed by its layer, which tilts the view.
     if (controller?.is3dLayer?.(id)) { controller.fitToLayer?.(id); return; }
     const b = this.boundsOf(id);

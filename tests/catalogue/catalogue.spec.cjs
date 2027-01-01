@@ -2294,3 +2294,55 @@ for (const [name, viewport] of [['desktop', { width: 1600, height: 900 }], ['pho
     }
   });
 }
+
+test('W93 #fit=<mapId>:<feature> and #fit=<mapId> frame a geography without loading it and stay until pan/zoom', async ({ page }) => {
+  await open(page, 'layers=ded-1924-06-20&fit=lgd-1966:Belfast+County+Borough', { shelves: 'closed' });
+  await expect.poll(async () => page.evaluate(() => {
+    const app = window.__civgraphTest2?.app;
+    const map = app?.mapController?.map;
+    if (!map) return null;
+    const c = map.getCenter();
+    return {
+      lng: c.lng,
+      lat: c.lat,
+      zoom: map.getZoom(),
+      loaded: app.getLoadedLayerIds(),
+      hash: location.hash,
+    };
+  })).toMatchObject({
+    loaded: ['ded-1924-06-20'],
+  });
+  const fitted = await page.evaluate(() => {
+    const map = window.__civgraphTest2.app.mapController.map;
+    const c = map.getCenter();
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    return { lng: c.lng, lat: c.lat, zoom: map.getZoom(), fit: params.get('fit'), hasLng: params.has('lng'), hasLat: params.has('lat'), hasZoom: params.has('zoom') };
+  });
+  // Centred on Belfast County Borough (~ -5.916, 54.602) and zoomed in with breathing room.
+  expect(fitted.lng).toBeGreaterThan(-5.96);
+  expect(fitted.lng).toBeLessThan(-5.87);
+  expect(fitted.lat).toBeGreaterThan(54.57);
+  expect(fitted.lat).toBeLessThan(54.64);
+  expect(fitted.zoom).toBeGreaterThan(9);
+  // Short geography-based URL stays in the address bar without coordinates until manual pan/zoom.
+  expect(fitted.fit).toBe('lgd-1966:Belfast County Borough');
+  expect(fitted.hasLng).toBe(false);
+  expect(fitted.hasLat).toBe(false);
+  expect(fitted.hasZoom).toBe(false);
+
+  // Manual zoom via the map's zoom-in button clears fit= and switches to lng/lat/zoom.
+  await page.locator('.leaflet-control-zoom-in').click();
+  await expect.poll(async () => page.evaluate(() => {
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    return { fit: params.get('fit'), hasLng: params.has('lng'), hasLat: params.has('lat'), hasZoom: params.has('zoom') };
+  })).toEqual({ fit: null, hasLng: true, hasLat: true, hasZoom: true });
+
+  // Whole-layer fit (<mapId> alone) frames that layer without loading it.
+  await page.goto('about:blank');
+  await open(page, 'layers=ded-1924-06-20&fit=lgd-2012', { shelves: 'closed' });
+  await expect.poll(async () => page.evaluate(() => {
+    const app = window.__civgraphTest2?.app;
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    return { loaded: app?.getLoadedLayerIds?.(), fit: params.get('fit'), hasLng: params.has('lng') };
+  })).toEqual({ loaded: ['ded-1924-06-20'], fit: 'lgd-2012', hasLng: false });
+});

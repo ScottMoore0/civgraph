@@ -290,6 +290,8 @@ export interface MapApp {
   requestedDetailId: string | null;
   /** The layer the source panel shows (sources.js), if it is open. */
   currentSourceMapId: string | null;
+  /** The geography id framing the view (`#fit=<mapId>` or `#fit=<mapId>:<feature>`), until the reader pans or zooms. */
+  fitTarget: string | null;
   /** The base map shown (controls.js applyBaseMap). */
   baseMapId: string;
   /** The reader chose the base map (controls.js applyBaseMap): the theme leaves it alone. */

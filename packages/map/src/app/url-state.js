@@ -11,8 +11,7 @@ import dataService from '../data-service.js';
 import { followFeatureIdRedirect, renameElectionDatesInParams, renameRetiredRoundsInParams, resolveLegacyLayerId, retiredRoundListInParams } from './url-compat.mjs';
 import { pageParamOf, parsePageParam } from './helpers.mjs';
 import featureLoader from '../feature-loader.js';
-import { featureBoundsFromIndex, featureBoundsFromSpatial } from './feature-bounds.mjs';
-import { parseFitParam } from './fit-param.mjs';
+import { expandBbox, featureBoundsFromIndex, featureBoundsFromSpatial, formatFitTarget, parseFitTarget, toBbox } from './feature-bounds.mjs';
 import { resolveBaseMapId } from '../renderer/basemap.mjs';
 import { layerOrderForAddress } from './layer-order.mjs';
 import { keepMapParams, withoutMapParams } from './map-unavailable.js';
@@ -181,6 +180,32 @@ export class UrlStateMethods {
     return featureBoundsFromIndex(index, featureId, featureName);
   }
 
+  /**
+   * Frame a geography named by `#fit=<mapId>:<feature>` or `#fit=<mapId>` without loading that
+   * layer onto the map: resolves its bbox from the spatial/feature indexes (or the layer's own
+   * bounds) and adds breathing room so surrounding boundaries stay visible.
+   * @this {UrlStateApp}
+   * @param {string | null | undefined} rawFit
+   * @returns {Promise<{ target: string, bbox: import('./feature-bounds.mjs').BBox } | null>}
+   */
+  async resolveFitBounds(rawFit) {
+    const parsed = parseFitTarget(rawFit);
+    if (!parsed) return null;
+    const mapId = resolveLegacyLayerId(parsed.mapId, this.isKnownLayerId);
+    if (!mapId) return null;
+    const mapConfig = /** @type {MapRecord | undefined} */ (dataService.getMapById(mapId));
+    const layerConfig = /** @type {{ bounds?: unknown, featureIndexUrl?: string, featureIdRedirects?: Record<string, string> } | null | undefined} */ (this.mapController.resolveLayer?.(mapId));
+    if (parsed.feature) {
+      const featureId = followFeatureIdRedirect(layerConfig?.featureIdRedirects, parsed.feature);
+      const box = await this.resolveFeatureBounds(mapConfig || { id: mapId }, featureId, parsed.feature, layerConfig || null);
+      const padded = box ? expandBbox(box) : null;
+      return padded ? { target: formatFitTarget(mapId, parsed.feature), bbox: padded } : null;
+    }
+    const layerBox = toBbox(mapConfig?.bounds) || toBbox(layerConfig?.bounds);
+    const padded = layerBox ? expandBbox(layerBox) : null;
+    return padded ? { target: mapId, bbox: padded } : null;
+  }
+
   /** @this {UrlStateApp} */
   setupURLStateListener() {
     // Back and Forward between the entries pushState makes fire hashchange (their addresses
@@ -206,8 +231,7 @@ export class UrlStateMethods {
    * @param {URLSearchParams} params
    */
   removeStateNotIn(params) {
-    const fitSpec = parseFitParam(params.get('fit'));
-    const wanted = new Set([...(params.get('layers') || '').split(','), params.get('featureMap') || '', fitSpec?.mapId || '']
+    const wanted = new Set([...(params.get('layers') || '').split(','), params.get('featureMap') || '']
       .map((id) => resolveLegacyLayerId(id.trim(), this.isKnownLayerId)).filter(Boolean));
     // What is open: a grouped entry (its member shown is activeEntry) or the election.
     const active = this.elections?.openElectionEntry();
@@ -349,11 +373,15 @@ export class UrlStateMethods {
     if (this.currentSourceMapId && !document.getElementById('test2SourcePanel')?.classList.contains('hidden')) {
       params.set('source', this.currentSourceMapId);
     }
-    if (center) {
-      params.set('lng', center.lng.toFixed(5));
-      params.set('lat', center.lat.toFixed(5));
+    if (this.fitTarget) {
+      params.set('fit', this.fitTarget);
+    } else {
+      if (center) {
+        params.set('lng', center.lng.toFixed(5));
+        params.set('lat', center.lat.toFixed(5));
+      }
+      if (Number.isFinite(zoom)) params.set('zoom', /** @type {number} */ (zoom).toFixed(2));
     }
-    if (Number.isFinite(zoom)) params.set('zoom', /** @type {number} */ (zoom).toFixed(2));
     if (this.baseMapId && this.baseMapId !== 'osm-standard') params.set('base', this.baseMapId);
     if (document.getElementById('activeLayersToggle')?.getAttribute('aria-expanded') === 'true') params.set('activePanel', '1');
     if (document.getElementById('mapControlsToggle')?.getAttribute('aria-expanded') === 'true') params.set('controls', '1');
@@ -481,6 +509,8 @@ export class UrlStateMethods {
     /** Whether the page restore started below (it clears pendingPage when it settles). */
     let pageRestoreStarted = false;
     try {
+      /** @type {string | null} */
+      this.fitTarget = null;
       if (options.sync) this.removeStateNotIn(params);
       this.searchQuery = query || '';
       const search = /** @type {HTMLInputElement | null} */ (document.getElementById('searchInput'));
@@ -505,15 +535,15 @@ export class UrlStateMethods {
         await this.applyBaseMap(baseMap, { userChoice: true });
       }
 
-      const fitSpec = parseFitParam(params.get('fit'));
-      const fitMapId = fitSpec ? resolveLegacyLayerId(fitSpec.mapId, this.isKnownLayerId) : '';
-      const rawLayers = (params.get('layers') || '').split(',')
+      const layers = (params.get('layers') || '').split(',')
         .map((id) => resolveLegacyLayerId(id.trim(), this.isKnownLayerId)).filter(Boolean);
-      const layers = fitMapId && !rawLayers.includes(fitMapId) ? [...rawLayers, fitMapId] : rawLayers;
       const featureMapId = resolveLegacyLayerId(params.get('featureMap') || '', this.isKnownLayerId);
       const detailId = resolveLegacyLayerId(params.get('detail'));
       const sourceId = resolveLegacyLayerId(params.get('source') || '', this.isKnownLayerId);
-      await dataService.ensureStatistics(...layers, featureMapId, fitMapId, detailId, sourceId);
+      const fitParam = params.get('fit');
+      const parsedFit = parseFitTarget(fitParam);
+      const fitMapId = parsedFit ? resolveLegacyLayerId(parsedFit.mapId, this.isKnownLayerId) : '';
+      await dataService.ensureStatistics(...layers, featureMapId, detailId, sourceId, fitMapId);
       const featureIdParam = params.get('featureId') || '';
       const featureNameParam = params.get('featureName') || '';
       if (this.hasElectionURLState(params, layers)) {
@@ -558,6 +588,9 @@ export class UrlStateMethods {
       for (const id of layers.filter((value) => String(value).startsWith('election-'))) {
         if (this.elections && !this.elections.findEntryByCanonicalLayerId?.(id)) missing.push(`election “${id}”`);
       }
+      const hasViewport = params.has('lng') && params.has('lat');
+      const resolvedFit = !hasViewport && fitParam ? await this.resolveFitBounds(fitParam) : null;
+      if (!hasViewport && fitParam && !resolvedFit) missing.push(`area “${fitParam}”`);
       if (missing.length) {
         const names = missing.join(', ');
         this.showMapError(missing.length === 1
@@ -567,7 +600,6 @@ export class UrlStateMethods {
 
       // A feature link frames its feature, unless the address names a view of its own
       // (QA 2026-11-11, H2: a shared constituency opened on the whole island, nothing drawn).
-      const hasViewport = params.has('lng') && params.has('lat');
       if (featureMapId && featureIdParam) {
         const mapConfig = dataService.getMapById(featureMapId);
         if (mapConfig) {
@@ -576,24 +608,11 @@ export class UrlStateMethods {
             smooth: false,
             // The layer's config, which may name its feature index.
             // A retired id (an area joined into another) is looked for as the id it became.
-            resolveBounds: hasViewport ? null : (layerConfig) => {
+            resolveBounds: hasViewport || resolvedFit ? null : (layerConfig) => {
               const layer = /** @type {{ featureIndexUrl?: string, featureIdRedirects?: Record<string, string> } | null} */ (layerConfig);
               return this.resolveFeatureBounds(mapConfig, followFeatureIdRedirect(layer?.featureIdRedirects, featureIdParam), featureNameParam, layer);
             }
           });
-        }
-      } else if (fitMapId && fitSpec?.feature && !hasViewport) {
-        const mapConfig = dataService.getMapById(fitMapId);
-        if (mapConfig) {
-          const layer = /** @type {{ featureIndexUrl?: string, featureIdRedirects?: Record<string, string> } | null} */ (this.mapController.resolveLayer?.(fitMapId) || null);
-          const resolvedFeature = followFeatureIdRedirect(layer?.featureIdRedirects, fitSpec.feature);
-          const bounds = await this.resolveFeatureBounds(mapConfig, resolvedFeature, fitSpec.feature, layer);
-          if (bounds && bounds.length === 4) {
-            this.mapController.fitToBounds?.([[bounds[1], bounds[0]], [bounds[3], bounds[2]]], { smooth: false });
-            this.mapController.highlightFeature?.(fitMapId, resolvedFeature, {
-              properties: { name: fitSpec.feature }
-            });
-          }
         }
       }
 
@@ -639,6 +658,10 @@ export class UrlStateMethods {
       if (Number.isFinite(lng) && Number.isFinite(lat)) {
         // MapLibre reads a zoom of undefined as no zoom (the map sets no zoomSnap).
         this.mapController.map?.jumpTo(/** @type {import('maplibre-gl').JumpToOptions} */ ({ center: [lng, lat], zoom: Number.isFinite(z) ? z : undefined }));
+      } else if (resolvedFit) {
+        /** @type {string | null} */
+        this.fitTarget = resolvedFit.target;
+        this.mapController.fitToBounds(resolvedFit.bbox, { smooth: false });
       }
 
       this.setActiveLayersPanelOpen(params.get('activePanel') === '1');

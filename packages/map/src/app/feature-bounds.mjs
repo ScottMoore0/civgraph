@@ -36,6 +36,70 @@ export function validBbox(bbox) {
 }
 
 /**
+ * Normalise a layer or feature extent into `[west, south, east, north]`: accepts either a flat
+ * `[w, s, e, n]` bbox or the `[[south, west], [north, east]]` pair used in maps.json.
+ * @param {unknown} bounds
+ * @returns {BBox | null}
+ */
+export function toBbox(bounds) {
+  const flat = validBbox(bounds);
+  if (flat) return flat;
+  if (Array.isArray(bounds) && bounds.length === 2 && Array.isArray(bounds[0]) && Array.isArray(bounds[1])
+    && bounds[0].length >= 2 && bounds[1].length >= 2) {
+    const [s, w] = bounds[0];
+    const [n, e] = bounds[1];
+    return validBbox([w, s, e, n]);
+  }
+  return null;
+}
+
+/**
+ * Expand a `[west, south, east, north]` box on every side so a fitted geography sits with
+ * breathing room inside the viewport rather than touching its edges.
+ * @param {unknown} bbox
+ * @param {number} [marginRatio]
+ * @returns {BBox | null}
+ */
+export function expandBbox(bbox, marginRatio = 0.08) {
+  const box = toBbox(bbox);
+  if (!box) return null;
+  const [w, s, e, n] = box;
+  const ratio = Number.isFinite(marginRatio) && marginRatio >= 0 ? marginRatio : 0.08;
+  const padLng = Math.max((e - w) * ratio, 0.001);
+  const padLat = Math.max((n - s) * ratio, 0.001);
+  return [
+    Math.max(-180, w - padLng),
+    Math.max(-85, s - padLat),
+    Math.min(180, e + padLng),
+    Math.min(85, n + padLat),
+  ];
+}
+
+/**
+ * Parse the `#fit=` address parameter: `<mapId>:<feature>` (a named or numbered geography in any
+ * map layer, loaded or not) or `<mapId>` (a whole map layer's extent).
+ * @param {string | null | undefined} raw
+ * @returns {{ mapId: string, feature: string } | null}
+ */
+export function parseFitTarget(raw) {
+  const text = String(raw ?? '').trim();
+  if (!text) return null;
+  const at = text.indexOf(':');
+  if (at === 0) return null;
+  if (at > 0) {
+    const mapId = text.slice(0, at).trim();
+    const feature = text.slice(at + 1).trim();
+    return mapId ? { mapId, feature } : null;
+  }
+  return { mapId: text, feature: '' };
+}
+
+/** @param {string} mapId @param {string} [feature] @returns {string} */
+export function formatFitTarget(mapId, feature = '') {
+  return feature ? `${mapId}:${feature}` : mapId;
+}
+
+/**
  * The feature's bbox from a map's spatial-index entries ({ name, mapId, bbox, id? }): by id (the
  * index writes "<mapId>:<index>"), else by the one entry with its name. Null when absent or when
  * the name is not unique (a name shared by two features could frame the wrong one).
