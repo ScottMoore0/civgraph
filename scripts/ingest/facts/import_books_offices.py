@@ -301,6 +301,52 @@ SETS = {
             'Dublin) where the rolls give them. A lieutenant or chairman was in post in the year of the book: startBy is that year. '
             'Written by scripts/ingest/facts/import_books_offices.py --set thom-lieutenants-judges from data/facts/thom-lieutenants-judges.json (w85-gaps-1).'),
     },
+    'almanacks-governors': {
+        'out': os.path.join(TENURES_DIR, 'almanacks-governors-1769-1832.json'),
+        'register': os.path.join(FACTS_DIR, 'almanacks-governors-register.json'),
+        'ids': (969001, 969999),
+        'tag': '@w92-almanacks-governors',
+        'description': (
+            'Governors of counties (1769 to 1807; abolished in 1831) and governors, lieutenant-governors, constables, town majors and fort majors '
+            'of Irish forts and garrisons (1769 to 1832), transcribed visually from page images of 15 Dublin almanack editions (Watson, Stewart, '
+            'Stuart\'s Irish Merlin and the Treble Almanack). A list shows a holder in post in the year of the edition: startBy is the first '
+            'edition that names them, stillInPostOn the last of a run; peerage-only titles spanning a succession are split by holder. '
+            'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-governors from data/facts/almanacks-governors-1769-1832.json (w92-pub18).'),
+    },
+    'almanacks-clerks': {
+        'out': os.path.join(TENURES_DIR, 'almanacks-clerks-crown-peace-1769-1832.json'),
+        'register': os.path.join(FACTS_DIR, 'almanacks-clerks-register.json'),
+        'ids': (970001, 970999),
+        'tag': '@w92-almanacks-clerks',
+        'description': (
+            'Clerks and deputy/acting clerks of the Crown and of the Peace for Irish counties, cities, towns and circuits (1769 to 1832), '
+            'transcribed visually from page images of 15 Dublin almanack editions (including the separated 1807 Clerks of the Peace on p. 7 and '
+            'the 1832 County Officers tables). Every printed residential, street, townland or office address is preserved verbatim in tenure.note '
+            '(owner instruction: do not exclude home addresses). '
+            'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-clerks from data/facts/almanacks-clerks-crown-peace-1769-1832.json (w92-pub18).'),
+    },
+    'almanacks-coroners': {
+        'out': os.path.join(TENURES_DIR, 'almanacks-coroners-1769-1832.json'),
+        'register': os.path.join(FACTS_DIR, 'almanacks-coroners-register.json'),
+        'ids': (971001, 971999),
+        'tag': '@w92-almanacks-coroners',
+        'description': (
+            'Coroners and sub-coroners of Irish counties, cities, towns and liberties (1769 to 1832), transcribed visually from page images of '
+            '16 Irish almanack editions (15 Dublin almanacks plus Patrick Aher\'s 1778 Cork Almanack). Every printed residential, street, townland '
+            'or estate address is preserved verbatim in tenure.note (owner instruction: do not exclude home addresses). '
+            'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-coroners from data/facts/almanacks-coroners-1769-1832.json (w92-pub18).'),
+    },
+    'almanacks-1832-county-officers': {
+        'out': os.path.join(TENURES_DIR, 'almanacks-1832-county-officers.json'),
+        'register': os.path.join(FACTS_DIR, 'almanacks-1832-county-officers-register.json'),
+        'ids': (972001, 972999),
+        'tag': '@w92-almanacks-1832-county-officers',
+        'description': (
+            'Assistant Barristers, County and City Treasurers, and Secretaries to Grand Juries across 40 Irish county and city jurisdictions, '
+            'transcribed visually from pp. 82 to 86 of The Treble Almanack for 1832 (John Watson Stewart). Every printed residential, street, '
+            'townland, estate or office address is preserved verbatim in tenure.note (owner instruction: do not exclude home addresses). '
+            'Written by scripts/ingest/facts/import_books_offices.py --set almanacks-1832-county-officers from data/facts/almanacks-1832-county-officers.json (w92-pub18).'),
+    },
     'haydn-bishops': {
         'out': os.path.join(TENURES_DIR, 'haydn-bishops.json'),
         'register': os.path.join(FACTS_DIR, 'haydn-bishops-register.json'),
