@@ -113,6 +113,13 @@
   /* layout (shared.css's 76px header on the marketing pages is a page-level override) */
   --header-height: 64px;
   --content-max: 72rem;
+  /* density (compact pro-app tier for dense tables, toolbars and cards) */
+  --control-h: 2.25rem;
+  --control-h-compact: 1.875rem;
+  --text-compact: 0.8125rem;
+  --pad-compact-y: 0.25rem;
+  --pad-compact-x: 0.5rem;
+  --leading-compact: 1.35;
   /* component tokens */
   --table-rule: rgba(15, 23, 42, 0.1);
   --table-header-rule: rgba(15, 23, 42, 0.35);
@@ -127,6 +134,8 @@
   --status-l2: #7cc79b;
   --status-l3: #38a169;
   --status-l4: #1f6b46;
+  --toggle-track: #cbd5e0;
+  --toggle-thumb: #ffffff;
 }
 
 /* Raw palette: every colour literal that stood in an app stylesheet or served script on
@@ -1322,6 +1331,10 @@
   --border-input: #64748b;
   --link: #8fb4ff;
   --focus-ring: #a8c6ea;
+  --success: #4ade80;
+  --warning: #f6c453;
+  --danger: #f87171;
+  --info: #60a5fa;
   --positive: #4ade80;
   --negative: #f87171;
   --table-rule: rgba(255, 255, 255, 0.1);
@@ -1337,6 +1350,8 @@
   --status-l2: #2f7a55;
   --status-l3: #48b27a;
   --status-l4: #9be3bb;
+  --toggle-track: #3b4a5e;
+  --toggle-thumb: #f8fafc;
 }
 
 /* The system preference, when nothing was chosen. Keep identical to the block above. */
@@ -1360,6 +1375,10 @@
     --border-input: #64748b;
     --link: #8fb4ff;
     --focus-ring: #a8c6ea;
+    --success: #4ade80;
+    --warning: #f6c453;
+    --danger: #f87171;
+    --info: #60a5fa;
     --positive: #4ade80;
     --negative: #f87171;
     --table-rule: rgba(255, 255, 255, 0.1);
@@ -1375,5 +1394,80 @@
     --status-l2: #2f7a55;
     --status-l3: #48b27a;
     --status-l4: #9be3bb;
+    --toggle-track: #3b4a5e;
+    --toggle-thumb: #f8fafc;
+  }
+}
+
+/* Increased contrast preference: stronger borders, AAA muted text and crisp focus rings. */
+@media (prefers-contrast: more) {
+  :root {
+    --text: #000000;
+    --text-muted: #2d3748;
+    --border: #4a5568;
+    --border-subtle: #718096;
+    --border-input: #1a202c;
+    --focus-ring: #0f2744;
+    --toggle-track: #718096;
+    --table-rule: rgba(15, 23, 42, 0.35);
+    --table-header-rule: rgba(15, 23, 42, 0.75);
+  }
+
+  :root[data-theme="dark"] {
+    --text: #ffffff;
+    --text-muted: #cbd5e1;
+    --border: #8fa1b3;
+    --border-subtle: #64748b;
+    --border-input: #cbd5e1;
+    --link: #b8d7ff;
+    --focus-ring: #ffffff;
+    --toggle-track: #64748b;
+    --table-rule: rgba(255, 255, 255, 0.35);
+    --table-header-rule: rgba(255, 255, 255, 0.75);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --text: #ffffff;
+      --text-muted: #cbd5e1;
+      --border: #8fa1b3;
+      --border-subtle: #64748b;
+      --border-input: #cbd5e1;
+      --link: #b8d7ff;
+      --focus-ring: #ffffff;
+      --toggle-track: #64748b;
+      --table-rule: rgba(255, 255, 255, 0.35);
+      --table-header-rule: rgba(255, 255, 255, 0.75);
+    }
+  }
+}
+
+/* Reduced transparency preference: solid opaque surfaces in place of frosted overlays. */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-theme="dark"] {
+    --surface-overlay: var(--surface);
+    --map-glass-bg: var(--map-surface);
+    --map-glass-bg-dark: var(--map-surface-dark);
+    --map-surface-overlay: var(--map-surface);
+    --map-surface-overlay-dark: var(--map-surface-dark);
+  }
+}
+
+/* Print: always render dark ink on white paper regardless of the screen theme. */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --surface-sunken: #f7fafc;
+    --surface-overlay: #ffffff;
+    --text: #111111;
+    --text-muted: #4a5568;
+    --text-inverse: #ffffff;
+    --border: #cbd5e0;
+    --border-subtle: #e2e8f0;
+    --link: #1a365d;
   }
 }

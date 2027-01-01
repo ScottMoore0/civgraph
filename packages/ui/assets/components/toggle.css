@@ -14,7 +14,7 @@
   height: 1.25rem;
   margin: 0;
   border-radius: var(--radius-full);
-  background: var(--gray-300);
+  background: var(--toggle-track);
   cursor: pointer;
   transition: background var(--transition-fast);
 }
@@ -27,7 +27,7 @@
   width: calc(1.25rem - 4px);
   height: calc(1.25rem - 4px);
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--toggle-thumb);
   box-shadow: var(--shadow-xs);
   transition: transform var(--transition-fast);
 }

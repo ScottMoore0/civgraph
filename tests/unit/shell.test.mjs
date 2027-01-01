@@ -15,9 +15,13 @@ import { footer, head, header, LIGHT_THEME_BOOTSTRAP, NAV, NAV_KEYS, page, secti
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
 
-test('head() bootstraps the theme first, then loads tokens, aliases, base and chrome in order', () => {
+test('head() bootstraps the theme first, then loads chrome tags, tokens, aliases, base and chrome in order', () => {
   const out = String(head());
   assert.ok(out.startsWith(THEME_BOOTSTRAP));
+  assert.ok(out.includes('<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">'));
+  assert.ok(out.includes('<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">'));
+  assert.ok(out.includes('name="theme-color" content="#065a6e" media="(prefers-color-scheme: light)"'));
+  assert.ok(out.includes('name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)"'));
   assert.deepEqual(SHELL_STYLES, ['assets/ui/tokens.css', 'assets/ui/tokens-legacy.css', 'assets/ui/base.css', 'assets/site/site-chrome.css']);
   const at = SHELL_STYLES.map((p) => out.indexOf(`<link rel="stylesheet" href="/${p}">`));
   assert.ok(at.every((i) => i > 0), 'every shell stylesheet is linked');

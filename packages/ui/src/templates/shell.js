@@ -12,6 +12,7 @@
  */
 import { attrs, html, raw } from '@civgraph/core/html.js';
 import { SITE } from '@civgraph/config';
+import colours from '@civgraph/registries/browser/colours.mjs';
 import { shareTagList } from './share.js';
 import { footerLinks, footerMeta } from './info-pages.js';
 
@@ -21,9 +22,10 @@ export const SITE_NAME = SITE.name;
 
 /**
  * The one copy of the theme bootstrap. It runs before first paint, so the saved or system
- * theme is on <html data-theme> before any stylesheet applies. One storage key, `theme`.
+ * theme is on <html data-theme> (resolved) and <html data-theme-mode> (preference) before any
+ * stylesheet applies. One storage key, `theme`.
  */
-export const THEME_BOOTSTRAP = "<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>";
+export const THEME_BOOTSTRAP = "<script>(function(){var m=null,t;try{m=localStorage.getItem('theme');}catch(e){}if(m!=='dark'&&m!=='light'){m='system';t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}else{t=m;}var d=document.documentElement.dataset;d.theme=t;d.themeMode=m;})();</script>";
 
 /**
  * The head of a page that is always light, whatever the saved or system theme: the Independent
@@ -32,7 +34,7 @@ export const THEME_BOOTSTRAP = "<script>(function(){var t=null;try{t=localStorag
  * the page reads no saved theme and every token takes its light value; the dark rules stay in the
  * stylesheets for an in-app toggle later.
  */
-export const LIGHT_THEME_BOOTSTRAP = "<script>document.documentElement.dataset.theme='light';</script>";
+export const LIGHT_THEME_BOOTSTRAP = "<script>(function(){var d=document.documentElement.dataset;d.theme='light';d.themeMode='light';})();</script>";
 
 const SVG_OPEN = (/** @type {string} */ cls, /** @type {string} */ name, extra = '') => `<svg aria-hidden="true" class="${cls}" data-icon="lucide" data-icon-name="${name}"${extra} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">`;
 
@@ -92,6 +94,17 @@ export const FONT_PRELOADS = ['/assets/fonts/inter-latin.woff2', '/assets/fonts/
   .map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`);
 
 /**
+ * Unified browser chrome metadata: vector SVG favicon, Apple touch icon, and light/dark theme-color
+ * tags (colours read from data/registries/colours.json via colours.mjs, R9).
+ */
+export const CHROME_HEAD_TAGS = [
+  '<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">',
+  '<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">',
+  `<meta name="theme-color" content="${colours.chrome.themeColorLight}" media="(prefers-color-scheme: light)">`,
+  `<meta name="theme-color" content="${colours.chrome.themeColorDark}" media="(prefers-color-scheme: dark)">`,
+];
+
+/**
  * @param {{ version?: ((path: string) => string | null) | undefined, theme?: 'light' | undefined }} [options]
  *   theme 'light' pins the page to the light theme (LIGHT_THEME_BOOTSTRAP); omitted, the page
  *   follows the reader's saved or system theme.
@@ -104,6 +117,7 @@ export function head({ version, theme } = {}) {
   if (theme !== undefined && theme !== 'light') throw new Error('head(): theme is "light" or not given');
   return raw([
     theme === 'light' ? LIGHT_THEME_BOOTSTRAP : THEME_BOOTSTRAP,
+    ...CHROME_HEAD_TAGS,
     ...FONT_PRELOADS,
     // The language control (fc1efce887): loads nothing unless the reader has revealed it.
     LANG_PREVIEW(url('assets/i18n/i18n.js')),
@@ -178,7 +192,11 @@ export function header({ active = 'none', layout = 'page', skipLink = true, skip
     '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
     '<span class="support-btn__text">Support Us</span>',
     '</button>',
-    '<button aria-label="Toggle dark mode" class="theme-toggle" data-theme-toggle id="themeToggle" title="Toggle dark mode" type="button">',
+    '<button aria-label="Theme: System (switch theme)" class="theme-toggle" data-theme-toggle id="themeToggle" title="Theme: System (switch theme)" type="button">',
+    SVG_OPEN('theme-toggle__icon--system', 'monitor'),
+    '<rect height="14" rx="2" width="20" x="2" y="3"></rect>',
+    '<line x1="8" x2="16" y1="21" y2="21"></line>',
+    '<line x1="12" x2="12" y1="17" y2="21"></line></svg>',
     SVG_OPEN('theme-toggle__icon--sun', 'sun'),
     '<circle cx="12" cy="12" r="4"></circle>',
     '<path d="M12 2v2"></path><path d="M12 20v2"></path>',
@@ -343,7 +361,6 @@ export function page({
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title>
 ${description ? html`<meta name="description"${attrs({ content: description })}>\n` : ''}${robots ? html`<meta name="robots"${attrs({ content: robots })}>\n` : ''}${canonical ? html`<link rel="canonical"${attrs({ href: canonical })}>\n` : ''}${shareTags.map(([attr, key, content]) => html`<meta${attrs({ [attr]: key, content })}>\n`)}<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 ${head({ version })}
 ${[...UI_STYLES, ...styles].map((path) => html`<link rel="stylesheet"${attrs({ href: url(path) })}>\n`)}${scripts.map((path) => html`<script type="module"${attrs({ src: url(path) })}></script>\n`)}${ld}
 </head>

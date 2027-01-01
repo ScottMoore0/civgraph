@@ -632,6 +632,19 @@
      "note": "None is a party's colour (tests/unit/most-common.test.mjs)."
     }
    }
+  },
+  "chrome": {
+   "about": "Browser chrome colours emitted in HTML <head> (packages/ui/src/templates/shell.js theme-color meta tags), matching --chrome-base and dark --surface in tokens.css.",
+   "colours": {
+    "themeColorLight": {
+     "value": "#065a6e",
+     "note": "Browser chrome tint in light mode (matches --chrome-base)."
+    },
+    "themeColorDark": {
+     "value": "#0f1720",
+     "note": "Browser chrome tint in dark mode (matches dark --surface)."
+    }
+   }
   }
  }
 }

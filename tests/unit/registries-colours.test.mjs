@@ -41,7 +41,9 @@ test('colours: the registry passes its schema and checks, and the checks catch a
 test('colours: the browser slice is the registry by palette and role, and a palette slice C8 allows', () => {
   assert.deepEqual(colours, browserColours(loadRegistry('colours')));
   assert.ok(PALETTE_SLICES.includes('colours.json') && PALETTE_SLICES.includes('party-palettes.json'));
-  assert.deepEqual(Object.keys(colours), ['map', 'mapExport', 'ramps', 'catalogue', 'electionsApp', 'browse', 'gallery', 'viewer', 'areaResults', 'transfers', 'mostCommon']);
+  assert.deepEqual(Object.keys(colours), ['map', 'mapExport', 'ramps', 'catalogue', 'electionsApp', 'browse', 'gallery', 'viewer', 'areaResults', 'transfers', 'mostCommon', 'chrome']);
+  assert.equal(colours.chrome.themeColorLight, '#065a6e');
+  assert.equal(colours.chrome.themeColorDark, '#0f1720');
 });
 
 test('colours: the map app reads its palettes through the registry slice, value for value', () => {

@@ -181,3 +181,23 @@ test("a form control's edge (--border-input) is at least 3:1 on the page surface
     }
   }
 });
+
+test('compact density, status dark overrides, toggle tokens, and adaptive media layers are defined', () => {
+  for (const token of ['--control-h', '--control-h-compact', '--text-compact', '--pad-compact-y', '--pad-compact-x', '--leading-compact', '--toggle-track', '--toggle-thumb']) {
+    assert.ok(light.has(token), `light defines ${token}`);
+  }
+  for (const token of ['--success', '--warning', '--danger', '--info', '--toggle-track', '--toggle-thumb']) {
+    assert.ok(darkExplicit.has(token), `dark defines ${token}`);
+    assert.ok(darkSystem.has(token), `system dark defines ${token}`);
+  }
+  assert.ok(tokens.includes('@media (prefers-contrast: more)'));
+  assert.ok(tokens.includes('@media (prefers-reduced-transparency: reduce)'));
+  assert.ok(tokens.includes('@media print'));
+  const base = read('base.css');
+  assert.ok(base.includes('@media (forced-colors: active)'));
+  assert.ok(base.includes('@media (prefers-reduced-transparency: reduce)'));
+  assert.ok(base.includes('@media print'));
+  const toggle = read('components/toggle.css');
+  assert.ok(toggle.includes('var(--toggle-track)'));
+  assert.ok(toggle.includes('var(--toggle-thumb)'));
+});

@@ -240,10 +240,15 @@
   flex-shrink: 0;
 }
 
-.theme-toggle__icon--sun { display: block; }
-.theme-toggle__icon--moon { display: none; }
-:root[data-theme="dark"] .theme-toggle__icon--sun { display: none; }
-:root[data-theme="dark"] .theme-toggle__icon--moon { display: block; }
+.theme-toggle__icon--sun,
+.theme-toggle__icon--moon,
+.theme-toggle__icon--system { display: none; }
+:root[data-theme-mode="system"] .theme-toggle__icon--system { display: block; }
+:root[data-theme-mode="light"] .theme-toggle__icon--sun { display: block; }
+:root[data-theme-mode="dark"] .theme-toggle__icon--moon { display: block; }
+:root:not([data-theme-mode]) .theme-toggle__icon--sun { display: block; }
+:root:not([data-theme-mode])[data-theme="dark"] .theme-toggle__icon--sun { display: none; }
+:root:not([data-theme-mode])[data-theme="dark"] .theme-toggle__icon--moon { display: block; }
 
 /* ---------------------------------------------------- mobile menu toggle */
 
@@ -1037,4 +1042,84 @@
   color: var(--text);
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
+}
+
+/* ================================================================ print */
+
+@media print {
+  .app-header {
+    position: static;
+    padding: 0 0 0.6rem;
+    margin-bottom: 1rem;
+    background: none;
+    background-image: none;
+    color: var(--text);
+    border-bottom: 2px solid var(--text);
+    box-shadow: none;
+  }
+
+  .app-header__brand {
+    --brand-size: 28px;
+    color: var(--text);
+  }
+
+  .app-header__logo-icon,
+  .ftr__logo {
+    filter: brightness(0);
+  }
+
+  .app-header__wordmark {
+    color: var(--text);
+    font-size: 16pt;
+    text-transform: none;
+  }
+
+  .app-header__nav,
+  .header-search-btn,
+  .support-btn,
+  .theme-toggle,
+  .mobile-menu-toggle,
+  .support-modal,
+  .ftr__nav {
+    display: none !important;
+  }
+
+  .ftr {
+    margin-top: 1.5rem;
+    padding: 0.75rem 0 0;
+    background: none;
+    background-image: none;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .ftr__inner {
+    max-width: none;
+    padding: 0;
+  }
+
+  .ftr__brand {
+    --footer-brand-size: 22px;
+    color: var(--text);
+  }
+
+  .ftr__wordmark {
+    color: var(--text);
+    font-size: 11pt;
+    text-transform: none;
+  }
+
+  .ftr__rule {
+    display: none;
+  }
+
+  .ftr__bottom {
+    margin-top: 0.35rem;
+  }
+
+  .ftr__tagline,
+  .ftr__meta,
+  .ftr__meta a {
+    color: var(--text-muted);
+  }
 }

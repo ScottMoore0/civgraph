@@ -52,6 +52,11 @@ body.cg-page {
   outline: none;
 }
 
+:where(h1, h2, h3) {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
 :where(.cg-page) h1,
 :where(.cg-page) h2,
 :where(.cg-page) h3 {
@@ -154,5 +159,161 @@ body.cg-page {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Reduced transparency: disable frosted glass blur on overlays, drawers and HUD panels. */
+@media (prefers-reduced-transparency: reduce) {
+  .support-modal__backdrop,
+  .cg-cmdk__backdrop,
+  .cg-source-drawer__backdrop,
+  .catalogue-sticky-shell,
+  .map-controls-toggle,
+  .map-control-panel,
+  .feature-info,
+  dialog::backdrop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Windows High Contrast / Forced Colors: preserve focus rings, active states and control edges. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+
+  a {
+    color: LinkText;
+    text-decoration: underline;
+  }
+
+  .cg-button,
+  .cg-tabs__tab,
+  .cg-tabs__bar a,
+  .cg-segmented label,
+  .cg-badge,
+  .cg-party-chip,
+  .cg-card,
+  .cg-notice,
+  .cg-popover,
+  .cg-dialog,
+  .cg-cmdk__panel,
+  .cg-source-drawer__panel,
+  .cg-source-trigger {
+    border: 1px solid ButtonBorder;
+  }
+
+  .cg-toggle input {
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+
+  .cg-toggle input::after {
+    background: ButtonText;
+  }
+
+  .cg-toggle input:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .cg-toggle input:checked::after {
+    background: HighlightText;
+  }
+
+  .cg-button--primary,
+  .cg-tabs__tab[aria-current="true"],
+  .cg-tabs__bar a[aria-current="page"],
+  .cg-segmented label:has(input:checked),
+  .cg-cmdk__option[aria-selected="true"],
+  [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
+/* Site-wide publication-grade print layer. */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  html,
+  body,
+  body.cg-page {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .cg-main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cg-skip-link,
+  .cg-search,
+  .cg-pager,
+  .cg-cmdk,
+  .cg-source-drawer,
+  .cg-source-trigger,
+  .cg-popover,
+  .support-modal,
+  [data-command-palette-open],
+  [data-support-open],
+  [data-theme-toggle] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cg-card,
+  .cg-notice,
+  .cg-chart,
+  .cg-infobox,
+  .cg-facts,
+  tr,
+  figure,
+  blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  .cg-citation-block a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  details.el-sources {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  details.el-sources::details-content {
+    content-visibility: visible;
+    display: block;
   }
 }

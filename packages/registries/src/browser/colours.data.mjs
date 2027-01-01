@@ -319,5 +319,9 @@ export default {
    "violet": "#8877dd",
    "gold": "#b39b2e"
   }
+ },
+ "chrome": {
+  "themeColorLight": "#065a6e",
+  "themeColorDark": "#0f1720"
  }
 };

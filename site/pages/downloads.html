@@ -11,15 +11,19 @@
 <!-- /site:draft-head -->
 <link href="/assets/pages/img/19df3a5428cb.png" rel="icon"/>
 <!-- site:head -->
-<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
+<script>(function(){var m=null,t;try{m=localStorage.getItem('theme');}catch(e){}if(m!=='dark'&&m!=='light'){m='system';t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}else{t=m;}var d=document.documentElement.dataset;d.theme=t;d.themeMode=m;})();</script>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<meta name="theme-color" content="#065a6e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=a125461c0a7e',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=ee9f4b29d612">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=eca1ca27580d">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
-<link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
-<link rel="stylesheet" href="/assets/site/site-chrome.css?v=8a4e31e2dede">
-<script defer src="/assets/site/site-chrome.js?v=014bb75cdcab"></script>
+<link rel="stylesheet" href="/assets/ui/base.css?v=2766f02df4cd">
+<link rel="stylesheet" href="/assets/site/site-chrome.css?v=77ce1c4d8dd8">
+<script defer src="/assets/site/site-chrome.js?v=c3b890ce3f6d"></script>
 <!-- /site:head -->
 <link rel="stylesheet" href="/assets/pages/css/shared.css">
 <link rel="stylesheet" href="/assets/pages/css/about.css?v=47fd44933677">
@@ -70,7 +74,11 @@
 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
 <span class="support-btn__text">Support Us</span>
 </button>
-<button aria-label="Toggle dark mode" class="theme-toggle" data-theme-toggle id="themeToggle" title="Toggle dark mode" type="button">
+<button aria-label="Theme: System (switch theme)" class="theme-toggle" data-theme-toggle id="themeToggle" title="Theme: System (switch theme)" type="button">
+<svg aria-hidden="true" class="theme-toggle__icon--system" data-icon="lucide" data-icon-name="monitor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="3"></rect>
+<line x1="8" x2="16" y1="21" y2="21"></line>
+<line x1="12" x2="12" y1="17" y2="21"></line></svg>
 <svg aria-hidden="true" class="theme-toggle__icon--sun" data-icon="lucide" data-icon-name="sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
 <circle cx="12" cy="12" r="4"></circle>
 <path d="M12 2v2"></path><path d="M12 20v2"></path>

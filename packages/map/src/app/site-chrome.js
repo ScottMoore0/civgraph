@@ -9,7 +9,7 @@
  * Methods of the map app (Test2App, packages/map/app/app.js), installed on its prototype by installMethods: `this` is the app.
  */
 
-import { THEME_KEY, THEME_PREFERENCE, preferenceOf, themeFor, toggledFrom } from '../../../ui/assets/state/theme.js';
+import { THEME_KEY, THEME_PREFERENCE, nextPreference, preferenceOf, themeFor, themeToggleLabel } from '../../../ui/assets/state/theme.js';
 
 /** @typedef {import('./map-app').MapApp & SiteChromeMethods} SiteChromeApp */
 
@@ -31,8 +31,17 @@ export class SiteChromeMethods {
     let stored = null;
     try { stored = localStorage.getItem(THEME_KEY); } catch { /* blocked: follow the system */ }
     let preference = preferenceOf(stored);
-    const prefersDark = Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches);
-    document.documentElement.dataset['theme'] = themeFor(preference, prefersDark);
+    const systemDark = () => Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+    const syncLabels = () => {
+      const label = themeToggleLabel(preference, systemDark());
+      toggles.forEach((toggle) => {
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+      });
+    };
+    document.documentElement.dataset['themeMode'] = preference;
+    document.documentElement.dataset['theme'] = themeFor(preference, systemDark());
+    syncLabels();
 
     // The default base map, light in either theme (owner, 27 Nov 2026). Fire-and-forget:
     // applyBaseMap already handles the map not being ready, and nothing here should block setup.
@@ -40,11 +49,17 @@ export class SiteChromeMethods {
 
     toggles.forEach((toggle) => {
       toggle.addEventListener('click', () => {
-        const next = toggledFrom(document.documentElement.dataset['theme'] === 'dark' ? 'dark' : 'light');
+        const dark = systemDark();
+        const next = nextPreference(preference, dark);
         THEME_PREFERENCE.assertTransition(preference, next);
         preference = next;
-        document.documentElement.dataset['theme'] = next;
-        try { localStorage.setItem(THEME_KEY, next); } catch { /* blocked: the theme still changes for this page */ }
+        document.documentElement.dataset['themeMode'] = next;
+        document.documentElement.dataset['theme'] = themeFor(next, dark);
+        try {
+          if (next === 'system') localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, next);
+        } catch { /* blocked: the theme still changes for this page */ }
+        syncLabels();
       });
     });
   }

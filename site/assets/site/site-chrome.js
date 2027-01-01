@@ -14,14 +14,17 @@
   var pageLifetime = new AbortController();
 
   /** @typedef {'system' | 'light' | 'dark'} ThemePreference */
-  /** @typedef {HTMLElement & { dataset: { theme?: string, headerLayout?: string } }} ChromeElement  an element and the data attributes read here */
+  /** @typedef {'light' | 'dark'} Theme */
+  /** @typedef {HTMLElement & { dataset: { theme?: string, themeMode?: string, headerLayout?: string } }} ChromeElement  an element and the data attributes read here */
   var root = /** @type {ChromeElement} */ (document.documentElement);
   var THEME_KEY = 'theme';
   // The theme preference (state-machine catalogue UI-05): a copy of THEME_PREFERENCE in
   // assets/ui/state/theme.js, which this classic script cannot import. `system` is nothing saved
-  // (follow prefers-color-scheme); there is no way back to it once the toggle has saved a theme.
+  // (follow prefers-color-scheme); clicking cycles cleanly through system, light and dark.
   // tests/unit/ui-theme.test.mjs fails when the two tables differ.
-  var THEME_TRANSITIONS = { system: ['light', 'dark'], light: ['dark'], dark: ['light'] };
+  var THEME_TRANSITIONS = { system: ['light', 'dark'], light: ['dark', 'system'], dark: ['light', 'system'] };
+  /** @type {Record<ThemePreference, string>} */
+  var THEME_LABELS = { system: 'System', light: 'Light', dark: 'Dark' };
   // Must match the collapsed-navigation media queries in site-chrome.css.
   var COLLAPSED_NAV = '(max-width: 900px), (hover: none) and (pointer: coarse) and (max-width: 1180px)';
 
@@ -35,35 +38,115 @@
     }
   }
 
+  /** @returns {boolean} */
+  function systemIsDark() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  /** @returns {Theme} */
   function systemTheme() {
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return systemIsDark() ? 'dark' : 'light';
+  }
+
+  /**
+   * @param {ThemePreference} preference
+   * @param {boolean} dark
+   * @returns {ThemePreference}
+   */
+  function nextPreference(preference, dark) {
+    if (preference === 'system') return dark ? 'light' : 'dark';
+    if (preference === 'light') return dark ? 'dark' : 'system';
+    return dark ? 'system' : 'light';
+  }
+
+  /**
+   * @param {ThemePreference} preference
+   * @param {boolean} dark
+   * @returns {Theme}
+   */
+  function resolveTheme(preference, dark) {
+    if (preference === 'light' || preference === 'dark') return preference;
+    return dark ? 'dark' : 'light';
+  }
+
+  /**
+   * @param {ThemePreference} preference
+   * @param {boolean} dark
+   * @returns {string}
+   */
+  function toggleLabel(preference, dark) {
+    return 'Theme: ' + THEME_LABELS[preference] + ' (switch to ' + nextPreference(preference, dark) + ')';
   }
 
   // the shell head (packages/ui/src/templates/shell.js) stamps the theme before first paint; this covers a page
   // that loads the script without it.
-  if (root.dataset.theme !== 'dark' && root.dataset.theme !== 'light') {
-    root.dataset.theme = storedTheme() || systemTheme();
+  if (root.dataset.themeMode !== 'system' && root.dataset.themeMode !== 'light' && root.dataset.themeMode !== 'dark') {
+    var saved = storedTheme();
+    if (root.dataset.theme !== 'dark' && root.dataset.theme !== 'light') {
+      root.dataset.themeMode = saved || 'system';
+      root.dataset.theme = saved || systemTheme();
+    } else {
+      root.dataset.themeMode = saved && saved === root.dataset.theme ? saved : 'system';
+    }
+  } else if (root.dataset.theme !== 'dark' && root.dataset.theme !== 'light') {
+    root.dataset.theme = resolveTheme(/** @type {ThemePreference} */ (root.dataset.themeMode), systemIsDark());
   }
 
-  // The preference the page is honouring: the saved theme when it is the one shown, otherwise
-  // the system's (nothing saved, storage blocked, or another tab saved one since this page drew).
+  // The preference the page is honouring: `data-theme-mode` when set, otherwise the saved theme
+  // when it matches what is shown, otherwise `system`.
   /** @returns {ThemePreference} */
   function themePreference() {
+    var currentMode = root.dataset.themeMode;
+    if (currentMode === 'system' || currentMode === 'light' || currentMode === 'dark') return currentMode;
     var stored = storedTheme();
     return stored && stored === root.dataset.theme ? stored : 'system';
   }
 
+  /** @param {NodeListOf<Element>} buttons */
+  function syncThemeButtons(buttons) {
+    var label = toggleLabel(themePreference(), systemIsDark());
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+    });
+  }
+
   /** @param {ChromeElement} header */
   function setupTheme(header) {
-    header.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+    var buttons = header.querySelectorAll('[data-theme-toggle]');
+    syncThemeButtons(buttons);
+    buttons.forEach(function (button) {
       button.addEventListener('click', function () {
-        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        if (THEME_TRANSITIONS[themePreference()].indexOf(next) === -1) return;
-        root.dataset.theme = next;
-        try { localStorage.setItem(THEME_KEY, next); } catch (error) { /* private mode */ }
-        document.dispatchEvent(new CustomEvent('civgraph:themechange', { detail: { theme: next } }));
+        /** @type {ThemePreference} */
+        var current = themePreference();
+        var dark = systemIsDark();
+        /** @type {ThemePreference} */
+        var next = nextPreference(current, dark);
+        if (THEME_TRANSITIONS[current].indexOf(next) === -1) return;
+        var shown = resolveTheme(next, dark);
+        root.dataset.themeMode = next;
+        root.dataset.theme = shown;
+        try {
+          if (next === 'system') localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, next);
+        } catch (error) { /* private mode */ }
+        syncThemeButtons(buttons);
+        document.dispatchEvent(new CustomEvent('civgraph:themechange', { detail: { theme: shown, mode: next } }));
       });
     });
+
+    if (window.matchMedia) {
+      var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      var onSystemChange = function () {
+        if (themePreference() !== 'system') return;
+        var shown = systemTheme();
+        root.dataset.theme = shown;
+        syncThemeButtons(buttons);
+        document.dispatchEvent(new CustomEvent('civgraph:themechange', { detail: { theme: shown, mode: 'system' } }));
+      };
+      if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemChange, { signal: pageLifetime.signal });
+      else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
+    }
   }
 
   /** @param {ChromeElement} header */
