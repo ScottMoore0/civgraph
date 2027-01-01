@@ -12,6 +12,7 @@ import { labelFieldsForDetails } from '../renderer/labels.js';
 import { bindCensusReturns, censusReturnsSlot } from './census-returns.js';
 import { bindReturns1659, returns1659Slot } from './returns-1659.js';
 import { panelPropertyRows, ulsterScotsField } from './feature-property-rows.mjs';
+import { renderFeatureCrossLinksHtml } from './feature-cross-links.mjs';
 import { isLocalPath } from '../../../core/src/internal-notes.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
@@ -198,6 +199,8 @@ export class FeatureInfoMethods {
 
             html += this._featureMetricsHtml(feature, props, geometry);
 
+            html += renderFeatureCrossLinksHtml(primaryName, this.featureElectionKind(mapConfig), (v) => this.escapeHtml(v));
+
             // A Wikipedia-style locator map of the current view with this feature in red
             // (packages/map/app/map-image-export.js); offered where the app can draw one.
             if (mapConfig?.id && typeof this.onExportMapImage === 'function') {
@@ -311,10 +314,13 @@ export class FeatureInfoMethods {
         const licence = statistic.licence
             ? (statistic.licence.url ? `<a href="${esc(statistic.licence.url)}" target="_blank" rel="noopener">${esc(statistic.licence.short || statistic.licence.name)}</a>` : esc(statistic.licence.short || statistic.licence.name))
             : '';
+        const drawerBtn = statistic.sourceTitle || statistic.sourceUrl
+            ? ` <button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${esc(statistic.sourceTitle || '')}" data-source-url="${esc(statistic.sourceUrl || '')}" data-source-licence="${esc(statistic.licence ? (statistic.licence.short || statistic.licence.name || '') : '')}" data-source-licence-url="${esc(statistic.licence?.url || '')}">Details</button>`
+            : '';
         const cite = source || licence
             ? (source && licence
-                ? `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source}, ${licence}</p>`
-                : `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source || licence}</p>`)
+                ? `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source}, ${licence}${drawerBtn}</p>`
+                : `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source || licence}${drawerBtn}</p>`)
             : '';
         return `<div class="feature-info__metrics feature-info__statistic" data-census-statistic="${esc(statistic.entryId)}">${rows.join('')}</div>${why}${cite}`;
     }
@@ -620,6 +626,7 @@ export class FeatureInfoMethods {
                 </div>
                 ${electionKind && !historyKind ? actionButton('feature-election-history-btn', 'Election history', historyIcon, `data-election-entity-detail-kind="${esc(electionKind)}" data-election-entity-detail-key="${esc(displayName)}" data-entity-label="${esc(displayName)}"`) : ''}
             </div>
+            ${renderFeatureCrossLinksHtml(displayName, electionKind, esc)}
             ${metricsHtml}
             ${historyColumns && historyRows
                 ? `<section class="catalogue-detail__section" aria-labelledby="${historyTableId}-h">

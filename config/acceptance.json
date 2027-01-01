@@ -11,6 +11,7 @@
     "//": "For the measure api-addresses-outside-clients and the assertion one-api-client-per-app (charter R4: browser code reads records through its app's one API client module). clients: each app (its folder) and its one door to /_api or /api/v1. endpointTables: an app's config.js that lists the addresses its client asks (read by the client alone). notReads: files whose addresses are not reads (links shown to readers, a route test). A new app's client is listed here when it lands; a second one for the same app is not.",
     "clients": {
       "packages/map/": "packages/map/src/api-client.mjs",
+      "packages/ui/": "packages/ui/assets/site-api.js",
       "site/browse/": "site/browse/browse-api.js",
       "site/apps/elections/": "site/apps/elections/lib/api.js",
       "site/apps/lawmakers/": "site/apps/lawmakers/api.js",

@@ -293,7 +293,8 @@ function citationHtml(citation) {
     + (at.deadOriginal ? ` <small class="browse-muted" data-link="dead"><s>${link(at.deadOriginal, CITATION_LINK_WORDS.deadOriginal)}</s></small>` : '');
   const publisher = citation['publisher'] && !title.includes(String(citation['publisher'])) ? ` &ndash; ${escapeHtml(citation['publisher'])}` : '';
   const kind = Object.hasOwn(CITATION_KIND_LABELS, String(citation['kind'])) ? CITATION_KIND_LABELS[String(citation['kind'])] : '';
-  return `${label}${after}${publisher}${kind ? ` <small class="browse-muted">(${escapeHtml(kind)})</small>` : ''}`;
+  const drawerBtn = `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${escapeAttr(title)}" data-source-publisher="${escapeAttr(String(citation['publisher'] || ''))}" data-source-url="${escapeAttr(at.main || url)}" data-source-archive-url="${escapeAttr(at.archive || safeExternalUrl(citation['archiveUrl']))}" data-source-kind="${escapeAttr(String(kind || ''))}">Details</button>`;
+  return `${label}${after}${publisher}${kind ? ` <small class="browse-muted">(${escapeHtml(kind)})</small>` : ''}${drawerBtn}`;
 }
 
 /** The words around a citation's archived copy and dead original (data/i18n/strings/browse.txt). */

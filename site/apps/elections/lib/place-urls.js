@@ -31,5 +31,31 @@ export const personBrowseUrl = (slug) => `/browse/persons/${encodeURIComponent(s
 /** A person's election results, page by page, on the server (/browse/persons/<slug>/results). @param {string} slug */
 export const personResultsUrl = (slug) => `${personBrowseUrl(slug)}/results`;
 
-/** A boundary map's layer in the map app. @param {string} layerId */
-export const layerMapUrl = (layerId) => `/maps/#layers=${encodeURIComponent(layerId)}`;
+/**
+ * A boundary map's layer in the map app, optionally framing one named constituency/area via #fit=.
+ * @param {string} layerId
+ * @param {string | null | undefined} [featureName]
+ */
+export const layerMapUrl = (layerId, featureName = '') => {
+  const base = `/maps/#layers=${encodeURIComponent(layerId)}`;
+  const name = String(featureName || '').trim();
+  return name ? `${base}&fit=${encodeURIComponent(`${layerId}:${name}`)}` : base;
+};
+
+/**
+ * Append a #fit=<layerId>:<featureName> target to an existing /maps/#... link when absent.
+ * @param {string} mapUrl
+ * @param {string | null | undefined} layerId
+ * @param {string | null | undefined} featureName
+ */
+export function withMapFit(mapUrl, layerId, featureName) {
+  const base = String(mapUrl || '').trim();
+  const layer = String(layerId || '').trim();
+  const name = String(featureName || '').trim();
+  if (!base || !layer || !name) return base;
+  const hashAt = base.indexOf('#');
+  if (hashAt < 0) return `${base}#fit=${encodeURIComponent(`${layer}:${name}`)}`;
+  const params = new URLSearchParams(base.slice(hashAt + 1));
+  if (!params.has('fit')) params.set('fit', `${layer}:${name}`);
+  return `${base.slice(0, hashAt)}#${params.toString()}`;
+}

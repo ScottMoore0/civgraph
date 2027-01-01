@@ -214,7 +214,46 @@
     if (closeButton) closeButton.addEventListener('click', close);
   }
 
+  function openPalette() {
+    void import('/assets/ui/command-palette.js').then(function (mod) {
+      mod.openCommandPalette();
+    });
+  }
+
+  function setupCommandPalette() {
+    document.addEventListener('keydown', function (event) {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      if (String(event.key || '').toLowerCase() !== 'k') return;
+      event.preventDefault();
+      openPalette();
+    }, { signal: pageLifetime.signal });
+
+    document.addEventListener('click', function (event) {
+      var target = event.target instanceof Element ? event.target.closest('[data-command-palette-open]') : null;
+      if (!target) return;
+      event.preventDefault();
+      openPalette();
+    }, { signal: pageLifetime.signal });
+  }
+
+  function setupSourceDrawer() {
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      var trigger = target.closest('[data-source-drawer], .cg-ref a[href^="#ref-"]');
+      if (!trigger) return;
+      var matchedTrigger = trigger;
+      event.preventDefault();
+      void import('/assets/ui/source-drawer.js').then(function (mod) {
+        void mod.openSourceDrawer(mod.extractSourceTrigger(matchedTrigger));
+      });
+    }, { signal: pageLifetime.signal });
+  }
+
   function init() {
+    setupCommandPalette();
+    setupSourceDrawer();
     var header = /** @type {ChromeElement | null} */ (document.querySelector('.app-header[data-site-chrome]'));
     if (!header) return;
     setupTheme(header);

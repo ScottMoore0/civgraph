@@ -16,7 +16,7 @@ import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 import { checkedFact, comparedOn } from '../lib/checked.js';
 import { areaContextSection, contestLinker, mountAreaContext } from './area-context.js';
 import { embedOfferSection, mountEmbedOffer } from './embed-offer.js';
-import { personAppUrl } from '../lib/place-urls.js';
+import { personAppUrl, withMapFit } from '../lib/place-urls.js';
 import { mountContestNav } from './contest-nav.js';
 import { SHEET_TABLE } from '../state-machines.js';
 import { STV_VIEW_TEXT, ntLabelHtml, ntNoteHtml, stvParts, wireStepper } from './stv-contest.js';
@@ -150,12 +150,16 @@ export async function render(root, route, ctx) {
   const volume = volumeFor(resultVolumes, detail.key);
   const linksOut = (volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}</span></p>` : '')
     + literatureHtml(cites.literature);
+  const feature = /** @type {{ layerId?: string | null, featureName?: string | null } | null} */ (result.feature);
+  const contestMapHref = detail.interactiveUrl && (feature?.layerId || detail.layerId)
+    ? withMapFit(detail.interactiveUrl, feature?.layerId || detail.layerId, feature?.featureName || String(c['name'] || c['constituency'] || ''))
+    : '';
   const sources = `<section aria-labelledby="el-sources" class="el-sources-section"><details class="el-fold el-sources"><summary><h2 id="el-sources">Sources</h2></summary>
       <div class="el-fold__body">
       ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
         : '<p class="cg-notice cg-notice--warning">No source is recorded for this contest yet.</p>'}
       ${linksOut}
-      <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</p>
+      <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${contestMapHref ? ` · <a href="${esc(contestMapHref)}">on the map</a>` : ''}</p>
       </div></details>
     </section>`;
   // Rejected ballot papers by reason, and postal and proxy votes, where held (lib/ballot-papers.js).
@@ -206,7 +210,6 @@ export async function render(root, route, ctx) {
     ${embedOfferSection({ election: electionSlug(detail.key), contest: cslug, title })}
     ${sources}`;
   // el-context: the area in the census (filled after the page draws), and the embed panel when on.
-  const feature = /** @type {{ layerId?: string | null, featureName?: string | null } | null} */ (result.feature);
   mountAreaContext(root, { layerId: feature?.layerId || detail.layerId, area: feature?.featureName || String(c['name'] || c['constituency'] || ''), date: detail.date }, ctx, { linkFor: contestLinker(detail.key, detail.resultEntries || []) });
   mountEmbedOffer(root, ctx);
   // Benchmark improvement 1: each party's share against the previous general election (views/seat-change.js).
@@ -416,5 +419,6 @@ export function citation(ci) {
   ].filter(Boolean).join(' · ');
   const badge = `<span class="cg-badge${w.badge === 'checked' ? ' cg-badge--success' : ''}" data-check="${w.badge}">${esc(w.badgeText)}</span>`;
   const check = w.note || ci.checked || w.badge === 'partly' ? `<div class="el-check">${badge}${w.note ? ` ${esc(w.note)}` : ''}${comparedOn(ci)}</div>` : '';
-  return `<li>${link}${archive}${bits ? `<div class="el-muted">${bits}</div>` : ''}${check}</li>`;
+  const drawerBtn = `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${esc(w.title)}" data-source-publisher="${esc(ci.publisher || '')}" data-source-url="${esc(at.main || ci.url || '')}" data-source-archive-url="${esc(at.archive || ci.archiveUrl || '')}" data-source-kind="${esc(w.kind || '')}" data-source-note="${esc(w.note || w.scope || '')}">Details</button>`;
+  return `<li>${link}${archive}${drawerBtn}${bits ? `<div class="el-muted">${bits}</div>` : ''}${check}</li>`;
 }

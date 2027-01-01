@@ -16,7 +16,10 @@
   ],
   "compilerOptions": {
     "rootDirs": ["..", "../site"],
-    "paths": { "/pkg/*": ["../site/pkg/*"] },
+    "paths": {
+      "/pkg/*": ["../site/pkg/*"],
+      "/assets/ui/*": ["../packages/ui/assets/*"]
+    },
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
@@ -122,6 +125,11 @@
     "../packages/ui/assets/gallery/gallery.js",
     "../packages/ui/assets/gallery/stv-viewer-specimen.js",
     "../packages/ui/assets/state/*.js",
+    "../packages/ui/assets/site-api.js",
+    "../packages/ui/assets/command-palette-model.js",
+    "../packages/ui/assets/command-palette.js",
+    "../packages/ui/assets/source-drawer-model.js",
+    "../packages/ui/assets/source-drawer.js",
     "../site/assets/i18n/i18n.js",
     "../site/assets/pages/js/00-legacy-map-links.js",
     "../site/assets/pages/js/04-constellation.js",

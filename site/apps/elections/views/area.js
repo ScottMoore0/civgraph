@@ -64,7 +64,7 @@ function seriesHtml(s, i, width) {
     ${referendum ? '' : chart ? chartHtml(chart, `${id}-trend`) : `<p class="el-muted">${esc(TEXT.areaNoChart)}</p>`}
     ${grid && grid.rows.length ? gridHtml(grid, `${id}-members`) : ''}
     ${contestsHtml(s, `${id}-contests`)}
-    ${maps.length ? `<h3 id="${id}-maps">${esc(TEXT.areaBoundaries)}</h3><ul class="el-list">${maps.map((b) => `<li><a href="${appUrl.contest(b.model.contest.electionKey, b.model.contest.contestSlug)}">${esc(b.model.contest.displayTitle)}</a>: ${esc(b.previous ? fill(TEXT.boundaryChanged, { map: b.mapName, previous: b.previous }) : fill(TEXT.boundaryFirst, { map: b.mapName }))}${b.layerId ? ` · <a href="${esc(layerMapUrl(b.layerId))}">${esc(TEXT.areaOnMap)}</a>` : ''}</li>`).join('')}</ul>` : ''}
+    ${maps.length ? `<h3 id="${id}-maps">${esc(TEXT.areaBoundaries)}</h3><ul class="el-list">${maps.map((b) => `<li><a href="${appUrl.contest(b.model.contest.electionKey, b.model.contest.contestSlug)}">${esc(b.model.contest.displayTitle)}</a>: ${esc(b.previous ? fill(TEXT.boundaryChanged, { map: b.mapName, previous: b.previous }) : fill(TEXT.boundaryFirst, { map: b.mapName }))}${b.layerId ? ` · <a href="${esc(layerMapUrl(b.layerId, b.model.contest.name))}">${esc(TEXT.areaOnMap)}</a>` : ''}</li>`).join('')}</ul>` : ''}
   </section>`;
 }
 
