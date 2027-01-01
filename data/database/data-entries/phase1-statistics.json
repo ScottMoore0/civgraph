@@ -1,0 +1,5188 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1901-1911-population-change-county-hca05",
+   "type": "data-entry",
+   "name": "Intercensal population change 1901–1911 and valuation (by county)",
+   "slug": "ireland-1901-1911-population-change-county-hca05",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/phase1/cso-hca05.csv",
+   "joinKey": "COUNTY",
+   "valueColumn": "Pop_change_1901_1911_pct",
+   "ramp": "change",
+   "domain": [
+    -8.31,
+    6.47
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Area_acres",
+    "Houses_1891",
+    "Houses_1901",
+    "Houses_1911",
+    "Houses_inhabited_1911",
+    "Houses_uninhabited_1911",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Males_1911",
+    "Females_1911",
+    "Valuation_1911_gbp",
+    "Valuation_per_person_gbp",
+    "Pop_change_1891_1901_pct",
+    "Pop_change_1901_1911_pct",
+    "Pop_change_1891_1911_pct"
+   ],
+   "keywords": [
+    "census",
+    "1891",
+    "1901",
+    "1911",
+    "population change",
+    "valuation",
+    "county",
+    "all-island",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA05 (Census of Ireland 1911)",
+    "url": "https://data.cso.ie/table/HCA05",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "county-pop-change-1901-1911",
+   "topicLabel": "Intercensal population change 1901–1911",
+   "theme": "population",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "table": "HCA05",
+   "unit": "change",
+   "csvKeyColumn": "COUNTY",
+   "period": "1901–1911",
+   "valueLabel": "Population change 1901 to 1911 (%)",
+   "breaks": [
+    -5,
+    -4,
+    0,
+    5
+   ]
+  },
+  {
+   "id": "ireland-2016-2022-population-change-county-lgd",
+   "type": "data-entry",
+   "name": "All-island population change 2016–2022 (by county or city and LGD)",
+   "slug": "ireland-2016-2022-population-change-county-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/phase1/cso-cpni05.csv",
+   "joinKey": "BDY_ID",
+   "valueColumn": "Change_2016_2022_pct",
+   "ramp": "change",
+   "domain": [
+    -0.6,
+    14.4
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2016",
+    "Population_2022",
+    "Change_2011_2016",
+    "Change_2016_2022",
+    "Change_2011_2016_pct",
+    "Change_2016_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "2021",
+    "2022",
+    "population change",
+    "all-island",
+    "cso",
+    "nisra"
+   ],
+   "source": {
+    "title": "CSO & NISRA Joint Census Publication, Table CPNI05 (Population Change — Ireland and Northern Ireland)",
+    "url": "https://data.cso.ie/table/CPNI05",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "island-population-change-2016-2022",
+   "topicLabel": "All-island population change",
+   "theme": "population",
+   "areaType": "County or city and LGD",
+   "jurisdiction": "ireland",
+   "provider": [
+    "NISRA",
+    "CSO"
+   ],
+   "table": "CPNI05",
+   "unit": "change",
+   "csvKeyColumn": "Code",
+   "parts": [
+    {
+     "geography": "local-authorities-2024"
+    },
+    {
+     "geography": "lgd-2012",
+     "joinKey": "LGDCode",
+     "csvKeyColumn": "Code"
+    }
+   ],
+   "period": "2016–2022",
+   "valueLabel": "Population change 2016 to 2022 (%)",
+   "areaNameColumn": "Geography",
+   "breaks": [
+    0,
+    6,
+    8
+   ],
+   "noFigureNote": "Cork City Council and Cork County Council are outlined without fill because CSO CPNI05 reports them combined (2019 boundary change)."
+  },
+  {
+   "id": "ireland-1831-people-per-house-parish",
+   "type": "data-entry",
+   "name": "People per inhabited house 1831 (by civil parish)",
+   "slug": "ireland-1831-people-per-house-parish",
+   "category": "data-population",
+   "description": "",
+   "geography": "civil-parishes-by-province",
+   "csv": "data/census/derived/phase1/der-1831-parish-houses.csv",
+   "joinKey": "area_id",
+   "valueColumn": "People_per_inhabited_house",
+   "ramp": "viridis",
+   "domain": [
+    4.66,
+    17.54
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Returned_as_1831",
+    "Counted_with",
+    "Population_1831",
+    "Families_1831",
+    "Houses_inhabited_1831",
+    "Houses_uninhabited_1831",
+    "People_per_inhabited_house",
+    "Uninhabited_houses_pct",
+    "Pages"
+   ],
+   "keywords": [
+    "census",
+    "1831",
+    "housing",
+    "people per house",
+    "civil parish",
+    "all-island",
+    "historic"
+   ],
+   "source": {
+    "title": "Abstract of answers and returns under the Population Acts: enumeration 1831, Ireland (HC 1833 (634) xxxix)",
+    "url": "https://archive.org/details/op1245030-1001",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "topic": "people-per-inhabited-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "areaType": "Civil parish",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "HC 1833 (634)",
+   "unit": "ratio",
+   "csvKeyColumn": "area_id",
+   "parts": [
+    {
+     "geography": "civil-parishes-connacht"
+    },
+    {
+     "geography": "civil-parishes-leinster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-munster",
+     "joinKey": "id"
+    },
+    {
+     "geography": "civil-parishes-ulster"
+    }
+   ],
+   "year": 1831,
+   "valueLabel": "People per inhabited house",
+   "breaks": [
+    6,
+    7
+   ],
+   "noFigureNote": "Blank parishes have no confirmed 1831 housing figure."
+  },
+  {
+   "id": "ireland-1821-people-per-house-barony",
+   "type": "data-entry",
+   "name": "People per inhabited house 1821 (by barony)",
+   "slug": "ireland-1821-people-per-house-barony",
+   "category": "data-population",
+   "description": "",
+   "geography": "baronies-all-ireland-ungeneralised",
+   "csv": "data/census/derived/phase1/der-1821-barony-houses.csv",
+   "joinKey": "civ_fid",
+   "valueColumn": "People_per_inhabited_house",
+   "ramp": "viridis",
+   "domain": [
+    5.17,
+    7.47
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Barony_1821",
+    "Population_1821",
+    "Families_1821",
+    "Houses_inhabited_1821",
+    "Houses_uninhabited_1821",
+    "People_per_inhabited_house",
+    "Families_per_inhabited_house",
+    "Uninhabited_houses_pct",
+    "Pages"
+   ],
+   "keywords": [
+    "census",
+    "1821",
+    "housing",
+    "people per house",
+    "barony",
+    "all-island",
+    "historic"
+   ],
+   "source": {
+    "title": "Abstract of the answers and returns made pursuant to an Act for taking an account of the population of Ireland, 1821 (HC 1824 (577) xxii)",
+    "url": "https://archive.org/details/op1244109-1001",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "topic": "people-per-inhabited-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "areaType": "Barony",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "HC 1824 (577)",
+   "unit": "ratio",
+   "csvKeyColumn": "civ_fid",
+   "year": 1821,
+   "valueLabel": "People per inhabited house",
+   "breaks": [
+    5.5,
+    5.6,
+    5.8,
+    5.9,
+    6.2
+   ],
+   "noFigureNote": "Blank baronies have no confirmed 1821 housing figure."
+  },
+  {
+   "id": "ireland-1831-people-per-house-barony",
+   "type": "data-entry",
+   "name": "People per inhabited house 1831 (by barony)",
+   "slug": "ireland-1831-people-per-house-barony",
+   "category": "data-population",
+   "description": "",
+   "geography": "baronies-all-ireland-ungeneralised",
+   "csv": "data/census/derived/phase1/der-1831-barony-houses.csv",
+   "joinKey": "civ_fid",
+   "valueColumn": "People_per_inhabited_house",
+   "ramp": "viridis",
+   "domain": [
+    5.33,
+    7.88
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "County",
+    "Barony_1831",
+    "Population_1831",
+    "Families_1831",
+    "Houses_inhabited_1831",
+    "Houses_uninhabited_1831",
+    "People_per_inhabited_house",
+    "Families_per_inhabited_house",
+    "Uninhabited_houses_pct",
+    "Pages"
+   ],
+   "keywords": [
+    "census",
+    "1831",
+    "housing",
+    "people per house",
+    "barony",
+    "all-island",
+    "historic"
+   ],
+   "source": {
+    "title": "Abstract of answers and returns under the Population Acts: enumeration 1831, Ireland (HC 1833 (634) xxxix)",
+    "url": "https://archive.org/details/op1245030-1001",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "topic": "people-per-inhabited-house-historic",
+   "topicLabel": "People per inhabited house (early censuses)",
+   "theme": "housing",
+   "areaType": "Barony",
+   "jurisdiction": "ireland",
+   "provider": "Census of Ireland",
+   "table": "HC 1833 (634)",
+   "unit": "ratio",
+   "csvKeyColumn": "civ_fid",
+   "year": 1831,
+   "valueLabel": "People per inhabited house",
+   "breaks": [
+    5.5,
+    5.6,
+    5.8,
+    5.9,
+    6.2
+   ],
+   "noFigureNote": "Blank baronies have no confirmed 1831 housing figure."
+  },
+  {
+   "id": "ireland-1911-one-room-tenements-county-hca15",
+   "type": "data-entry",
+   "name": "Population in one-room tenements 1911 (by county)",
+   "slug": "ireland-1911-one-room-tenements-county-hca15",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/phase1/cso-hca15.csv",
+   "joinKey": "COUNTY",
+   "valueColumn": "Pop_in_one_room_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.79,
+    16.19
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Area_acres",
+    "Houses_inhabited",
+    "Population_1911",
+    "Tenements_one_room",
+    "One_room_per_100_houses",
+    "Est_pop_one_room",
+    "Pop_in_one_room_pct"
+   ],
+   "keywords": [
+    "census",
+    "1911",
+    "housing",
+    "one-room tenements",
+    "overcrowding",
+    "county",
+    "all-island",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA15 (Tenements of One Room, 1911)",
+    "url": "https://data.cso.ie/table/HCA15",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "one-room-tenements-1911",
+   "topicLabel": "Population in one-room tenements",
+   "theme": "housing",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "table": "HCA15",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTY",
+   "year": 1911,
+   "valueLabel": "Estimated population in one-room tenements (%)",
+   "numeratorColumn": "Est_pop_one_room",
+   "denominator": {
+    "column": "Population_1911",
+    "label": "people"
+   },
+   "breaks": [
+    2,
+    3
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three."
+  },
+  {
+   "id": "ireland-1860-rated-occupiers-county",
+   "type": "data-entry",
+   "name": "Rated occupiers valued £12 and over 1860 (by county)",
+   "slug": "ireland-1860-rated-occupiers-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/phase1/der-1860-occupiers-co.csv",
+   "joinKey": "COUNTY",
+   "valueColumn": "Rated_12_and_over_pct",
+   "ramp": "viridis",
+   "domain": [
+    15.64,
+    59.38
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Rated_occupiers_all",
+    "Rated_12_and_over",
+    "Rated_12_and_over_pct",
+    "Under_8",
+    "Under_8_pct",
+    "Over_50",
+    "Page"
+   ],
+   "keywords": [
+    "1860",
+    "valuation",
+    "rated occupiers",
+    "housing",
+    "franchise",
+    "county",
+    "all-island"
+   ],
+   "source": {
+    "title": "Return of the number of rated occupiers in each county in Ireland, classified by valuation (UK Parliamentary Papers, 1860)",
+    "url": "",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "topic": "rated-occupiers-12-plus-1860",
+   "topicLabel": "Rated occupiers valued £12 and over",
+   "theme": "housing",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "provider": "House of Commons",
+   "table": "HC 1860",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTY",
+   "year": 1860,
+   "valueLabel": "Rated occupiers at £12 or over (%)",
+   "numeratorColumn": "Rated_12_and_over",
+   "denominator": {
+    "column": "Rated_occupiers_all",
+    "label": "rated occupiers"
+   },
+   "breaks": [
+    26,
+    34,
+    36,
+    48,
+    50
+   ]
+  },
+  {
+   "id": "ireland-1885-illiterate-voters-westminster",
+   "type": "data-entry",
+   "name": "Illiterate voters in the 1885 General Election (by Westminster constituency)",
+   "slug": "ireland-1885-illiterate-voters-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1885-ireland",
+   "csv": "data/census/derived/phase1/der-1885-illiterate-pc.csv",
+   "joinKey": "C1885",
+   "valueColumn": "Illiterate_voters_pct",
+   "ramp": "viridis",
+   "domain": [
+    1.7,
+    52.3
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Votes_cast_1885",
+    "Illiterate_voters_1885",
+    "Illiterate_voters_pct",
+    "Page",
+    "Note"
+   ],
+   "keywords": [
+    "1885",
+    "literacy",
+    "illiterate voters",
+    "general election",
+    "westminster",
+    "constituency",
+    "all-island"
+   ],
+   "source": {
+    "title": "Return of the number of persons who voted as illiterates at the General Election of 1885 in the United Kingdom (HC 1886 (165))",
+    "url": "",
+    "licence": {
+     "name": "Public domain",
+     "short": "Public domain",
+     "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+   },
+   "topic": "illiterate-voters-1885",
+   "topicLabel": "Illiterate voters at the general election",
+   "theme": "education",
+   "areaType": "Westminster constituency 1885",
+   "jurisdiction": "ireland",
+   "provider": "House of Commons",
+   "table": "HC 1886 (165)",
+   "unit": "percent",
+   "csvKeyColumn": "Constituency",
+   "year": 1885,
+   "valueLabel": "Illiterate voters (%)",
+   "numeratorColumn": "Illiterate_voters_1885",
+   "denominator": {
+    "column": "Votes_cast_1885",
+    "label": "votes cast"
+   },
+   "breaks": [
+    10,
+    20,
+    25,
+    35
+   ],
+   "noFigureNote": "Uncontested constituencies (and Dublin University) have no poll return."
+  },
+  {
+   "id": "ireland-1911-workforce-literacy-county-hca19",
+   "type": "data-entry",
+   "name": "Workforce illiteracy 1911 (by county)",
+   "slug": "ireland-1911-workforce-literacy-county-hca19",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/phase1/cso-hca19.csv",
+   "joinKey": "COUNTY",
+   "valueColumn": "Illiterate_pct",
+   "ramp": "viridis",
+   "domain": [
+    17.12,
+    30.36
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_occupations",
+    "Read_and_write",
+    "Read_only",
+    "Illiterate",
+    "Illiterate_pct",
+    "Agri_illiterate_pct",
+    "Ind_illiterate_pct",
+    "Dom_illiterate_pct",
+    "Comm_illiterate_pct",
+    "Prof_illiterate_pct"
+   ],
+   "keywords": [
+    "census",
+    "1911",
+    "literacy",
+    "illiteracy",
+    "occupations",
+    "county",
+    "all-island",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA19 (Persons at Work Literacy, 1911)",
+    "url": "https://data.cso.ie/table/HCA19",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "workforce-illiteracy-1911",
+   "topicLabel": "Workforce illiteracy (cannot read or write)",
+   "theme": "education",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "table": "HCA19",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTY",
+   "year": 1911,
+   "valueLabel": "Cannot read or write (%)",
+   "numeratorColumn": "Illiterate",
+   "denominator": {
+    "column": "All_occupations",
+    "label": "people across all occupations"
+   },
+   "breaks": [
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three."
+  },
+  {
+   "id": "ireland-1911-illiteracy-9plus-county-hca07",
+   "type": "data-entry",
+   "name": "Illiteracy rate aged 9 and over 1911 (by county)",
+   "slug": "ireland-1911-illiteracy-9plus-county-hca07",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/phase1/cso-hca07.csv",
+   "joinKey": "COUNTY",
+   "valueColumn": "Illiterate_9plus_pct",
+   "ramp": "viridis",
+   "domain": [
+    4.62,
+    20.61
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1911",
+    "Pop_aged_9plus",
+    "Illiterate_9plus",
+    "Illiterate_9plus_pct",
+    "Male_illiterate_9plus_pct",
+    "Female_illiterate_9plus_pct",
+    "RC_illiterate_9plus_pct",
+    "CoI_illiterate_9plus_pct",
+    "Presbyterian_illiterate_9plus_pct",
+    "Methodist_illiterate_9plus_pct"
+   ],
+   "keywords": [
+    "census",
+    "1911",
+    "literacy",
+    "illiteracy",
+    "religion",
+    "county",
+    "all-island",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA07 (Population Literacy by Sex and Religion, 1911)",
+    "url": "https://data.cso.ie/table/HCA07",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "illiteracy-9plus-1911",
+   "topicLabel": "Illiteracy rate (aged 9 and over)",
+   "theme": "education",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "table": "HCA07",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTY",
+   "year": 1911,
+   "valueLabel": "Illiterate aged 9 and over (%)",
+   "numeratorColumn": "Illiterate_9plus",
+   "denominator": {
+    "column": "Pop_aged_9plus",
+    "label": "people aged 9 and over"
+   },
+   "breaks": [
+    7,
+    8,
+    9,
+    11,
+    12
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three."
+  },
+  {
+   "id": "ireland-2021-2022-ilo-unemployment-county-lgd",
+   "type": "data-entry",
+   "name": "All-island ILO unemployment rate (2021–2022, by county or city and LGD)",
+   "slug": "ireland-2021-2022-ilo-unemployment-county-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/phase1/cso-cpni37.csv",
+   "joinKey": "BDY_ID",
+   "valueColumn": "ILO_unemployment_rate_pct",
+   "ramp": "viridis",
+   "domain": [
+    3.1,
+    6.8
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ILO_unemployment_rate_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "2022",
+    "unemployment",
+    "ilo",
+    "work",
+    "all-island",
+    "cso",
+    "nisra"
+   ],
+   "source": {
+    "title": "CSO & NISRA Joint Census Publication, Table CPNI37 (ILO Unemployment Rates)",
+    "url": "https://data.cso.ie/table/CPNI37",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "island-ilo-unemployment-rate",
+   "topicLabel": "ILO unemployment rate",
+   "theme": "work",
+   "areaType": "County or city and LGD",
+   "jurisdiction": "ireland",
+   "provider": [
+    "NISRA",
+    "CSO"
+   ],
+   "table": "CPNI37",
+   "unit": "percent",
+   "csvKeyColumn": "Code",
+   "parts": [
+    {
+     "geography": "local-authorities-2024"
+    },
+    {
+     "geography": "lgd-2012",
+     "joinKey": "LGDCode",
+     "csvKeyColumn": "Code"
+    }
+   ],
+   "period": "2021–2022",
+   "valueLabel": "ILO unemployment rate (%)",
+   "areaNameColumn": "Geography",
+   "breaks": [
+    3.6,
+    4,
+    4.2,
+    4.6,
+    5
+   ]
+  },
+  {
+   "id": "ireland-1911-agricultural-workforce-county-hca18",
+   "type": "data-entry",
+   "name": "Agricultural share of workforce 1911 (by county)",
+   "slug": "ireland-1911-agricultural-workforce-county-hca18",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/phase1/cso-hca18.csv",
+   "joinKey": "COUNTY",
+   "valueColumn": "Agricultural_pct",
+   "ramp": "viridis",
+   "domain": [
+    5.41,
+    77.73
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_population",
+    "Gainfully_occupied",
+    "Professional",
+    "Domestic",
+    "Commercial",
+    "Agricultural",
+    "Industrial",
+    "Indefinite_non_productive",
+    "Agricultural_pct",
+    "Industrial_pct",
+    "Commercial_pct",
+    "Domestic_pct",
+    "Professional_pct"
+   ],
+   "keywords": [
+    "census",
+    "1911",
+    "occupations",
+    "agriculture",
+    "work",
+    "county",
+    "all-island",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA18 (Persons at Work by Occupation, 1911)",
+    "url": "https://data.cso.ie/table/HCA18",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "agricultural-workforce-1911",
+   "topicLabel": "Agricultural share of workforce",
+   "theme": "work",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "table": "HCA18",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTY",
+   "year": 1911,
+   "valueLabel": "Agricultural class (% of gainfully occupied)",
+   "numeratorColumn": "Agricultural",
+   "denominator": {
+    "column": "Gainfully_occupied",
+    "label": "gainfully occupied people"
+   },
+   "breaks": [
+    40,
+    45,
+    55,
+    65,
+    70
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three."
+  },
+  {
+   "id": "ireland-1911-occupations-by-religion-county-hca20",
+   "type": "data-entry",
+   "name": "Catholic share of agricultural workforce 1911 (by county)",
+   "slug": "ireland-1911-occupations-by-religion-county-hca20",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/phase1/cso-hca20.csv",
+   "joinKey": "COUNTY",
+   "valueColumn": "Agricultural_RC_pct",
+   "ramp": "viridis",
+   "domain": [
+    29.06,
+    99.44
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_occupations",
+    "Agricultural_all",
+    "Agricultural_RC",
+    "Agricultural_CoI",
+    "Agricultural_Presb",
+    "Agricultural_RC_pct",
+    "Industrial_all",
+    "Industrial_RC",
+    "Industrial_RC_pct",
+    "Professional_all",
+    "Professional_RC",
+    "Professional_RC_pct"
+   ],
+   "keywords": [
+    "census",
+    "1911",
+    "occupations",
+    "religion",
+    "work",
+    "county",
+    "all-island",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA20 (Persons at Work by Occupation and Religion, 1911)",
+    "url": "https://data.cso.ie/table/HCA20",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "occupations-by-religion-1911",
+   "topicLabel": "Occupations by religion (Catholic share of agricultural class)",
+   "theme": "work",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "table": "HCA20",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTY",
+   "year": 1911,
+   "valueLabel": "Roman Catholic share of agricultural class (%)",
+   "numeratorColumn": "Agricultural_RC",
+   "denominator": {
+    "column": "Agricultural_all",
+    "label": "people in the agricultural class"
+   },
+   "breaks": [
+    60,
+    90,
+    95
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three."
+  },
+  {
+   "id": "roi-2016-2022-population-change-dail2017",
+   "type": "data-entry",
+   "name": "Population change 2016–2022 & population per TD (by Dáil constituency)",
+   "slug": "roi-2016-2022-population-change-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-fy005.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Pct_change_2016_2022",
+   "ramp": "change",
+   "domain": [
+    4.7,
+    13.5
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2016",
+    "Population_2022",
+    "Pct_change_2016_2022",
+    "TDs",
+    "Population_per_TD_2022"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "2022",
+    "population",
+    "dail",
+    "constituency",
+    "td",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 1, Table FY005 (Population per Member of Dáil Éireann)",
+    "url": "https://data.cso.ie/table/FY005",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "dail-pop-change-2016-2022",
+   "topicLabel": "Population change 2016–2022",
+   "theme": "population",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "FY005",
+   "unit": "change",
+   "csvKeyColumn": "GUID",
+   "period": "2016–2022",
+   "valueLabel": "Population change 2016 to 2022 (%)",
+   "breaks": [
+    6,
+    7,
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "roi-1841-2016-annual-pop-increase-county",
+   "type": "data-entry",
+   "name": "Annual rate of population increase 1841–2016 (by ROI county)",
+   "slug": "roi-1841-2016-annual-pop-increase-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-cna13.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Annual_rate_2016",
+   "ramp": "viridis",
+   "domain": [
+    -2.4,
+    11.5
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Pop_1841",
+    "Pop_1851",
+    "Pop_1901",
+    "Pop_1926",
+    "Pop_1961",
+    "Pop_1981",
+    "Pop_2002",
+    "Pop_2011",
+    "Pop_2016",
+    "Annual_rate_1851",
+    "Annual_rate_1911",
+    "Annual_rate_1926",
+    "Annual_rate_1961",
+    "Annual_rate_1981",
+    "Annual_rate_2002",
+    "Annual_rate_2011",
+    "Annual_rate_2016"
+   ],
+   "keywords": [
+    "census",
+    "1841",
+    "2016",
+    "population",
+    "annual increase",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Series, Table CNA13 (Annual Rate of Population Increase 1841–2016)",
+    "url": "https://data.cso.ie/table/CNA13",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-annual-pop-increase-rate",
+   "topicLabel": "Annual rate of population increase",
+   "theme": "population",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CNA13",
+   "unit": "rate",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1841–2016",
+   "valueLabel": "Annual rate of population increase 2011–2016 (per 1,000)",
+   "breaks": [
+    2,
+    3,
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "roi-1841-2022-population-county-f1001",
+   "type": "data-entry",
+   "name": "Population at each census 1841–2022 (by ROI county)",
+   "slug": "roi-1841-2022-population-county-f1001",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f1001.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Pop_2022",
+   "ramp": "viridis",
+   "domain": [
+    35199.0,
+    1458154.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Pop_1841",
+    "Pop_1851",
+    "Pop_1911",
+    "Pop_1926",
+    "Pop_1961",
+    "Pop_1991",
+    "Pop_2011",
+    "Pop_2016",
+    "Pop_2022",
+    "Change_1841_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "1841",
+    "2022",
+    "population",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Population 2022, Table F1001 (Population at Each Census 1841–2022)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-county-population-series",
+   "topicLabel": "Population at each census (1841–2022)",
+   "theme": "population",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F1001",
+   "unit": "count",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1841–2022",
+   "valueLabel": "Population 2022",
+   "breaks": [
+    100000,
+    200000
+   ]
+  },
+  {
+   "id": "roi-1926-2022-intercensal-pop-change-county-f1003",
+   "type": "data-entry",
+   "name": "Intercensal population change 1926–2022 (by ROI county)",
+   "slug": "roi-1926-2022-intercensal-pop-change-county-f1003",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f1003.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Pct_change_2022",
+   "ramp": "change",
+   "domain": [
+    5.0,
+    14.4
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Pop_1926",
+    "Pop_1951",
+    "Pop_1971",
+    "Pop_1991",
+    "Pop_2002",
+    "Pop_2011",
+    "Pop_2016",
+    "Pop_2022",
+    "Pct_change_1936",
+    "Pct_change_1961",
+    "Pct_change_1981",
+    "Pct_change_2002",
+    "Pct_change_2011",
+    "Pct_change_2016",
+    "Pct_change_2022"
+   ],
+   "keywords": [
+    "census",
+    "1926",
+    "2022",
+    "population change",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Population 2022, Table F1003 (Population and Intercensal Change 1926–2022)",
+    "url": "https://data.cso.ie/table/F1003",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-county-intercensal-change",
+   "topicLabel": "Intercensal population change",
+   "theme": "population",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F1003",
+   "unit": "change",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1926–2022",
+   "valueLabel": "Population change 2016 to 2022 (%)",
+   "breaks": [
+    6,
+    7.5,
+    9,
+    9.5
+   ]
+  },
+  {
+   "id": "roi-1926-religion-county-hca31",
+   "type": "data-entry",
+   "name": "Religious denominations 1926 (by ROI county)",
+   "slug": "roi-1926-religion-county-hca31",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-hca31.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Catholic_pct",
+   "ramp": "viridis",
+   "domain": [
+    78.5,
+    98.82
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1926",
+    "Catholic",
+    "Church_of_Ireland",
+    "Presbyterian",
+    "Methodist",
+    "Other_denominations",
+    "Catholic_pct",
+    "Church_of_Ireland_pct",
+    "Other_religions_pct"
+   ],
+   "keywords": [
+    "census",
+    "1926",
+    "religion",
+    "catholic",
+    "church of ireland",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA31 (Census of Saorstát Éireann 1926 — Religion)",
+    "url": "https://data.cso.ie/table/HCA31",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-catholic-historic",
+   "topicLabel": "Roman Catholic population share",
+   "theme": "religion",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "HCA31",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "year": 1926,
+   "valueLabel": "Roman Catholic (%)",
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   },
+   "breaks": [
+    86,
+    93,
+    94,
+    96,
+    98
+   ]
+  },
+  {
+   "id": "roi-1861-2016-religion-county-cna28",
+   "type": "data-entry",
+   "name": "Religious denominations long series 1861–2016 (by ROI county)",
+   "slug": "roi-1861-2016-religion-county-cna28",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-cna28.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Catholic_2016_pct",
+   "ramp": "viridis",
+   "domain": [
+    68.93,
+    87.1
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_1861",
+    "Catholic_1861_pct",
+    "Catholic_1911_pct",
+    "Catholic_1961_pct",
+    "Total_2016",
+    "Catholic_2016",
+    "Catholic_2016_pct",
+    "No_religion_2016_pct"
+   ],
+   "keywords": [
+    "census",
+    "1861",
+    "2016",
+    "religion",
+    "catholic",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Religion Series, Table CNA28 (1861–2016)",
+    "url": "https://data.cso.ie/table/CNA28",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-catholic-historic",
+   "topicLabel": "Roman Catholic population share",
+   "theme": "religion",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CNA28",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1861–2016",
+   "valueLabel": "Catholic 2016 (%)",
+   "numeratorColumn": "Catholic_2016",
+   "denominator": {
+    "column": "Total_2016",
+    "label": "people"
+   },
+   "breaks": [
+    86,
+    93,
+    94,
+    96,
+    98
+   ]
+  },
+  {
+   "id": "roi-1891-2022-religion-county-fy031",
+   "type": "data-entry",
+   "name": "Religious denominations 1891–2022 (by ROI county)",
+   "slug": "roi-1891-2022-religion-county-fy031",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-fy031.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Catholic_2022_pct",
+   "ramp": "viridis",
+   "domain": [
+    57.42,
+    79.61
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Catholic_1891_pct",
+    "Catholic_1961_pct",
+    "Catholic_2011_pct",
+    "Total_2022",
+    "Catholic_2022",
+    "Catholic_2022_pct",
+    "No_religion_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "1891",
+    "2022",
+    "religion",
+    "catholic",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 5, Table FY031 (Religion Historical Series 1891–2022)",
+    "url": "https://data.cso.ie/table/FY031",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-catholic-historic",
+   "topicLabel": "Roman Catholic population share",
+   "theme": "religion",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "FY031",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1891–2022",
+   "valueLabel": "Roman Catholic 2022 (%)",
+   "numeratorColumn": "Catholic_2022",
+   "denominator": {
+    "column": "Total_2022",
+    "label": "people"
+   },
+   "breaks": [
+    86,
+    93,
+    94,
+    96,
+    98
+   ]
+  },
+  {
+   "id": "ni-1971-1991-catholic-change-lgd1984",
+   "type": "data-entry",
+   "name": "Catholic share change 1971–1991 on common basis (by LGD 1984)",
+   "slug": "ni-1971-1991-catholic-change-lgd1984",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-1984",
+   "csv": "data/census/derived/phase1/der-ni-rel-71-91-lgd.csv",
+   "joinKey": "id",
+   "valueColumn": "Catholic_change_71_91_pp",
+   "ramp": "change",
+   "domain": [
+    -8.68,
+    12.49
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "pop_1971",
+    "pop_1981",
+    "pop_1991",
+    "cain_pct_1971",
+    "stated_pct_1981",
+    "stated_pct_1991",
+    "Catholic_change_71_91_pp"
+   ],
+   "keywords": [
+    "census",
+    "1971",
+    "1981",
+    "1991",
+    "religion",
+    "catholic",
+    "lgd",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Censuses of Northern Ireland 1971, 1981 and 1991 (harmonised LGD series)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-catholic-common-basis-change",
+   "topicLabel": "Change in Catholic share (common basis)",
+   "theme": "religion",
+   "areaType": "LGD 1984",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "1971, 1981 & 1991 Religion Reports",
+   "unit": "change",
+   "csvKeyColumn": "id",
+   "period": "1971–1991",
+   "valueLabel": "Change in Catholic share 1971 to 1991 (percentage points)",
+   "breaks": [
+    -4,
+    -1,
+    0,
+    4,
+    7
+   ],
+   "legendNote": "Percentage points. Change from 1971 (of stated) to 1991 (of stated) across the 26 historical LGDs."
+  },
+  {
+   "id": "ni-2011-religion-catholic-westminster",
+   "type": "data-entry",
+   "name": "Religion: Catholic (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-religion-catholic-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks211ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Catholic_pct",
+   "ramp": "viridis",
+   "domain": [
+    9.52,
+    72.61
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_usual_residents",
+    "Catholic",
+    "Presbyterian",
+    "Church_of_Ireland",
+    "Methodist",
+    "Other_Christian",
+    "Other_religions",
+    "No_religion",
+    "Not_stated",
+    "Catholic_pct",
+    "Presbyterian_pct",
+    "Church_of_Ireland_pct",
+    "No_religion_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "religion",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS211NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "religion-catholic",
+   "topicLabel": "Religion: Catholic",
+   "theme": "religion",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS211NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "All_usual_residents",
+    "label": "usual residents"
+   },
+   "breaks": [
+    15,
+    30,
+    40,
+    55,
+    65
+   ]
+  },
+  {
+   "id": "ni-2011-catholic-background-westminster",
+   "type": "data-entry",
+   "name": "Catholic community background (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-catholic-background-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks212ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Catholic_background_pct",
+   "ramp": "viridis",
+   "domain": [
+    12.59,
+    80.08
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_usual_residents",
+    "Catholic_background",
+    "Protestant_background",
+    "Other_religions",
+    "No_religion",
+    "Catholic_background_pct",
+    "Protestant_background_pct",
+    "No_religion_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "religion",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS212NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "catholic-background-pc",
+   "topicLabel": "Catholic (religion or brought up in)",
+   "theme": "religion",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS212NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Catholic_background",
+   "denominator": {
+    "column": "All_usual_residents",
+    "label": "usual residents"
+   },
+   "breaks": [
+    20,
+    30,
+    45,
+    60,
+    70
+   ]
+  },
+  {
+   "id": "roi-2022-average-weekly-rent-county",
+   "type": "data-entry",
+   "name": "Average weekly rent of rented private households (Census 2022, by local authority)",
+   "slug": "roi-2022-average-weekly-rent-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/phase1/cso-f2023a.csv",
+   "joinKey": "BDY_ID",
+   "valueColumn": "Avg_weekly_rent_eur",
+   "ramp": "viridis",
+   "domain": [
+    103.7,
+    353.9
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Rented_households",
+    "Rented_private_landlord",
+    "Rented_local_authority",
+    "Avg_weekly_rent_eur",
+    "Avg_weekly_rent_private_eur",
+    "Avg_weekly_rent_la_eur",
+    "Rent_400_plus_hh"
+   ],
+   "keywords": [
+    "census",
+    "2022",
+    "housing",
+    "rent",
+    "local authority",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 2, Table F2023A (Average Weekly Rent of Rented Private Households)",
+    "url": "https://data.cso.ie/table/F2023A",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-average-weekly-rent",
+   "topicLabel": "Average weekly rent",
+   "theme": "housing",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F2023A",
+   "unit": "euro",
+   "csvKeyColumn": "Code",
+   "year": 2022,
+   "valueLabel": "Average weekly rent (€)",
+   "areaNameColumn": "Geography",
+   "breaks": [
+    120,
+    140,
+    160,
+    220
+   ]
+  },
+  {
+   "id": "roi-1946-2016-private-dwellings-county-cna05",
+   "type": "data-entry",
+   "name": "Permanent private dwellings 1946–2016 (by ROI county)",
+   "slug": "roi-1946-2016-private-dwellings-county-cna05",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-cna05.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Dwellings_2016",
+   "ramp": "viridis",
+   "domain": [
+    12404.0,
+    479159.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1946",
+    "Dwellings_1961",
+    "Dwellings_1971",
+    "Dwellings_1981",
+    "Dwellings_1991",
+    "Dwellings_2002",
+    "Dwellings_2011",
+    "Dwellings_2016",
+    "Small_1_3_rooms_2016_pct",
+    "Large_7plus_rooms_2016_pct"
+   ],
+   "keywords": [
+    "census",
+    "1946",
+    "2016",
+    "housing",
+    "dwellings",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Housing Series, Table CNA05 (Permanent Private Dwellings 1946–2016)",
+    "url": "https://data.cso.ie/table/CNA05",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-permanent-private-dwellings",
+   "topicLabel": "Permanent private dwellings",
+   "theme": "housing",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CNA05",
+   "unit": "count",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1946–2016",
+   "valueLabel": "Permanent private dwellings 2016",
+   "breaks": [
+    20000,
+    40000,
+    60000,
+    80000
+   ]
+  },
+  {
+   "id": "pobal-hp-2022-ed",
+   "type": "data-entry",
+   "name": "Pobal HP Deprivation Index (2022, by Electoral Division)",
+   "slug": "pobal-hp-2022-ed",
+   "category": "data-population",
+   "description": "",
+   "geography": "eds-2022",
+   "csv": "data/census/derived/phase1/der-pobal-hp-2022-ed.csv",
+   "joinKey": "ED_GUID",
+   "valueColumn": "HP_cat",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    8
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "ED_ID_STR",
+    "COUNTY_NAME",
+    "Pobal_match_share",
+    "Pobal_ED_name",
+    "Pobal_ED_id",
+    "HP_rel",
+    "HP_label",
+    "Population",
+    "AgeDep_pct",
+    "LoneParent_pct",
+    "EduPrimaryOnly_pct",
+    "EduThirdLevel_pct",
+    "UnempMale_pct",
+    "UnempFemale_pct",
+    "Pobal_merged",
+    "HP_cat"
+   ],
+   "keywords": [
+    "deprivation",
+    "pobal",
+    "pobal hp deprivation index",
+    "haase pratschke",
+    "education",
+    "electoral division",
+    "2022",
+    "republic of ireland"
+   ],
+   "source": {
+    "title": "Pobal HP Deprivation Index, Electoral Division 2022, by Trutz Haase and Jonathan Pratschke for Pobal",
+    "url": "https://www.pobal.ie/pobal-hp-deprivation-index/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "pobal-hp-index",
+   "topicLabel": "Pobal HP Deprivation Index",
+   "theme": "deprivation",
+   "areaType": "CSO Electoral Division 2022",
+   "jurisdiction": "roi",
+   "provider": "Pobal",
+   "table": "Pobal HP 2022",
+   "unit": "index",
+   "csvKeyColumn": "ED_GUID",
+   "parts": [
+    {
+     "geography": "eds-connacht-2022"
+    },
+    {
+     "geography": "eds-leinster-2022"
+    },
+    {
+     "geography": "eds-munster-2022"
+    },
+    {
+     "geography": "eds-ulster-2022"
+    }
+   ],
+   "year": 2022,
+   "valueLabel": "Relative index category (1 = extremely disadvantaged)",
+   "areaNameColumn": "ED_NAME",
+   "classLabels": [
+    "Extremely disadvantaged (below -30)",
+    "Very disadvantaged (-30 to -20)",
+    "Disadvantaged (-20 to -10)",
+    "Marginally below average (-10 to 0)",
+    "Marginally above average (0 to 10)",
+    "Affluent (10 to 20)",
+    "Very affluent (20 to 30)",
+    "Extremely affluent (30 and above)"
+   ],
+   "legendNote": "Pobal's relative score banded in tens around the national average (0). Relative within 2022 only: not comparable across years or with the NIMDM."
+  },
+  {
+   "id": "pobal-hp-2006-ed",
+   "type": "data-entry",
+   "name": "Pobal HP Deprivation Index (2006, by Electoral Division)",
+   "slug": "pobal-hp-2006-ed",
+   "category": "data-population",
+   "description": "",
+   "geography": "eds-census-2011",
+   "csv": "data/census/derived/phase1/der-pobal-hp-2006-ed.csv",
+   "joinKey": "CSOED",
+   "valueColumn": "HP_cat",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    8
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "OSIED",
+    "COUNTY_NAME",
+    "Pobal_match_share",
+    "Pobal_ED_name",
+    "HP_rel",
+    "HP_label",
+    "Population",
+    "AgeDep_pct",
+    "LoneParent_pct",
+    "EduPrimaryOnly_pct",
+    "EduThirdLevel_pct",
+    "UnempMale_pct",
+    "UnempFemale_pct",
+    "Pobal_merged",
+    "HP_cat"
+   ],
+   "keywords": [
+    "deprivation",
+    "pobal",
+    "pobal hp deprivation index",
+    "haase pratschke",
+    "education",
+    "electoral division",
+    "2006",
+    "republic of ireland"
+   ],
+   "source": {
+    "title": "Pobal HP Deprivation Index, Electoral Division 2006, by Trutz Haase and Jonathan Pratschke for Pobal",
+    "url": "https://www.pobal.ie/pobal-hp-deprivation-index/",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "pobal-hp-index",
+   "topicLabel": "Pobal HP Deprivation Index",
+   "theme": "deprivation",
+   "areaType": "Electoral Division 2011",
+   "jurisdiction": "roi",
+   "provider": "Pobal",
+   "table": "Pobal HP 2006",
+   "unit": "index",
+   "csvKeyColumn": "CSOED",
+   "year": 2006,
+   "valueLabel": "Relative index category (1 = extremely disadvantaged)",
+   "areaNameColumn": "ED_NAME",
+   "classLabels": [
+    "Extremely disadvantaged (below -30)",
+    "Very disadvantaged (-30 to -20)",
+    "Disadvantaged (-20 to -10)",
+    "Marginally below average (-10 to 0)",
+    "Marginally above average (0 to 10)",
+    "Affluent (10 to 20)",
+    "Very affluent (20 to 30)",
+    "Extremely affluent (30 and above)"
+   ],
+   "legendNote": "Pobal's relative score banded in tens around the national average (0). Relative within 2006 only: not comparable across years or with the NIMDM."
+  },
+  {
+   "id": "roi-2011-2022-irish-speaker-households-county",
+   "type": "data-entry",
+   "name": "Private households with an Irish speaker 2011–2022 (by ROI county)",
+   "slug": "roi-2011-2022-irish-speaker-households-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f8025.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Irish_speaker_hh_2022_pct",
+   "ramp": "viridis",
+   "domain": [
+    45.23,
+    58.48
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Households_2011",
+    "Irish_speaker_hh_2011",
+    "Irish_speaker_hh_2011_pct",
+    "Households_2016",
+    "Irish_speaker_hh_2016",
+    "Irish_speaker_hh_2016_pct",
+    "Households_2022",
+    "Irish_speaker_hh_2022",
+    "Irish_speaker_hh_2022_pct",
+    "Weekly_irish_hh_2022",
+    "Weekly_irish_hh_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2016",
+    "2022",
+    "irish language",
+    "households",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 8, Table F8025 (Private Households with an Irish Speaker 2011–2022)",
+    "url": "https://data.cso.ie/table/F8025",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-irish-speaker-households",
+   "topicLabel": "Private households with an Irish speaker",
+   "theme": "language",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F8025",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "2011–2022",
+   "valueLabel": "Households with an Irish speaker 2022 (%)",
+   "numeratorColumn": "Irish_speaker_hh_2022",
+   "denominator": {
+    "column": "Households_2022",
+    "label": "private households"
+   },
+   "breaks": [
+    47,
+    49,
+    50,
+    52,
+    54
+   ]
+  },
+  {
+   "id": "roi-1911-1926-irish-speakers-county-hca34",
+   "type": "data-entry",
+   "name": "Irish speakers & Irish-only speakers 1911–1926 (by ROI county)",
+   "slug": "roi-1911-1926-irish-speakers-county-hca34",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-hca34.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Irish_speakers_1926_pct",
+   "ramp": "viridis",
+   "domain": [
+    7.84,
+    47.38
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1926",
+    "Irish_speakers_1911",
+    "Irish_speakers_1926",
+    "Irish_only_1926",
+    "Non_irish_1926",
+    "Irish_speakers_1926_pct",
+    "Irish_only_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "1911",
+    "1926",
+    "irish language",
+    "irish only",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA34 (Census of Saorstát Éireann 1926 — Irish Language)",
+    "url": "https://data.cso.ie/table/HCA34",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-irish-speakers-1926",
+   "topicLabel": "Irish speakers (1926 Census)",
+   "theme": "language",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "HCA34",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1911–1926",
+   "valueLabel": "Irish speakers 1926 (%)",
+   "numeratorColumn": "Irish_speakers_1926",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   },
+   "breaks": [
+    10,
+    16,
+    30
+   ]
+  },
+  {
+   "id": "ni-1991-irish-speakers-lgd1984",
+   "type": "data-entry",
+   "name": "Irish speakers 1991 (by LGD 1984)",
+   "slug": "ni-1991-irish-speakers-lgd1984",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-1984",
+   "csv": "data/census/derived/phase1/der-ni-1991-irish-lgd.csv",
+   "joinKey": "id",
+   "valueColumn": "irish_speak_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.44,
+    7.22
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "total_pop",
+    "irish_speak_pct",
+    "owner_occ_pct",
+    "social_rent_pct",
+    "unemployment_pct",
+    "degree_pct"
+   ],
+   "keywords": [
+    "census",
+    "1991",
+    "irish language",
+    "lgd",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "Census of Population Northern Ireland 1991, Irish Language and Summary Reports",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-1991-irish-speakers",
+   "topicLabel": "Irish speakers (1991 Census)",
+   "theme": "language",
+   "areaType": "LGD 1984",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "1991 Irish Language & Summary Reports",
+   "unit": "percent",
+   "csvKeyColumn": "id",
+   "year": 1991,
+   "valueLabel": "Irish speakers (%)",
+   "breaks": [
+    1,
+    1.5,
+    2,
+    3.5,
+    5
+   ]
+  },
+  {
+   "id": "roi-1991-2020-agricultural-holdings-county",
+   "type": "data-entry",
+   "name": "Agricultural holdings by size band 1991–2020 (by ROI county)",
+   "slug": "roi-1991-2020-agricultural-holdings-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-ava24.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Over_50ha_2020_pct",
+   "ramp": "viridis",
+   "domain": [
+    8.22,
+    35.74
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Holdings_1991",
+    "Holdings_2000",
+    "Holdings_2010",
+    "Holdings_2020",
+    "Under_10ha_2020",
+    "From_10_to_20ha_2020",
+    "From_20_to_30ha_2020",
+    "From_30_to_50ha_2020",
+    "From_50_to_100ha_2020",
+    "Over_100ha_2020",
+    "Under_20ha_2020_pct",
+    "Over_50ha_2020_pct"
+   ],
+   "keywords": [
+    "agriculture",
+    "1991",
+    "2020",
+    "farms",
+    "holdings",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Agriculture, Table AVA24 (Agricultural Holdings by Size Band 1991–2020)",
+    "url": "https://data.cso.ie/table/AVA24",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-agricultural-holdings-50ha-plus",
+   "topicLabel": "Agricultural holdings of 50 hectares or more",
+   "theme": "agriculture",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "AVA24",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1991–2020",
+   "valueLabel": "Holdings of 50 hectares or more 2020 (%)",
+   "denominator": {
+    "column": "Holdings_2020",
+    "label": "agricultural holdings"
+   },
+   "breaks": [
+    10,
+    14,
+    24,
+    28,
+    30
+   ]
+  },
+  {
+   "id": "roi-2020-specialist-dairy-farms-county",
+   "type": "data-entry",
+   "name": "Farms by dominant farm type — specialist dairying (2020, by ROI county)",
+   "slug": "roi-2020-specialist-dairy-farms-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-ava34.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Dairying_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.9,
+    27.74
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_farms",
+    "Tillage",
+    "Dairying",
+    "Beef",
+    "Sheep",
+    "Mixed_grazing",
+    "Mixed_crops_livestock",
+    "Mixed_field_crops",
+    "Other",
+    "Dairying_pct",
+    "Beef_pct",
+    "Sheep_pct",
+    "Tillage_pct"
+   ],
+   "keywords": [
+    "agriculture",
+    "2020",
+    "farms",
+    "dairying",
+    "beef",
+    "sheep",
+    "tillage",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Agriculture 2020, Table AVA34 (Farms by Dominant Farm Type)",
+    "url": "https://data.cso.ie/table/AVA34",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-specialist-dairying-farms",
+   "topicLabel": "Specialist dairying farms",
+   "theme": "agriculture",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "AVA34",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "year": 2020,
+   "valueLabel": "Specialist dairying farms (%)",
+   "numeratorColumn": "Dairying",
+   "denominator": {
+    "column": "All_farms",
+    "label": "farms"
+   },
+   "breaks": [
+    2,
+    6,
+    10,
+    12,
+    22
+   ]
+  },
+  {
+   "id": "roi-2000-2020-farm-size-ed",
+   "type": "data-entry",
+   "name": "Agricultural holdings & average farm size 2000–2020 (by Electoral Division)",
+   "slug": "roi-2000-2020-farm-size-ed",
+   "category": "data-population",
+   "description": "",
+   "geography": "eds-census-2011",
+   "csv": "data/census/derived/phase1/cso-ava41.csv",
+   "joinKey": "CSOED",
+   "valueColumn": "Avg_size_ha_2020",
+   "ramp": "viridis",
+   "domain": [
+    5.7,
+    149.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Holdings_2000",
+    "Avg_size_ha_2000",
+    "Holdings_2010",
+    "Avg_size_ha_2010",
+    "Holdings_2020",
+    "Avg_size_ha_2020"
+   ],
+   "keywords": [
+    "agriculture",
+    "2000",
+    "2010",
+    "2020",
+    "farm size",
+    "electoral division",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Agriculture, Table AVA41 (Agricultural Holdings by Electoral Division 2000–2020)",
+    "url": "https://data.cso.ie/table/AVA41",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-avg-farm-size",
+   "topicLabel": "Average agricultural holding size",
+   "theme": "agriculture",
+   "areaType": "Electoral Division 2011",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "AVA41",
+   "unit": "ratio",
+   "csvKeyColumn": "CSOED",
+   "period": "2000–2020",
+   "valueLabel": "Average holding size 2020 (hectares)",
+   "breaks": [
+    20,
+    30,
+    40,
+    50
+   ],
+   "noFigureNote": "Electoral Divisions with suppressed or zero agricultural holdings are outlined without fill."
+  },
+  {
+   "id": "roi-2000-2020-livestock-ed",
+   "type": "data-entry",
+   "name": "Livestock on farms 2000–2020 (by Electoral Division)",
+   "slug": "roi-2000-2020-livestock-ed",
+   "category": "data-population",
+   "description": "",
+   "geography": "eds-census-2011",
+   "csv": "data/census/derived/phase1/cso-ava42.csv",
+   "joinKey": "CSOED",
+   "valueColumn": "Cattle_2020",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    11435.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Cattle_2000",
+    "Dairy_cows_2000",
+    "Sheep_2000",
+    "LSU_2000",
+    "Cattle_2010",
+    "Dairy_cows_2010",
+    "Sheep_2010",
+    "LSU_2010",
+    "Cattle_2020",
+    "Dairy_cows_2020",
+    "Sheep_2020",
+    "LSU_2020"
+   ],
+   "keywords": [
+    "agriculture",
+    "2000",
+    "2010",
+    "2020",
+    "livestock",
+    "cattle",
+    "sheep",
+    "electoral division",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Agriculture, Table AVA42 (Livestock on Farms by Electoral Division 2000–2020)",
+    "url": "https://data.cso.ie/table/AVA42",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-livestock-cattle",
+   "topicLabel": "Total cattle on farms",
+   "theme": "agriculture",
+   "areaType": "Electoral Division 2011",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "AVA42",
+   "unit": "count",
+   "csvKeyColumn": "CSOED",
+   "period": "2000–2020",
+   "valueLabel": "Total cattle 2020",
+   "breaks": [
+    500,
+    1500,
+    2000,
+    3000,
+    4000
+   ],
+   "noFigureNote": "Electoral Divisions with suppressed or zero livestock counts are outlined without fill."
+  },
+  {
+   "id": "roi-2000-2020-farmer-age-ed",
+   "type": "data-entry",
+   "name": "Average & median age of farm holder 2000–2020 (by Electoral Division)",
+   "slug": "roi-2000-2020-farmer-age-ed",
+   "category": "data-population",
+   "description": "",
+   "geography": "eds-census-2011",
+   "csv": "data/census/derived/phase1/cso-ava43.csv",
+   "joinKey": "CSOED",
+   "valueColumn": "Avg_age_holder_2020",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    74.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Avg_age_holder_2000",
+    "Median_age_holder_2000",
+    "Avg_age_holder_2010",
+    "Median_age_holder_2010",
+    "Avg_age_holder_2020",
+    "Median_age_holder_2020"
+   ],
+   "keywords": [
+    "agriculture",
+    "2000",
+    "2010",
+    "2020",
+    "farmer age",
+    "electoral division",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Agriculture, Table AVA43 (Age of Farm Holder by Electoral Division 2000–2020)",
+    "url": "https://data.cso.ie/table/AVA43",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-farmer-avg-age",
+   "topicLabel": "Average age of farm holder",
+   "theme": "agriculture",
+   "areaType": "Electoral Division 2011",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "AVA43",
+   "unit": "years",
+   "csvKeyColumn": "CSOED",
+   "period": "2000–2020",
+   "valueLabel": "Average age of farm holder 2020 (years)",
+   "breaks": [
+    50,
+    55,
+    60
+   ],
+   "noFigureNote": "Electoral Divisions with suppressed or zero farm holders are outlined without fill."
+  },
+  {
+   "id": "roi-2016-population-dail2017",
+   "type": "data-entry",
+   "name": "Population by age & sex (Census 2016, by Dáil constituency)",
+   "slug": "roi-2016-population-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-sap2016t1t1con17.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Total",
+   "ramp": "viridis",
+   "domain": [
+    84598.0,
+    156164.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total",
+    "Males",
+    "Females",
+    "Under_15",
+    "Aged_15_64",
+    "Aged_65_plus",
+    "Under_15_pct",
+    "Aged_65_plus_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "population",
+    "age",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2016 SAPS by Dáil Constituency, Table SAP2016T1T1CON17",
+    "url": "https://data.cso.ie/table/SAP2016T1T1CON17",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-dail-population",
+   "topicLabel": "Population (by Dáil constituency)",
+   "theme": "population",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2016T1T1CON17",
+   "unit": "count",
+   "csvKeyColumn": "GUID",
+   "year": 2016,
+   "valueLabel": "Population",
+   "breaks": [
+    90000,
+    115000,
+    120000,
+    125000,
+    150000
+   ]
+  },
+  {
+   "id": "roi-1911-1926-population-change-county-hca27",
+   "type": "data-entry",
+   "name": "Population change 1911–1926 & rateable valuation 1926 (by ROI county)",
+   "slug": "roi-1911-1926-population-change-county-hca27",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-hca27.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Pop_change_1911_1926_pct",
+   "ramp": "change",
+   "domain": [
+    -12.91,
+    5.96
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1911",
+    "Population_1926",
+    "Males_1926",
+    "Females_1926",
+    "Pop_change_1911_1926_pct",
+    "Area_acres",
+    "Valuation_1926_gbp",
+    "Valuation_per_person_gbp"
+   ],
+   "keywords": [
+    "census",
+    "1911",
+    "1926",
+    "population change",
+    "valuation",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA27 (Census of Saorstát Éireann 1926 — Population, Area & Valuation)",
+    "url": "https://data.cso.ie/table/HCA27",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-pop-change-1911-1926",
+   "topicLabel": "Population change 1911–1926",
+   "theme": "population",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "HCA27",
+   "unit": "change",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1911–1926",
+   "valueLabel": "Population change 1911 to 1926 (%)",
+   "breaks": [
+    -9,
+    -6,
+    0
+   ]
+  },
+  {
+   "id": "ni-2001-population-westminster",
+   "type": "data-entry",
+   "name": "Resident population (Census 2001, by Westminster constituency)",
+   "slug": "ni-2001-population-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1995",
+   "csv": "data/census/derived/phase1/nisra-2001-ks01-pc.csv",
+   "joinKey": "Name",
+   "valueColumn": "All_persons",
+   "ramp": "viridis",
+   "domain": [
+    79261.0,
+    105066.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_persons",
+    "Males",
+    "Females",
+    "In_households",
+    "In_communal",
+    "Area_hectares",
+    "Density_per_hectare",
+    "Females_pct"
+   ],
+   "keywords": [
+    "census",
+    "2001",
+    "population",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2001 Key Statistics Table KS01 (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "population",
+   "topicLabel": "Usual resident population",
+   "theme": "population",
+   "areaType": "Westminster constituency 1995",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS01",
+   "unit": "count",
+   "csvKeyColumn": "Name",
+   "year": 2001,
+   "breaks": [
+    86000,
+    88000,
+    92000,
+    100000,
+    102000
+   ]
+  },
+  {
+   "id": "ni-2011-population-westminster",
+   "type": "data-entry",
+   "name": "Usual resident population (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-population-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks101ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "All_usual_residents",
+   "ramp": "viridis",
+   "domain": [
+    89370.0,
+    118010.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_usual_residents",
+    "Males",
+    "Females",
+    "In_households",
+    "In_communal",
+    "Females_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "population",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS101NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "population",
+   "topicLabel": "Usual resident population",
+   "theme": "population",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS101NI",
+   "unit": "count",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "breaks": [
+    92000,
+    100000,
+    102000,
+    108000
+   ]
+  },
+  {
+   "id": "roi-2016-catholic-dail2017",
+   "type": "data-entry",
+   "name": "Religious denominations — Catholic share (Census 2016, by Dáil constituency)",
+   "slug": "roi-2016-catholic-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-sap2016t2t4con17.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Catholic_pct",
+   "ramp": "viridis",
+   "domain": [
+    55.27,
+    90.04
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total",
+    "Catholic",
+    "Other_religion",
+    "No_religion",
+    "Not_stated",
+    "Catholic_pct",
+    "No_religion_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "religion",
+    "catholic",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2016 SAPS by Dáil Constituency, Table SAP2016T2T4CON17",
+    "url": "https://data.cso.ie/table/SAP2016T2T4CON17",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-catholic",
+   "topicLabel": "Catholic",
+   "theme": "religion",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2016T2T4CON17",
+   "unit": "percent",
+   "csvKeyColumn": "GUID",
+   "year": 2016,
+   "valueLabel": "Catholic (%)",
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Total",
+    "label": "people"
+   },
+   "breaks": [
+    72,
+    76,
+    80,
+    84
+   ]
+  },
+  {
+   "id": "ni-1971-catholic-lgd1984",
+   "type": "data-entry",
+   "name": "Roman Catholic population share 1971 (by LGD 1984)",
+   "slug": "ni-1971-catholic-lgd1984",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-1984",
+   "csv": "data/census/derived/phase1/der-ni-rel-1971-lgd.csv",
+   "joinKey": "id",
+   "valueColumn": "catholic_pct",
+   "ramp": "viridis",
+   "domain": [
+    10.1,
+    71.4
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "1971",
+    "religion",
+    "catholic",
+    "lgd",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "Census of Population Northern Ireland 1971, Religion Report",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-historic-catholic-lgd",
+   "topicLabel": "Roman Catholic population share (1971–1991)",
+   "theme": "religion",
+   "areaType": "LGD 1984",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "NI Census 1971 Religion Report",
+   "unit": "percent",
+   "csvKeyColumn": "id",
+   "year": 1971,
+   "valueLabel": "Roman Catholic (%)",
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    55
+   ]
+  },
+  {
+   "id": "ni-1981-catholic-lgd1984",
+   "type": "data-entry",
+   "name": "Roman Catholic population share 1981 (by LGD 1984)",
+   "slug": "ni-1981-catholic-lgd1984",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-1984",
+   "csv": "data/census/derived/phase1/der-ni-rel-1981-lgd.csv",
+   "joinKey": "id",
+   "valueColumn": "catholic_pct",
+   "ramp": "viridis",
+   "domain": [
+    5.7,
+    54.7
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "total_pop",
+    "roman_catholic",
+    "presbyterian",
+    "church_of_ireland",
+    "methodist",
+    "other_notstated",
+    "catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "1981",
+    "religion",
+    "catholic",
+    "lgd",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "Census of Population Northern Ireland 1981, Religion Report",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-historic-catholic-lgd",
+   "topicLabel": "Roman Catholic population share (1971–1991)",
+   "theme": "religion",
+   "areaType": "LGD 1984",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "NI Census 1981 Religion Report",
+   "unit": "percent",
+   "csvKeyColumn": "id",
+   "year": 1981,
+   "valueLabel": "Roman Catholic (%)",
+   "numeratorColumn": "roman_catholic",
+   "denominator": {
+    "column": "total_pop",
+    "label": "people"
+   },
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    55
+   ]
+  },
+  {
+   "id": "ni-1991-catholic-lgd1984",
+   "type": "data-entry",
+   "name": "Roman Catholic population share 1991 (by LGD 1984)",
+   "slug": "ni-1991-catholic-lgd1984",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-1984",
+   "csv": "data/census/derived/phase1/der-ni-rel-1991-lgd.csv",
+   "joinKey": "id",
+   "valueColumn": "catholic_pct",
+   "ramp": "viridis",
+   "domain": [
+    6.9,
+    71.8
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "total_pop",
+    "roman_catholic",
+    "presbyterian",
+    "church_of_ireland",
+    "methodist",
+    "other_denom",
+    "none",
+    "not_stated",
+    "catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "1991",
+    "religion",
+    "catholic",
+    "lgd",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "Census of Population Northern Ireland 1991, Religion Report",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-historic-catholic-lgd",
+   "topicLabel": "Roman Catholic population share (1971–1991)",
+   "theme": "religion",
+   "areaType": "LGD 1984",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "NI Census 1991 Religion Report",
+   "unit": "percent",
+   "csvKeyColumn": "id",
+   "year": 1991,
+   "valueLabel": "Roman Catholic (%)",
+   "numeratorColumn": "roman_catholic",
+   "denominator": {
+    "column": "total_pop",
+    "label": "people"
+   },
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    55
+   ]
+  },
+  {
+   "id": "ni-2001-catholic-background-westminster",
+   "type": "data-entry",
+   "name": "Catholic community background (Census 2001, by Westminster constituency)",
+   "slug": "ni-2001-catholic-background-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1995",
+   "csv": "data/census/derived/phase1/nisra-2001-ks07b-pc.csv",
+   "joinKey": "Name",
+   "valueColumn": "Catholic_background_pct",
+   "ramp": "viridis",
+   "domain": [
+    9.86,
+    82.68
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_persons",
+    "Catholic_background",
+    "Protestant_background",
+    "Other_religions",
+    "No_religion",
+    "Catholic_background_pct",
+    "Protestant_background_pct",
+    "No_religion_pct"
+   ],
+   "keywords": [
+    "census",
+    "2001",
+    "religion",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2001 Key Statistics Table KS07b (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "catholic-background-pc",
+   "topicLabel": "Catholic (religion or brought up in)",
+   "theme": "religion",
+   "areaType": "Westminster constituency 1995",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS07b",
+   "unit": "percent",
+   "csvKeyColumn": "Name",
+   "year": 2001,
+   "numeratorColumn": "Catholic_background",
+   "denominator": {
+    "column": "All_persons",
+    "label": "people"
+   },
+   "breaks": [
+    15,
+    30,
+    40,
+    55,
+    65
+   ]
+  },
+  {
+   "id": "roi-2022-mortgaged-households-county",
+   "type": "data-entry",
+   "name": "Mortgaged private households by age of reference person (Census 2022, by local authority)",
+   "slug": "roi-2022-mortgaged-households-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/phase1/cso-f2030a.csv",
+   "joinKey": "BDY_ID",
+   "valueColumn": "Aged_under_35_pct",
+   "ramp": "viridis",
+   "domain": [
+    7.31,
+    12.66
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Mortgaged_households",
+    "Aged_under_35",
+    "Aged_35_49",
+    "Aged_50_64",
+    "Aged_65_plus",
+    "Aged_under_35_pct",
+    "Aged_65_plus_pct"
+   ],
+   "keywords": [
+    "census",
+    "2022",
+    "housing",
+    "mortgage",
+    "local authority",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 2, Table F2030A (Mortgaged Private Households by Age)",
+    "url": "https://data.cso.ie/table/F2030A",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-mortgaged-hh-under-35",
+   "topicLabel": "Mortgaged households with reference person under 35",
+   "theme": "housing",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F2030A",
+   "unit": "percent",
+   "csvKeyColumn": "Code",
+   "year": 2022,
+   "valueLabel": "Mortgaged households with reference person under 35 (%)",
+   "numeratorColumn": "Aged_under_35",
+   "denominator": {
+    "column": "Mortgaged_households",
+    "label": "mortgaged households"
+   },
+   "areaNameColumn": "Geography",
+   "breaks": [
+    8.5,
+    9,
+    9.5,
+    10,
+    10.5
+   ]
+  },
+  {
+   "id": "roi-2022-average-bedrooms-county",
+   "type": "data-entry",
+   "name": "Average bedrooms per household & persons per bedroom (Census 2022, by local authority)",
+   "slug": "roi-2022-average-bedrooms-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/phase1/cso-f2031.csv",
+   "joinKey": "BDY_ID",
+   "valueColumn": "Avg_bedrooms_per_hh",
+   "ramp": "viridis",
+   "domain": [
+    2.51,
+    3.58
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_households",
+    "Avg_bedrooms_per_hh",
+    "Persons_per_bedroom",
+    "Zero_to_2_bedrooms",
+    "Four_plus_bedrooms",
+    "Four_plus_bedrooms_pct"
+   ],
+   "keywords": [
+    "census",
+    "2022",
+    "housing",
+    "bedrooms",
+    "local authority",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 2, Table F2031 (Average Number of Bedrooms per Household)",
+    "url": "https://data.cso.ie/table/F2031",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-avg-bedrooms-per-hh",
+   "topicLabel": "Average bedrooms per household",
+   "theme": "housing",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F2031",
+   "unit": "ratio",
+   "csvKeyColumn": "Code",
+   "year": 2022,
+   "valueLabel": "Average bedrooms per household",
+   "areaNameColumn": "Geography",
+   "breaks": [
+    3.15,
+    3.25,
+    3.3,
+    3.35,
+    3.4
+   ]
+  },
+  {
+   "id": "roi-1991-2022-housing-stock-vacancy-county",
+   "type": "data-entry",
+   "name": "Total housing stock & vacancy rate 1991–2022 (by ROI county)",
+   "slug": "roi-1991-2022-housing-stock-vacancy-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f2021.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Vacancy_rate_2022_pct",
+   "ramp": "viridis",
+   "domain": [
+    5.31,
+    25.7
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Housing_stock_1991",
+    "Vacant_1991",
+    "Vacancy_rate_1991_pct",
+    "Housing_stock_2002",
+    "Vacant_2002",
+    "Vacancy_rate_2002_pct",
+    "Housing_stock_2011",
+    "Vacant_2011",
+    "Vacancy_rate_2011_pct",
+    "Housing_stock_2016",
+    "Vacant_2016",
+    "Vacancy_rate_2016_pct",
+    "Housing_stock_2022",
+    "Vacant_2022",
+    "Vacancy_rate_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "1991",
+    "2022",
+    "housing stock",
+    "vacancy",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 2, Table F2021 (Total Housing Stock and Vacancy 1991–2022)",
+    "url": "https://data.cso.ie/table/F2021",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-housing-vacancy-incl-holiday",
+   "topicLabel": "Housing vacancy rate (including holiday homes)",
+   "theme": "housing",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F2021",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1991–2022",
+   "valueLabel": "Vacancy rate incl. holiday homes 2022 (%)",
+   "numeratorColumn": "Vacant_2022",
+   "denominator": {
+    "column": "Housing_stock_2022",
+    "label": "dwellings"
+   },
+   "breaks": [
+    8,
+    9,
+    11,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "roi-1971-2022-household-size-county-f2002",
+   "type": "data-entry",
+   "name": "Average persons per private household 1971–2022 (by ROI county)",
+   "slug": "roi-1971-2022-household-size-county-f2002",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f2002.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Avg_persons_2022",
+   "ramp": "viridis",
+   "domain": [
+    2.54,
+    3.02
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Avg_persons_1971",
+    "Avg_persons_1981",
+    "Avg_persons_1991",
+    "Avg_persons_2002",
+    "Avg_persons_2006",
+    "Avg_persons_2011",
+    "Avg_persons_2016",
+    "Avg_persons_2022"
+   ],
+   "keywords": [
+    "census",
+    "1971",
+    "2022",
+    "household size",
+    "housing",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 2, Table F2002 (Average Persons per Private Household 1971–2022)",
+    "url": "https://data.cso.ie/table/F2002",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "household-size",
+   "topicLabel": "Average household size",
+   "theme": "households",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F2002",
+   "unit": "ratio",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1971–2022",
+   "valueLabel": "Average household size 2022 (people)",
+   "breaks": [
+    2.62,
+    2.68,
+    2.72,
+    2.78,
+    2.84
+   ]
+  },
+  {
+   "id": "ni-2011-detached-homes-westminster",
+   "type": "data-entry",
+   "name": "Detached houses (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-detached-homes-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks401ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Detached_pct",
+   "ramp": "viridis",
+   "domain": [
+    9.25,
+    57.18
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_dwellings",
+    "All_household_spaces",
+    "Occupied_spaces",
+    "Unoccupied_spaces",
+    "Detached",
+    "Semi_detached",
+    "Terraced",
+    "Flat_purpose_built",
+    "Flat_converted",
+    "Flat_commercial",
+    "Caravan_mobile",
+    "Detached_pct",
+    "Terraced_pct",
+    "Unoccupied_spaces_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "housing",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS401NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-detached-homes",
+   "topicLabel": "Detached houses or bungalows",
+   "theme": "housing",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS401NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Detached",
+   "denominator": {
+    "column": "All_household_spaces",
+    "label": "household spaces"
+   },
+   "breaks": [
+    16,
+    36,
+    42,
+    46,
+    54
+   ]
+  },
+  {
+   "id": "ni-2011-owner-occupied-westminster",
+   "type": "data-entry",
+   "name": "Owner-occupied households (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-owner-occupied-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks402ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Owner_occupied_pct",
+   "ramp": "viridis",
+   "domain": [
+    53.92,
+    75.24
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_households",
+    "Owns_outright",
+    "Owns_mortgage",
+    "Shared_ownership",
+    "Rented_NIHE",
+    "Rented_housing_assoc",
+    "Rented_private",
+    "Rented_other",
+    "Rent_free",
+    "Owner_occupied",
+    "Social_rented",
+    "Owner_occupied_pct",
+    "Social_rented_pct",
+    "Rented_private_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "housing",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS402NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-owner-occupied-pc",
+   "topicLabel": "Owner-occupied households",
+   "theme": "housing",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS402NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Owner_occupied",
+   "denominator": {
+    "column": "All_households",
+    "label": "households"
+   },
+   "breaks": [
+    56,
+    67,
+    70,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "roi-2016-third-level-education-dail2017",
+   "type": "data-entry",
+   "name": "Third-level education completed (Census 2016, by Dáil constituency)",
+   "slug": "roi-2016-third-level-education-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-sap2016t10t4con17.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Third_level_pct",
+   "ramp": "viridis",
+   "domain": [
+    25.69,
+    68.93
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_15plus",
+    "Primary_or_no_formal",
+    "Lower_secondary",
+    "Upper_secondary",
+    "Tech_apprenticeship",
+    "Third_level",
+    "Not_stated",
+    "Third_level_pct",
+    "Primary_or_less_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "education",
+    "third level",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2016 SAPS by Dáil Constituency, Table SAP2016T10T4CON17",
+    "url": "https://data.cso.ie/table/SAP2016T10T4CON17",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-third-level-education-dail",
+   "topicLabel": "Third-level education (education ceased)",
+   "theme": "education",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2016T10T4CON17",
+   "unit": "percent",
+   "csvKeyColumn": "GUID",
+   "year": 2016,
+   "valueLabel": "Third-level education (% of stated)",
+   "numeratorColumn": "Third_level",
+   "denominator": {
+    "column": "Total_15plus",
+    "label": "people aged 15+ whose education has ceased"
+   },
+   "breaks": [
+    28,
+    30,
+    34,
+    36,
+    44
+   ]
+  },
+  {
+   "id": "roi-2011-2022-third-level-education-county",
+   "type": "data-entry",
+   "name": "Highest level of education completed 2011–2022 (by ROI county)",
+   "slug": "roi-2011-2022-third-level-education-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f8038.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Third_level_2022_pct",
+   "ramp": "viridis",
+   "domain": [
+    38.49,
+    54.83
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Pop_15plus_2022",
+    "Edu_ceased_stated_2022",
+    "Third_level_2022",
+    "Third_level_2022_pct",
+    "Third_level_2016_pct",
+    "Third_level_2011_pct",
+    "Primary_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2016",
+    "2022",
+    "education",
+    "third level",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 8, Table F8038 (Highest Level of Education Completed 2011–2022)",
+    "url": "https://data.cso.ie/table/F8038",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-third-level-education-county",
+   "topicLabel": "Third-level education (education ceased)",
+   "theme": "education",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F8038",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "2011–2022",
+   "valueLabel": "Third-level education 2022 (% of education ceased)",
+   "numeratorColumn": "Third_level_2022",
+   "denominator": {
+    "column": "Edu_ceased_stated_2022",
+    "label": "people aged 15+ whose education has ceased"
+   },
+   "breaks": [
+    39,
+    42,
+    44,
+    46,
+    50
+   ]
+  },
+  {
+   "id": "roi-2011-2022-avg-age-education-ceased-county",
+   "type": "data-entry",
+   "name": "Average age education ceased 2011–2022 (by ROI county)",
+   "slug": "roi-2011-2022-avg-age-education-ceased-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f8054.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Avg_age_ceased_2022",
+   "ramp": "viridis",
+   "domain": [
+    19.7,
+    21.47
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Avg_age_ceased_2011",
+    "Avg_age_ceased_2016",
+    "Avg_age_ceased_2022"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2016",
+    "2022",
+    "education",
+    "age ceased",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 8, Table F8054 (Average Age Education Ceased 2011–2022)",
+    "url": "https://data.cso.ie/table/F8054",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-avg-age-edu-ceased",
+   "topicLabel": "Average age education ceased",
+   "theme": "education",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F8054",
+   "unit": "years",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "2011–2022",
+   "valueLabel": "Average age education ceased 2022 (years)",
+   "breaks": [
+    19.9,
+    20.2,
+    20.4,
+    20.6,
+    21
+   ],
+   "legendNote": "Dublin (4 local authorities) and Galway (city and county) are combined using Census F8038 education-ceased population weights."
+  },
+  {
+   "id": "ni-2011-level4-qualifications-westminster",
+   "type": "data-entry",
+   "name": "Level 4 qualifications or above (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-level4-qualifications-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks501ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Level4_plus_pct",
+   "ramp": "viridis",
+   "domain": [
+    14.95,
+    38.99
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_aged_16plus",
+    "No_qualifications",
+    "Level1",
+    "Level2",
+    "Apprenticeship",
+    "Level3",
+    "Level4_plus",
+    "Other_qualifications",
+    "Students_16_17",
+    "Students_18_74",
+    "Level4_plus_pct",
+    "No_qualifications_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "education",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS501NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-level4-plus-pc",
+   "topicLabel": "Level 4 qualifications or above",
+   "theme": "education",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS501NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Level4_plus",
+   "denominator": {
+    "column": "All_aged_16plus",
+    "label": "usual residents aged 16 and over"
+   },
+   "breaks": [
+    21,
+    22,
+    24,
+    27
+   ]
+  },
+  {
+   "id": "roi-2016-irish-speakers-dail2017",
+   "type": "data-entry",
+   "name": "Can speak Irish (Census 2016, by Dáil constituency)",
+   "slug": "roi-2016-irish-speakers-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-sap2016t3t1con17.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Irish_speakers_pct",
+   "ramp": "viridis",
+   "domain": [
+    24.07,
+    48.96
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_aged_3plus",
+    "Irish_yes",
+    "Irish_no",
+    "Not_stated",
+    "Irish_speakers_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "irish language",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2016 SAPS by Dáil Constituency, Table SAP2016T3T1CON17",
+    "url": "https://data.cso.ie/table/SAP2016T3T1CON17",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-irish-speakers",
+   "topicLabel": "Can speak Irish",
+   "theme": "language",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2016T3T1CON17",
+   "unit": "percent",
+   "csvKeyColumn": "GUID",
+   "year": 2016,
+   "valueLabel": "Can speak Irish (% aged 3+)",
+   "numeratorColumn": "Irish_yes",
+   "denominator": {
+    "column": "Total_aged_3plus",
+    "label": "people aged 3 and over"
+   },
+   "breaks": [
+    35,
+    37,
+    39,
+    41,
+    44
+   ]
+  },
+  {
+   "id": "roi-2016-irish-daily-outside-edu-dail2017",
+   "type": "data-entry",
+   "name": "Speak Irish daily outside education (Census 2016, by Dáil constituency)",
+   "slug": "roi-2016-irish-daily-outside-edu-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-sap2016t3t2con17.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Daily_outside_edu_pct",
+   "ramp": "viridis",
+   "domain": [
+    1.81,
+    18.14
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_Irish_speakers",
+    "Daily_outside_edu",
+    "Weekly_outside_edu",
+    "Daily_in_edu_only",
+    "Never_speaks_Irish",
+    "Daily_outside_edu_pct",
+    "Weekly_or_daily_outside_edu_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "irish language",
+    "daily irish",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2016 SAPS by Dáil Constituency, Table SAP2016T3T2CON17",
+    "url": "https://data.cso.ie/table/SAP2016T3T2CON17",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-irish-daily-of-speakers",
+   "topicLabel": "Speak Irish daily outside education (of Irish speakers)",
+   "theme": "language",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2016T3T2CON17",
+   "unit": "percent",
+   "csvKeyColumn": "GUID",
+   "year": 2016,
+   "valueLabel": "Speak Irish daily outside education (% of Irish speakers)",
+   "numeratorColumn": "Daily_outside_edu",
+   "denominator": {
+    "column": "All_Irish_speakers",
+    "label": "Irish speakers aged 3 and over"
+   },
+   "breaks": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "roi-2011-2022-irish-speakers-county-fy066",
+   "type": "data-entry",
+   "name": "Irish speakers aged 3 and over 2011–2022 (by ROI county)",
+   "slug": "roi-2011-2022-irish-speakers-county-fy066",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-fy066.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Irish_speakers_2022_pct",
+   "ramp": "viridis",
+   "domain": [
+    35.2,
+    48.76
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Pop_3plus_2011",
+    "Irish_speakers_2011",
+    "Irish_speakers_2011_pct",
+    "Pop_3plus_2016",
+    "Irish_speakers_2016",
+    "Irish_speakers_2016_pct",
+    "Pop_3plus_2022",
+    "Irish_speakers_2022",
+    "Irish_speakers_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2016",
+    "2022",
+    "irish language",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 8, Table FY066 (Irish Speakers Aged 3+ 2011–2022)",
+    "url": "https://data.cso.ie/table/FY066",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-irish-speakers",
+   "topicLabel": "Can speak Irish",
+   "theme": "language",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "FY066",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "2011–2022",
+   "valueLabel": "Irish speakers aged 3+ 2022 (% of stated)",
+   "numeratorColumn": "Irish_speakers_2022",
+   "denominator": {
+    "column": "Pop_3plus_2022",
+    "label": "people aged 3 and over"
+   },
+   "breaks": [
+    37,
+    39,
+    40,
+    42,
+    44
+   ]
+  },
+  {
+   "id": "ni-2011-irish-knowledge-westminster",
+   "type": "data-entry",
+   "name": "Some ability in Irish (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-irish-knowledge-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks209ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Some_Irish_pct",
+   "ramp": "viridis",
+   "domain": [
+    3.09,
+    20.98
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_aged_3plus",
+    "Some_Irish",
+    "No_Irish",
+    "Full_Irish",
+    "Understand_only",
+    "Some_Irish_pct",
+    "Full_Irish_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "language",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS209NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "irish-knowledge",
+   "topicLabel": "Some ability in Irish",
+   "theme": "language",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS209NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Some_Irish",
+   "denominator": {
+    "column": "All_aged_3plus",
+    "label": "usual residents aged 3 and over"
+   },
+   "breaks": [
+    4,
+    7,
+    10,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "roi-1986-2016-labour-force-participation-county",
+   "type": "data-entry",
+   "name": "Labour force participation rate 1986–2016 (by ROI county)",
+   "slug": "roi-1986-2016-labour-force-participation-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-cna08.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "LFPR_2016_pct",
+   "ramp": "viridis",
+   "domain": [
+    57.34,
+    64.18
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Labour_force_1986",
+    "LFPR_1986_pct",
+    "Labour_force_1996",
+    "LFPR_1996_pct",
+    "Labour_force_2006",
+    "LFPR_2006_pct",
+    "Labour_force_2011",
+    "LFPR_2011_pct",
+    "Labour_force_2016",
+    "LFPR_2016_pct",
+    "Not_in_labour_force_2016",
+    "Pop_15plus_2016"
+   ],
+   "keywords": [
+    "census",
+    "1986",
+    "2016",
+    "labour force",
+    "work",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Labour Force Series, Table CNA08 (1986–2016)",
+    "url": "https://data.cso.ie/table/CNA08",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-labour-force-participation",
+   "topicLabel": "Labour force participation rate",
+   "theme": "work",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CNA08",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1986–2016",
+   "valueLabel": "Labour force participation rate 2016 (%)",
+   "numeratorColumn": "Labour_force_2016",
+   "denominator": {
+    "column": "Pop_15plus_2016",
+    "label": "people aged 15 and over"
+   },
+   "breaks": [
+    58.5,
+    59.5,
+    60,
+    61,
+    62
+   ]
+  },
+  {
+   "id": "roi-1926-agricultural-workforce-county-hca28",
+   "type": "data-entry",
+   "name": "Agricultural share of workforce 1926 (by ROI county)",
+   "slug": "roi-1926-agricultural-workforce-county-hca28",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-hca28.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Agricultural_pct",
+   "ramp": "viridis",
+   "domain": [
+    5.3,
+    81.13
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1926",
+    "Gainfully_occupied",
+    "Agricultural",
+    "Industrial",
+    "Transport",
+    "Commerce_finance",
+    "Public_admin_defence",
+    "Professional",
+    "Personal_service",
+    "Clerks_typists",
+    "Agricultural_pct",
+    "Industrial_pct"
+   ],
+   "keywords": [
+    "census",
+    "1926",
+    "occupations",
+    "agriculture",
+    "work",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Historical Census Archive, Table HCA28 (Census of Saorstát Éireann 1926 — Occupations)",
+    "url": "https://data.cso.ie/table/HCA28",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-agricultural-workforce-1926",
+   "topicLabel": "Agricultural share of workforce (1926)",
+   "theme": "work",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "HCA28",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "year": 1926,
+   "valueLabel": "Agricultural occupations (% of gainfully occupied)",
+   "numeratorColumn": "Agricultural",
+   "denominator": {
+    "column": "Gainfully_occupied",
+    "label": "gainfully occupied people"
+   },
+   "breaks": [
+    45,
+    55,
+    60,
+    70,
+    75
+   ]
+  },
+  {
+   "id": "roi-2022-seg-managers-professionals-county",
+   "type": "data-entry",
+   "name": "Managers & professionals (SEG A–C) by local authority (Census 2022)",
+   "slug": "roi-2022-seg-managers-professionals-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/phase1/cso-f7005.csv",
+   "joinKey": "BDY_ID",
+   "valueColumn": "SEG_managers_professionals_pct",
+   "ramp": "viridis",
+   "domain": [
+    14.06,
+    35.86
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Pop_15plus",
+    "At_work",
+    "Unemployed",
+    "Not_in_labour_force",
+    "Labour_force",
+    "At_work_pct",
+    "Unemployed_lf_pct",
+    "SEG_managers_professionals",
+    "SEG_managers_professionals_pct",
+    "SEG_farmers_agri",
+    "SEG_farmers_agri_pct"
+   ],
+   "keywords": [
+    "census",
+    "2022",
+    "socio-economic group",
+    "work",
+    "local authority",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 7, Table F7005 (Socio-Economic Group by Principal Economic Status)",
+    "url": "https://data.cso.ie/table/F7005",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-seg-managers-professionals",
+   "topicLabel": "Employers, managers and professionals (SEG A–C)",
+   "theme": "work",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F7005",
+   "unit": "percent",
+   "csvKeyColumn": "Code",
+   "year": 2022,
+   "valueLabel": "Employers, managers & professionals (% aged 15+)",
+   "numeratorColumn": "SEG_managers_professionals",
+   "denominator": {
+    "column": "Pop_15plus",
+    "label": "people aged 15 and over"
+   },
+   "areaNameColumn": "Geography",
+   "breaks": [
+    16,
+    17,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "roi-1991-2010-crops-area-county",
+   "type": "data-entry",
+   "name": "Area under crops & cereals 1991–2010 (by ROI county)",
+   "slug": "roi-1991-2010-crops-area-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-ava13.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Crops_share_of_AAU_2010_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.06,
+    46.62
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "AAU_1991_ha",
+    "AAU_2000_ha",
+    "AAU_2010_ha",
+    "Crops_and_pasture_2010_ha",
+    "Total_crops_2010_ha",
+    "Cereals_2010_ha",
+    "Perm_pasture_2010_ha",
+    "Silage_2010_ha",
+    "Potatoes_2010_ha",
+    "Rough_grazing_2010_ha",
+    "Crops_share_of_AAU_2010_pct",
+    "Cereals_share_of_AAU_2010_pct"
+   ],
+   "keywords": [
+    "agriculture",
+    "1991",
+    "2000",
+    "2010",
+    "crops",
+    "cereals",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Agriculture, Table AVA13 (Area under Selected Crops 1991–2010)",
+    "url": "https://data.cso.ie/table/AVA13",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-crops-share-of-aau",
+   "topicLabel": "Crops share of agricultural area used",
+   "theme": "agriculture",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "AVA13",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "1991–2010",
+   "valueLabel": "Crops, fruit & horticulture share of agricultural area 2010 (%)",
+   "numeratorColumn": "Total_crops_2010_ha",
+   "denominator": {
+    "column": "AAU_2010_ha",
+    "label": "hectares of agricultural area used"
+   },
+   "breaks": [
+    6,
+    12,
+    26
+   ]
+  },
+  {
+   "id": "roi-2000-2020-livestock-herd-size-county",
+   "type": "data-entry",
+   "name": "Average cattle herd size & livestock 2000–2020 (by ROI county)",
+   "slug": "roi-2000-2020-livestock-herd-size-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-ava28.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "Avg_cattle_per_farm_2020",
+   "ramp": "viridis",
+   "domain": [
+    25.2,
+    136.2
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_cattle_2000",
+    "Total_cattle_2010",
+    "Total_cattle_2020",
+    "Dairy_cows_2020",
+    "Total_sheep_2020",
+    "Total_pigs_2020",
+    "Total_poultry_2020",
+    "Avg_cattle_per_farm_2020"
+   ],
+   "keywords": [
+    "agriculture",
+    "2000",
+    "2010",
+    "2020",
+    "livestock",
+    "cattle",
+    "sheep",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census of Agriculture, Table AVA28 (Farms with Livestock and Herd Size 2000–2020)",
+    "url": "https://data.cso.ie/table/AVA28",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-avg-cattle-herd-size",
+   "topicLabel": "Average cattle herd size per farm",
+   "theme": "agriculture",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "AVA28",
+   "unit": "ratio",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "2000–2020",
+   "valueLabel": "Average cattle per farm 2020",
+   "breaks": [
+    40,
+    55,
+    80,
+    90,
+    105
+   ]
+  },
+  {
+   "id": "ni-2011-unemployed-westminster",
+   "type": "data-entry",
+   "name": "Unemployed, aged 16–74 (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-unemployed-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks601ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Unemployed_pct",
+   "ramp": "viridis",
+   "domain": [
+    3.41,
+    7.64
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_aged_16_74",
+    "Employee_part_time",
+    "Employee_full_time",
+    "Self_employed",
+    "Unemployed",
+    "Active_student",
+    "Inactive_retired",
+    "Inactive_student",
+    "Inactive_home_family",
+    "Inactive_sick_disabled",
+    "Inactive_other",
+    "Long_term_unemployed",
+    "Economically_active",
+    "Unemployed_pct",
+    "Economically_active_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "work",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS601NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "unemployed-16-74",
+   "topicLabel": "Unemployed (aged 16–74)",
+   "theme": "work",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS601NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Unemployed",
+   "denominator": {
+    "column": "All_aged_16_74",
+    "label": "usual residents aged 16 to 74"
+   },
+   "breaks": [
+    4,
+    4.2,
+    4.6,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ni-2011-industry-agriculture-westminster",
+   "type": "data-entry",
+   "name": "Employment in agriculture, forestry & fishing (Census 2011, by Westminster constituency)",
+   "slug": "ni-2011-industry-agriculture-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-2008",
+   "csv": "data/census/derived/phase1/nisra-2011-ks605ni-pc.csv",
+   "joinKey": "PC_ID",
+   "valueColumn": "Agriculture_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.09,
+    5.9
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_in_employment",
+    "Agriculture",
+    "Manufacturing",
+    "Construction",
+    "Wholesale_retail",
+    "Public_admin",
+    "Education",
+    "Health_social_work",
+    "Finance_insurance",
+    "Info_comm",
+    "Agriculture_pct",
+    "Manufacturing_pct",
+    "Health_social_work_pct",
+    "Public_admin_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "work",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2011 Key Statistics Table KS605NI (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-industry-agriculture",
+   "topicLabel": "Employment in agriculture, forestry and fishing",
+   "theme": "work",
+   "areaType": "Westminster constituency 2008",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS605NI",
+   "unit": "percent",
+   "csvKeyColumn": "GeographyCode",
+   "year": 2011,
+   "numeratorColumn": "Agriculture",
+   "denominator": {
+    "column": "All_in_employment",
+    "label": "usual residents in employment aged 16 to 74"
+   },
+   "breaks": [
+    1.5,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "roi-2011-population-dail2009",
+   "type": "data-entry",
+   "name": "Population by age & sex (Census 2011, by Dáil constituency)",
+   "slug": "roi-2011-population-dail2009",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2009",
+   "csv": "data/census/derived/phase1/cso-sap2011t1t1dc2007.csv",
+   "joinKey": "CON_2007",
+   "valueColumn": "Total",
+   "ramp": "viridis",
+   "domain": [
+    74501.0,
+    152825.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total",
+    "Males",
+    "Females",
+    "Under_15",
+    "Aged_15_64",
+    "Aged_65_plus",
+    "Under_15_pct",
+    "Aged_65_plus_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "population",
+    "age",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2011 SAPS by Dáil Constituency, Table SAP2011T1T1DC2007",
+    "url": "https://data.cso.ie/table/SAP2011T1T1DC2007",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-dail-population",
+   "topicLabel": "Population (by Dáil constituency)",
+   "theme": "population",
+   "areaType": "Dáil constituency 2009",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2011T1T1DC2007",
+   "unit": "count",
+   "csvKeyColumn": "CON_2007",
+   "year": 2011,
+   "valueLabel": "Population",
+   "breaks": [
+    80000,
+    85000,
+    105000,
+    115000,
+    135000
+   ]
+  },
+  {
+   "id": "roi-2011-catholic-dail2009",
+   "type": "data-entry",
+   "name": "Religious denominations — Catholic share (Census 2011, by Dáil constituency)",
+   "slug": "roi-2011-catholic-dail2009",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2009",
+   "csv": "data/census/derived/phase1/cso-sap2011t2t4dc07.csv",
+   "joinKey": "CON_2007",
+   "valueColumn": "Catholic_pct",
+   "ramp": "viridis",
+   "domain": [
+    63.2,
+    92.64
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total",
+    "Catholic",
+    "Other_religion",
+    "No_religion",
+    "Not_stated",
+    "Catholic_pct",
+    "No_religion_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "religion",
+    "catholic",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2011 SAPS by Dáil Constituency, Table SAP2011T2T4DC07",
+    "url": "https://data.cso.ie/table/SAP2011T2T4DC07",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-catholic",
+   "topicLabel": "Catholic",
+   "theme": "religion",
+   "areaType": "Dáil constituency 2009",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2011T2T4DC07",
+   "unit": "percent",
+   "csvKeyColumn": "CON_2007",
+   "year": 2011,
+   "valueLabel": "Catholic (%)",
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Total",
+    "label": "people"
+   },
+   "breaks": [
+    80,
+    84,
+    86,
+    88,
+    90
+   ]
+  },
+  {
+   "id": "roi-2011-2022-no-religion-county-f5051",
+   "type": "data-entry",
+   "name": "No religion share & denominations 2011–2022 (by ROI county)",
+   "slug": "roi-2011-2022-no-religion-county-f5051",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-counties-2011",
+   "csv": "data/census/derived/phase1/cso-f5051.csv",
+   "joinKey": "COUNTYNAME",
+   "valueColumn": "No_religion_2022_pct",
+   "ramp": "viridis",
+   "domain": [
+    6.62,
+    19.88
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_2011",
+    "Catholic_2011_pct",
+    "No_religion_2011_pct",
+    "Total_2016",
+    "Catholic_2016_pct",
+    "No_religion_2016_pct",
+    "Total_2022",
+    "Catholic_2022",
+    "Church_of_Ireland_2022",
+    "Islam_2022",
+    "Orthodox_2022",
+    "Hindu_2022",
+    "No_religion_2022",
+    "Not_stated_2022",
+    "Catholic_2022_pct",
+    "No_religion_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2016",
+    "2022",
+    "religion",
+    "no religion",
+    "county",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2022 Profile 5, Table F5051 (Usually Resident Population by Religion 2011–2022)",
+    "url": "https://data.cso.ie/table/F5051",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-no-religion-2022",
+   "topicLabel": "No religion (2022 question)",
+   "theme": "religion",
+   "areaType": "County (ROI)",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "F5051",
+   "unit": "percent",
+   "csvKeyColumn": "COUNTYNAME",
+   "period": "2011–2022",
+   "valueLabel": "No religion 2022 (%)",
+   "numeratorColumn": "No_religion_2022",
+   "denominator": {
+    "column": "Total_2022",
+    "label": "usually resident people"
+   },
+   "breaks": [
+    8,
+    10,
+    11,
+    12,
+    14
+   ]
+  },
+  {
+   "id": "roi-2016-vacant-dwellings-dail2017",
+   "type": "data-entry",
+   "name": "Vacant homes (not holiday homes) (Census 2016, by Dáil constituency)",
+   "slug": "roi-2016-vacant-dwellings-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-sap2016t6t8con17.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Vacant_excl_holiday_pct",
+   "ramp": "viridis",
+   "domain": [
+    3.39,
+    16.7
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_dwellings",
+    "Occupied",
+    "Temporarily_absent",
+    "Holiday_homes",
+    "Other_vacant",
+    "Vacant_excl_holiday_pct",
+    "Holiday_homes_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "housing",
+    "vacant",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2016 SAPS by Dáil Constituency, Table SAP2016T6T8CON17",
+    "url": "https://data.cso.ie/table/SAP2016T6T8CON17",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-vacant-dwellings",
+   "topicLabel": "Vacant homes (not holiday homes)",
+   "theme": "housing",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2016T6T8CON17",
+   "unit": "percent",
+   "csvKeyColumn": "GUID",
+   "year": 2016,
+   "valueLabel": "Vacant dwellings excl. holiday homes (%)",
+   "numeratorColumn": "Other_vacant",
+   "denominator": {
+    "column": "Total_dwellings",
+    "label": "permanent dwellings"
+   },
+   "breaks": [
+    5,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "ni-2001-owner-occupied-westminster",
+   "type": "data-entry",
+   "name": "Owner-occupied households (Census 2001, by Westminster constituency)",
+   "slug": "ni-2001-owner-occupied-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1995",
+   "csv": "data/census/derived/phase1/nisra-2001-ks18-pc.csv",
+   "joinKey": "Name",
+   "valueColumn": "Owner_occupied_pct",
+   "ramp": "viridis",
+   "domain": [
+    48.77,
+    76.38
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_households",
+    "Owns_outright",
+    "Owns_mortgage",
+    "Shared_ownership",
+    "Rented_NIHE",
+    "Rented_housing_assoc",
+    "Rented_private",
+    "Rented_other",
+    "Owner_occupied",
+    "Social_rented",
+    "Owner_occupied_pct",
+    "Social_rented_pct",
+    "Rented_private_pct"
+   ],
+   "keywords": [
+    "census",
+    "2001",
+    "housing",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2001 Key Statistics Table KS18 (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-owner-occupied-pc",
+   "topicLabel": "Owner-occupied households",
+   "theme": "housing",
+   "areaType": "Westminster constituency 1995",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS18",
+   "unit": "percent",
+   "csvKeyColumn": "Name",
+   "year": 2001,
+   "numeratorColumn": "Owner_occupied",
+   "denominator": {
+    "column": "All_households",
+    "label": "households"
+   },
+   "breaks": [
+    60,
+    68,
+    72,
+    74,
+    76
+   ]
+  },
+  {
+   "id": "ni-2001-no-qualifications-westminster",
+   "type": "data-entry",
+   "name": "No qualifications, aged 16–74 (Census 2001, by Westminster constituency)",
+   "slug": "ni-2001-no-qualifications-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1995",
+   "csv": "data/census/derived/phase1/nisra-2001-ks13-pc.csv",
+   "joinKey": "Name",
+   "valueColumn": "No_qualifications_pct",
+   "ramp": "viridis",
+   "domain": [
+    26.52,
+    51.46
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_aged_16_74",
+    "No_qualifications",
+    "Level1",
+    "Level2",
+    "Level3",
+    "Level4",
+    "Level5",
+    "Students_16_17",
+    "Students_18_74",
+    "Level4_plus",
+    "No_qualifications_pct",
+    "Level4_plus_pct"
+   ],
+   "keywords": [
+    "census",
+    "2001",
+    "education",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2001 Key Statistics Table KS13 (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "ni-no-qualifications-pc",
+   "topicLabel": "No qualifications (aged 16–74)",
+   "theme": "education",
+   "areaType": "Westminster constituency 1995",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS13",
+   "unit": "percent",
+   "csvKeyColumn": "Name",
+   "year": 2001,
+   "numeratorColumn": "No_qualifications",
+   "denominator": {
+    "column": "All_aged_16_74",
+    "label": "people aged 16 to 74"
+   },
+   "breaks": [
+    38,
+    40,
+    42,
+    45,
+    46
+   ]
+  },
+  {
+   "id": "roi-2011-irish-speakers-dail2009",
+   "type": "data-entry",
+   "name": "Can speak Irish (Census 2011, by Dáil constituency)",
+   "slug": "roi-2011-irish-speakers-dail2009",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2009",
+   "csv": "data/census/derived/phase1/cso-sap2011t3t1dc2007.csv",
+   "joinKey": "CON_2007",
+   "valueColumn": "Irish_speakers_pct",
+   "ramp": "viridis",
+   "domain": [
+    27.82,
+    51.52
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_aged_3plus",
+    "Irish_yes",
+    "Irish_no",
+    "Not_stated",
+    "Irish_speakers_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "irish language",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2011 SAPS by Dáil Constituency, Table SAP2011T3T1DC2007",
+    "url": "https://data.cso.ie/table/SAP2011T3T1DC2007",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-irish-speakers",
+   "topicLabel": "Can speak Irish",
+   "theme": "language",
+   "areaType": "Dáil constituency 2009",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2011T3T1DC2007",
+   "unit": "percent",
+   "csvKeyColumn": "CON_2007",
+   "year": 2011,
+   "valueLabel": "Can speak Irish (% aged 3+)",
+   "numeratorColumn": "Irish_yes",
+   "denominator": {
+    "column": "Total_aged_3plus",
+    "label": "people aged 3 and over"
+   },
+   "breaks": [
+    36,
+    39,
+    41,
+    43,
+    46
+   ]
+  },
+  {
+   "id": "ni-2001-irish-knowledge-westminster",
+   "type": "data-entry",
+   "name": "Some ability in Irish (Census 2001, by Westminster constituency)",
+   "slug": "ni-2001-irish-knowledge-westminster",
+   "category": "data-population",
+   "description": "",
+   "geography": "pc-1995",
+   "csv": "data/census/derived/phase1/nisra-2001-ks24-pc.csv",
+   "joinKey": "Name",
+   "valueColumn": "Some_Irish_pct",
+   "ramp": "viridis",
+   "domain": [
+    2.6,
+    23.61
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "All_aged_3plus",
+    "Some_Irish",
+    "No_Irish",
+    "Full_Irish",
+    "Understand_only",
+    "Some_Irish_pct",
+    "Full_Irish_pct"
+   ],
+   "keywords": [
+    "census",
+    "2001",
+    "language",
+    "westminster",
+    "constituency",
+    "northern ireland",
+    "nisra"
+   ],
+   "source": {
+    "title": "NISRA Census 2001 Key Statistics Table KS24 (Parliamentary Constituency)",
+    "url": "https://www.nisra.gov.uk/statistics/census",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nisra.gov.uk/crown-copyright"
+    }
+   },
+   "topic": "irish-knowledge",
+   "topicLabel": "Some ability in Irish",
+   "theme": "language",
+   "areaType": "Westminster constituency 1995",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "KS24",
+   "unit": "percent",
+   "csvKeyColumn": "Name",
+   "year": 2001,
+   "numeratorColumn": "Some_Irish",
+   "denominator": {
+    "column": "All_aged_3plus",
+    "label": "people aged 3 and over"
+   },
+   "breaks": [
+    3,
+    7,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "roi-2016-unemployed-dail2017",
+   "type": "data-entry",
+   "name": "Unemployed, of the labour force (Census 2016, by Dáil constituency)",
+   "slug": "roi-2016-unemployed-dail2017",
+   "category": "data-population",
+   "description": "",
+   "geography": "dail-2017",
+   "csv": "data/census/derived/phase1/cso-sap2016t8t1con17.csv",
+   "joinKey": "GUID",
+   "valueColumn": "Unemployed_lf_pct",
+   "ramp": "viridis",
+   "domain": [
+    6.79,
+    18.05
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Total_15plus",
+    "At_work",
+    "Unemployed",
+    "Labour_force",
+    "Student",
+    "Home_family",
+    "Retired",
+    "Unable_sick_disabled",
+    "At_work_pct",
+    "Unemployed_lf_pct"
+   ],
+   "keywords": [
+    "census",
+    "2016",
+    "work",
+    "unemployment",
+    "dail",
+    "constituency",
+    "cso"
+   ],
+   "source": {
+    "title": "CSO Census 2016 SAPS by Dáil Constituency, Table SAP2016T8T1CON17",
+    "url": "https://data.cso.ie/table/SAP2016T8T1CON17",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "roi-unemployed",
+   "topicLabel": "Unemployed, of the labour force",
+   "theme": "work",
+   "areaType": "Dáil constituency 2017",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "SAP2016T8T1CON17",
+   "unit": "percent",
+   "csvKeyColumn": "GUID",
+   "year": 2016,
+   "valueLabel": "Unemployed (% of labour force)",
+   "numeratorColumn": "Unemployed",
+   "denominator": {
+    "column": "Labour_force",
+    "label": "people in the labour force"
+   },
+   "breaks": [
+    9,
+    12.5,
+    13,
+    14.5,
+    15.5
+   ]
+  }
+ ]
+}

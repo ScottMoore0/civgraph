@@ -126,6 +126,18 @@
     "areas": 41
    }
   },
+  "dail-2009": {
+   "CON_2007": {
+    "source": "dail-2009.fgb",
+    "areas": 43
+   }
+  },
+  "dail-2017": {
+   "GUID": {
+    "source": "dail-2017.fgb",
+    "areas": 39
+   }
+  },
   "deas-2012": {
    "FinalR_DEA": {
     "source": "deas-2012.fgb",
@@ -231,6 +243,12 @@
   "lgd-1972": {
    "NAME": {
     "source": "lgd-1972-2026-12-24.fgb",
+    "areas": 26
+   }
+  },
+  "lgd-1984": {
+   "id": {
+    "source": "lgd-1984.fgb",
     "areas": 26
    }
   },
@@ -419,6 +437,24 @@
    "Name": {
     "source": "pc-1948.fgb",
     "areas": 12
+   }
+  },
+  "pc-1995": {
+   "Name": {
+    "source": "pc-1995.fgb",
+    "areas": 18
+   }
+  },
+  "pc-2008": {
+   "PC_ID": {
+    "source": "pc-2008.fgb",
+    "areas": 18
+   }
+  },
+  "roi-counties-2011": {
+   "COUNTYNAME": {
+    "source": "ROI_Counties_2011.fgb",
+    "areas": 26
    }
   },
   "roi-garda-divisions": {
@@ -3633,6 +3669,228 @@
   },
   "data/census/derived/nimdm-2017-soa.csv": {
    "SOA_CODE": 890
+  },
+  "data/census/derived/phase1/cso-ava13.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-ava24.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-ava28.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-ava34.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-ava41.csv": {
+   "CSOED": 3409
+  },
+  "data/census/derived/phase1/cso-ava42.csv": {
+   "CSOED": 3409
+  },
+  "data/census/derived/phase1/cso-ava43.csv": {
+   "CSOED": 3409
+  },
+  "data/census/derived/phase1/cso-cna05.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-cna08.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-cna13.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-cna28.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-cpni05.csv": {
+   "Code": 40
+  },
+  "data/census/derived/phase1/cso-cpni37.csv": {
+   "Code": 42
+  },
+  "data/census/derived/phase1/cso-f1001.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-f1003.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-f2002.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-f2021.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-f2023a.csv": {
+   "Code": 31
+  },
+  "data/census/derived/phase1/cso-f2030a.csv": {
+   "Code": 31
+  },
+  "data/census/derived/phase1/cso-f2031.csv": {
+   "Code": 31
+  },
+  "data/census/derived/phase1/cso-f5051.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-f7005.csv": {
+   "Code": 31
+  },
+  "data/census/derived/phase1/cso-f8025.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-f8038.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-f8054.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-fy005.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/cso-fy031.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-fy066.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-hca05.csv": {
+   "COUNTY": 32
+  },
+  "data/census/derived/phase1/cso-hca07.csv": {
+   "COUNTY": 32
+  },
+  "data/census/derived/phase1/cso-hca15.csv": {
+   "COUNTY": 32
+  },
+  "data/census/derived/phase1/cso-hca18.csv": {
+   "COUNTY": 32
+  },
+  "data/census/derived/phase1/cso-hca19.csv": {
+   "COUNTY": 32
+  },
+  "data/census/derived/phase1/cso-hca20.csv": {
+   "COUNTY": 32
+  },
+  "data/census/derived/phase1/cso-hca27.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-hca28.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-hca31.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-hca34.csv": {
+   "COUNTYNAME": 26
+  },
+  "data/census/derived/phase1/cso-sap2011t1t1dc2007.csv": {
+   "CON_2007": 43
+  },
+  "data/census/derived/phase1/cso-sap2011t2t4dc07.csv": {
+   "CON_2007": 43
+  },
+  "data/census/derived/phase1/cso-sap2011t3t1dc2007.csv": {
+   "CON_2007": 43
+  },
+  "data/census/derived/phase1/cso-sap2016t10t4con17.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/cso-sap2016t1t1con17.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/cso-sap2016t2t4con17.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/cso-sap2016t3t1con17.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/cso-sap2016t3t2con17.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/cso-sap2016t6t8con17.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/cso-sap2016t8t1con17.csv": {
+   "GUID": 39
+  },
+  "data/census/derived/phase1/der-1821-barony-houses.csv": {
+   "civ_fid": 334
+  },
+  "data/census/derived/phase1/der-1831-barony-houses.csv": {
+   "civ_fid": 334
+  },
+  "data/census/derived/phase1/der-1831-parish-houses.csv": {
+   "area_id": 2347
+  },
+  "data/census/derived/phase1/der-1860-occupiers-co.csv": {
+   "COUNTY": 32
+  },
+  "data/census/derived/phase1/der-1885-illiterate-pc.csv": {
+   "Constituency": 100
+  },
+  "data/census/derived/phase1/der-ni-1991-irish-lgd.csv": {
+   "id": 26
+  },
+  "data/census/derived/phase1/der-ni-rel-1971-lgd.csv": {
+   "id": 26
+  },
+  "data/census/derived/phase1/der-ni-rel-1981-lgd.csv": {
+   "id": 26
+  },
+  "data/census/derived/phase1/der-ni-rel-1991-lgd.csv": {
+   "id": 26
+  },
+  "data/census/derived/phase1/der-ni-rel-71-91-lgd.csv": {
+   "id": 26
+  },
+  "data/census/derived/phase1/der-pobal-hp-2006-ed.csv": {
+   "CSOED": 3409
+  },
+  "data/census/derived/phase1/der-pobal-hp-2022-ed.csv": {
+   "ED_GUID": 3420
+  },
+  "data/census/derived/phase1/nisra-2001-ks01-pc.csv": {
+   "Name": 18
+  },
+  "data/census/derived/phase1/nisra-2001-ks07b-pc.csv": {
+   "Name": 18
+  },
+  "data/census/derived/phase1/nisra-2001-ks13-pc.csv": {
+   "Name": 18
+  },
+  "data/census/derived/phase1/nisra-2001-ks18-pc.csv": {
+   "Name": 18
+  },
+  "data/census/derived/phase1/nisra-2001-ks24-pc.csv": {
+   "Name": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks101ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks209ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks211ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks212ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks401ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks402ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks501ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks601ni-pc.csv": {
+   "GeographyCode": 18
+  },
+  "data/census/derived/phase1/nisra-2011-ks605ni-pc.csv": {
+   "GeographyCode": 18
   },
   "data/census/derived/pobal-hp-2011-ed.csv": {
    "CSOED": 3409
