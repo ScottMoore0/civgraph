@@ -1,6 +1,6 @@
 /**
  * Keep site/llms.txt's headline catalogue counts in sync with site/agent/maps-index.json.
- * Called by scripts/build/agent-index.mjs on every build and verified by tests/unit/llms-txt.test.mjs
+ * Called by scripts/build/agent-index.mjs on every build and verified by llms-txt.test.mjs
  * inside npm run check:fast so site/llms.txt cannot drift as maps or statistical overlays change.
  */
 
@@ -18,7 +18,7 @@
  *   count?: number,
  *   withGeometry?: number,
  *   dataOverlayCount?: number,
- *   maps?: Array<{ geometry?: { format?: string } | null }>,
+ *   maps?: Array<{ geometry?: unknown }>,
  * }} MapsIndexDoc
  */
 
@@ -58,7 +58,7 @@ export function llmsTxtCountsFromIndex(index) {
     ? index.withGeometry
     : maps.filter((m) => m.geometry).length;
   const singleFgb = maps.length
-    ? maps.filter((m) => m.geometry?.format === 'flatgeobuf').length
+    ? maps.filter((m) => (/** @type {{ format?: string } | null | undefined} */ (m.geometry))?.format === 'flatgeobuf').length
     : withGeometry;
   const dataOverlayCount = typeof index.dataOverlayCount === 'number' ? index.dataOverlayCount : 0;
   return { count, withGeometry, singleFgb, dataOverlayCount };
