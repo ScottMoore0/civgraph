@@ -1,81 +1,81 @@
 {
  "schemaVersion": 1,
  "about": "What is published behind each address the Downloads page links, as read from the public addresses on asOf (scripts/build/downloads/files.mjs; npm run build:download-files). files: a bucket key -> [bytes, the day it was last written, ETag]. missing: files the catalogue names that did not answer; the page does not offer them.",
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "records": {
-  "version": "306c2e9245f77906",
-  "modified": "2026-12-31",
+  "version": "404ae39e09a2c5db",
+  "modified": "2027-01-01",
   "files": [
    {
-    "name": "civgraph-records-306c2e9245f77906.sqlite.gz",
-    "bytes": 785226832,
-    "sha256": "f7814df988575a38286dc8190d9f94439b3b38a0b311194d63da6c5cc9950d2b"
+    "name": "civgraph-records-404ae39e09a2c5db.sqlite.gz",
+    "bytes": 831882869,
+    "sha256": "5253108c7fc03d70420690107e097ed0eee19851b7af101e76b1cbfb20e82cd7"
    },
    {
     "name": "civgraph-records-latest.sqlite.gz",
-    "bytes": 785226832,
-    "sha256": "f7814df988575a38286dc8190d9f94439b3b38a0b311194d63da6c5cc9950d2b"
+    "bytes": 831882869,
+    "sha256": "5253108c7fc03d70420690107e097ed0eee19851b7af101e76b1cbfb20e82cd7"
    },
    {
     "name": "civgraph.jsonld.gz",
-    "bytes": 17044,
-    "sha256": "1a26eff020fe2367b04b21aa8b7db5a451d042262d31b61b8dc2ac6064d7b491"
+    "bytes": 17888,
+    "sha256": "da6539358543e26c1cc13116a59a912474241282f8df872acc80e317c791dc44"
    },
    {
     "name": "civgraph-rdf.ndjson.gz",
-    "bytes": 8153,
-    "sha256": "bab29d21ffae8c51918f04d0949663180081ab747b2b770320521844bb1344cd"
+    "bytes": 8571,
+    "sha256": "2f2aa6a55f5ab986af6edaea7a85ebae0ecd7324d459510356f320533a56e537"
    },
    {
     "name": "civgraph-provenance.json.gz",
-    "bytes": 5519,
-    "sha256": "e043f27bec99b1f4c9ebc0d005fe1dc732f1866415cb67ea6b94af027d963b57"
+    "bytes": 5787,
+    "sha256": "0937a3d0ea87a4968f083d28222db3aceb2858c9b2f40f41a02d95d03ac266d7"
    },
    {
     "name": "civgraph-graph-shards.tar.gz",
-    "bytes": 401681742,
-    "sha256": "f3be686db0eda10cbfc775c6eb131eb641c855091ceab0ed5997a22ba02c76f7"
+    "bytes": 429853466,
+    "sha256": "d2ad29397af61688b70643c8a606e1e84c149b374f06399a155f4dff2515adbe"
    }
   ]
  },
  "elections": {
-  "modified": "2026-12-31",
+  "modified": "2027-01-01",
   "totals": {
-   "elections": 2765,
-   "contests": 17887,
-   "contestsShareAlike": 3374,
+   "elections": 2778,
+   "contests": 18010,
+   "contestsShareAlike": 3820,
    "contestsWithheld": 0,
-   "candidacies": 57986,
-   "candidaciesShareAlike": 28622,
+   "candidacies": 59665,
+   "candidaciesShareAlike": 34976,
    "countRows": 136289,
-   "countRowsShareAlike": 158478
+   "countRowsShareAlike": 207971
   },
   "files": [
    {
     "path": "bulk/civgraph-elections-elections.csv",
-    "bytes": 1417183,
-    "sha256": "d3657875f4bab8dbb8b65ea9d85fc3c0ac3e97b0b75200d2e5d809a4d692b779",
+    "bytes": 1424549,
+    "sha256": "c6091bcbb7d61bc016aca747a5b8b1ca2876bd430f1875a7206ab47bd6583ffe",
     "licence": "CC-BY-4.0",
-    "rows": 2765
+    "rows": 2778
    },
    {
     "path": "bulk/civgraph-elections-candidacies.csv.gz",
-    "bytes": 2159127,
-    "sha256": "2c936abdd0a96cde4eb623b1aae50152bf4a52495a34ea624ed426f67749052a",
+    "bytes": 2212321,
+    "sha256": "2593f1ffe7cc970359a5d71e3f4c53aa991c441e9faf503f4cd68f70a41e82cf",
     "licence": "CC-BY-4.0",
-    "rows": 57986
+    "rows": 59665
    },
    {
     "path": "bulk/civgraph-elections-contests.csv.gz",
-    "bytes": 567734,
-    "sha256": "c91c838c7ac369a8d4b847bd852c77650de5f6522fc352ddf4a40749f7591a84",
+    "bytes": 573772,
+    "sha256": "d5e136e2ff89db81b2c6fce76894352ab90ec473881407a9d932a82e497903ee",
     "licence": "CC-BY-4.0",
-    "rows": 17887
+    "rows": 18010
    },
    {
     "path": "bulk/civgraph-elections-counts.csv.gz",
-    "bytes": 1299225,
-    "sha256": "4e7967f47f6a3eb1aa9c99727c215b1b23431e539ed7c51c931eb948e594bb74",
+    "bytes": 1299229,
+    "sha256": "00e3f0632ed78b0d6a9495f549cda4d980e8ed5ab65df4a85d6913db2ad78691",
     "licence": "CC-BY-4.0",
     "rows": 136289
    },
@@ -89,7 +89,7 @@
    {
     "path": "README.txt",
     "bytes": 9041,
-    "sha256": "92ec5e65e6f40b2dc3e621565ce8ead4ffda41aac70ca2d23b57e7985d97fdb7",
+    "sha256": "5eeff51029871a226d5df8358e31d9195599959bf402930d9b2a6d592832b305",
     "licence": "CC-BY-4.0"
    },
    {
@@ -100,35 +100,35 @@
    },
    {
     "path": "bulk/civgraph-elections-share-alike-candidacies.csv.gz",
-    "bytes": 1202652,
-    "sha256": "8ebcbb7e5270061a00177028bbabad4b0896b32f13e640ebc3dfa8ce44f8cc10",
+    "bytes": 1417042,
+    "sha256": "adb4a3ee778f8d72440b6055241b261f217e53d8ed1568b5f4f49ec9a5ddbc17",
     "licence": "CC-BY-SA-4.0",
-    "rows": 28622
+    "rows": 34976
    },
    {
     "path": "bulk/civgraph-elections-share-alike-contests.csv.gz",
-    "bytes": 157990,
-    "sha256": "b465be37c226b4bcbb58891588a29d0d05d9f2db1f75cf33f2d87e95ed40ebae",
+    "bytes": 177115,
+    "sha256": "0d03ef174d7cefbe4e457a8c25df9c0b35f7c034459ae10684c0e25d66516965",
     "licence": "CC-BY-SA-4.0",
-    "rows": 3374
+    "rows": 3820
    },
    {
     "path": "bulk/civgraph-elections-share-alike-counts.csv.gz",
-    "bytes": 1432638,
-    "sha256": "e82417d419295cd0a5a7902722d04b11e67a56d787b671af1806f567e48dd7f8",
+    "bytes": 1777628,
+    "sha256": "f1317494e7e4455860fa6099ad84847f5847e99229c3620d20da4a53210e2db7",
     "licence": "CC-BY-SA-4.0",
-    "rows": 158478
+    "rows": 207971
    }
   ]
  },
  "lists": {
   "elections": {
-   "bytes": 6991309,
-   "rows": 27493
+   "bytes": 7134990,
+   "rows": 28088
   },
   "maps": {
-   "bytes": 712851,
-   "rows": 3706
+   "bytes": 724958,
+   "rows": 3766
   }
  },
  "archive": {
@@ -1519,6 +1519,80 @@
   "data/census/derived/nimdm-2010-soa.csv": [152163,"2026-11-01","8f01bf0bb5388b21a6e8f7fcd920f3b6"],
   "data/census/derived/nimdm-2017-sa.csv": [518077,"2026-11-01","bbd53eea6cfdc19227cc394d6c8e3515"],
   "data/census/derived/nimdm-2017-soa.csv": [127952,"2026-11-01","a9ffeaac7b5f620263b574e3aa2d1505"],
+  "data/census/derived/phase1/cso-ava13.csv": [2487,"2027-01-01","93b3731eb8038f781ee6715042d9eab2"],
+  "data/census/derived/phase1/cso-ava24.csv": [2308,"2027-01-01","e0238ded5909eaddf3188dce605b8dde"],
+  "data/census/derived/phase1/cso-ava28.csv": [2018,"2027-01-01","8d64c6bcd8cdda509b6d126ab99439a4"],
+  "data/census/derived/phase1/cso-ava34.csv": [2200,"2027-01-01","0a500b6a683cd9ce9cadda4d06f271de"],
+  "data/census/derived/phase1/cso-ava41.csv": [190210,"2027-01-01","8545cc011c07de224b260fd948ba8bf9"],
+  "data/census/derived/phase1/cso-ava42.csv": [255217,"2027-01-01","e24cbf0a369858d53ae00ea5ec967b71"],
+  "data/census/derived/phase1/cso-ava43.csv": [203820,"2027-01-01","5b535fbe40d183fb3b8212bfcbcf7e3c"],
+  "data/census/derived/phase1/cso-cna05.csv": [2296,"2027-01-01","d50fe79dbf503af86af43c3673b38aeb"],
+  "data/census/derived/phase1/cso-cna08.csv": [2509,"2027-01-01","bc64e90b633af492428b919b2c154ced"],
+  "data/census/derived/phase1/cso-cna13.csv": [3581,"2027-01-01","dd26ac366403d8f4c45723e118a5b914"],
+  "data/census/derived/phase1/cso-cna28.csv": [4371,"2027-01-01","536422b9f978398513ebe98eac7f0d05"],
+  "data/census/derived/phase1/cso-cpni05.csv": [2712,"2027-01-01","771da7dc98e62c809ea78477171a469c"],
+  "data/census/derived/phase1/cso-cpni37.csv": [1532,"2027-01-01","97efca8da2e26737611b475ee9d24f37"],
+  "data/census/derived/phase1/cso-f1001.csv": [5413,"2027-01-01","0f158b57013259063f2f7312d608da12"],
+  "data/census/derived/phase1/cso-f1003.csv": [3108,"2027-01-01","c67fb4a85a9c9702e78a387182fc5ac2"],
+  "data/census/derived/phase1/cso-f2002.csv": [1771,"2027-01-01","785cb74b81689ee481ce11e9fc62f912"],
+  "data/census/derived/phase1/cso-f2021.csv": [3061,"2027-01-01","a7a5d12b8014d57e3afaccda149066df"],
+  "data/census/derived/phase1/cso-f2023a.csv": [2333,"2027-01-01","e8064a24ee57c794f51e7e10e7f81694"],
+  "data/census/derived/phase1/cso-f2030a.csv": [2151,"2027-01-01","f72c74d1411000c88d17e850b949798f"],
+  "data/census/derived/phase1/cso-f2031.csv": [2098,"2027-01-01","1ac7e9d77706f7139f1a3cb72dfa6231"],
+  "data/census/derived/phase1/cso-f5051.csv": [3188,"2027-01-01","92c6b7cec32d0d5e3cdede3274eb8098"],
+  "data/census/derived/phase1/cso-f7005.csv": [3093,"2027-01-01","2fd5467843e6f1c9e64279f0248767f8"],
+  "data/census/derived/phase1/cso-f8025.csv": [2501,"2027-01-01","6398c45a412035035945ad62963bfb36"],
+  "data/census/derived/phase1/cso-f8038.csv": [3750,"2027-01-01","db9ff3b32880f2470c744ad443fca43a"],
+  "data/census/derived/phase1/cso-f8054.csv": [1123,"2027-01-01","01a0f5a03da1406d9789d319bffa907e"],
+  "data/census/derived/phase1/cso-fy005.csv": [3106,"2027-01-01","9f8a747a79c31ff35db2aa8b2b6a2f13"],
+  "data/census/derived/phase1/cso-fy031.csv": [4948,"2027-01-01","7d12280361e9ec81737e0e1120e86b7d"],
+  "data/census/derived/phase1/cso-fy066.csv": [2234,"2027-01-01","7be8a33a6fbab09e751a5075fe244025"],
+  "data/census/derived/phase1/cso-hca05.csv": [3879,"2027-01-01","5db986c0dd25b2635dde68a4bf7f1ac9"],
+  "data/census/derived/phase1/cso-hca07.csv": [2552,"2027-01-01","ca575351bf9a698d48d6143bc4df1332"],
+  "data/census/derived/phase1/cso-hca15.csv": [1937,"2027-01-01","f50e823d8083088369c87b8a1e33edd2"],
+  "data/census/derived/phase1/cso-hca18.csv": [3081,"2027-01-01","5a119431d0b3ab59761cefad0f306cfe"],
+  "data/census/derived/phase1/cso-hca19.csv": [2508,"2027-01-01","cd9daa3dc63fdb4466c63b02f054180b"],
+  "data/census/derived/phase1/cso-hca20.csv": [2855,"2027-01-01","821c22ffc89c04d70afb1fd7cd7f3192"],
+  "data/census/derived/phase1/cso-hca27.csv": [2038,"2027-01-01","d7969c474927c6254ea66f5d2661176d"],
+  "data/census/derived/phase1/cso-hca28.csv": [2416,"2027-01-01","60dc05f5fe3c0199552d76ce28f57438"],
+  "data/census/derived/phase1/cso-hca31.csv": [1923,"2027-01-01","7ed346592e9198463b69ac30ba6c411a"],
+  "data/census/derived/phase1/cso-hca34.csv": [1685,"2027-01-01","3a9b0296084f9307a659cb59328bdbfa"],
+  "data/census/derived/phase1/cso-sap2011t1t1dc2007.csv": [2936,"2027-01-01","3cf2ee4a15330416cc085f6f8093d945"],
+  "data/census/derived/phase1/cso-sap2011t2t4dc07.csv": [2555,"2027-01-01","2f48ea8bdc48422c0637b75e18318489"],
+  "data/census/derived/phase1/cso-sap2011t3t1dc2007.csv": [2117,"2027-01-01","126057959553b60ba97f0daa7431cd40"],
+  "data/census/derived/phase1/cso-sap2016t10t4con17.csv": [4140,"2027-01-01","f5308e6fcf52bc3b357d099661b1f84d"],
+  "data/census/derived/phase1/cso-sap2016t1t1con17.csv": [3960,"2027-01-01","c7eb52f3fb26935e91492cf9e55bed86"],
+  "data/census/derived/phase1/cso-sap2016t2t4con17.csv": [3652,"2027-01-01","1a538afbd5e137d90b9b6e77285c195b"],
+  "data/census/derived/phase1/cso-sap2016t3t1con17.csv": [3209,"2027-01-01","14dd4aa2f2053e83b2a52d6951482ee5"],
+  "data/census/derived/phase1/cso-sap2016t3t2con17.csv": [3602,"2027-01-01","3b62ddac0103ba67d2a7d47d69d8fb6e"],
+  "data/census/derived/phase1/cso-sap2016t6t8con17.csv": [3511,"2027-01-01","99c9ec6b6d02af8a6b06acb5ea336c8f"],
+  "data/census/derived/phase1/cso-sap2016t8t1con17.csv": [4332,"2027-01-01","748a4a9c49188acdf1de11415c206793"],
+  "data/census/derived/phase1/der-1821-barony-houses.csv": [38591,"2027-01-01","2d2724ede547e6af3a7ab3f945e8b2f4"],
+  "data/census/derived/phase1/der-1831-barony-houses.csv": [39304,"2027-01-01","4a4f6aae5fcd4621f95c58a1d9b77445"],
+  "data/census/derived/phase1/der-1831-parish-houses.csv": [355487,"2027-01-01","954d8ed8c0b56c45528dbc81569fe4b2"],
+  "data/census/derived/phase1/der-1860-occupiers-co.csv": [7582,"2027-01-01","d1632d24c8b226ddb26f65b916ab9bb9"],
+  "data/census/derived/phase1/der-1885-illiterate-pc.csv": [4608,"2027-01-01","7c5b1ea3098a0eeb9e5e4f1a9e62842a"],
+  "data/census/derived/phase1/der-ni-1991-irish-lgd.csv": [2851,"2027-01-01","56929c14822df9372b678e7485e641d1"],
+  "data/census/derived/phase1/der-ni-rel-1971-lgd.csv": [820,"2027-01-01","934aac98cd5004a63ab7754a9eb59694"],
+  "data/census/derived/phase1/der-ni-rel-1981-lgd.csv": [1807,"2027-01-01","49c9d465ef5b6cc6626acd96f3e35a51"],
+  "data/census/derived/phase1/der-ni-rel-1991-lgd.csv": [2052,"2027-01-01","a977cd8f74cc5a20c4922bd07abbf8fb"],
+  "data/census/derived/phase1/der-ni-rel-71-91-lgd.csv": [2524,"2027-01-01","22d822be0c14041e9aeb655df5377e45"],
+  "data/census/derived/phase1/der-pobal-hp-2006-ed.csv": [444981,"2027-01-01","2d143591378236f7631be764f55ca29d"],
+  "data/census/derived/phase1/der-pobal-hp-2022-ed.csv": [555511,"2027-01-01","ba6c08848abd05b02712d4bb2285b165"],
+  "data/census/derived/phase1/nisra-2001-ks01-pc.csv": [1480,"2027-01-01","69b768c3555243311d200a62945055d3"],
+  "data/census/derived/phase1/nisra-2001-ks07b-pc.csv": [1538,"2027-01-01","289d4d701b882c58235e697a9048e2c5"],
+  "data/census/derived/phase1/nisra-2001-ks13-pc.csv": [1936,"2027-01-01","fa53ffe0a9084e8f46ca5e6c29463480"],
+  "data/census/derived/phase1/nisra-2001-ks18-pc.csv": [2037,"2027-01-01","381b7f0872d5000e96e2a911d3c93e06"],
+  "data/census/derived/phase1/nisra-2001-ks24-pc.csv": [1369,"2027-01-01","2c551f563c758c92b2a329903ae78a26"],
+  "data/census/derived/phase1/nisra-2011-ks101ni-pc.csv": [1155,"2027-01-01","2839bf84a2ff0b168a1519081b6f07ae"],
+  "data/census/derived/phase1/nisra-2011-ks209ni-pc.csv": [1224,"2027-01-01","a2d02a4b0b0bf0f19921e79310a10121"],
+  "data/census/derived/phase1/nisra-2011-ks211ni-pc.csv": [1923,"2027-01-01","55c210e80548b7fc73b9ff4d15a2a382"],
+  "data/census/derived/phase1/nisra-2011-ks212ni-pc.csv": [1410,"2027-01-01","ea631f51f418c3322e655d39da3e9c7c"],
+  "data/census/derived/phase1/nisra-2011-ks401ni-pc.csv": [1966,"2027-01-01","df10b2447f7644228c6a381b77602b3b"],
+  "data/census/derived/phase1/nisra-2011-ks402ni-pc.csv": [1982,"2027-01-01","7a2d8bfbb5cdaebe4ce8c50a0d32a3b1"],
+  "data/census/derived/phase1/nisra-2011-ks501ni-pc.csv": [1810,"2027-01-01","cb5908688d5e76b64cb1a52b80fd235b"],
+  "data/census/derived/phase1/nisra-2011-ks601ni-pc.csv": [2143,"2027-01-01","21fa2c5db9ab436dbe8ac1481731ba44"],
+  "data/census/derived/phase1/nisra-2011-ks605ni-pc.csv": [1943,"2027-01-01","d0acae321483ed6c5171c8af27814c69"],
   "data/census/derived/roi-1926-ded-2026-12-26.csv": [389637,"2026-12-27","96179791fddb1fbdab0ebb0e2f4ff6ba"],
   "data/census/derived/roi-1926-ded-ages-all-2026-12-26.csv": [368416,"2026-12-27","5ee412ce08c18a4167834928d1db7d9d"],
   "data/census/derived/roi-1936-ded-2026-12-28.csv": [283284,"2026-12-31","437e2e59566ba58a0cebd51154e9b94b"],
@@ -1765,9 +1839,9 @@
   "data/census/derived/townland-tables-8/kilkenny-houses.csv": [144442,"2026-12-31","cae15f3a4dd66c504988e0b230bf2a74"],
   "data/census/derived/townland-tables-8/kilkenny-land.csv": [175458,"2026-12-31","f0468a7c1783709627d115bd490f01ac"],
   "data/census/derived/townland-tables-8/kilkenny-people.csv": [181931,"2026-12-31","32622982fd0b31f664e5c8646db25cba"],
-  "data/census/derived/townland-tables-8/laois-houses.csv": [104308,"2026-12-31","a2572803f5c4772695c2afa8f552f414"],
-  "data/census/derived/townland-tables-8/laois-land.csv": [126457,"2026-12-31","58120a505657f42a25fd440a7425e763"],
-  "data/census/derived/townland-tables-8/laois-people.csv": [131531,"2026-12-31","dfb996cd0d27715fce9435a32a160fba"],
+  "data/census/derived/townland-tables-8/laois-houses.csv": [99350,"2027-01-01","eeb0b59733dbb8c2acd7578fd3e94222"],
+  "data/census/derived/townland-tables-8/laois-land.csv": [120384,"2027-01-01","0ce98f15b0ceb7a2cb677376dbf3c088"],
+  "data/census/derived/townland-tables-8/laois-people.csv": [125317,"2027-01-01","ce9a5252499a7b737730965154d44a7a"],
   "data/census/derived/townland-tables-8/leitrim-houses.csv": [134292,"2026-12-31","0591939f4b5256fcd72c90d47ca2c6d8"],
   "data/census/derived/townland-tables-8/leitrim-land.csv": [158817,"2026-12-31","e2a16e2677c823f1cc168ba8c04137c2"],
   "data/census/derived/townland-tables-8/leitrim-people.csv": [171745,"2026-12-31","bb4ae610a2411cca2f47754db18528a5"],
@@ -1792,9 +1866,9 @@
   "data/census/derived/townland-tables-8/monaghan-houses.csv": [168847,"2026-12-31","ac706f679568c660709bb00f815ad9a5"],
   "data/census/derived/townland-tables-8/monaghan-land.csv": [200218,"2026-12-31","41b3255b14d2ca108c11b405819a34d7"],
   "data/census/derived/townland-tables-8/monaghan-people.csv": [216289,"2026-12-31","3cfeef668cb80f1cbf832e44ba8aa043"],
-  "data/census/derived/townland-tables-8/offaly-houses.csv": [108307,"2026-12-31","3e4e952acbb100a33a11381d2b19137f"],
-  "data/census/derived/townland-tables-8/offaly-land.csv": [133027,"2026-12-31","82da40cd1651b6975a255147ce52975f"],
-  "data/census/derived/townland-tables-8/offaly-people.csv": [137137,"2026-12-31","3521b32c054a4733c9c21f5ba51cdfe7"],
+  "data/census/derived/townland-tables-8/offaly-houses.csv": [101172,"2027-01-01","d81bfd4f4d908c6389d510878383ae66"],
+  "data/census/derived/townland-tables-8/offaly-land.csv": [124475,"2027-01-01","3efef3794fa92dd9435f1d084829f011"],
+  "data/census/derived/townland-tables-8/offaly-people.csv": [128434,"2027-01-01","fe90102f45297801c49242eec3130828"],
   "data/census/derived/townland-tables-8/roscommon-houses.csv": [189493,"2026-12-31","a882938c0e48d4313eb38c60888dd8b7"],
   "data/census/derived/townland-tables-8/roscommon-land.csv": [223368,"2026-12-31","9bdae026d7aeff45ddced18f78a3b53c"],
   "data/census/derived/townland-tables-8/roscommon-people.csv": [239339,"2026-12-31","bb5ebc81b17c020b51ae638039ac5fd8"],
