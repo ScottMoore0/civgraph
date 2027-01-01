@@ -178,10 +178,44 @@ function bindEvents() {
       changeTableList({ sort });
       return;
     }
+    const tokenRemove = event.target.closest('[data-list-token-remove]');
+    if (tokenRemove && tableList) {
+      event.preventDefault();
+      const spec = String(tokenRemove.getAttribute('data-list-token-remove') || '');
+      if (spec === 'q') {
+        if (els.search) els.search.value = '';
+        changeTableList({ q: '' });
+      } else if (spec === 'from') {
+        changeTableList({ years: [null, tableList.address.to] });
+      } else if (spec === 'to') {
+        changeTableList({ years: [tableList.address.from, null] });
+      } else if (spec.startsWith('filter:')) {
+        changeTableList({ filter: [spec.slice('filter:'.length), ''] });
+      }
+      return;
+    }
+
     if (event.target.closest('[data-list-clear]') && tableList) {
       event.preventDefault();
+      const prevParams = new URLSearchParams(state.routeParams?.toString() || '');
+      const prevSearch = els.search ? els.search.value : '';
+      const prevHref = `${pathRouteParts() ? SHELL_PATH : location.pathname}${location.search}${location.hash}`;
       if (els.search) els.search.value = '';
       changeTableList({ clear: true });
+      void import('/assets/ui/toast.js').then((mod) => {
+        mod.showUndoToast({
+          message: 'Filters cleared.',
+          undoLabel: 'Undo',
+          undoneMessage: 'Filters restored.',
+          onUndo: () => {
+            state.routeParams = prevParams;
+            if (els.search) els.search.value = prevSearch;
+            history.replaceState(history.state, '', prevHref);
+            lastRoutedAddress = currentAddress();
+            void renderCurrent();
+          },
+        });
+      });
       return;
     }
 
@@ -253,8 +287,17 @@ function bindEvents() {
     const clearRegisterFilters = event.target.closest('[data-register-clear-filters]');
     if (clearRegisterFilters) {
       event.preventDefault();
+      const prev = { ...state.registerInterestControls.filters };
       state.registerInterestControls.filters = {};
       rerenderList();
+      void import('/assets/ui/toast.js').then((mod) => {
+        mod.showUndoToast({
+          message: 'Filters cleared.',
+          undoLabel: 'Undo',
+          undoneMessage: 'Filters restored.',
+          onUndo: () => { state.registerInterestControls.filters = prev; rerenderList(); },
+        });
+      });
       return;
     }
 
@@ -270,16 +313,38 @@ function bindEvents() {
     const clearSourceFilters = event.target.closest('[data-source-clear-filters]');
     if (clearSourceFilters) {
       event.preventDefault();
+      const prev = { ...state.sourceFilters };
       for (const key of Object.keys(state.sourceFilters)) state.sourceFilters[key] = '';
       rerenderList();
+      void import('/assets/ui/toast.js').then((mod) => {
+        mod.showUndoToast({
+          message: 'Catalogue filters cleared.',
+          undoLabel: 'Undo',
+          undoneMessage: 'Catalogue filters restored.',
+          onUndo: () => {
+            for (const [k, v] of Object.entries(prev)) state.sourceFilters[k] = v;
+            rerenderList();
+          },
+        });
+      });
       return;
     }
 
     const clearListFilters = event.target.closest('[data-list-clear-filters]');
     if (clearListFilters) {
       event.preventDefault();
-      state.listFilters[state.activeType] = {};
+      const activeType = state.activeType;
+      const prev = { ...(state.listFilters[activeType] || {}) };
+      state.listFilters[activeType] = {};
       rerenderList();
+      void import('/assets/ui/toast.js').then((mod) => {
+        mod.showUndoToast({
+          message: 'Filters cleared.',
+          undoLabel: 'Undo',
+          undoneMessage: 'Filters restored.',
+          onUndo: () => { state.listFilters[activeType] = prev; rerenderList(); },
+        });
+      });
       return;
     }
 

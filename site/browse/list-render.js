@@ -82,6 +82,19 @@ export function listControlsHtml(type, address, answer, fmt, open = false) {
   const yearBox = (/** @type {'from' | 'to'} */ end, /** @type {number | null} */ value, /** @type {string} */ label) =>
     `<input type="number" inputmode="numeric" class="browse-years__box" data-list-year="${end}" min="${attr(years.min ?? '')}" max="${attr(years.max ?? '')}" step="1" value="${attr(value ?? '')}" placeholder="${attr(end === 'from' ? years.min ?? '' : years.max ?? '')}" aria-label="${attr(label)}">`;
   const active = activeFilterCount(type, address);
+  /** @type {Array<{ label: string, value: string, removeAttr: string }>} */
+  const tokens = [];
+  if (address.q) tokens.push({ label: 'Search', value: address.q, removeAttr: 'data-list-token-remove="q"' });
+  for (const filter of view.filters) {
+    const val = address.filters[filter.param];
+    if (!val || (filter.fallback && val === filter.fallback)) continue;
+    const match = (facets[filter.param] || []).find((o) => o.value === val);
+    const display = match ? optionLabel(type, filter.param, match) : val;
+    tokens.push({ label: filter.label, value: display, removeAttr: `data-list-token-remove="filter:${attr(filter.param)}"` });
+  }
+  if (address.from !== null) tokens.push({ label: 'From', value: String(address.from), removeAttr: 'data-list-token-remove="from"' });
+  if (address.to !== null) tokens.push({ label: 'To', value: String(address.to), removeAttr: 'data-list-token-remove="to"' });
+
   return filterPanelHtml({
     label: `Filter the ${view.noun[1]}`,
     fields: `${parts}
@@ -91,6 +104,7 @@ export function listControlsHtml(type, address, answer, fmt, open = false) {
     active: active - (address.q ? 1 : 0),
     clear: active ? 'data-list-clear' : '',
     open,
+    tokens,
   });
 }
 
@@ -122,7 +136,10 @@ function cellHtml(type, key, row, fmt) {
 export function listTableHtml(type, address, answer, fmt) {
   const view = LIST_VIEWS[type];
   if (!view) return '';
-  if (!answer.items.length) return `<p class="browse-empty">No ${escapeHtml(view.noun[1])} match these filters.</p>`;
+  if (!answer.items.length) {
+    const active = activeFilterCount(type, address);
+    return `<div class="cg-empty-state browse-empty"><span class="cg-empty-state__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span><h2 class="cg-empty-state__title">No ${escapeHtml(view.noun[1])} match these filters.</h2><p class="cg-empty-state__reason">Try removing a filter or widening the year range.</p>${active ? '<div class="cg-empty-state__actions"><button type="button" class="cg-button cg-button--primary" data-list-clear>Reset filters</button></div>' : ''}</div>`;
+  }
   const head = view.columns.map((column) => {
     const sorted = column.sort && address.sort === column.sort;
     const dir = sorted ? (address.dir || defaultDir(column.sort || '')) : null;

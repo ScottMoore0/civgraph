@@ -177,6 +177,34 @@ export const SPECIMENS = [
     render: () => raw('<p>Inline trigger: <button class="cg-source-trigger" type="button">Source details</button></p><div class="cg-source-drawer cg-source-drawer--specimen"><aside class="cg-source-drawer__panel" aria-label="Sample source drawer"><div class="cg-source-drawer__header"><div class="cg-source-drawer__heading"><p class="cg-source-drawer__kicker">Official return</p><h4 class="cg-source-drawer__title">Sample Electoral Return</h4></div><button class="cg-source-drawer__close" type="button" aria-label="Close sample drawer">&times;</button></div><div class="cg-source-drawer__body"><div class="cg-source-drawer__badges"><span class="cg-source-drawer__licence">OGL v3.0</span></div><dl class="cg-source-drawer__meta"><div class="cg-source-drawer__meta-row"><dt>Publisher</dt><dd>Sample Office</dd></div><div class="cg-source-drawer__meta-row"><dt>Date</dt><dd>1973</dd></div></dl><ul class="cg-source-drawer__links"><li><a class="cg-source-drawer__link" data-role="publisher" href="#source-drawer"><span>Open external source</span><span class="cg-source-drawer__link-url">example.org/return</span></a></li></ul></div><div class="cg-source-drawer__footer"><a class="cg-source-drawer__cta" href="#source-drawer">View all records citing this source</a></div></aside></div>'),
   },
   {
+    id: 'toast', title: 'Toast notification with Undo', stylesheet: 'toast.css', templates: [],
+    render: () => raw('<div class="cg-toast cg-toast--specimen" role="status"><p class="cg-toast__body">Cleared 3 active map layers.</p><div class="cg-toast__actions"><button class="cg-toast__action" type="button">Undo</button><button class="cg-toast__dismiss" type="button" aria-label="Dismiss notification">&times;</button></div></div>'),
+  },
+  {
+    id: 'empty-state', title: 'Empty / zero-result state', stylesheet: 'empty-state.css', templates: [],
+    render: () => raw('<div class="cg-empty-state"><span class="cg-empty-state__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span><h4 class="cg-empty-state__title">No matching records</h4><p class="cg-empty-state__reason">No records match the active filters. Try removing a filter or widening the date range.</p><div class="cg-empty-state__actions"><button class="cg-button cg-button--primary" type="button">Reset filters</button></div></div>'),
+  },
+  {
+    id: 'breadcrumbs', title: 'Breadcrumbs path control', stylesheet: 'breadcrumbs.css', templates: [],
+    render: () => raw('<nav aria-label="Sample breadcrumb"><ol class="cg-breadcrumbs"><li><a href="#breadcrumbs">Home</a></li><li><a href="#breadcrumbs">Browse</a></li><li><a href="#breadcrumbs">Constituencies</a></li><li><span aria-current="page">Belfast West</span></li></ol></nav>'),
+  },
+  {
+    id: 'token-bar', title: 'Active filter token bar', stylesheet: 'token-bar.css', templates: [],
+    render: () => raw('<div class="cg-token-bar" role="region" aria-label="Active filters"><span class="cg-token"><span class="cg-token__label">Where:</span><span class="cg-token__value">Northern Ireland</span><button class="cg-token__remove" type="button" aria-label="Remove Where filter">&times;</button></span><span class="cg-token"><span class="cg-token__label">From:</span><span class="cg-token__value">1921</span><button class="cg-token__remove" type="button" aria-label="Remove From filter">&times;</button></span><button class="cg-token-bar__clear" type="button">Clear all</button></div>'),
+  },
+  {
+    id: 'progress', title: 'Progress indicator', stylesheet: 'progress.css', templates: [],
+    render: () => raw('<div class="cg-progress"><div class="cg-progress__row"><label class="cg-progress__label" for="cg-gallery-prog-1">Downloading FlatGeobuf layer…</label><span class="cg-progress__meta"><span class="cg-progress__value">64%</span><button class="cg-progress__cancel" type="button">Cancel</button></span></div><progress id="cg-gallery-prog-1" class="cg-progress__bar" value="64" max="100">64%</progress></div><div class="cg-progress" style="margin-top:0.75rem"><div class="cg-progress__row"><label class="cg-progress__label" for="cg-gallery-prog-2">Searching PRONI catalogue…</label></div><progress id="cg-gallery-prog-2" class="cg-progress__bar">Loading</progress></div>'),
+  },
+  {
+    id: 'kbd', title: 'Keyboard shortcuts & keycaps', stylesheet: 'kbd.css', templates: [],
+    render: () => raw('<p>Press <kbd class="cg-kbd">Ctrl</kbd> + <kbd class="cg-kbd">K</kbd> to search, or <kbd class="cg-kbd">?</kbd> to list shortcuts.</p><div class="cg-shortcuts-dialog cg-shortcuts-dialog--specimen"><div class="cg-shortcuts-dialog__header"><h4 class="cg-shortcuts-dialog__title">Keyboard shortcuts</h4><button class="cg-shortcuts-dialog__close" type="button" aria-label="Close keyboard shortcuts">&times;</button></div><div class="cg-shortcuts-dialog__body"><section class="cg-shortcuts-dialog__group"><h5 class="cg-shortcuts-dialog__heading">Everywhere on Civgraph</h5><dl class="cg-shortcuts-list"><div class="cg-shortcuts-list__row"><dt>Open global search</dt><dd><span class="cg-kbd-seq"><kbd class="cg-kbd">Ctrl</kbd><kbd class="cg-kbd">K</kbd></span></dd></div><div class="cg-shortcuts-list__row"><dt>Show keyboard shortcuts</dt><dd><span class="cg-kbd-seq"><kbd class="cg-kbd">?</kbd></span></dd></div></dl></section></div><div class="cg-shortcuts-dialog__footer">Shortcuts ignore text inputs and never override browser or OS keys.</div></div>'),
+  },
+  {
+    id: 'a11y-polish', title: 'Accessibility focus & skip-link polish', stylesheet: 'a11y-polish.css', templates: [],
+    render: () => raw('<div class="cg-a11y-focus-demo"><span>Inline prose link:</span> <a href="#a11y-polish">Underlined and focus-ringed (WCAG 1.4.1 / 2.4.7)</a></div>'),
+  },
+  {
     id: 'pager', title: 'Pager', stylesheet: 'pager.css', templates: [],
     render: () => raw('<nav class="cg-pager" aria-label="Pages"><p class="cg-pager__status">Showing 51–100 of 31,240</p><p class="cg-pager__links"><a href="#pager" rel="prev">Previous</a> <a href="#pager" rel="next">Next</a></p></nav>'),
   },

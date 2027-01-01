@@ -52,6 +52,8 @@ const els = {
   fLevel: $select('fLevel'), fAccess: $select('fAccess'),
   from: $input('dateFrom'), to: $input('dateTo'), sort: $select('sort'), dir: $('dirBtn'),
   az: $('azBar'), status: $('status'), results: $('results'), sentinel: $('sentinel'),
+  activeTokens: document.getElementById('activeTokens'),
+  announcer: document.getElementById('proniAnnouncer'),
   modal: $('modal'), modalBody: $('modalBody'),
   viewSearch: $('viewSearch'), viewRecord: $('viewRecord'), viewEcat: $('viewEcat'),
   exportResults: /** @type {HTMLButtonElement} */ ($('exportResults')), exportAll: $('exportAll'),
@@ -347,6 +349,96 @@ async function renderAllRoots(reset, rid) {
   updateStatus();
 }
 
+/** Announce view changes / record loads politely to screen readers (WCAG 4.1.3). @param {string} text */
+function announceProni(text) {
+  if (!els.announcer || !text) return;
+  els.announcer.textContent = '';
+  requestAnimationFrame(() => { if (els.announcer) els.announcer.textContent = text; });
+}
+
+/** Move focus cleanly to the main heading of a newly opened record or guide view (WCAG 2.4.3). @param {HTMLElement} container */
+function focusViewHeading(container) {
+  const heading = /** @type {HTMLElement | null} */ (container.querySelector('h1, h2'));
+  const target = heading || container;
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+}
+
+/** Render active PRONI filters as removable cg-token-bar chips. */
+function renderActiveTokens() {
+  if (!els.activeTokens) return;
+  /** @type {Array<{ key: string, label: string, value: string }>} */
+  const tokens = [];
+  if (els.q.value.trim()) tokens.push({ key: 'q', label: 'Search', value: els.q.value.trim() });
+  if (els.fTitle.value.trim()) tokens.push({ key: 'title', label: 'Title', value: els.fTitle.value.trim() });
+  if (els.fDescription.value.trim()) tokens.push({ key: 'description', label: 'Description', value: els.fDescription.value.trim() });
+  if (els.fRef.value.trim()) tokens.push({ key: 'ref', label: 'Ref', value: els.fRef.value.trim() });
+  if (els.fDates.value.trim()) tokens.push({ key: 'dates', label: 'Dates', value: els.fDates.value.trim() });
+  if (els.fLevel.value) tokens.push({ key: 'level', label: 'Level', value: els.fLevel.value });
+  if (els.fAccess.value) tokens.push({ key: 'access', label: 'Access', value: els.fAccess.value });
+  const from = yearOf(els.from.value), to = yearOf(els.to.value);
+  if (from) tokens.push({ key: 'from', label: 'From', value: from });
+  if (to) tokens.push({ key: 'to', label: 'To', value: to });
+  if (state.letter) tokens.push({ key: 'letter', label: 'Letter', value: state.letter });
+  else if (state.azScope.state() === 'all') tokens.push({ key: 'all', label: 'Browse', value: 'All A–Z' });
+
+  if (!tokens.length) {
+    els.activeTokens.innerHTML = '';
+    els.activeTokens.hidden = true;
+    return;
+  }
+  els.activeTokens.hidden = false;
+  els.activeTokens.innerHTML = `${tokens.map((t) => `<span class="cg-token"><span class="cg-token__label">${esc(t.label)}:</span><span class="cg-token__value">${esc(t.value)}</span><button type="button" class="cg-token__remove" data-proni-remove="${esc(t.key)}" aria-label="Remove ${esc(t.label)} filter">×</button></span>`).join('')}<button type="button" class="cg-token-bar__clear" data-proni-reset>Clear all</button>`;
+}
+
+/** Reset all PRONI filters with an Undo toast (Ctrl+Z / Cmd+Z supported). */
+function resetProniFilters() {
+  const snapshot = currentSearch();
+  els.q.value = ''; els.clear.hidden = true;
+  els.fTitle.value = ''; els.fDescription.value = ''; els.fRef.value = ''; els.fDates.value = '';
+  els.fLevel.value = ''; els.fAccess.value = '';
+  els.from.value = ''; els.to.value = '';
+  state.letter = '';
+  if (state.azScope.state() !== 'none') state.azScope.to('none');
+  drawAz();
+  renderActiveTokens();
+  void search(true);
+  els.q.focus();
+  void import('/assets/ui/toast.js').then((mod) => {
+    mod.showUndoToast({
+      message: 'PRONI search filters cleared.',
+      undoLabel: 'Undo',
+      undoneMessage: 'PRONI search filters restored.',
+      onUndo: () => {
+        if (state.azScope.state() !== 'none') state.azScope.to('none');
+        state.letter = '';
+        applySearch(snapshot);
+        drawAz();
+        renderActiveTokens();
+        void search(true);
+      },
+    });
+  });
+}
+
+/** Remove one active PRONI filter token by key. @param {string} key */
+function removeProniFilter(key) {
+  if (key === 'q') { els.q.value = ''; els.clear.hidden = true; }
+  else if (key === 'title') els.fTitle.value = '';
+  else if (key === 'description') els.fDescription.value = '';
+  else if (key === 'ref') els.fRef.value = '';
+  else if (key === 'dates') els.fDates.value = '';
+  else if (key === 'level') els.fLevel.value = '';
+  else if (key === 'access') els.fAccess.value = '';
+  else if (key === 'from') els.from.value = '';
+  else if (key === 'to') els.to.value = '';
+  else if (key === 'letter') { state.letter = ''; if (state.azScope.state() !== 'none') state.azScope.to('none'); }
+  else if (key === 'all') { if (state.azScope.state() !== 'none') state.azScope.to('none'); }
+  drawAz();
+  renderActiveTokens();
+  void search(true);
+}
+
 /** @param {boolean} reset a new query (else the next page of the current one) */
 async function search(reset) {
   if (state.results.state() === 'loading' && !reset) return; // a new query interrupts an in-flight load; only pagination waits
@@ -355,6 +447,7 @@ async function search(reset) {
     // is behind), so it neither writes results nor moves the machine.
     state.offset = 0; state.seen = new Set(); state.total = null; state.levels = null; state.queryId += 1; state.reqId += 1;
     state.results.to('idle');
+    renderActiveTokens();
     syncAddress();
   }
   if (resultsEnded()) return;
@@ -392,7 +485,9 @@ async function search(reset) {
     fresh.forEach((r) => { state.seen.add(r.ref); els.results.insertAdjacentHTML('beforeend', card(r)); });
     state.offset += LIMIT;
     state.results.to(batch.length < LIMIT ? 'done' : 'idle');
-    if (!state.seen.size) els.results.innerHTML = '<li class="ps-empty">No records match your search. Try fewer or broader terms.</li>';
+    if (!state.seen.size) {
+      els.results.innerHTML = `<li class="ps-empty"><div class="cg-empty-state"><span class="cg-empty-state__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span><h2 class="cg-empty-state__title">No matching records</h2><p class="cg-empty-state__reason">No records match your search. Try fewer or broader terms, or reset the active filters.</p><div class="cg-empty-state__actions"><button type="button" class="cg-button cg-button--primary" data-proni-reset>Reset filters</button></div></div></li>`;
+    }
     updateStatus();
   } catch {
     if (rid === state.reqId) els.status.textContent = 'Search is temporarily unavailable.';
@@ -439,7 +534,11 @@ function syncAddress() {
 function drawAz() {
   azClear.classList.toggle('is-active', state.azScope.state() === 'all');
   azClear.setAttribute('aria-pressed', String(state.azScope.state() === 'all'));
-  /** @type {NodeListOf<HTMLElement>} */ (els.az.querySelectorAll('.ps-az__btn')).forEach((b) => b.classList.toggle('is-active', b.dataset['letter'] === state.letter));
+  /** @type {NodeListOf<HTMLElement>} */ (els.az.querySelectorAll('.ps-az__btn')).forEach((b) => {
+    const active = b.dataset['letter'] === state.letter;
+    b.classList.toggle('is-active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
 }
 
 /** The direction button means nothing under relevance (always best first), so it is hidden there. */
@@ -539,10 +638,14 @@ async function renderRecord(ref) {
   if (token !== router.token()) return;
   if (!data || !data.item) {
     els.viewRecord.innerHTML = recordNotFound(ref);
+    focusViewHeading(els.viewRecord);
+    announceProni(`Record ${ref} not found.`);
     return;
   }
 
   els.viewRecord.innerHTML = recordHtml(data);
+  focusViewHeading(els.viewRecord);
+  announceProni(`Loaded record ${data.item.title || data.item.ref}.`);
 }
 
 /* ==================== "View on PRONI eCatalogue" page ==================== */
@@ -580,6 +683,8 @@ function renderEcat(ref) {
       </ol>
       <a class="ps-guide__cta" href="${ECAT_BROWSE}" target="_blank" rel="noopener">View record on PRONI eCatalogue now ↗</a>
     </article>`;
+  focusViewHeading(els.viewEcat);
+  announceProni(`Opened PRONI eCatalogue guide for ${ref}.`);
 }
 
 /* =============================== router =============================== */
@@ -603,10 +708,15 @@ function currentRef() {
 }
 
 function showHome() {
+  const fromSubView = view.state() !== 'search';
   showView('search');
   document.title = 'Independent PRONI Search';
   window.scrollTo(0, homeScrollY);
   syncAddress(); // back on the search page from a record: its address shows the search again
+  if (fromSubView) {
+    els.q.focus({ preventScroll: true });
+    announceProni('Returned to PRONI search.');
+  }
 }
 
 // A record address arrives with the record already on the page: the server rendered it into
@@ -763,6 +873,7 @@ function closeModal() { modal.close(); }
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((L) => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'ps-az__btn'; b.textContent = L; b.dataset['letter'] = L;
+  b.setAttribute('aria-pressed', 'false');
   els.az.appendChild(b);
 });
 const azClear = document.createElement('button');
@@ -819,6 +930,8 @@ els.az.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { const
 // One delegated handler for the whole app (search cards, record page, guide); from the eCatalogue
 // rule on, a ctrl/cmd-click is left to the browser (a new tab). The dialog's close is its own.
 onClicks(document, [
+  { sel: '[data-proni-reset]', run: () => { resetProniFilters(); } },
+  { sel: '[data-proni-remove]', run: (el) => { removeProniFilter(String(el.getAttribute('data-proni-remove') || '')); } },
   { sel: '[data-copy]', run: (el) => { void copyRef(el); } },
   { sel: '[data-expand]', run: (el) => { void toggleExpand(/** @type {string} */ (el.getAttribute('data-expand')), el); } },
   { sel: '[data-more]', run: (el) => { void expandOrOpen(el); } },

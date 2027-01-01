@@ -12,7 +12,7 @@ import dataService from '../data-service.js';
 import { icon } from './icons.js';
 import { openMenu } from './menu.js';
 import { statisticName, topicMeasures, topicOf, topicShows } from './row-model.mjs';
-import { esc, inkOn, shortProvider } from './util.js';
+import { chipContrastBoost, esc, inkOn, shortProvider } from './util.js';
 
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRow} CatalogueRow */
@@ -144,7 +144,8 @@ function target(c, s, t) {
 /** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t @param {string} [state] */
 function chipHtml(c, s, t, state = '') {
   const { id, name } = target(c, s, t);
-  return `<button type="button" class="cn-chip${state}" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" data-topic="${esc(t.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}" style="--c:${s.color};--on:${inkOn(String(s.color))}"><span class="cn-chip__dot" aria-hidden="true"></span>${icon('check', 'cn-icon cn-chip__check')}<span class="cn-chip__label">${esc(t.name)}</span></button>`;
+  const boost = chipContrastBoost(s.color);
+  return `<button type="button" class="cn-chip${state}" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" data-topic="${esc(t.id)}"${boost ? ` data-cn-boost="${boost}"` : ''} aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}" style="--c:${s.color};--on:${inkOn(String(s.color))}"><span class="cn-chip__dot" aria-hidden="true"></span>${icon('check', 'cn-icon cn-chip__check')}<span class="cn-chip__label">${esc(t.name)}</span></button>`;
 }
 
 /**

@@ -6,6 +6,7 @@
  */
 
 import uiController from '../ui-controller.js';
+import { showUndoToast } from '../../../ui/assets/toast.js';
 import { normalizeEntityName } from './helpers.mjs';
 import { loadFailureText } from './load-failure-text.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
@@ -175,6 +176,33 @@ export class UiWiringMethods {
       // The layer is gone; a stale 'timeout' left here would make the next load of the
       // same id inherit this one's verdict.
       this.settleOutcomes?.delete(mapId);
+    };
+
+    uiController.onClearAllLayers = async (mapIds) => {
+      const ids = (mapIds || []).filter((id) => this.isMapLoaded(id));
+      if (!ids.length) return;
+      await this.stopTimelineAnimation({ restoreOriginal: false });
+      this.beginNavigation(`Cleared ${ids.length} ${ids.length === 1 ? 'layer' : 'layers'}`);
+      for (const id of ids) {
+        if (!this.unloadActiveElectionForLayer(id)) this.unloadMapNow(id);
+        this.settleOutcomes?.delete(id);
+      }
+      this.syncCatalogueMapState();
+      this.updateActiveLayers();
+      this.endNavigation();
+      showUndoToast({
+        message: `Cleared ${ids.length} active ${ids.length === 1 ? 'layer' : 'layers'}.`,
+        undoLabel: 'Undo',
+        undoneMessage: `Restored ${ids.length} ${ids.length === 1 ? 'layer' : 'layers'}.`,
+        onUndo: async () => {
+          for (const id of ids) {
+            await this.loadMap(id, { fit: false }).catch(() => {});
+          }
+          this.syncCatalogueMapState();
+          this.updateActiveLayers();
+          this.updateURLState();
+        },
+      });
     };
 
     uiController.onMapToggle = (mapId) => {

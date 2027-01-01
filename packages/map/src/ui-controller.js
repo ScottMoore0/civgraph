@@ -130,6 +130,7 @@ class UIController {
         /** @type {UiCallbacks['onSplitChange']} */ this.onSplitChange = /** @type {never} */ (null);
         /** @type {UiCallbacks['onMapLoad']} */ this.onMapLoad = /** @type {never} */ (null);
         /** @type {UiCallbacks['onMapUnload']} */ this.onMapUnload = /** @type {never} */ (null);
+        /** @type {UiCallbacks['onClearAllLayers']} */ this.onClearAllLayers = undefined;
         /** @type {UiCallbacks['onMapToggle']} */ this.onMapToggle = /** @type {never} */ (null);
         /** @type {UiCallbacks['onCheckMapLoaded']} */ this.onCheckMapLoaded = /** @type {never} */ (null);
         /** @type {UiCallbacks['onCheckMapVisible']} */ this.onCheckMapVisible = /** @type {never} */ (null);

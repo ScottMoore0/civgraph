@@ -86,15 +86,61 @@ export const yearOf = (d) => {
 export const span = rowSpan;
 
 /**
- * Text colour that reads on a fill of the given colour.
+ * WCAG 2.x relative luminance of a #rrggbb hex string (0 = black, 1 = white).
+ * @param {string} hex
+ * @returns {number | null}
+ */
+export function relativeLuminance(hex) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim());
+  if (!m) return null;
+  const raw = /** @type {string} */ (m[1]);
+  const full = raw.length === 3 ? raw.split('').map((ch) => ch + ch).join('') : raw;
+  const [r, g, b] = [0, 2, 4]
+    .map((i) => parseInt(full.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * /** @type {number} */ (r) + 0.7152 * /** @type {number} */ (g) + 0.0722 * /** @type {number} */ (b);
+}
+
+/**
+ * WCAG 2.x contrast ratio between two relative luminances.
+ * @param {number} l1
+ * @param {number} l2
+ * @returns {number}
+ */
+export function contrastRatio(l1, l2) {
+  const [hi, lo] = l1 >= l2 ? [l1, l2] : [l2, l1];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const DARK_INK_LUM = relativeLuminance(MAP_COLOURS.catalogueInkDark) ?? 0.0156;
+const LIGHT_INK_LUM = relativeLuminance(MAP_COLOURS.catalogueInkLight) ?? 1;
+
+/**
+ * Text colour that meets WCAG 1.4.3 contrast on a fill of the given colour,
+ * picking whichever of catalogueInkDark or catalogueInkLight yields the higher contrast ratio.
  * @param {unknown} hex
  */
 export function inkOn(hex) {
-  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
-  if (!m) return MAP_COLOURS.catalogueInkLight;
-  const n = parseInt(/** @type {string} */ (m[1]), 16);
-  const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-  return lum > 0.6 ? MAP_COLOURS.catalogueInkDark : MAP_COLOURS.catalogueInkLight;
+  const lum = relativeLuminance(String(hex || ''));
+  if (lum === null) return MAP_COLOURS.catalogueInkLight;
+  const darkRatio = contrastRatio(lum, DARK_INK_LUM);
+  const lightRatio = contrastRatio(lum, LIGHT_INK_LUM);
+  return darkRatio >= lightRatio ? MAP_COLOURS.catalogueInkDark : MAP_COLOURS.catalogueInkLight;
+}
+
+/**
+ * For mid-luminance fills where neither dark nor light catalogue ink alone reaches 4.5:1,
+ * indicate which direction to slightly nudge the selected-chip surface so contrast is >= 4.5:1.
+ * @param {unknown} hex
+ * @returns {'light' | 'dark' | ''}
+ */
+export function chipContrastBoost(hex) {
+  const lum = relativeLuminance(String(hex || ''));
+  if (lum === null) return '';
+  const darkRatio = contrastRatio(lum, DARK_INK_LUM);
+  const lightRatio = contrastRatio(lum, LIGHT_INK_LUM);
+  if (Math.max(darkRatio, lightRatio) >= 4.5) return '';
+  return darkRatio >= lightRatio ? 'light' : 'dark';
 }
 
 /**

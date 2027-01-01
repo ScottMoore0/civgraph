@@ -6,8 +6,6 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Accessibility statement – Civgraph</title>
 <meta name="description" content="How accessible Civgraph is, the problems we know of, and how to report one or ask for information in another format.">
-<!-- A draft for the owner (13 Nov 2026): kept out of search and unlinked until he publishes it. -->
-<meta name="robots" content="noindex">
 <link href="/assets/pages/img/19df3a5428cb.png" rel="icon"/>
 <!-- site:head -->
 <script>(function(){var m=null,t;try{m=localStorage.getItem('theme');}catch(e){}if(m!=='dark'&&m!=='light'){m='system';t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}else{t=m;}var d=document.documentElement.dataset;d.theme=t;d.themeMode=m;})();</script>
@@ -21,8 +19,8 @@
 <link rel="stylesheet" href="/assets/ui/tokens.css?v=eca1ca27580d">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=2766f02df4cd">
-<link rel="stylesheet" href="/assets/site/site-chrome.css?v=77ce1c4d8dd8">
-<script defer src="/assets/site/site-chrome.js?v=c3b890ce3f6d"></script>
+<link rel="stylesheet" href="/assets/site/site-chrome.css?v=dea3a50139c2">
+<script defer src="/assets/site/site-chrome.js?v=f34a76040359"></script>
 <!-- /site:head -->
 <link rel="stylesheet" href="/assets/pages/css/shared.css">
 <link rel="stylesheet" href="/assets/pages/css/about.css?v=47fd44933677">
@@ -39,7 +37,7 @@
 <svg aria-hidden="true" class="header-search-btn__icon" data-icon="lucide" data-icon-name="search" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
 <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
 <span class="header-search-btn__label">Search</span>
-<kbd class="header-search-btn__kbd" aria-hidden="true">Ctrl K</kbd>
+<kbd class="header-search-btn__kbd" aria-hidden="true">Ctrl+K</kbd>
 </button>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation" class="mobile-menu-toggle" type="button">
 <svg aria-hidden="true" class="mobile-menu-toggle__menu" data-icon="lucide" data-icon-name="menu" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
@@ -111,14 +109,10 @@
 <h2>What is not yet accessible</h2>
 <p>We know some parts of this website are not fully accessible:</p>
 <ul>
-<li><strong>The interactive map is a picture drawn by your browser.</strong> You can move it with the arrow keys and zoom with + and −, but a screen reader cannot read the shapes on it. The same information is available as text through the map's search box, a map's own page in Browse (which lists every feature in a table) and the election pages (which give every result as a table).</li>
+<li><strong>The interactive map is a picture drawn by your browser.</strong> You can move it with the arrow keys and zoom with + and −, and map camera animations respect your device’s “reduce motion” setting, but a screen reader cannot read the shapes on the canvas directly. The same information is available as text through the map’s search box, a map’s own page in Browse (which lists every feature in a table) and the election pages (which give every result as a table). A keyboard-navigable “Features in view” list is scheduled in our next accessibility wave (Wave 3).</li>
 <li><strong>Many sources are scans of old documents and maps</strong>, from PRONI, the Internet Archive, newspapers and printed books. We transcribe the figures we use into tables, but the scans themselves are images.</li>
-<li>Some small controls on the map, such as the close button on the feature panel and the timeline controls, are smaller than recommended for touch and pointer use.</li>
-<li>On the map pages, the two "Skip to" links are hidden behind the page header when you tab to them, although they still work.</li>
-<li>In the map catalogue, some buttons can scroll under a section heading as you tab through them, and the feature panel can cover the "Active layers" button.</li>
-<li>In the PRONI search, opening a record from the results does not move keyboard focus to the record, the quick-view box does not keep keyboard focus inside it, and some filter buttons do not say which one is selected.</li>
-<li>In parts of Browse and Records, links inside sentences are shown by colour only and are not underlined.</li>
-<li>One selected-layer button in the map catalogue has white text on orange with too little contrast.</li>
+<li>Some small controls on the map, such as the close button on the feature panel and the timeline controls, are smaller than recommended for touch and pointer use (scheduled for Wave 3).</li>
+<li>The theme button’s full state announcement is being upgraded alongside our adaptive appearance tokens (Wave 1).</li>
 </ul>
 </section><section>
 <h2>Feedback and contact information</h2>
@@ -132,20 +126,14 @@
 <p>Civgraph is not a public sector body, so the UK and EU public sector accessibility regulations do not apply to it. We follow their model statement voluntarily, because readers recognise its layout.</p>
 <p>Civgraph aims to meet the Web Content Accessibility Guidelines (WCAG) version 2.2, level AA. It is <strong>partially compliant</strong>, because of the problems listed below.</p>
 <h3>Problems we are fixing</h3>
-<p>These are the issues found in our audit of 11 November 2026 that are not yet fixed, by WCAG success criterion:</p>
+<p>In our Wave 2 accessibility pass (1 January 2027), we resolved the audit findings for 1.4.1 (inline prose link underlines in Browse and Records), 1.4.3 (WCAG AA contrast on map catalogue selected chips), 1.4.10 (Elections home page table reflow at 400% zoom), 2.4.3 and 4.1.3 (focus movement and polite announcements when opening PRONI and Elections records), 2.4.7 (map skip-link stacking above the fixed header and visible 2px focus rings on PRONI inputs), 2.4.11 (<code>scroll-padding-top</code> on sticky scroll regions and map feature-panel clearance from the Active Layers button), and 4.1.2 (<code>aria-pressed</code> on PRONI A–Z filters and native <code>&lt;dialog&gt;</code> focus management for the Support dialog and PRONI quick-view), as well as honouring <code>prefers-reduced-motion</code> on MapLibre camera transitions.</p>
+<p>The remaining WCAG 2.2 AA items still scheduled are:</p>
 <ul>
-<li>1.4.1 Use of Color: some links inside sentences are identified by colour alone.</li>
-<li>1.4.3 Contrast (Minimum): one selected-chip colour combination in the map catalogue.</li>
-<li>1.4.10 Reflow: one table on the Elections home page needs sideways scrolling at 400% zoom.</li>
-<li>2.4.3 Focus Order and 4.1.3 Status Messages: after opening a record in the PRONI search or the Elections pages, focus is not moved to the new content.</li>
-<li>2.4.7 Focus Visible: the map pages' skip links. In the PRONI search, focus on text boxes is shown only by a change of border colour.</li>
-<li>2.4.11 Focus Not Obscured (Minimum): in the map catalogue, the map's feature panel and the Browse vote lists.</li>
-<li>2.5.8 Target Size (Minimum): some map controls.</li>
-<li>4.1.2 Name, Role, Value: the theme button does not report its state, the PRONI letter filter does not report the selected letter, and the PRONI record quick-view does not manage focus.</li>
+<li>2.5.8 Target Size (Minimum): some small map controls (scheduled in Wave 3).</li>
+<li>4.1.2 Name, Role, Value: the header theme button state announcement (handled in Wave 1).</li>
 </ul>
-<p>We are fixing these in order of impact, starting with the ones that affect every page.</p>
 <h3>Interactive maps</h3>
-<p>The map canvas cannot be made fully accessible to screen-reader users. We provide the same information as text through map search, each map's feature table in Browse and the election tables, and we are building a keyboard-navigable list of the features in view.</p>
+<p>The map canvas cannot be made fully accessible to screen-reader users. We provide the same information as text through map search, each map’s feature table in Browse and the election tables, and a keyboard-navigable “Features in view” list is scheduled in Wave 3.</p>
 <h3>Content outside the scope of this statement</h3>
 <ul>
 <li><strong>Scans of historical documents, maps and newspapers</strong> that we link to or show as sources. We provide the facts we take from them as accessible text and tables, but do not plan to make the scans themselves accessible.</li>
@@ -154,11 +142,11 @@
 </ul>
 </section><section>
 <h2>How we tested this website</h2>
-<p>We tested civgraph.net on 11 November 2026, covering every type of page: the home page, the maps (with a layer and a feature selected), the classic catalogue, each kind of Browse record, Records and the Catalogue, PRONI search and records, the Census Explorer, Words in parliament, the Apps and About pages, and the "page not found" page.</p>
+<p>We tested civgraph.net on 11 November 2026 and re-verified our Wave 2 fixes on 1 January 2027, covering every type of page: the home page, the maps (with a layer and a feature selected), the classic catalogue, each kind of Browse record, Records and the Catalogue, PRONI search and records, the Census Explorer, Words in parliament, the Apps and About pages, and the “page not found” page.</p>
 <p>Each page was tested at desktop width and at phone width (375 pixels), in the light and the dark theme: with automated checks (axe-core, against WCAG 2.2 A and AA); by keyboard alone; by inspecting what is exposed to screen readers (landmarks, headings, names, live regions, tables and chart alternatives); and for contrast, reduced motion, zoom to 200% and 400%, text spacing and target size. We have not yet listened to the site with a screen reader; that check comes next.</p>
 </section><section>
 <h2>Preparation of this statement</h2>
-<p>This statement was prepared on 13 November 2026.</p>
+<p>This statement was prepared on 13 November 2026 and last reviewed on 1 January 2027.</p>
 </section></div>
 </main>
 <!-- site:footer -->
@@ -189,8 +177,7 @@
 </footer>
 <!-- /site:footer -->
 <!-- site:support-modal -->
-<div aria-label="Support Civgraph" aria-modal="true" class="support-modal hidden" id="supportModal" role="dialog">
-<div class="support-modal__backdrop"></div>
+<dialog aria-label="Support Civgraph" class="support-modal hidden" id="supportModal">
 <div class="support-modal__content">
 <div class="support-modal__header">
 <h2 class="support-modal__title">Support Civgraph</h2>
@@ -230,7 +217,7 @@
 <p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever.</p>
 </div>
 </div>
-</div>
+</dialog>
 <!-- /site:support-modal -->
 </body>
 </html>

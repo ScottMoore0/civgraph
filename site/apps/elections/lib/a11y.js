@@ -82,10 +82,9 @@ export function moveFocus(root, { keepScroll, activeId }) {
     /** @type {HTMLElement | null} */ (root.querySelector(`#${CSS.escape(target.id)}`))?.focus({ preventScroll: true });
     return;
   }
-  const h1 = /** @type {HTMLElement | null} */ (root.querySelector('h1'));
-  if (!h1) return;
-  if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
-  h1.focus({ preventScroll: keepScroll });
+  const heading = /** @type {HTMLElement | null} */ (root.querySelector('h1, h2, [role="region"]')) || root;
+  if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+  heading.focus({ preventScroll: keepScroll });
 }
 
 /** The text of the last h2 or h3 before an element among its and its ancestors' earlier siblings. @param {Element} el */

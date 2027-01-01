@@ -196,6 +196,8 @@ export const CATALOGUE_CSS = `
 .cn-chip__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c, #7a8699); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
 .cn-chip .cn-chip__check { display: none; width: 14px; height: 14px; }
 .cn-chip[aria-pressed="true"] { background: var(--c, #2d3748); border-color: var(--c, #2d3748); color: var(--on, #fff); }
+.cn-chip[aria-pressed="true"][data-cn-boost="dark"] { background: color-mix(in srgb, var(--c, #2d3748) 78%, var(--text)); border-color: color-mix(in srgb, var(--c, #2d3748) 78%, var(--text)); }
+.cn-chip[aria-pressed="true"][data-cn-boost="light"] { background: color-mix(in srgb, var(--c, #2d3748) 76%, var(--surface)); border-color: var(--c, #2d3748); }
 .cn-chip[aria-pressed="true"] .cn-chip__dot { display: none; }
 .cn-chip[aria-pressed="true"] .cn-chip__check { display: block; }
 .cn-chip__more { font-size: 11px; font-weight: 700; opacity: .75; }

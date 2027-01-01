@@ -27,6 +27,7 @@ export interface UiCallbacks {
   onSplitChange: (stateId: string) => void;
   onMapLoad: (mapId: string, options?: { replace?: string[] }) => Promise<unknown>;
   onMapUnload: (mapId: string) => Promise<unknown>;
+  onClearAllLayers?: (mapIds: string[]) => Promise<unknown>;
   onMapToggle: (mapId: string) => void;
   onCheckMapLoaded: (mapId: string, how?: { single?: boolean }) => boolean;
   onCheckMapSettled: (mapId: string) => string;

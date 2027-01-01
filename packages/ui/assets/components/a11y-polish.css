@@ -1,0 +1,54 @@
+/*
+ * Wave 2 cross-cutting WCAG 2.2 AA accessibility polish (cg-a11y):
+ * - 2.4.7 Focus Visible: skip links stay strictly above fixed/sticky headers (including /maps/)
+ * - 2.4.11 Focus Not Obscured: scroll-padding-top on sticky scroll containers
+ * - 1.4.1 Use of Color: inline prose links inside record/browse blocks carry visible underlines
+ * Uses design tokens only (R9).
+ */
+.cg-skip-link:focus,
+.cg-skip-link:focus-visible {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10100;
+  transform: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+.pane__content {
+  scroll-padding-top: 10rem;
+}
+
+.cg-table-wrap,
+.browse-table-wrap,
+.el-pivot-wrap {
+  scroll-padding-top: 2.75rem;
+}
+
+.cg-a11y-focus-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  font-size: var(--text-sm);
+}
+
+.cg-a11y-focus-demo a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cg-a11y-focus-demo a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

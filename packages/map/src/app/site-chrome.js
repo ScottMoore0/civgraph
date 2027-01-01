@@ -79,66 +79,59 @@ export class SiteChromeMethods {
     // a screen reader the background is inert, so without this the announcement was
     // simply untrue.
     const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+    const isNativeDialog = typeof HTMLDialogElement !== 'undefined' && modal instanceof HTMLDialogElement && typeof modal.showModal === 'function';
     /** @type {(Element & { focus?: () => void }) | null} */
     let lastFocused = null;
 
     const focusables = () => [.../** @type {NodeListOf<HTMLElement>} */ (modal.querySelectorAll(FOCUSABLE))].filter((el) => el.offsetParent !== null);
 
-    /** @param {KeyboardEvent} event */
-    const trap = (event) => {
-      if (event.key !== 'Tab') return;
-      const items = focusables();
-      if (!items.length) return;
-      const first = /** @type {HTMLElement} */ (items[0]);
-      const last = /** @type {HTMLElement} */ (items[items.length - 1]);
-      // Wrap at both ends, and also catch the case where focus has escaped the modal
-      // entirely (a click on the background, a browser quirk) by pulling it back.
-      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    // Everything that is NOT the modal, so the background can be made inert. Computed on
-    // open rather than cached: the shell is built at runtime and children change.
-    const backgroundSiblings = () => [...document.body.children].filter((el) => el !== modal);
-
-    const open = () => {
-      lastFocused = document.activeElement;
-      modal.classList.remove('hidden');
-      backgroundSiblings().forEach((el) => {
-        el.setAttribute('aria-hidden', 'true');
-        if ('inert' in el) el.inert = true;
-      });
-      document.addEventListener('keydown', trap, true);
-      (focusables()[0] || modal).focus();
-    };
-
-    const close = () => {
-      modal.classList.add('hidden');
-      backgroundSiblings().forEach((el) => {
-        el.removeAttribute('aria-hidden');
-        if ('inert' in el) el.inert = false;
-      });
-      document.removeEventListener('keydown', trap, true);
-      // Return focus to whatever opened it, not to <body>.
+    const restoreFocus = () => {
       if (lastFocused && typeof lastFocused.focus === 'function' && document.contains(lastFocused)) {
         lastFocused.focus();
       }
       lastFocused = null;
     };
 
+    const open = () => {
+      lastFocused = document.activeElement;
+      modal.classList.remove('hidden');
+      if (isNativeDialog) {
+        if (!modal.open) modal.showModal();
+      }
+      (focusables()[0] || modal).focus();
+    };
+
+    const close = () => {
+      if (isNativeDialog) {
+        if (modal.open) modal.close();
+        else {
+          modal.classList.add('hidden');
+          restoreFocus();
+        }
+        return;
+      }
+      modal.classList.add('hidden');
+      restoreFocus();
+    };
+
     buttons.forEach((button) => button.addEventListener('click', (event) => {
       event.preventDefault();
       open();
     }));
-    modal.querySelector('.support-modal__backdrop')?.addEventListener('click', close);
+    if (isNativeDialog) {
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) close();
+      }, { signal: this.lifecycle.signal });
+      modal.addEventListener('close', () => {
+        modal.classList.add('hidden');
+        restoreFocus();
+      }, { signal: this.lifecycle.signal });
+    } else {
+      modal.querySelector('.support-modal__backdrop')?.addEventListener('click', close, { signal: this.lifecycle.signal });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) close();
+      }, { signal: this.lifecycle.signal });
+    }
     modal.querySelector('.support-modal__close')?.addEventListener('click', close);
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !modal.classList.contains('hidden')) close();
-    });
   }
 }

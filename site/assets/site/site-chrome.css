@@ -34,6 +34,62 @@
 
 /* ================================================================ header */
 
+/* WCAG 2.4.7: skip links sit strictly above sticky/fixed headers everywhere, including /maps/
+   where body.app-shell .app-header uses z-index: 10000. */
+.cg-skip-link:focus,
+.cg-skip-link:focus-visible {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10100;
+  transform: none;
+}
+
+/* WCAG 2.4.11 Focus Not Obscured on /maps/ catalogue scroll container + Active Layers clear-all button. */
+.pane__content {
+  scroll-padding-top: calc(var(--catalogue-sticky-shell-height, 110px) + 5.5rem);
+}
+
+#map .active-layers-toggle:focus-visible {
+  z-index: 1060;
+}
+
+@media (min-width: 769px) {
+  #featureInfo.feature-info {
+    top: 62px;
+  }
+}
+
+.active-layers__clear-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0 .5rem;
+  margin-bottom: .375rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.active-layers__clear-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--link);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.active-layers__clear-btn:hover {
+  background: var(--surface-sunken);
+  border-color: var(--border-input);
+}
+
+.active-layers__clear-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .app-header {
   display: flex;
   align-items: center;
@@ -562,6 +618,15 @@
   position: fixed;
   inset: 0;
   z-index: 10000;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -570,8 +635,14 @@
   animation: chrome-support-fade .2s ease;
 }
 
-.support-modal.hidden {
+.support-modal.hidden,
+dialog.support-modal:not([open]) {
   display: none;
+}
+
+.support-modal::backdrop {
+  background: var(--chrome-bg-5);
+  backdrop-filter: blur(4px);
 }
 
 .support-modal__backdrop {
@@ -584,7 +655,7 @@
 .support-modal__content {
   position: relative;
   z-index: 1;
-  width: 90%;
+  width: min(90vw, 520px);
   max-width: 520px;
   max-height: 85vh;
   overflow-y: auto;

@@ -37,7 +37,7 @@ export class MapControlMethods {
       const el = document.activeElement;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || /** @type {HTMLElement} */ (el).isContentEditable)) return;
       const modal = document.getElementById('supportModal');
-      if (modal && !modal.classList.contains('hidden')) return;
+      if (modal && ((typeof HTMLDialogElement !== 'undefined' && modal instanceof HTMLDialogElement && modal.open) || !modal.classList.contains('hidden'))) return;
 
       const featureInfo = document.getElementById('featureInfo');
       if (featureInfo && !featureInfo.classList.contains('hidden')) {

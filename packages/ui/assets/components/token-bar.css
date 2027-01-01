@@ -1,0 +1,91 @@
+/*
+ * Active filter token bar (cg-token-bar): compact horizontal row of removable
+ * filter chips with a single "Clear all" action. Uses design tokens only (R9).
+ */
+.cg-token-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-2) 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+}
+
+.cg-token-bar[hidden] {
+  display: none;
+}
+
+.cg-token {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 2px var(--space-1) 2px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+.cg-token__label {
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.cg-token__value {
+  font-weight: var(--weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 16rem;
+}
+
+.cg-token__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.cg-token__remove:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.cg-token__remove:focus-visible,
+.cg-token-bar__clear:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cg-token-bar__clear {
+  padding: 2px var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--link);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cg-token-bar__clear:hover {
+  background: var(--surface-sunken);
+}

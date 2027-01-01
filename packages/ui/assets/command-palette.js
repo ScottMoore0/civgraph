@@ -120,7 +120,7 @@ function ensureDom() {
 
   const footer = document.createElement('div');
   footer.className = 'cg-cmdk__footer';
-  footer.innerHTML = '<span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span>';
+  footer.innerHTML = '<span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span><span><kbd>?</kbd> Shortcuts</span>';
 
   panel.append(header, live, list, footer);
   overlay.append(backdrop, panel);

@@ -78,7 +78,7 @@ test('footer() and supportModal() are the shared landmarks', () => {
   assert.ok(String(footer()).startsWith('<footer class="ftr">'));
   assert.ok(String(footer()).includes('<nav aria-label="Footer navigation" class="ftr__nav">'));
   const modal = String(supportModal());
-  assert.ok(modal.includes('role="dialog"') && modal.includes('aria-modal="true"') && modal.includes('id="supportModal"'));
+  assert.ok(modal.startsWith('<dialog ') && modal.includes('aria-label="Support Civgraph"') && modal.includes('id="supportModal"'));
 });
 
 test('the static pages carry the shell exactly as shell.js renders it', () => {

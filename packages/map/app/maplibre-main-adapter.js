@@ -4,6 +4,7 @@ import { repairFeatureProperties } from '../src/renderer/feature-property-repair
 import { boundsToMapLibre } from '../src/renderer/utils.js';
 import { waitForMapSettle } from './settle.js';
 import { compositeChildIds } from '../src/map-relations.mjs';
+import { motionDuration, withReducedMotion } from '../src/renderer/reduced-motion.mjs';
 import { cdnUrl } from '../src/cdn-url.js';
 import { followFeatureIdRedirect } from '../src/app/url-compat.mjs';
 import { CHOOSABLE_BASE_MAPS, CHOOSABLE_STYLE_BASE_MAPS, resolveBaseMapId } from '../src/renderer/basemap.mjs';
@@ -354,11 +355,11 @@ export class Test2MapLibreMainAdapter {
     `;
     control.querySelector('.leaflet-control-zoom-in')?.addEventListener('click', (event) => {
       event.preventDefault();
-      map.zoomIn({ duration: 150 });
+      map.zoomIn({ duration: motionDuration(150) });
     });
     control.querySelector('.leaflet-control-zoom-out')?.addEventListener('click', (event) => {
       event.preventDefault();
-      map.zoomOut({ duration: 150 });
+      map.zoomOut({ duration: motionDuration(150) });
     });
     const compassButton = control.querySelector('.leaflet-control-compass');
     const compassIcon = /** @type {SVGElement | null} */ (control.querySelector('.test2-main-zoom-control__compass-icon'));
@@ -369,7 +370,7 @@ export class Test2MapLibreMainAdapter {
     };
     compassButton?.addEventListener('click', (event) => {
       event.preventDefault();
-      map.easeTo({ bearing: 0, pitch: 0, duration: 150 });
+      map.easeTo(withReducedMotion({ bearing: 0, pitch: 0, duration: 150 }));
     });
     map.on('rotate', updateCompass);
     map.on('rotateend', updateCompass);
@@ -1464,7 +1465,7 @@ export class Test2MapLibreMainAdapter {
     const normalized = normalizeBounds(bounds);
     if (!normalized || !this.map) return;
     if (this.renderer?.flattenAfter3d?.(normalized, { mapLibre: true })) return;
-    this.map.fitBounds(normalized, { padding: this.renderer?.fitPadding?.() ?? 36, duration: options?.smooth === false ? 0 : 400, maxZoom: 14 });
+    this.map.fitBounds(normalized, withReducedMotion({ padding: this.renderer?.fitPadding?.() ?? 36, duration: options?.smooth === false ? 0 : 400, maxZoom: 14 }));
   }
 
   /**
@@ -1870,7 +1871,7 @@ export class Test2MapLibreMainAdapter {
       .setPopup(new maplibregl.Popup().setHTML(`<strong>${escapeHtml(name || 'Selected location')}</strong>`))
       .addTo(this.map);
     this.addressMarker.togglePopup();
-    this.map.flyTo({ center: [Number(lon), Number(lat)], zoom: 14, essential: true });
+    this.map.flyTo(withReducedMotion({ center: [Number(lon), Number(lat)], zoom: 14, essential: true }));
   }
 
   removeAddressMarker() {

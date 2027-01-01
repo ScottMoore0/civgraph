@@ -1,0 +1,53 @@
+/*
+ * Breadcrumb path control (cg-breadcrumbs): compact hierarchical navigation trail.
+ * Uses design tokens and CSS logical properties only (R9).
+ */
+.cg-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) 0;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+.cg-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.cg-breadcrumbs li + li::before {
+  content: '›';
+  margin-inline: var(--space-2);
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.cg-breadcrumbs a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.cg-breadcrumbs a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.cg-breadcrumbs a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.cg-breadcrumbs [aria-current="page"] {
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}

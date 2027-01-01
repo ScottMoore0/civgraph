@@ -39,7 +39,11 @@ export class ActiveLayerMethods {
             return;
         }
 
-        const html = loadedMaps.map(map => {
+        const clearAllRow = loadedMaps.length > 0
+            ? `<div class="active-layers__clear-row"><button type="button" class="active-layers__clear-btn" data-clear-all-layers>Clear all (${loadedMaps.length})</button></div>`
+            : '';
+
+        const html = clearAllRow + loadedMaps.map(map => {
             const isVisible = visibilityMap?.get(map.id) ?? true;
             const partial = partialLayerInfo?.get(map.id);
             // The colour the layer is drawn in now: its load-order colour, or the reader's own.
@@ -125,6 +129,11 @@ export class ActiveLayerMethods {
         if (html === this._activeLayersHtml && container.querySelector('.active-layer-item')) return;
         this._activeLayersHtml = html;
         container.innerHTML = html;
+
+        container.querySelector('[data-clear-all-layers]')?.addEventListener('click', () => {
+            const ids = loadedMaps.map((m) => m.id);
+            if (this.onClearAllLayers) void this.onClearAllLayers(ids);
+        });
 
         // Add event listeners
         /** @type {NodeListOf<ViewElement>} */ (container.querySelectorAll('.visibility-btn')).forEach(btn => {

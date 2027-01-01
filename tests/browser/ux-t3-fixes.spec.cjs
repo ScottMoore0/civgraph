@@ -77,18 +77,16 @@ test('T3-06 · the support modal traps focus, inerts the background, and restore
   const state = await page.evaluate(() => {
     const modal = document.getElementById('supportModal');
     return {
+      isDialog: modal?.tagName === 'DIALOG',
+      isOpen: Boolean(modal?.open),
       focusInside: modal.contains(document.activeElement),
-      // aria-modal="true" PROMISES the background is inert. Before this fix nothing
-      // implemented that, so the promise was simply false.
-      backgroundInert: [...document.body.children]
-        .filter((el) => el !== modal)
-        .every((el) => el.getAttribute('aria-hidden') === 'true'),
     };
   });
+  expect(state.isDialog, '#supportModal should be a native <dialog>').toBe(true);
+  expect(state.isOpen, 'native <dialog> should open modally via showModal()').toBe(true);
   expect(state.focusInside, 'focus should move into the dialog on open').toBe(true);
-  expect(state.backgroundInert, 'background should be aria-hidden while the modal is open').toBe(true);
 
-  // Tab must wrap inside the dialog rather than walking out into the page behind.
+  // Tab must stay inside the modal dialog rather than walking into the page behind.
   for (let i = 0; i < 12; i += 1) await page.keyboard.press('Tab');
   expect(await page.evaluate(() => document.getElementById('supportModal').contains(document.activeElement))).toBe(true);
 
@@ -96,13 +94,11 @@ test('T3-06 · the support modal traps focus, inerts the background, and restore
   await expect(page.locator('#supportModal')).toHaveClass(/hidden/);
 
   const after = await page.evaluate(() => ({
+    isOpen: Boolean(document.getElementById('supportModal')?.open),
     restored: document.activeElement?.id || document.activeElement?.tagName,
-    backgroundRestored: [...document.body.children]
-      .filter((el) => el.id !== 'supportModal')
-      .every((el) => !el.hasAttribute('aria-hidden')),
   }));
+  expect(after.isOpen).toBe(false);
   expect(after.restored, 'focus should return to the opener, not <body>').toBe('supportBtn');
-  expect(after.backgroundRestored).toBe(true);
 });
 
 test('T3-07 · a hidden layer looks hidden, and reorder works from the keyboard', async ({ page }) => {

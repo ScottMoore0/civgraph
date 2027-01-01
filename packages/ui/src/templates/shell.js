@@ -175,7 +175,7 @@ export function header({ active = 'none', layout = 'page', skipLink = true, skip
     SVG_OPEN('header-search-btn__icon', 'search'),
     '<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>',
     '<span class="header-search-btn__label">Search</span>',
-    '<kbd class="header-search-btn__kbd" aria-hidden="true">Ctrl K</kbd>',
+    '<kbd class="header-search-btn__kbd" aria-hidden="true">Ctrl+K</kbd>',
     '</button>',
     '<button aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation" class="mobile-menu-toggle" type="button">',
     SVG_OPEN('mobile-menu-toggle__menu', 'menu'),
@@ -255,8 +255,7 @@ export function footer() {
  */
 export function supportModal() {
   return raw([
-    '<div aria-label="Support Civgraph" aria-modal="true" class="support-modal hidden" id="supportModal" role="dialog">',
-    '<div class="support-modal__backdrop"></div>',
+    '<dialog aria-label="Support Civgraph" class="support-modal hidden" id="supportModal">',
     '<div class="support-modal__content">',
     '<div class="support-modal__header">',
     '<h2 class="support-modal__title">Support Civgraph</h2>',
@@ -296,7 +295,7 @@ export function supportModal() {
     "<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever.</p>",
     '</div>',
     '</div>',
-    '</div>',
+    '</dialog>',
   ].join('\n'));
 }
 

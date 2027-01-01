@@ -63,28 +63,82 @@ export function createRouter({ home, onRoute, beforeGo, signal }) {
 
 /**
  * @param {object} o
- * @param {HTMLElement} o.root     the dialog's outer element (hidden when closed); [data-close] inside it closes it
+ * @param {HTMLElement} o.root     the dialog's outer element (<dialog> or hidden container); [data-close] inside it closes it
  * @param {HTMLElement} o.body     where its content goes
  * @param {MachineRun<'closed' | 'open'>} o.machine
  * @param {AbortSignal} o.signal
  */
 export function createModal({ root, body, machine, signal }) {
+  const isNativeDialog = typeof HTMLDialogElement !== 'undefined' && root instanceof HTMLDialogElement && typeof root.showModal === 'function';
+  /** @type {HTMLElement | null} */
+  let lastFocused = null;
+
+  const restoreFocus = () => {
+    if (lastFocused && typeof lastFocused.focus === 'function' && document.contains(lastFocused)) {
+      lastFocused.focus();
+    }
+    lastFocused = null;
+  };
+
   /** @param {boolean} open */
   const show = (open) => {
     const next = open ? 'open' : 'closed';
+    if (open) {
+      if (machine.state() !== 'open') {
+        lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        machine.to('open');
+      }
+      if (isNativeDialog) {
+        const dlg = /** @type {HTMLDialogElement} */ (root);
+        root.hidden = false;
+        if (!dlg.open) dlg.showModal();
+        const closeBtn = root.querySelector('[data-close]');
+        if (closeBtn instanceof HTMLElement) closeBtn.focus();
+      } else {
+        root.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+      return;
+    }
+
+    if (isNativeDialog) {
+      const dlg = /** @type {HTMLDialogElement} */ (root);
+      if (dlg.open) {
+        dlg.close();
+        return;
+      }
+    }
     if (machine.state() !== next) machine.to(next);
-    root.hidden = !open;
-    document.body.style.overflow = open ? 'hidden' : '';
+    root.hidden = true;
+    document.body.style.overflow = '';
+    restoreFocus();
   };
+
   root.addEventListener('click', (e) => {
-    if (/** @type {Element} */ (e.target).closest('[data-close]')) show(false);
+    const target = /** @type {Element | null} */ (e.target);
+    if (isNativeDialog && target === root) {
+      show(false);
+      return;
+    }
+    if (target?.closest('[data-close]')) show(false);
   }, { signal });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && machine.state() === 'open') show(false);
-  }, { signal });
+
+  if (isNativeDialog) {
+    root.addEventListener('close', () => {
+      if (machine.state() !== 'closed') machine.to('closed');
+      root.hidden = true;
+      document.body.style.overflow = '';
+      restoreFocus();
+    }, { signal });
+  } else {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && machine.state() === 'open') show(false);
+    }, { signal });
+  }
+
   return {
     /** Open it with `html` in it. @param {string} html */
-    open(html) { show(true); body.innerHTML = html; },
+    open(html) { body.innerHTML = html; show(true); },
     /** Replace its content (a load that finished). @param {string} html */
     fill(html) { body.innerHTML = html; },
     close: () => show(false),

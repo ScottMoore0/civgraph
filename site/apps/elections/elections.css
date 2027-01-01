@@ -468,6 +468,10 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .el-navbar[data-open] .el-navgroup__chevron { display: none; }
   .el-navbar[data-open] .el-navmenu a { padding: 0.35rem 0.45rem; font-size: var(--text-xs); white-space: normal; }
   .el-navbar[data-open] .el-navmenu a span { overflow-wrap: anywhere; }
+  /* WCAG 1.4.10 Reflow: keep Elections home page bodies table inside 320px / 400% zoom with zero horizontal overflow. */
+  .el-bodies { width: 100%; }
+  .el-bodies .el-body-link { flex-wrap: wrap; overflow-wrap: anywhere; }
+  .el-bodies td[data-label] { font-size: var(--text-xs); }
 }
 @media print {
   .el-head { background: none; border: 0; border-left: 0; padding: 0; }

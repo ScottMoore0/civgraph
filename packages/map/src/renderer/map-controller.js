@@ -31,6 +31,7 @@ import { boundsToMapLibre, clamp } from './utils.js';
 import { approximateSegmentIds, approximateSegmentLabel, resolveApproximateSegmentsUrl } from './approximate-segments.js';
 import { LAYER_LOAD } from './layer-load.mjs';
 import { BasemapManager } from './basemap.mjs';
+import { withReducedMotion } from './reduced-motion.mjs';
 import { DIRECT_GESTURE } from './gesture-state.mjs';
 import { createState, defineFlagFields, setHidden } from '../state-helpers.mjs';
 import layerTypes from '../../../registries/src/browser/layer-types.mjs';
@@ -2299,12 +2300,12 @@ export class TestMapLibreController {
     if (!this.is3dLayer(layerId)) {
       if (!this.autoTilted || [...this.layers.keys()].some((id) => this.is3dLayer(id))) return;
       this.autoTilted = false;
-      if (this.map.getPitch() > 0) this.map.easeTo({ bearing: 0, pitch: 0, duration: 600 });
+      if (this.map.getPitch() > 0) this.map.easeTo(withReducedMotion({ bearing: 0, pitch: 0, duration: 600 }));
       return;
     }
     if (this.map.getPitch() >= TERRAIN_AUTOTILT_THRESHOLD || !this.layerCanBeSeen(layerId)) return;
     this.autoTilted = true;
-    this.map.easeTo({ pitch: TERRAIN_LOAD_PITCH, duration: 700 });
+    this.map.easeTo(withReducedMotion({ pitch: TERRAIN_LOAD_PITCH, duration: 700 }));
   }
 
   /**
@@ -2351,18 +2352,18 @@ export class TestMapLibreController {
         const pitch = currentPitch < TERRAIN_AUTOTILT_THRESHOLD ? TERRAIN_LOAD_PITCH : currentPitch;
         if (pitch !== currentPitch) this.autoTilted = true;
         // MapLibre reads a center or zoom of undefined as none (the map sets no zoomSnap).
-        this.map.easeTo(/** @type {import('maplibre-gl').EaseToOptions} */ ({
+        this.map.easeTo(/** @type {import('maplibre-gl').EaseToOptions} */ (withReducedMotion({
           center: camera.center,
           zoom: camera.zoom,
           bearing: camera.bearing ?? 0,
           pitch,
           duration: 700
-        }));
+        })));
         return;
       }
     }
     if (!options.terrain && this.flattenAfter3d(boundsValue)) return;
-    this.map.fitBounds(bounds, { padding: this.fitPadding(), duration: 400 });
+    this.map.fitBounds(bounds, withReducedMotion({ padding: this.fitPadding(), duration: 400 }));
   }
 
   // 36px a side is a ninth of a phone's map, which on a short election map (the results
@@ -2394,7 +2395,7 @@ export class TestMapLibreController {
     const camera = this.map.cameraForBounds(bounds, { padding: 36, bearing: 0 });
     if (!camera) return false;
     // MapLibre reads a center or zoom of undefined as none (the map sets no zoomSnap).
-    this.map.easeTo(/** @type {import('maplibre-gl').EaseToOptions} */ ({ center: camera.center, zoom: camera.zoom, bearing: 0, pitch: 0, duration: 600 }));
+    this.map.easeTo(/** @type {import('maplibre-gl').EaseToOptions} */ (withReducedMotion({ center: camera.center, zoom: camera.zoom, bearing: 0, pitch: 0, duration: 600 })));
     return true;
   }
 

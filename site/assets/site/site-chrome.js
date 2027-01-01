@@ -212,77 +212,54 @@
   }
 
   function setupSupportModal() {
-    // Checked just below; the functions here run only once it is there.
-    var modal = /** @type {HTMLElement} */ (document.getElementById('supportModal'));
+    var modal = document.getElementById('supportModal');
     var openers = document.querySelectorAll('[data-support-open]');
     if (!modal || !openers.length) return;
 
-    // role="dialog" aria-modal="true" promises that focus stays inside the dialog, the
-    // background is inert, and focus returns to the opener on close (T3-06).
     var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+    var isNativeDialog = typeof HTMLDialogElement !== 'undefined' && modal instanceof HTMLDialogElement && typeof modal.showModal === 'function';
     /** @type {HTMLElement | null} */
     var lastFocused = null;
 
     function focusables() {
+      if (!modal) return [];
       return Array.prototype.filter.call(modal.querySelectorAll(FOCUSABLE), function (el) {
         return el.offsetParent !== null;
       });
     }
 
-    // Computed on open rather than cached: the map shell adds body children at runtime.
-    function backgroundSiblings() {
-      return Array.prototype.filter.call(document.body.children, function (el) {
-        return el !== modal;
-      });
-    }
-
-    /** @param {KeyboardEvent} event */
-    function onKeydown(event) {
-      if (event.key === 'Escape') {
-        // Captured and stopped here, so nothing behind the dialog (an open menu, a map
-        // pane) also reacts and takes focus away from the opener.
-        event.preventDefault();
-        event.stopPropagation();
-        close();
-        return;
-      }
-      if (event.key !== 'Tab') return;
-      var items = focusables();
-      if (!items.length) return;
-      var first = items[0];
-      var last = items[items.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-
-    function open() {
-      lastFocused = /** @type {HTMLElement | null} */ (document.activeElement);
-      modal.classList.remove('hidden');
-      backgroundSiblings().forEach(function (el) {
-        el.setAttribute('aria-hidden', 'true');
-        if ('inert' in el) el.inert = true;
-      });
-      document.addEventListener('keydown', onKeydown, true);
-      (focusables()[0] || modal).focus();
-    }
-
-    function close() {
-      if (modal.classList.contains('hidden')) return;
-      modal.classList.add('hidden');
-      backgroundSiblings().forEach(function (el) {
-        el.removeAttribute('aria-hidden');
-        if ('inert' in el) el.inert = false;
-      });
-      document.removeEventListener('keydown', onKeydown, true);
+    function restoreFocus() {
       if (lastFocused && typeof lastFocused.focus === 'function' && document.contains(lastFocused)) {
         lastFocused.focus();
       }
       lastFocused = null;
+    }
+
+    function open() {
+      if (!modal) return;
+      lastFocused = /** @type {HTMLElement | null} */ (document.activeElement);
+      modal.classList.remove('hidden');
+      if (isNativeDialog) {
+        var dlg = /** @type {HTMLDialogElement} */ (modal);
+        if (!dlg.open) dlg.showModal();
+      }
+      (focusables()[0] || modal).focus();
+    }
+
+    function close() {
+      if (!modal) return;
+      if (isNativeDialog) {
+        var dlg = /** @type {HTMLDialogElement} */ (modal);
+        if (dlg.open) dlg.close();
+        else {
+          modal.classList.add('hidden');
+          restoreFocus();
+        }
+        return;
+      }
+      if (modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      restoreFocus();
     }
 
     Array.prototype.forEach.call(openers, function (button) {
@@ -291,10 +268,57 @@
         open();
       });
     });
-    var backdrop = modal.querySelector('.support-modal__backdrop');
+
+    if (isNativeDialog) {
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) close();
+      }, { signal: pageLifetime.signal });
+      modal.addEventListener('close', function () {
+        if (modal) modal.classList.add('hidden');
+        restoreFocus();
+      }, { signal: pageLifetime.signal });
+    } else {
+      var backdrop = modal.querySelector('.support-modal__backdrop');
+      if (backdrop) backdrop.addEventListener('click', close);
+    }
+
     var closeButton = modal.querySelector('.support-modal__close');
-    if (backdrop) backdrop.addEventListener('click', close);
     if (closeButton) closeButton.addEventListener('click', close);
+  }
+
+  function isApplePlatform() {
+    var nav = /** @type {Navigator & { userAgentData?: { platform?: string } }} */ (navigator);
+    var p = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || '';
+    return /(Mac|iPhone|iPad|iPod)/i.test(p + ' ' + (nav.userAgent || ''));
+  }
+
+  /** @param {EventTarget | null} target */
+  function isEditableTarget(target) {
+    if (!(target instanceof Element)) return false;
+    var tag = target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    return target instanceof HTMLElement && (target.isContentEditable || Boolean(target.closest('[contenteditable="true"], [contenteditable=""]')));
+  }
+
+  function hasOpenModal() {
+    if (document.querySelector('dialog[open]')) return true;
+    var cmdk = document.getElementById('cgCommandPalette');
+    if (cmdk && !cmdk.hidden) return true;
+    var drawer = document.getElementById('cgSourceDrawer');
+    if (drawer && !drawer.hidden) return true;
+    return false;
+  }
+
+  function syncSearchShortcutHint() {
+    var btn = document.getElementById('headerSearchBtn');
+    if (!btn) return;
+    var apple = isApplePlatform();
+    var hint = apple ? '\u2318K' : 'Ctrl+K';
+    var label = 'Search Civgraph (' + hint + ')';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    var kbd = btn.querySelector('.header-search-btn__kbd');
+    if (kbd) kbd.textContent = hint;
   }
 
   function openPalette() {
@@ -303,12 +327,45 @@
     });
   }
 
+  function openShortcuts() {
+    void import('/assets/ui/shortcuts-dialog.js').then(function (mod) {
+      mod.openShortcutsDialog();
+    });
+  }
+
+  function focusPageSearch() {
+    var candidates = ['#q', '#browseSearch', '#catalogueSearch', '#el-search-q', 'main input[type="search"]'];
+    for (var i = 0; i < candidates.length; i += 1) {
+      var input = document.querySelector(/** @type {string} */ (candidates[i]));
+      if (input instanceof HTMLElement && input.offsetParent !== null) {
+        input.focus();
+        return true;
+      }
+    }
+    return false;
+  }
+
   function setupCommandPalette() {
+    syncSearchShortcutHint();
+
     document.addEventListener('keydown', function (event) {
-      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
-      if (String(event.key || '').toLowerCase() !== 'k') return;
-      event.preventDefault();
-      openPalette();
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && String(event.key || '').toLowerCase() === 'k') {
+        event.preventDefault();
+        openPalette();
+        return;
+      }
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isEditableTarget(event.target) || hasOpenModal()) return;
+
+      if (event.key === '?') {
+        event.preventDefault();
+        openShortcuts();
+        return;
+      }
+      if (event.key === '/') {
+        event.preventDefault();
+        if (!focusPageSearch()) openPalette();
+      }
     }, { signal: pageLifetime.signal });
 
     document.addEventListener('click', function (event) {

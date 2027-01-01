@@ -207,7 +207,7 @@ a { color: var(--accent-dark); }
 .ps-main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(0.75rem, 3vw, 2rem) 3rem; }
 .ps-search { background: var(--panel-blue); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1rem 0.85rem; }
 .ps-search__bar { display: flex; align-items: center; gap: 0.6rem; background: var(--ps-bg-1); border: 2px solid var(--border-input); border-radius: var(--radius); padding: 0.15rem 0.75rem; transition: border-color .12s, box-shadow .12s; }
-.ps-search__bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ps-shade-4); }
+.ps-search__bar:focus-within { border-color: var(--accent); outline: 2px solid var(--focus-ring); outline-offset: 2px; box-shadow: 0 0 0 3px var(--ps-shade-4); }
 .ps-search__icon { color: var(--muted); font-size: 1.2rem; }
 .ps-search__input { flex: 1; border: none; outline: none; font-family: var(--sans); font-size: 1.05rem; padding: 0.65rem 0; background: transparent; color: var(--ink); }
 .ps-search__clear { border: none; background: none; font-size: 1.6rem; color: var(--muted); cursor: pointer; line-height: 1; padding: 0 .2rem; }
@@ -229,7 +229,13 @@ a.ps-btn--export { text-decoration: none; display: inline-flex; align-items: cen
 .ps-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; max-width: 100%; }
 .ps-date { display: flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; color: var(--muted); min-width: 0; }
 .ps-date__input { font: inherit; font-size: 0.85rem; padding: 0.35rem 0.5rem; border: 1px solid var(--border-input); border-radius: 6px; background: var(--ps-bg-1); color: var(--ink); min-width: 0; max-width: 100%; }
-.ps-date__input:focus { outline: none; border-color: var(--accent); }
+.ps-date__input:focus { border-color: var(--accent); }
+.ps-date__input:focus-visible,
+.ps-select:focus-visible,
+.ps-field input:focus-visible,
+.ps-field select:focus-visible,
+.ps-az__btn:focus-visible,
+.ps-az__clear:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 .ps-sort { display: flex; align-items: center; gap: 0.45rem; margin-left: auto; }
 .ps-sort__label { font-size: 0.82rem; color: var(--muted); }
@@ -244,7 +250,7 @@ a.ps-btn--export { text-decoration: none; display: inline-flex; align-items: cen
 .ps-advanced[hidden] { display: none; }
 .ps-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
 .ps-field input, .ps-field select { font: inherit; font-size: 0.92rem; font-weight: 400; color: var(--ink); padding: 0.45rem 0.55rem; border: 1px solid var(--border-input); border-radius: 6px; background: var(--ps-bg-1); }
-.ps-field input:focus, .ps-field select:focus { outline: none; border-color: var(--accent); }
+.ps-field input:focus, .ps-field select:focus { border-color: var(--accent); }
 
 /* A-Z centred across two rows */
 .ps-az { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.32rem; max-width: 33rem; margin: 0.9rem auto 0; padding-top: 0.85rem; border-top: 1px solid var(--line); }
@@ -279,13 +285,18 @@ a.ps-btn--export { text-decoration: none; display: inline-flex; align-items: cen
 .ps-deep #viewSearch { display: none; }
 .ps-main > [id^="view"] > .ps-loading:only-child { min-height: 100vh; box-sizing: border-box; }
 
-/* modal */
-.ps-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-.ps-modal[hidden] { display: none; }
+/* modal (native <dialog>) */
+.ps-modal { position: fixed; inset: 0; z-index: 50; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.ps-modal[hidden], dialog.ps-modal:not([open]) { display: none; }
+dialog.ps-modal::backdrop { background: var(--ps-bg-6); }
 .ps-modal__backdrop { position: absolute; inset: 0; background: var(--ps-bg-6); }
 .ps-modal__panel { position: relative; background: var(--ps-bg-1); border-radius: var(--radius); max-width: 720px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 12px 40px var(--ps-shade-1); }
 .ps-modal__close { position: absolute; top: 0.5rem; right: 0.7rem; border: none; background: none; font-size: 1.8rem; line-height: 1; color: var(--muted); cursor: pointer; }
 .ps-modal__close:hover { color: var(--ink); }
+.ps-modal__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+#viewRecord h1[tabindex="-1"]:focus,
+#viewRecord h2[tabindex="-1"]:focus,
+#viewEcat h2[tabindex="-1"]:focus { outline: none; }
 .ps-modal__body { padding: 1.4rem 1.5rem 1.6rem; overflow: auto; }
 .ps-modal__body h2 { font-family: var(--serif); margin: 0 1.5rem 0.2rem 0; color: var(--brand); font-size: 1.3rem; }
 .ps-modal__ref { font-family: ui-monospace, monospace; color: var(--accent-dark); font-size: 0.9rem; }

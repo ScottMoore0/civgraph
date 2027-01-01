@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=d305c1a0d14b">
 <script defer src="/assets/site/site-chrome.js?v=55992f98f38b"></script>
 <!-- /site:head -->
+  <link rel="stylesheet" href="/assets/ui/components.css">
   <link rel="stylesheet" href="/apps/proni-search/app.css?v=dd21238ed994">
   <link rel="canonical" href="https://civgraph.net/proni">
   <meta property="og:type" content="website">
@@ -135,7 +136,9 @@
         </div>
       </section>
 
+      <div id="activeTokens" class="cg-token-bar" role="region" aria-label="Active filters" hidden></div>
       <p class="ps-status" id="status" aria-live="polite"></p>
+      <div id="proniAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
       <ul class="ps-results" id="results"></ul>
       <div class="ps-sentinel" id="sentinel"></div>
     </div>
@@ -162,13 +165,12 @@ eCatalogue <a href="https://apps.proni.gov.uk/eCatNI_IE/SearchPage.aspx" target=
 </section>
 <!-- /proni:footer -->
 
-  <div class="ps-modal" id="modal" hidden>
-    <div class="ps-modal__backdrop" data-close></div>
-    <div class="ps-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <dialog class="ps-modal" id="modal" aria-labelledby="modalTitle" hidden>
+    <div class="ps-modal__panel">
       <button type="button" class="ps-modal__close" data-close aria-label="Close">×</button>
       <div class="ps-modal__body" id="modalBody"></div>
     </div>
-  </div>
+  </dialog>
 
   <script type="importmap">{"imports":{"/apps/proni-search/state-machines.js":"/apps/proni-search/state-machines.js?v=d02dee685bab","/assets/ui/state/machine.js":"/assets/ui/state/machine.js?v=0aa7e114e335","/pkg/core/src/format.js":"/pkg/core/src/format.js?v=0f151a7b995b","/pkg/core/src/html.js":"/pkg/core/src/html.js?v=530f0ca2b066","/pkg/ui/search-app/controller.js":"/pkg/ui/search-app/controller.js?v=71c60e3ce404","/pkg/ui/search-app/state-machines.js":"/pkg/ui/search-app/state-machines.js?v=4e4745b91b79","/pkg/ui/search-app/templates.js":"/pkg/ui/search-app/templates.js?v=cd235258d10f","/pkg/ui/src/templates/proni/record-view.js":"/pkg/ui/src/templates/proni/record-view.js?v=c801450b36f4"}}</script>
   <script type="module" src="/apps/proni-search/app.js?v=1b0098b0568c"></script>

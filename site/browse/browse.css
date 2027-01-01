@@ -74,8 +74,12 @@ a:hover {
 }
 
 .browse-search__field:focus {
-  outline: none;
   border-color: var(--color-primary-light);
+}
+
+.browse-search__field:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 /* The placeholder at #757575 was about 3.9:1 on the dark field; the muted text colour passes
@@ -212,6 +216,24 @@ a:hover {
   min-width: 0;
   padding: var(--space-3) var(--space-4) var(--space-6);
   overflow: auto;
+  scroll-padding-top: 3.5rem;
+}
+
+/* WCAG 1.4.1 Use of Color: inline prose and record links inside Browse and Records carry visible
+   underlines (not colour alone), while navigation links, buttons and tabs keep their own styling. */
+.browse-content :is(p, dd, li, td, th, .browse-description, .browse-context, .browse-reader-summary__lede, .browse-detail__body, .proni-breadcrumb, .proni-provenance) a:not(.browse-btn, .contributor-btn, .browse-group-link, .browse-tab, .cg-button, .cg-tabs__tab, .cg-party, .cg-segmented a) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* WCAG 2.4.11 Focus Not Obscured: keep focused rows/links clear of sticky table headers. */
+.browse-table-wrap {
+  scroll-padding-top: 3rem;
+}
+
+.browse-table tr,
+.browse-card {
+  scroll-margin-top: 3.25rem;
 }
 
 /* The heading's line: the title, what it is, and (on a list) what the list holds. */
