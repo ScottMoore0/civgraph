@@ -13,6 +13,7 @@ import { bindCensusReturns, censusReturnsSlot } from './census-returns.js';
 import { bindReturns1659, returns1659Slot } from './returns-1659.js';
 import { panelPropertyRows, ulsterScotsField } from './feature-property-rows.mjs';
 import { renderFeatureCrossLinksHtml } from './feature-cross-links.mjs';
+import { mountFeatureBottomSheet } from './bottom-sheet.js';
 import { isLocalPath } from '../../../core/src/internal-notes.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
@@ -275,6 +276,16 @@ export class FeatureInfoMethods {
             });
         });
 
+        const sheetHost = /** @type {UIControllerThis & { _featureBottomSheet?: ReturnType<typeof mountFeatureBottomSheet> }} */ (this);
+        if (!sheetHost._featureBottomSheet) {
+            sheetHost._featureBottomSheet = mountFeatureBottomSheet({
+                panel,
+                signal: this.lifecycle.signal,
+                onDismiss: () => this.hideFeatureInfo()
+            });
+        } else {
+            sheetHost._featureBottomSheet.reset();
+        }
         panel.classList.remove('hidden');
     }
 

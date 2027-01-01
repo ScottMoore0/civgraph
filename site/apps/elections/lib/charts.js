@@ -8,6 +8,7 @@
 import { esc, fmtInt, inkOn } from './format.js';
 import { inQuotas } from './stv.js';
 import { partyColour } from './party.js';
+import { seriesDashPattern, seriesMarkerShape } from './chart-takeaway.js';
 import { seatPositions } from '../../../pkg/core/src/election-domain.mjs';
 import { electionsAppColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 
@@ -273,7 +274,7 @@ export function trendLines(series, opts = {}) {
   const W = 560;
   const H = 240;
   const L = 34;
-  const R = 8;
+  const R = series.length > 1 ? 64 : 8;
   const T = 8;
   const B = 22;
   const x = (/** @type {string} */ d) => L + ((W - L - R) * (t(d) - t0)) / (t1 - t0);
@@ -281,11 +282,35 @@ export function trendLines(series, opts = {}) {
   const grid = Array.from({ length: top / 10 + 1 }, (_, i) => i * 10).map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="currentColor" stroke-opacity="0.15"/><text x="${L - 4}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor">${v}</text>`).join('');
   const label = opts.dateLabel || ((/** @type {string} */ d) => d);
   const axis = `<text x="${L}" y="${H - 6}" font-size="10" fill="currentColor">${esc(label(/** @type {string} */ (dates[0])))}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="10" fill="currentColor">${esc(label(/** @type {string} */ (dates.at(-1))))}</text>`;
-  const marks = series.map((s) => {
+  const multi = series.length > 1;
+  /** @param {number} cx @param {number} cy @param {'circle' | 'square' | 'diamond' | 'triangle'} shape @param {string} colour @param {string} tip */
+  const markerSvg = (cx, cy, shape, colour, tip) => {
+    const xStr = cx.toFixed(1);
+    const yStr = cy.toFixed(1);
+    if (shape === 'square') {
+      return `<rect x="${(cx - 2.2).toFixed(1)}" y="${(cy - 2.2).toFixed(1)}" width="4.4" height="4.4" fill="${colour}" fill-opacity="0.55"><title>${tip}</title></rect>`;
+    }
+    if (shape === 'diamond') {
+      return `<polygon points="${xStr},${(cy - 2.8).toFixed(1)} ${(cx + 2.8).toFixed(1)},${yStr} ${xStr},${(cy + 2.8).toFixed(1)} ${(cx - 2.8).toFixed(1)},${yStr}" fill="${colour}" fill-opacity="0.55"><title>${tip}</title></polygon>`;
+    }
+    if (shape === 'triangle') {
+      return `<polygon points="${xStr},${(cy - 2.8).toFixed(1)} ${(cx + 2.6).toFixed(1)},${(cy + 2.2).toFixed(1)} ${(cx - 2.6).toFixed(1)},${(cy + 2.2).toFixed(1)}" fill="${colour}" fill-opacity="0.55"><title>${tip}</title></polygon>`;
+    }
+    return `<circle cx="${xStr}" cy="${yStr}" r="2.2" fill="${colour}" fill-opacity="0.5"><title>${tip}</title></circle>`;
+  };
+  const marks = series.map((s, idx) => {
     const colour = esc(partyColour(s.colour));
-    const dots = (s.dots || []).map(([d, v]) => `<circle cx="${x(d).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2" fill="${colour}" fill-opacity="0.45"><title>${esc(s.label)}: ${v}</title></circle>`).join('');
-    const path = s.line.length > 1 ? `<polyline fill="none" stroke="${colour}" stroke-width="2" points="${s.line.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"><title>${esc(s.label)}</title></polyline>` : '';
-    return `<g>${dots}${path}</g>`;
+    const dash = multi ? seriesDashPattern(idx) : '';
+    const shape = multi ? seriesMarkerShape(idx) : 'circle';
+    const dashAttr = dash ? ` stroke-dasharray="${dash}"` : '';
+    const dots = (s.dots || []).map(([d, v]) => markerSvg(x(d), y(v), shape, colour, `${esc(s.label)}: ${v}`)).join('');
+    const path = s.line.length > 1 ? `<polyline fill="none" stroke="${colour}" stroke-width="2"${dashAttr} points="${s.line.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"><title>${esc(s.label)}</title></polyline>` : '';
+    const last = s.line.at(-1);
+    const shortLabel = s.label.length > 10 ? `${s.label.slice(0, 9)}…` : s.label;
+    const endLabel = multi && last
+      ? `<text x="${(x(last[0]) + 4).toFixed(1)}" y="${(y(last[1]) + 3.5).toFixed(1)}" font-size="10" fill="currentColor">${esc(shortLabel)}</text>`
+      : '';
+    return `<g data-series-index="${idx}" data-marker-shape="${shape}">${dots}${path}${endLabel}</g>`;
   }).join('');
   const title = opts.title || 'Trend';
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-trend"><title>${esc(title)}</title>${grid}${axis}${marks}</svg>`;

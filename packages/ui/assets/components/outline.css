@@ -1,0 +1,110 @@
+/*
+ * Compact hierarchical outline / tree view (HIG Wave 3: Outline views).
+ *
+ * Shared pattern for administrative geography hierarchies (Province -> County -> District ->
+ * Ward -> Townland) and PRONI archival trees (Fonds -> Sub-series -> Item), using crisp 1px
+ * indentation guides and compact disclosure chevrons. Tokens only (R9).
+ */
+.cg-outline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+.cg-outline__list {
+  margin: 0 0 0 var(--space-3);
+  padding: 0 0 0 var(--space-3);
+  list-style: none;
+  border-inline-start: 1px solid var(--border);
+}
+
+.cg-outline__item {
+  margin: 0;
+  padding: 0;
+}
+
+.cg-outline__node {
+  margin: 0;
+}
+
+.cg-outline__summary,
+.cg-outline__leaf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+.cg-outline__summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: var(--weight-medium);
+}
+
+.cg-outline__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cg-outline__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.cg-outline__summary .cg-outline__label::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  flex-shrink: 0;
+  border-inline-end: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--transition-fast);
+  margin-inline-end: 2px;
+}
+
+.cg-outline__node[open] > .cg-outline__summary .cg-outline__label::before {
+  transform: rotate(45deg);
+}
+
+.cg-outline__summary:hover,
+.cg-outline__leaf:hover {
+  background: var(--surface-raised);
+}
+
+.cg-outline__summary:focus-visible,
+.cg-outline__leaf:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.cg-outline__leaf[aria-current="true"],
+.cg-outline__leaf[aria-current="page"] {
+  background: var(--menu-current);
+  font-weight: var(--weight-semibold);
+}
+
+.cg-outline__meta {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .cg-outline__summary,
+  .cg-outline__leaf {
+    min-height: 44px;
+    align-items: center;
+  }
+}

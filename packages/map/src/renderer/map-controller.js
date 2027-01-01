@@ -41,6 +41,13 @@ import { INDEXED_TILES_PROTOCOL, loadIndexedTile, registerTilePyramid, unregiste
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { outlineFromFragments } from './selection-outline.mjs';
 import { pickClickHit, pickHoverHit } from './hover-hit.mjs';
+import {
+  attachClusterClickExpansion,
+  buildClusterLayerSpecs,
+  buildClusteredGeoJsonSource,
+  countGeoJsonFeatures,
+  shouldClusterPointSource
+} from './point-cluster.mjs';
 
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').LngLat} LngLat */
@@ -1562,6 +1569,44 @@ export class TestMapLibreController {
    */
   setPointSize(layerId, size) {
     this.pointCloudLayers?.get(layerId)?.setPointSize(clamp(Number(size) || 2.5, 0.5, 10));
+  }
+
+  /**
+   * Add a dense GeoJSON point layer with MapLibre clustering (`cluster: true`), cluster count
+   * badges, and click-to-zoom expansion (HIG Wave 3). Polygon, line, PMTiles, MVT, raster, and
+   * 3D layers never enter this path.
+   * @param {ControllerLayer} layer
+   * @param {string | import('geojson').GeoJSON} data
+   * @param {{ sourceId: string, lineId: string, signal?: AbortSignal | undefined }} ids
+   * @returns {{ layerIds: string[], cleanup: () => void } | null}
+   */
+  addClusteredGeoJsonPointLayer(layer, data, ids) {
+    const featureCount = countGeoJsonFeatures(data);
+    if (!shouldClusterPointSource(layer, featureCount)) return null;
+    const clusterCircleId = `${ids.lineId}-clusters`;
+    const clusterCountId = `${ids.lineId}-cluster-count`;
+    const sourceSpec = buildClusteredGeoJsonSource(data);
+    if (!this.map.getSource(ids.sourceId)) {
+      this.map.addSource(ids.sourceId, sourceSpec);
+    }
+    const specs = buildClusterLayerSpecs(layer, {
+      sourceId: ids.sourceId,
+      clusterCircleId,
+      clusterCountId,
+      unclusteredId: ids.lineId,
+    });
+    this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ (specs.clusterCircleLayer));
+    this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ (specs.clusterCountLayer));
+    this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ (specs.unclusteredPointLayer));
+    const cleanup = attachClusterClickExpansion(/** @type {Parameters<typeof attachClusterClickExpansion>[0]} */ (/** @type {unknown} */ (this.map)), {
+      sourceId: ids.sourceId,
+      clusterLayerId: clusterCircleId,
+      signal: ids.signal,
+    });
+    return {
+      layerIds: [clusterCircleId, clusterCountId, ids.lineId],
+      cleanup,
+    };
   }
 
   /**

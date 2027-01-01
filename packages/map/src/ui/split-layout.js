@@ -10,6 +10,13 @@ import { readStored } from '../storage-keys.mjs';
 import { catalogueNextRequested } from '../catalogue/flag.js';
 import { installSplit } from '../catalogue/split.js';
 import { SPLIT_ALLOWED } from '../ui-state-machines.mjs';
+import {
+    DEFAULT_SPLIT_PERCENT,
+    clampSplitPercent,
+    percentForSplitState,
+    resolveSplitKeyAction,
+    splitStateForPercent
+} from './split-drag-model.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('../ui-controller-types.d.ts').HtmlRoot} HtmlRoot */
@@ -63,19 +70,21 @@ export class SplitLayoutMethods {
         if (!splitDrag || !appMain) return;
 
         let isDragging = false;
+        let currentPercent = percentForSplitState(this.currentStateId);
 
+        /** @param {number} percent */
+        const syncSeparatorAria = (percent) => {
+            const rounded = Math.round(Math.max(0, Math.min(100, percent)));
+            splitDrag.setAttribute('aria-valuenow', String(rounded));
+        };
+        syncSeparatorAria(currentPercent);
 
         /** @param {MouseEvent | TouchEvent} e */
         const getPosition = (e) => {
             const clientX = /** @type {TouchEvent} */ (e).touches ? /** @type {Touch} */ (/** @type {TouchEvent} */ (e).touches[0]).clientX : /** @type {MouseEvent} */ (e).clientX;
             const rect = appMain.getBoundingClientRect();
-            let percent = ((clientX - rect.left) / rect.width) * 100;
-
-            // 5px protection buffer on edges
-            const minPercent = (5 / rect.width) * 100;
-            const maxPercent = 100 - minPercent;
-
-            return Math.max(minPercent, Math.min(maxPercent, percent));
+            const percent = ((clientX - rect.left) / rect.width) * 100;
+            return clampSplitPercent(percent, rect.width);
         };
 
         // The split position is set on the SHELL rather than on .app-main.
@@ -103,20 +112,12 @@ export class SplitLayoutMethods {
             if (!isDragging) return;
 
             const position = getPosition(e);
+            currentPercent = position;
             splitHost.style.setProperty('--split-position', `${position}%`);
+            syncSeparatorAria(position);
 
             // Update state based on position
-            if (position < 10) {
-                /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = 'map-full';
-            } else if (position < 30) {
-                /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = 'map-75';
-            } else if (position < 60) {
-                /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = 'balanced';
-            } else if (position < 85) {
-                /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = 'info-75';
-            } else {
-                /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = 'info-full';
-            }
+            /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = splitStateForPercent(position);
         };
 
         const endDrag = () => {
@@ -151,10 +152,40 @@ export class SplitLayoutMethods {
         document.addEventListener('touchmove', doDrag, { passive: true, signal: this.lifecycle.signal });
         document.addEventListener('touchend', endDrag, { signal: this.lifecycle.signal });
 
+        // Keyboard resize on the vertical separator (HIG Wave 3): Left/Right arrows (24px, Shift 72px),
+        // Home/End (collapse/expand catalogue), Enter/Space (reset 50/50). When the rebuilt catalogue's
+        // installSplit() owns the handle, defer to it so the two handlers never double-step.
+        splitDrag.addEventListener('keydown', (event) => {
+            if (this._catalogueSplit) return;
+            const rect = appMain.getBoundingClientRect();
+            const width = rect.width || window.innerWidth || 1000;
+            const infoPane = appMain.querySelector('.pane--info');
+            const measuredPercent = infoPane
+                ? (infoPane.getBoundingClientRect().width / width) * 100
+                : currentPercent;
+            const action = resolveSplitKeyAction(event, Number.isFinite(measuredPercent) ? measuredPercent : currentPercent, width);
+            if (!action) return;
+            event.preventDefault();
+            currentPercent = action.percent;
+            splitHost.style.setProperty('--split-position', `${action.percent}%`);
+            /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = action.stateId;
+            this.updateSplitState();
+            syncSeparatorAria(action.percent);
+            this.savePreference();
+            if (this.onSplitChange) this.onSplitChange(this.currentStateId);
+            requestAnimationFrame(() => {
+                if (window.mapController?.map) {
+                    window.mapController.map.invalidateSize();
+                }
+            });
+        }, { signal: this.lifecycle.signal });
+
         // Double-click to reset to balanced
         splitDrag.addEventListener('dblclick', () => {
+            currentPercent = DEFAULT_SPLIT_PERCENT;
             this.setSplitState('balanced');
-            splitHost.style.setProperty('--split-position', '50%');
+            splitHost.style.setProperty('--split-position', `${DEFAULT_SPLIT_PERCENT}%`);
+            syncSeparatorAria(DEFAULT_SPLIT_PERCENT);
         });
 
         // With the rebuilt catalogue (test site only), the pane takes the width its content
@@ -216,6 +247,10 @@ export class SplitLayoutMethods {
             /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = allowedStates[0]?.id || 'balanced';
         }
         /** @type {HTMLElement} */ (shell).dataset['splitState'] = this.currentStateId;
+        const splitDrag = document.getElementById('splitDrag');
+        if (splitDrag) {
+            splitDrag.setAttribute('aria-valuenow', String(percentForSplitState(this.currentStateId)));
+        }
         const buttons = /** @type {NodeListOf<ViewElement>} */ (/** @type {HtmlRoot} */ (document).querySelectorAll('.split-toggle__btn'));
         buttons.forEach(btn => {
             const isActive = btn.dataset['action'] === this.currentStateId;

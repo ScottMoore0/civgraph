@@ -37,7 +37,7 @@ export async function render(root, route, ctx) {
   root.innerHTML = `${head}
     <form class="el-controls el-be-form" id="be-form" onsubmit="return false">
       <label>${esc(TEXT.body)} <select id="be-body" name="be-body">${opt('', TEXT.any, !state.body)}${bodyGroups(bodies).map((g) => `<optgroup label="${esc(g.group === '' ? TEXT.bodiesGroup : g.group === 'councils' ? TEXT.councilsGroup : g.group)}">${g.options.map((b) => opt(b.key, `${b.name} (${fmtInt(b.count)})`, b.key === state.body)).join('')}</optgroup>`).join('')}</select></label>
-      <label>${esc(TEXT.area)} <input id="be-area" name="be-area" type="search" value="${esc(state.area)}" autocomplete="off"></label>
+      <label>${esc(TEXT.area)} <input id="be-area" name="be-area" type="search" enterkeyhint="search" value="${esc(state.area)}" autocomplete="off"></label>
       <label>${esc(TEXT.winningParty)} ${partySelect('be-win', state.win)}</label>
       <label>${esc(TEXT.defendingParty)} ${partySelect('be-def', state.def)}</label>
       <label>${esc(TEXT.result)} <select id="be-result" name="be-result">${opt('', TEXT.any, !state.result)}${opt('held', TEXT.held, state.result === 'held')}${opt('gained', TEXT.gained, state.result === 'gained')}${opt('unknown', TEXT.notRecordedOption, state.result === 'unknown')}</select></label>

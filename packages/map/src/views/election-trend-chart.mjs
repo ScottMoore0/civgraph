@@ -28,6 +28,53 @@ const MIN_COLUMN_GAP = 7;      // Minimum horizontal distance between two electi
 const MIN_TICK_SPACING = 58;   // Minimum horizontal distance between two year labels.
 const YEAR_STEPS = [1, 2, 5, 10, 20, 25, 50, 100];
 
+/** Secondary non-colour dash patterns for multi-series trend lines (HIG Wave 3). */
+export const TREND_DASH_PATTERNS = Object.freeze([
+  '',
+  '6 3',
+  '2 3',
+  '8 3 2 3',
+  '10 4',
+  '4 2 2 2',
+  '12 3 3 3',
+  '3 2',
+]);
+
+/**
+ * Return the stroke-dasharray string for a series index (0 = solid).
+ * @param {number} index
+ * @returns {string}
+ */
+export function trendDashPattern(index) {
+  const safe = Math.max(0, Math.floor(Number(index) || 0));
+  return /** @type {string} */ (TREND_DASH_PATTERNS[safe % TREND_DASH_PATTERNS.length]);
+}
+
+/**
+ * Plain-language 1-sentence takeaway for a trend chart model.
+ * @param {TrendModel} model
+ * @returns {string}
+ */
+export function trendChartTakeaway(model) {
+  const { elections, series } = model;
+  if (!elections.length || !series.length) return '';
+  const lastIdx = elections.length - 1;
+  const lastYear = elections[lastIdx]?.year || '';
+  const atLatest = series
+    .filter((s) => s.values[lastIdx] !== null && s.values[lastIdx] !== undefined)
+    .sort((a, b) => (b.values[lastIdx]?.share || 0) - (a.values[lastIdx]?.share || 0));
+  const lead = atLatest[0] || series[0];
+  if (!lead) return '';
+  const second = atLatest[1];
+  const leadShare = atLatest[0] ? (atLatest[0].values[lastIdx]?.share ?? lead.latestShare) : lead.latestShare;
+  const yearPhrase = lastYear ? ` in ${lastYear}` : '';
+  if (second) {
+    const secondShare = second.values[lastIdx]?.share ?? second.latestShare;
+    return `${lead.party} led${yearPhrase} at ${formatShare(leadShare)}, ahead of ${second.party} at ${formatShare(secondShare)}.`;
+  }
+  return `${lead.party} stood at ${formatShare(leadShare)}${yearPhrase}.`;
+}
+
 /**
  * The election a point belongs to, as the manager passes it (a manifest entry or bundle).
  * @typedef {{ [field: string]: unknown, key?: string, body?: string, date?: string }} TrendEntry
@@ -447,8 +494,11 @@ export function renderTrendChartSvg(model, layout, options = {}) {
     return `<text class="trend-axis trend-axis--x" x="${x.toFixed(1)}" y="${height - 8}" text-anchor="${anchor}">${tick.year}</text>`;
   }).join('');
 
-  const seriesMarkup = layout.series.map((item) => {
+  const multiSeries = layout.series.length > 1;
+  const seriesMarkup = layout.series.map((item, seriesIndex) => {
     const colour = escapeHtml(item.colour);
+    const dash = multiSeries ? trendDashPattern(seriesIndex) : '';
+    const dashAttr = dash ? ` stroke-dasharray="${dash}"` : '';
     const path = item.segments
       .map((segment) => segment.map((point, index) => `${index === 0 ? 'M' : 'L'}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(''))
       .join('');
@@ -464,9 +514,9 @@ export function renderTrendChartSvg(model, layout, options = {}) {
       const title = escapeHtml(`${item.party}: ${formatShare(marker.share)} at ${[election.year, election.body].filter(Boolean).join(' ')}`);
       return `<circle class="trend-marker" data-election-index="${marker.index}" cx="${marker.x.toFixed(1)}" cy="${marker.y.toFixed(1)}" r="3.5"><title>${title}</title></circle>`;
     }).join('');
-    return `<g class="trend-series" data-party="${escapeHtml(item.key)}" style="--trend-colour:${colour}">`
+    return `<g class="trend-series" data-party="${escapeHtml(item.key)}" data-series-index="${seriesIndex}" style="--trend-colour:${colour}">`
       + gaps
-      + (path ? `<path class="trend-line" d="${path}"/>` : '')
+      + (path ? `<path class="trend-line" d="${path}"${dashAttr}/>` : '')
       + dots
       + (path ? `<path class="trend-hit" d="${path}"/>` : '')
       + markers

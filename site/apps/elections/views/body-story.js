@@ -7,6 +7,7 @@
 import { appUrl, esc, fmtDate, fmtInt, fmtPct } from '../lib/format.js';
 import { lineChart, stackedColumns } from '../lib/charts.js';
 import { chartData } from '../lib/chart-data.js';
+import { chartTakeawayHtml, seatTakeaway, turnoutTakeaway } from '../lib/chart-takeaway.js';
 import { partyChip } from '../lib/party.js';
 import { BODY_STORY_TEXT as T, bodyGovernments, seatSeries, turnoutPoints } from '../lib/body-story.js';
 import { governments } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
@@ -27,10 +28,14 @@ export function bodyStoryHtml(table, slug) {
   const rows = story.elections;
   const parties = table?.parties || {};
   const { series, columns } = seatSeries(rows, parties, { others: T.others });
+  const latestCol = columns[columns.length - 1];
+  const seatsTakeaway = latestCol
+    ? chartTakeawayHtml(seatTakeaway(latestCol.parts.map((p) => ({ party: p.key, seats: p.value })), latestCol.seats))
+    : '';
   const seats = `<section aria-labelledby="el-story-seats" data-story-seats><h2 id="el-story-seats">${esc(T.seatsHeading)}</h2>
-    <figure class="cg-chart el-story-chart">${stackedColumns(columns, { title: T.seatsTitle })}
+    <figure class="cg-chart el-story-chart">${seatsTakeaway}${stackedColumns(columns, { title: T.seatsTitle })}
       <figcaption>${esc(T.seatsCaption)}</figcaption>
-      <p class="el-legend">${series.map((s) => partyChip(s.name, s.colour)).join(' ')}</p>
+      <p class="cg-chart__legend el-legend">${series.map((s) => partyChip(s.name, s.colour)).join(' ')}</p>
       ${chartData({
         id: 'story-seats', caption: T.seatsTitle, file: `${slug}-seats-by-election`,
         columns: [{ label: T.election }, { label: T.members, num: true, format: fmtInt }, ...series.map((s) => ({ label: s.name, num: true, format: fmtInt }))],
@@ -39,7 +44,7 @@ export function bodyStoryHtml(table, slug) {
   const points = turnoutPoints(rows);
   const anyTurnout = points.some((p) => p.value !== null);
   const turnout = `<section aria-labelledby="el-story-turnout" data-story-turnout><h2 id="el-story-turnout">${esc(T.turnoutHeading)}</h2>
-    ${anyTurnout ? `<figure class="cg-chart el-story-chart">${lineChart(points, { title: T.turnoutTitle, max: 100, format: (v) => fmtPct(v) })}
+    ${anyTurnout ? `<figure class="cg-chart el-story-chart">${chartTakeawayHtml(turnoutTakeaway(points))}${lineChart(points, { title: T.turnoutTitle, max: 100, format: (v) => fmtPct(v) })}
       <figcaption>${esc(T.turnoutCaption)}</figcaption>
       ${chartData({
         id: 'story-turnout', caption: T.turnoutTitle, file: `${slug}-turnout-by-election`,

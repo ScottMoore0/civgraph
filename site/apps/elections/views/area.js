@@ -15,6 +15,7 @@ import { TEXT, fill } from '../lib/places-text.js';
 import { spellByeElection } from '../../../pkg/core/src/bye-election.mjs';
 import { trendChart, trendTable } from '../lib/trend.js';
 import { chartData } from '../lib/chart-data.js';
+import { chartTakeawayHtml, trendTakeaway } from '../lib/chart-takeaway.js';
 import { contestVerdict } from '../lib/verdict.js';
 
 /** @typedef {import('../lib/area.js').Series} Series */
@@ -71,9 +72,11 @@ function seriesHtml(s, i, width) {
 /** @param {NonNullable<ReturnType<typeof trendChart>>} chart @param {string} id */
 function chartHtml(chart, id) {
   const table = trendTable(chart.model);
+  const takeaway = chartTakeawayHtml(trendTakeaway(chart.model));
   return `<h3 id="${id}">${esc(TEXT.areaTrend)}</h3>
     <figure class="cg-chart el-trend">
-      <ul class="el-trend-legend">${table.parties.map((p) => `<li>${partyChip(p.party, p.colour)}</li>`).join('')}</ul>
+      ${takeaway}
+      <ul class="cg-chart__legend el-trend-legend">${table.parties.map((p) => `<li class="cg-chart__legend-item">${partyChip(p.party, p.colour)}</li>`).join('')}</ul>
       ${chart.svg}
       <figcaption class="el-muted">${esc(TEXT.areaTrendNote)}</figcaption>
     </figure>

@@ -37,7 +37,7 @@ export function searchHref(pathname, q) {
 export function searchFormHtml() {
   return `<form class="el-search" role="search" onsubmit="return false">
       <label for="el-q">${esc(TEXT.searchLabel)}</label>
-      <input id="el-q" type="search" placeholder="${esc(TEXT.searchPlaceholder)}" autocomplete="off" aria-describedby="el-search-status">
+      <input id="el-q" type="search" enterkeyhint="search" placeholder="${esc(TEXT.searchPlaceholder)}" autocomplete="off" aria-describedby="el-search-status">
     </form>
     <p id="el-search-status" class="el-muted" aria-live="polite"></p>
     <div id="el-results" class="el-results"></div>`;

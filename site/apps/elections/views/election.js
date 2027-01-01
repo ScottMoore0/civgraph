@@ -14,6 +14,7 @@ import {
 import { NOTE, counted, electionCoverageLimits, limitHtml, summaryLosersMissing, underReviewLimit, unionRoll } from '../lib/limits.js';
 import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
 import { CHART_TEXT, chartData, fill } from '../lib/chart-data.js';
+import { chartTakeawayHtml, seatTakeaway, shareTakeaway } from '../lib/chart-takeaway.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 import { ELECTION_TURNOUT_TEXT as SUMS, electionTurnoutText, rowTurnout, separatePolls } from '../lib/election-turnout.js';
 import { embedOfferSection, mountEmbedOffer } from './embed-offer.js';
@@ -214,9 +215,9 @@ export async function render(root, route, ctx) {
     </dl>
     ${coverageNotes}${losersNote}
     <div class="el-grid">
-      ${seatChart ? `<figure class="cg-chart el-seatchart">${seatChart}<figcaption>Seats won${prevDetail ? ' (the table gives the change since the previous election)' : ''}.</figcaption>${seatData}</figure>` : ''}
+      ${seatChart ? `<figure class="cg-chart el-seatchart">${chartTakeawayHtml(seatTakeaway(chartParties, seats))}${seatChart}<figcaption>Seats won${prevDetail ? ' (the table gives the change since the previous election)' : ''}.</figcaption>${seatData}</figure>` : ''}
       ${prevDetail && !referendum ? seatChangeFigure(rows, { title: prevDetail.title, file }) : ''}
-      ${shareChart ? `<figure class="cg-chart">${shareChart}<figcaption>Share of the vote${withVotes < results.length ? ' in contests with a poll' : ''}. ${methodLink('shares')}</figcaption>${shareData}</figure>` : ''}
+      ${shareChart ? `<figure class="cg-chart">${chartTakeawayHtml(shareTakeaway(shareParties))}${shareChart}<figcaption>Share of the vote${withVotes < results.length ? ' in contests with a poll' : ''}. ${methodLink('shares')}</figcaption>${shareData}</figure>` : ''}
     </div>
     <section aria-labelledby="el-parties"><h2 id="el-parties">${referendum ? 'Result' : 'Parties'}</h2>
       <div class="cg-table-wrap"><table class="cg-table el-parties">

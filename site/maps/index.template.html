@@ -118,6 +118,7 @@
        of the page's layout shift, 0.27 on a desktop (QA 2026-11-11, M16). -->
     <link rel="stylesheet" href="/build/main.css?v=13b0d3fe6010">
   <link rel="stylesheet" href="/app/build/app.bundle.css?v=2749902f9220">
+  <link rel="stylesheet" href="/assets/ui/components/map-ergonomics.css">
 
   <!-- Election Viewer & Animation CSS (deferred — not needed for first paint) -->
   <link rel="stylesheet" href="/app/election-viewer-package/css/election-viewer.css?v=653592d18790" media="print" onload="this.media='all'">
@@ -265,7 +266,7 @@
             <path d="m21 21-4.35-4.35" />
           </svg>
           <input type="search" id="searchInput" class="search-input__field" placeholder="Search maps, elections, addresses…"
-            aria-label="Search maps, elections, people, places or addresses" autocomplete="off">
+            aria-label="Search maps, elections, people, places or addresses" autocomplete="off" enterkeyhint="search">
           <button type="button" id="searchClear" class="search-clear" aria-label="Clear search"
             title="Clear search">×</button>
           <!-- Autocomplete dropdown -->
@@ -355,7 +356,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input type="search" id="electionSearch" class="search-input__field" placeholder="Search elections..."
-            aria-label="Search elections">
+            aria-label="Search elections" enterkeyhint="search">
         </div>
         <div class="election-filters mb-2">
           <select id="electionBodyFilter" class="control-select" style="width:100%;font-size:0.82rem">
@@ -398,7 +399,7 @@
         <!-- Search within tables -->
         <div class="tables-search">
           <input type="search" id="tablesSearch" class="search-input__field" placeholder="Search table..."
-            aria-label="Search table">
+            aria-label="Search table" enterkeyhint="search">
         </div>
 
         <!-- Table Container -->
@@ -438,7 +439,7 @@
         <!-- Search -->
         <div class="explore-search">
           <input type="search" id="exploreSearch" class="search-input__field"
-            placeholder="Search maps, classes, books..." aria-label="Search entities">
+            placeholder="Search maps, classes, books..." aria-label="Search entities" enterkeyhint="search">
         </div>
 
         <!-- Explore Content -->
@@ -467,7 +468,8 @@
     </aside>
 
     <!-- Split Drag Bar -->
-    <div class="split-drag" id="splitDrag" role="separator" aria-label="Resize panels" aria-orientation="vertical">
+    <div class="split-drag" id="splitDrag" tabindex="0" role="separator" aria-label="Resize catalogue and map panes"
+      aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
       <div class="split-drag__handle"></div>
     </div>
 

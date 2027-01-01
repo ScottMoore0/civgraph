@@ -6,14 +6,19 @@
  */
 
 import uiController from '../ui-controller.js';
+import dataService from '../data-service.js';
 import { readStored, writeStored } from '../storage-keys.mjs';
 import { DEFAULT_BASE_MAP_ID, resolveBaseMapId } from '../renderer/basemap.mjs';
+import { mountMapFullscreen } from '../ui/map-fullscreen.js';
+import { mountFeaturesInView } from '../ui/features-in-view.js';
 
 /**
  * The app as these methods see it: the controls' own state is set on first use.
  * @typedef {import('./map-app').MapApp & MapControlMethods & {
  *   _outsideMapHighlightClearInstalled?: boolean | undefined,
- *   _lastClearedSelection?: import('../renderer/map-controller.js').FeatureSelection | null | undefined
+ *   _lastClearedSelection?: import('../renderer/map-controller.js').FeatureSelection | null | undefined,
+ *   _fullscreenController?: ReturnType<typeof mountMapFullscreen> | undefined,
+ *   _featuresInViewController?: ReturnType<typeof mountFeaturesInView> | undefined
  * }} MapControlApp
  */
 
@@ -42,6 +47,10 @@ export class MapControlMethods {
       const featureInfo = document.getElementById('featureInfo');
       if (featureInfo && !featureInfo.classList.contains('hidden')) {
         uiController.hideFeatureInfo?.();
+        return;
+      }
+      if (this._featuresInViewController?.isOpen()) {
+        this._featuresInViewController.close({ focus: true });
         return;
       }
       if (document.getElementById('activeLayersToggle')?.getAttribute('aria-expanded') === 'true') {
@@ -129,6 +138,104 @@ export class MapControlMethods {
     });
 
     /** @type {import('./map-app').MapControllerView} */ (this.mapController).map?.on('moveend', () => this.updateURLState());
+
+    // HIG Wave 3: Full-Screen Map Focus Mode ('F' hotkey + toolbar button) and
+    // Keyboard-Navigable "Features in view" accessible panel.
+    /** @type {ReturnType<typeof mountMapFullscreen>} */
+    const fullscreenController = mountMapFullscreen({
+      signal: this.lifecycle.signal,
+      onResize: () => this.mapController?.invalidateSize?.(),
+      announce: (msg) => this.announce?.(msg),
+    });
+    this._fullscreenController = fullscreenController;
+
+    /** @type {ReturnType<typeof mountFeaturesInView>} */
+    const featuresInViewController = mountFeaturesInView({
+      signal: this.lifecycle.signal,
+      queryRenderedFeatures: () => {
+        const map = this.mapController?.map;
+        const renderer = this.mapController?.renderer;
+        if (!map || typeof map.queryRenderedFeatures !== 'function') return [];
+        /** @type {Map<string, string>} */
+        const testToMain = new Map();
+        if (this.mapController?.mainToTest) {
+          for (const [mainId, tId] of this.mapController.mainToTest.entries()) {
+            testToMain.set(tId, mainId);
+          }
+        }
+        /** @type {string[]} */
+        const queryLayers = [];
+        /** @type {Map<string, { mapId: string, layerName: string }>} */
+        const styleLayerToMap = new Map();
+        if (renderer?.layers) {
+          for (const [testId, record] of renderer.layers.entries()) {
+            const mapId = testToMain.get(testId) || testId;
+            const cfg = dataService.getMapById(mapId);
+            const layerName = cfg?.name || record.config?.name || mapId;
+            for (const lid of record.layerIds || []) {
+              if (!map.getLayer?.(lid)) continue;
+              if (lid.endsWith('-hover') || lid.endsWith('-selected') || lid.endsWith('-label')) continue;
+              queryLayers.push(lid);
+              styleLayerToMap.set(lid, { mapId, layerName });
+            }
+          }
+        }
+        if (!queryLayers.length) return [];
+        /** @type {Array<{ id?: string | number | undefined, layer?: { id?: string }, properties?: Record<string, unknown>, geometry?: { type?: string } }>} */
+        const rendered = map.queryRenderedFeatures(undefined, { layers: queryLayers }) || [];
+        return rendered.map((f) => {
+          const info = styleLayerToMap.get(f.layer?.id || '');
+          return {
+            id: f.id,
+            mapId: info?.mapId || f.layer?.id || '',
+            layerId: info?.mapId || f.layer?.id || '',
+            layerName: info?.layerName || f.layer?.id || '',
+            geometry: f.geometry || null,
+            properties: f.properties || {},
+            raw: f,
+          };
+        });
+      },
+      getLayerMeta: (layerId) => {
+        const cfg = dataService.getMapById(layerId);
+        if (!cfg) return null;
+        /** @type {import('../ui/features-in-view-model.mjs').ViewLayerMeta} */
+        const meta = { id: cfg.id, name: cfg.name };
+        if (typeof cfg.labelProperty === 'string' && cfg.labelProperty) {
+          meta.labelProperty = cfg.labelProperty;
+        }
+        if (Array.isArray(cfg.labelPropertyFallbacks)) {
+          meta.labelPropertyFallbacks = cfg.labelPropertyFallbacks.filter((k) => typeof k === 'string');
+        }
+        return meta;
+      },
+      onSelectFeature: (item) => {
+        const testId = this.mapController?.mainToTest?.get(item.layerId) || item.layerId;
+        if (item.featureId !== null && item.featureId !== undefined) {
+          try {
+            this.mapController?.renderer?.selectFeatureById?.(testId, item.featureId, item.properties);
+          } catch { /* ignore if source is not highlightable */ }
+        }
+        const infoFeature = /** @type {import('../ui-controller-types.d.ts').InfoFeature} */ ({
+          id: item.featureId ?? item.name,
+          mapId: item.layerId,
+          layerName: item.layerName,
+          properties: item.properties,
+          geometry: /** @type {{ geometry?: import('geojson').Geometry | null } | null} */ (item.raw)?.geometry || null,
+        });
+        uiController.showFeatureInfo([infoFeature], /** @type {import('../ui-controller-types.d.ts').MapRecord[]} */ (dataService.getAllMaps()));
+      },
+      subscribeViewportChange: (listener, sig) => {
+        const map = this.mapController?.map;
+        if (!map?.on) return;
+        map.on('moveend', listener);
+        sig.addEventListener('abort', () => {
+          try { map.off?.('moveend', listener); } catch { /* ignore */ }
+        }, { once: true });
+      },
+      announce: (msg) => this.announce?.(msg),
+    });
+    this._featuresInViewController = featuresInViewController;
   }
 
   /** @this {MapControlApp} */

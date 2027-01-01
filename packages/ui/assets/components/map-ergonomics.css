@@ -1,0 +1,457 @@
+/*
+ * Map ergonomics, full-screen focus mode, HUD legibility, mobile detent bottom sheet,
+ * Features-in-View accessible panel, keyboard split-drag focus, safe-area insets, and
+ * coarse-pointer touch target expansion (HIG Wave 3).
+ *
+ * Strictly token-only (R9) with zero desktop size bloat: 44x44px hit-area expansion lives
+ * exclusively inside @media (pointer: coarse).
+ */
+
+/* --- Map HUD scrim & 1px border legibility over bright/dark tiles --- */
+.cg-map-hud-pill {
+  background: var(--surface-overlay);
+  color: var(--text);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#map .test2-main-zoom-control,
+#map .map-controls-toggle,
+#map .active-layers-toggle {
+  border: 1px solid var(--border-input);
+  box-shadow: var(--shadow-sm);
+}
+
+.test2-party-strip,
+.test2-statistic-strip {
+  border-top: 1px solid var(--border);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cg-map-hud-pill {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* --- Compact map ergonomics toolbar (Full-Screen + Features in View) --- */
+.map-ergo-toolbar {
+  position: absolute;
+  top: 14px;
+  right: 58px;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  pointer-events: auto;
+}
+
+.map-ergo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.map-ergo-btn:hover {
+  background: var(--surface-sunken);
+}
+
+.map-ergo-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.map-ergo-btn[aria-pressed="true"],
+.map-ergo-btn[aria-expanded="true"] {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+/* --- Full-Screen Map Focus Mode (native requestFullscreen + CSS fallback) --- */
+.map-fullscreen-active .app-header,
+.map-fullscreen-active .pane--info,
+.map-fullscreen-active .split-drag {
+  display: none;
+}
+
+.map-fullscreen-active .app-shell,
+.map-fullscreen-active .app-main {
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.pane--map-fullscreen,
+.pane--map:fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1050;
+  background: var(--surface);
+}
+
+.pane--map-fullscreen #map,
+.pane--map:fullscreen #map {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+
+/* --- Keyboard-operable .split-drag separator focus indicator --- */
+.split-drag:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  background: var(--color-primary-50);
+}
+
+.split-drag:focus-visible .split-drag__handle {
+  background: var(--color-primary);
+}
+
+/* --- Keyboard-navigable "Features in view" accessible panel --- */
+.cg-features-in-view {
+  position: absolute;
+  top: 54px;
+  right: 14px;
+  z-index: 1120;
+  width: min(21rem, calc(100% - 28px));
+  max-height: min(62vh, 28rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+
+.cg-features-in-view[hidden] {
+  display: none;
+}
+
+.cg-features-in-view__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.cg-features-in-view__heading {
+  min-width: 0;
+}
+
+.cg-features-in-view__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+.cg-features-in-view__summary {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cg-features-in-view__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.cg-features-in-view__refresh,
+.cg-features-in-view__close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cg-features-in-view__refresh:hover,
+.cg-features-in-view__close:hover {
+  background: var(--surface-sunken);
+}
+
+.cg-features-in-view__refresh:focus-visible,
+.cg-features-in-view__close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cg-features-in-view__search {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.cg-features-in-view__input {
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.cg-features-in-view__input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.cg-features-in-view__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.cg-features-in-view__table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.cg-features-in-view__table th,
+.cg-features-in-view__table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.cg-features-in-view__table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-weight: var(--weight-semibold);
+  z-index: 1;
+}
+
+.cg-features-in-view__pick {
+  display: block;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cg-features-in-view__pick:hover,
+.cg-features-in-view__pick:focus-visible {
+  text-decoration: underline;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+.cg-features-in-view__layer {
+  color: var(--text-muted);
+  white-space: nowrap;
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cg-features-in-view__empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* --- Mobile detent bottom sheet grabber (hidden on desktop, active <= 640px) --- */
+.cg-sheet-grabber {
+  display: none;
+}
+
+.cg-sheet-grabber__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cg-sheet-grabber__btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.cg-sheet-grabber__pill {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--gray-400);
+}
+
+/* --- Safe-area inset clearance on floating map HUD, timeline, and sheets --- */
+#map .test2-main-control-stack {
+  left: max(12px, env(safe-area-inset-left, 0px));
+}
+
+#map .map-controls {
+  left: max(14px, env(safe-area-inset-left, 0px));
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+}
+
+#map .active-layers-toggle {
+  right: max(14px, env(safe-area-inset-right, 0px));
+}
+
+.map-ergo-toolbar {
+  right: calc(58px + env(safe-area-inset-right, 0px));
+}
+
+.pane--map > #timelineSlider.timeline-slider {
+  padding-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--space-3), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--space-3), env(safe-area-inset-right, 0px));
+}
+
+@media (max-width: 640px) {
+  .cg-sheet-grabber {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-1);
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  #featureInfo.feature-info:not(.hidden) {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 45vh;
+    max-height: 45vh;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: height var(--transition-base), max-height var(--transition-base);
+    z-index: 1200;
+  }
+
+  #featureInfo.feature-info:not(.hidden)[data-detent="full"] {
+    height: 85vh;
+    max-height: 85vh;
+  }
+
+  #featureInfo.feature-info:not(.hidden) #featureInfoContent {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cg-features-in-view {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    width: auto;
+    max-height: 60vh;
+  }
+}
+
+/* --- Gallery specimen framing --- */
+.cg-map-ergo-specimen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.cg-map-ergo-specimen .map-ergo-toolbar {
+  position: static;
+}
+
+/* --- Touch ergonomics: 44x44px hit targets STRICTLY on coarse pointers (zero desktop bloat) --- */
+@media (pointer: coarse) {
+  #map .test2-main-zoom-control__button,
+  #map .map-controls-toggle,
+  #map .active-layers-toggle,
+  .map-ergo-btn,
+  .cg-features-in-view__refresh,
+  .cg-features-in-view__close,
+  .cg-sheet-grabber__btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  #map .test2-main-zoom-control__button {
+    width: 44px;
+    height: 44px;
+    line-height: 42px;
+  }
+
+  .feature-info__close,
+  .active-layers__close,
+  .timeline-btn {
+    position: relative;
+  }
+
+  .feature-info__close::after,
+  .active-layers__close::after,
+  .timeline-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .cg-features-in-view__pick {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}

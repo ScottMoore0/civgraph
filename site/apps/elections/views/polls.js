@@ -12,6 +12,8 @@
 import { electionBundle, electionDetail, electionIndex, must, previewPolls } from '../lib/api.js';
 import { candidacyRows } from '../lib/candidacies.js';
 import { parliamentArc, seatBar, trendLines } from '../lib/charts.js';
+import { chartData } from '../lib/chart-data.js';
+import { chartTakeawayHtml, shareTakeaway } from '../lib/chart-takeaway.js';
 import { esc, fmtDate, fmtDelta, fmtInt, fmtPct } from '../lib/format.js';
 import { partyChip, partyColour } from '../lib/party.js';
 import { POLLS } from '../config.js';
@@ -91,8 +93,20 @@ export async function render(root, route, ctx) {
       const a = /** @type {import('../../../pkg/core/src/poll-average.mjs').PartyAverage} */ (avg.parties[k]);
       return `<tr><th scope="row">${chip(k)}</th><td class="num">${esc(fmtPct(a.share))}</td><td class="num">${esc(`${fmtPct(a.low)} – ${fmtPct(a.high)}`)}</td><td class="num">${a.polls}</td></tr>`;
     }).join('')}</tbody></table></div>` : `<p class="cg-notice">${esc(W.noAverage)}</p>`;
-  const trend = series.length ? `<figure class="cg-chart">${trendLines(trendSeries(series, polls, jur.parties).map((s) => ({ label: name(s.key), colour: colourOf.get(s.key), line: s.line, dots: s.dots })), { title: W.trend, dateLabel: (d) => fmtDate(d) })}
-    <figcaption>${esc(W.trendCaption)} ${jur.parties.map((k) => chip(k)).join(' ')}</figcaption></figure>` : '';
+  const pollTrendTakeaway = avg
+    ? chartTakeawayHtml(shareTakeaway(jur.parties.filter((k) => avg.parties[k]).map((k) => ({ label: name(k), value: avg.parties[k]?.share ?? null }))))
+    : '';
+  const pollTrendTable = series.length ? chartData({
+    id: `poll-trend-${j}`,
+    caption: W.trend,
+    file: `civgraph-polls-${j}`,
+    columns: [{ label: 'Date', format: (v) => fmtDate(String(v || '')) }, ...jur.parties.map((k) => ({ label: name(k), num: true, format: (/** @type {import('../lib/chart-data.js').Cell} */ v) => (typeof v === 'number' ? fmtPct(v) : '—') }))],
+    rows: series.map((pt) => [pt.asOf, ...jur.parties.map((k) => pt.parties[k]?.share ?? null)]),
+  }) : '';
+  const trend = series.length ? `<figure class="cg-chart">${pollTrendTakeaway}${trendLines(trendSeries(series, polls, jur.parties).map((s) => ({ label: name(s.key), colour: colourOf.get(s.key), line: s.line, dots: s.dots })), { title: W.trend, dateLabel: (d) => fmtDate(d) })}
+    <figcaption>${esc(W.trendCaption)}</figcaption>
+    <p class="cg-chart__legend el-legend">${jur.parties.map((k) => chip(k)).join(' ')}</p>
+    ${pollTrendTable}</figure>` : '';
   const tested = (table?.backtest || []).filter((b) => b.body === jur.body);
   const bodyTest = table?.bodies?.[jur.body]?.backtest;
   const backtest = tested.length ? `<details><summary>${esc(W.backtest)}</summary><p class="el-muted">${esc(W.backtestLead)}</p>

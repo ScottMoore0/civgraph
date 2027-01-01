@@ -59,3 +59,10 @@
   height: 1em;
   flex: none;
 }
+
+@media (pointer: coarse) {
+  .cg-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

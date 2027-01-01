@@ -268,12 +268,12 @@ async function operator(root, key, ctx) {
       <button type="button" class="cg-button" data-do="rehearse">${esc(W.rehearse)}</button> <input id="lv-archived" value="${esc(LIVE.replayDefault)}" aria-label="${esc(W.rehearse)}"></form></details>` : ''}
     ${doc && c ? `<form id="lv-count" class="el-controls" onsubmit="return false">
       <label>${esc(W.contest)} <select id="lv-contest">${doc.order.map((s) => `<option value="${esc(s)}"${s === contestSlug ? ' selected' : ''}>${esc(doc?.contests[s]?.name || s)}: ${esc(doc?.contests[s] ? statusWord(/** @type {import('../../../pkg/core/src/live-count.mjs').LiveContest} */ (doc.contests[s])) : '')}</option>`).join('')}</select></label>
-      <label>${esc(W.countN)} <input id="lv-n" type="number" min="1" value="${(last?.n || 0) + 1}"></label>
+      <label>${esc(W.countN)} <input id="lv-n" type="number" inputmode="numeric" min="1" value="${(last?.n || 0) + 1}"></label>
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">${esc(W.candidate)}</th><th scope="col">${esc(W.total)}</th><th scope="col">${esc(W.electedMark)}</th><th scope="col">${esc(W.excludedMark)}</th></tr></thead>
       <tbody>${c.candidates.map((k, i) => `<tr><th scope="row">${esc(k.name)} ${partyChip(k.party, k.colour ? partyColour(k.colour) : undefined)}</th>
-        <td><input type="number" step="0.01" min="0" data-total="${i}" value="${typeof last?.totals[i] === 'number' ? last.totals[i] : ''}" aria-label="${esc(W.total)}: ${esc(k.name)}"></td>
+        <td><input type="number" inputmode="decimal" step="0.01" min="0" data-total="${i}" value="${typeof last?.totals[i] === 'number' ? last.totals[i] : ''}" aria-label="${esc(W.total)}: ${esc(k.name)}"></td>
         <td><input type="checkbox" data-elected="${i}" aria-label="${esc(W.electedMark)}: ${esc(k.name)}"></td><td><input type="checkbox" data-excluded="${i}" aria-label="${esc(W.excludedMark)}: ${esc(k.name)}"></td></tr>`).join('')}
-      <tr><th scope="row">${esc(W.nonTransferable)}</th><td><input type="number" step="0.01" min="0" id="lv-nt"></td><td></td><td></td></tr></tbody></table></div>
+      <tr><th scope="row">${esc(W.nonTransferable)}</th><td><input type="number" inputmode="decimal" step="0.01" min="0" id="lv-nt"></td><td></td><td></td></tr></tbody></table></div>
       <label>${esc(W.source)} <input id="lv-source" type="url" class="el-wide"></label>
       <button type="button" class="cg-button" data-do="count">${esc(W.submit)}</button>
       <button type="button" class="cg-button" data-do="declare">${esc(W.declare)}</button>

@@ -273,7 +273,7 @@ export function lookupHtml(answer, { base = '/elections', unavailable = false, q
   const q = answer?.query || query;
   const form = html`<form class="el-lookup-form" method="get" action="${base}/lookup/" role="search">
     <label for="el-lookup-q">${LOOKUP_TEXT.label}</label>
-    <input id="el-lookup-q" name="q" type="search" value="${q}" autocomplete="off" spellcheck="false" maxlength="80" required>
+    <input id="el-lookup-q" name="q" type="search" enterkeyhint="search" value="${q}" autocomplete="off" spellcheck="false" maxlength="80" required>
     <button type="submit" class="cg-button">${LOOKUP_TEXT.button}</button>
   </form>`;
   const head = html`<nav class="el-crumbs" aria-label="Breadcrumb"><a href="${base}/">${LOOKUP_TEXT.crumb}</a> › ${LOOKUP_TEXT.title}</nav>
