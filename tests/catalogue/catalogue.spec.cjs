@@ -724,14 +724,18 @@ test('W63b a search finds a category with no maps and says it has none; a link o
   await expect(row(page, id)).toBeVisible();
   await page.locator('#searchInput').fill('');
   await expect(row(page, id)).toHaveCount(0);
-  // Its address, and one of its maps' (from Browse): the row, with the maps to come; the others stay out.
+  const otherEmpty = NO_MAPS.find((s) => s.kind === 'Boundary' && s.id !== id)?.id;
+  // Its address, and one of its maps' (from Browse): the row, with the maps to come hidden until asked for; the others stay out.
   for (const hash of [`cat=series/${id}`, 'cat=map/tia-towns-ni-1937-04-01']) {
     await page.goto('about:blank');
     await page.evaluate(() => {});
     await open(page, hash, { shelves: 'closed' });
     await expect(row(page, id)).toBeInViewport();
+    await expect(row(page, id).locator('.cn-chip--todo')).toHaveCount(0);
+    await expect(row(page, id).locator('[data-cn-todo]')).toHaveAttribute('aria-pressed', 'false');
+    await row(page, id).locator('[data-cn-todo]').click();
     await expect(row(page, id).locator('.cn-chip--todo')).toHaveCount(6);
-    await expect(row(page, 'local-government-poor-law-unions--roi')).toHaveCount(0);
+    if (otherEmpty) await expect(row(page, otherEmpty)).toHaveCount(0);
     await expect(pane(page).locator('[data-cn-without-maps]')).not.toBeChecked();
   }
 });
@@ -1188,12 +1192,16 @@ test('N11 search finds people; their elections show where they stood and whether
 });
 
 test('N21 links to maps without a row: to be added, hidden, and results listed under Elections', async ({ page }) => {
-  // A map still to be added opens its row with the maps to come showing.
+  // A map still to be added opens its row with the maps to come hidden until the reader asks for them.
   await open(page, 'layers=admin-areas-1924-04-01', { shelves: 'closed' });
   const admin = row(page, 'local-government-administrative-areas');
   await expect(admin.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
-  await expect(admin.locator('[data-cn-todo]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(admin.locator('[data-cn-todo]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(admin.locator('.cn-chip--todo')).toHaveCount(0);
   await expect(admin).toBeVisible();
+  await admin.locator('[data-cn-todo]').click();
+  await expect(admin.locator('[data-cn-todo]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(admin.locator('.cn-chip--todo').first()).toBeVisible();
   // A hidden part opens the row of the map it belongs to.
   await page.goto('about:blank'); // links arrive as a fresh page load, as from Browse
   await open(page, 'layers=pc-1884', { shelves: 'closed' });

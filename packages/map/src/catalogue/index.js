@@ -1530,8 +1530,8 @@ export class CatalogueNext {
     if (view === 'map') {
       const sid = this.seriesOfMap?.get(id);
       if (sid && this.seriesById?.has(sid)) return /** @type {CatalogueRow} */ (this.seriesById.get(sid)).members.some((m) => m.id === id) ? `series/${sid}/${id}` : `series/${sid}`;
-      // A map to be added opens its row with the maps to come showing; a hidden map, the row of
-      // the map it belongs to (built into mapLinks).
+      // A map to be added opens its row with the maps to come collapsed behind the "Show N to be added"
+      // toggle until the reader asks for them; a hidden map opens the row of the map it belongs to.
       const link = this.data?.mapLinks?.[id];
       if (link?.route) return link.route;
       if (link && this.seriesById?.has(link.series)) {
@@ -1587,9 +1587,11 @@ export class CatalogueNext {
       this.section = sectionOfKind(/** @type {CatalogueRow} */ (this.seriesById.get(a)).kind);
       this.expanded.add(a);
       this.focusSeries = a;
-      // A map still to be added is shown in its row's list of maps to come.
-      if (b && /** @type {CatalogueRow} */ (this.seriesById.get(a)).todo?.some((t) => t.id === b)) this.showTodo.add(a);
-      else if (b) { this.selected.set(a, b); this.closedMaps.delete(a); }
+      // Maps still to be added stay hidden behind the row's "Show N to be added" toggle until the reader asks for them.
+      if (b && !/** @type {CatalogueRow} */ (this.seriesById.get(a)).todo?.some((t) => t.id === b)) {
+        this.selected.set(a, b);
+        this.closedMaps.delete(a);
+      }
       this.revealSeries(this.seriesById.get(a));
       this.scrollTarget = a;
     } else if (view === 'subject' && this.subjectById.has(a)) {
@@ -1628,8 +1630,9 @@ export class CatalogueNext {
   revealSeries(s) {
     if (!s) return;
     this.opened.add(this.shelfIn(s));
-    // A category with no maps is shown for its link, with the maps to come, whatever the switch says.
-    if (this.withoutMaps(s)) { this.linkedWithoutMaps.add(s.id); this.showTodo.add(s.id); }
+    // A category with no maps is shown for its link, whatever the switch says; its maps to come
+    // stay collapsed behind "Show N to be added" until the reader asks for them.
+    if (this.withoutMaps(s)) { this.linkedWithoutMaps.add(s.id); }
     if (!this.query && !this.seriesShown(s)) {
       this.filters = { ...BLANK_FILTERS };
       this.saveStore();
