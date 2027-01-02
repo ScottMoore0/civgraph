@@ -271,7 +271,10 @@
     "check:facts": "node scripts/check/rules/facts-model.mjs",
     "test:facts": "node --test tests/facts/*.test.mjs",
     "verify:public": "npm run build:test:cdn-manifest && npm run verify:test:pmtiles-cdn && npm run verify:tiles-match-downloads && npm run verify:proxies && npm run verify:deploy && npm run verify:browser",
-    "verify:browser": "node scripts/publish/verify-browser.mjs"
+    "verify:browser": "node scripts/publish/verify-browser.mjs",
+    "perf:leaderboard": "node scripts/bench/hillclimb.mjs leaderboard",
+    "perf:bench": "node scripts/bench/hillclimb.mjs bench",
+    "perf:check": "node scripts/bench/hillclimb.mjs check"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1104.0",

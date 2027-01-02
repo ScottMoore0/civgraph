@@ -31,6 +31,7 @@
     "noPropertyAccessFromIndexSignature": true
   },
   "include": [
+    "../scripts/bench/**/*.mjs",
     "../scripts/publish/**/*.mjs",
     "../scripts/maps/**/*.mjs",
     "../scripts/dev/**/*.mjs",

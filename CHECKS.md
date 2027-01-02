@@ -249,6 +249,12 @@ These run only when someone names them. They are not part of any gate.
   draft the owner has not approved, or has changed since he approved it; `--list` prints them.
   `scripts/publish/publish.sh` runs it before anything else and aborts on a refusal. Not in a tier:
   a branch carries drafts for him to see in place, and the tiers must still pass on it.
+- **Performance hillclimbing leaderboard (2 Jan 2027, w106).** `perf:leaderboard`, `perf:bench` and
+  `perf:check` (`scripts/bench/hillclimb.mjs` over `packages/core/src/perf-leaderboard.mjs` and
+  `config/perf-leaderboard.json`, generating `docs/PERF-LEADERBOARD.md`) rank performance
+  opportunities across all six arenas, record timestamped measurements to `tmp/bench/history.jsonl`,
+  ratchet `best` values on improvement, and exit non-zero in `perf:check` when any guarded metric
+  regresses past tolerance. Unit tests live in `tests/unit/perf-hillclimb.test.mjs` (in `test:unit`).
 
 ## Retired
 
