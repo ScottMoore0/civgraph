@@ -3,7 +3,7 @@
 > **Status: current, 2027-01-02.** Generated from `config/perf-leaderboard.json` by `npm run perf:bench -- --record`.
 > Every metric is grounded in real measurements from this repository and continuously checked for regressions via `npm run perf:check`.
 
-Last updated: `2027-01-02T02:31:31.350Z` | Tracked metrics: **28** across **6** arenas | Active regressions: **0** | Active queue: **6** | Climbed/Guarded: **22**
+Last updated: `2027-01-02T02:57:44.709Z` | Tracked metrics: **28** across **6** arenas | Active regressions: **0** | Active queue: **4** | Climbed/Guarded: **24**
 
 ## 1. Active Regression Alerts
 
@@ -20,8 +20,6 @@ Sorted deterministically by `priorityScore = round((impact * frequency) / (effor
 | 2 | `records-stable-order` | A1 Build & Records Pipeline | wall-time | 93.0s | 93.0s | 93.0s | 15.0s | 9/8/3/2 | **12.00** | Replace JS row-copy rewrite with Stage 2 Rust records stable-order binary (w105) |
 | 3 | `records-ingest-graph` | A1 Build & Records Pipeline | wall-time | 49.0s | 49.0s | 49.0s | 15.0s | 8/8/3/2 | **10.67** | Stream graph NDJSON directly into bulk SQLite transactions without intermediate file fan-out |
 | 4 | `records-transform-graph` | A1 Build & Records Pipeline | wall-time | 192.1s | 192.1s | 192.1s | 25.0s | 10/8/4/2 | **10.00** | Stream JSONL output in Stage 1 (w104) and port graph assembly to Stage 2 Rust graph-build (w105) |
-| 5 | `edge-dist-file-count` | A4 Cloudflare Edge & D1/R2 Efficiency | files | 6,181 files | 6,335 files | 6,181 files | 5,000 files | 7/7/3/2 | **8.17** | Offload long-tail map thumbnails from Pages assets/ to R2 CDN to keep deploys fast and lean |
-| 6 | `gis-feature-thumbnails-bytes` | A5 GIS, Tiles & Spatial Assets | bytes | 15.18 MB | 15.18 MB | 15.18 MB | 8.58 MB | 6/6/3/2 | **6.00** | Re-encode heavy PNG thumbnails to WebP/AVIF and compact rendered-assets.json manifest keys |
 
 ## 3. Regression Watchlist (Climbed & Guarded Metrics)
 
@@ -51,7 +49,9 @@ Every previously optimised metric and budgeted Stage 1 (`w104`) / Stage 2 (`w105
 | `build-site-wall` | A1 Build & Records Pipeline | `climbed` | 6.59s | 3.99s | 3.99s | 4.99s (25%) | 3.50s | +39.45% | Run independent page-templates, shell-assets, i18n, and esbuild steps concurrently in one Node runner |
 | `records-validate` | A1 Build & Records Pipeline | `climbed` | 26.8s | 26.8s | 26.8s | 29.4s (10%) | 5.00s | +0.15% | Port referential integrity and row-count checks to Stage 2 Rust records validate (w105) |
 | `records-transform-elections` | A1 Build & Records Pipeline | `climbed` | 98.4s | 98.4s | 98.4s | 108.2s (10%) | 25.0s | +0.02% | Shard election families across worker threads with single-pass JSON serialisation |
+| `edge-dist-file-count` | A4 Cloudflare Edge & D1/R2 Efficiency | `saturated` | 6,181 files | 4,954 files | 4,954 files | 5,201.7 files (5%) | 5,000 files | +19.85% | Offload long-tail map thumbnails from Pages assets/ to R2 CDN to keep deploys fast and lean |
 | `gis-pmtiles-metadata-footprint` | A5 GIS, Tiles & Spatial Assets | `saturated` | 10.17 MB | 5.18 MB | 5.18 MB | 5.44 MB (5%) | 5.72 MB | +49.08% | Deduplicate default layer style/paint blocks and prune legacy fields from maps-test.json |
+| `gis-feature-thumbnails-bytes` | A5 GIS, Tiles & Spatial Assets | `saturated` | 15.18 MB | 5.81 MB | 5.81 MB | 6.10 MB (5%) | 8.58 MB | +61.74% | Re-encode heavy PNG thumbnails to WebP/AVIF and compact rendered-assets.json manifest keys |
 | `map-largest-lazy-chunk` | A3 Browser & Frontend Lightness | `climbed` | 1.01 MB | 950.9 KB | 950.9 KB | 979.5 KB (3%) | 830.1 KB | +7.95% | Audit MapLibre GL bundle tree-shaking and split optional 3D/deck.gl helpers cleanly from core vector renderer |
 
 ### Stage 1 (`w104`) & Stage 2 (`w105`) Ratchet Targets
@@ -77,8 +77,8 @@ Every previously optimised metric and budgeted Stage 1 (`w104`) / Stage 2 (`w105
 | A1 | Build & Records Pipeline | CPU, RAM, SQLite ingest, transforms, and temp disk during records & site builds | 7 | 0 | 4 | 3 | `records-ingest-votes` (16.00) |
 | A2 | Check & CI Velocity | check:fast wall-time, strict linting, typechecking, and static scanners | 8 | 0 | 0 | 8 | `check-vector-promote-id` (70.00) |
 | A3 | Browser & Frontend Lightness | Cold load bytes, startup JSON parse cost, CSS/JS budgets, and paint speed | 7 | 0 | 0 | 7 | `map-entry-js-bytes` (90.00) |
-| A4 | Cloudflare Edge & D1/R2 Efficiency | D1 query plan safety, Pages file budgets, and runtime i18n payload size | 3 | 0 | 1 | 2 | `edge-dist-file-count` (8.17) |
-| A5 | GIS, Tiles & Spatial Assets | PMTiles metadata JSON footprint and map/feature thumbnail asset efficiency | 2 | 0 | 1 | 1 | `gis-feature-thumbnails-bytes` (6.00) |
+| A4 | Cloudflare Edge & D1/R2 Efficiency | D1 query plan safety, Pages file budgets, and runtime i18n payload size | 3 | 0 | 0 | 3 | `edge-d1-query-plans` (20.25) |
+| A5 | GIS, Tiles & Spatial Assets | PMTiles metadata JSON footprint and map/feature thumbnail asset efficiency | 2 | 0 | 0 | 2 | `gis-pmtiles-metadata-footprint` (8.17) |
 | A6 | Local Disk, Worktrees & Host Hygiene | Active worktree proliferation, git object pack/loose churn, and snapshot disk use | 1 | 0 | 0 | 1 | `repo-tracked-size-and-worktrees` (56.00) |
 
 ### Scoring & Ratchet Rules
