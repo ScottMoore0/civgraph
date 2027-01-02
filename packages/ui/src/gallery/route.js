@@ -364,14 +364,16 @@ const MAP_SHEETS = ['assets/css/main.css', 'app/src/test2.css'];
 
 /**
  * The map's lazy stylesheets (packages/map/src/lazy-stylesheet.mjs), which the page loads with the
- * view's code and the gallery as files beside test2.css: the trends chart's and the Transfers view's.
+ * view's code and the gallery as files beside test2.css: the election pane's, the trends chart's
+ * and the Transfers view's.
  */
-const MAP_TRENDS_SHEETS = [...MAP_SHEETS, 'app/src/election-trends.css'];
-const MAP_TRANSFERS_SHEETS = [...MAP_SHEETS, 'app/src/stv-transfers.css'];
+const MAP_ELECTION_SHEETS = ['assets/css/main.css', 'app/src/election-pane.css', 'app/src/test2.css'];
+const MAP_TRENDS_SHEETS = [...MAP_ELECTION_SHEETS, 'app/src/election-trends.css'];
+const MAP_TRANSFERS_SHEETS = [...MAP_ELECTION_SHEETS, 'app/src/stv-transfers.css'];
 /** The statistic strip's (packages/map/app/statistic-strip.css), loaded with the strip's code. */
 const MAP_STATISTIC_SHEETS = [...MAP_SHEETS, 'app/src/statistic-strip.css'];
 /** The STV count viewer's own stylesheets (packages/map/stv-viewer/), which the map page links. */
-const MAP_VIEWER_SHEETS = [...MAP_SHEETS, 'app/election-viewer-package/css/election-viewer.css', 'app/election-viewer-package/css/stages.css'];
+const MAP_VIEWER_SHEETS = [...MAP_ELECTION_SHEETS, 'app/election-viewer-package/css/election-viewer.css', 'app/election-viewer-package/css/stages.css'];
 
 /**
  * The frame's stand-ins for what surrounds a map component on its page (`frameStyle`, rules for the
@@ -580,7 +582,7 @@ export const APP_SPECIMENS = [
   },
   {
     id: 'map-results', title: 'Map: election results by party', app: 'map', source: 'packages/map/src/views/election-renderer.mjs', functions: ['renderElectionSummaryFromViewModel'],
-    stylesheets: MAP_SHEETS, frameClass: 'election-pane__content', frameStyle: MAP_FRAME.phoneScreen,
+    stylesheets: MAP_ELECTION_SHEETS, frameClass: 'election-pane__content', frameStyle: MAP_FRAME.phoneScreen,
     render: () => renderElectionSummaryFromViewModel(RESULTS_SAMPLE),
   },
   {

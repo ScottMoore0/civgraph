@@ -52,11 +52,15 @@ function readJson(/** @type {string} */ file) {
  * @param {unknown} value
  */
 function writeJsonIfChanged(file, value) {
-  const before = existsSync(file) ? readFileSync(file, 'utf8') : null;
+  const nextText = `${JSON.stringify(value, null, 2)}\n`;
+  try {
+    if (readFileSync(file, 'utf8') === nextText) return false;
+  } catch {
+    // Missing or unreadable: fall through to writeStableGeneratedJson.
+  }
   mkdirSync(path.dirname(file), { recursive: true });
   writeStableGeneratedJson(file, value);
-  const after = existsSync(file) ? readFileSync(file, 'utf8') : null;
-  return before !== after;
+  return true;
 }
 
 function localPathForUrl(/** @type {string | null | undefined} */ url) {

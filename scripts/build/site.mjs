@@ -36,7 +36,8 @@
  * the list to what the site serves.
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TEMPLATE_PAGES, isTemplate } from '../lib/page-templates.mjs';
@@ -258,7 +259,31 @@ export function siteFiles(root = REPO_ROOT) {
   return { files, oversized };
 }
 
-function main() {
+const COPY_CONCURRENCY = 64;
+
+/**
+ * Copy all allowlisted files into `out` concurrently after creating each unique target folder once.
+ * @param {string} out
+ * @param {string[]} files
+ */
+async function copySiteFiles(out, files) {
+  /** @type {Set<string>} */
+  const dirs = new Set([out]);
+  for (const rel of files) dirs.add(path.dirname(path.join(out, rel)));
+  for (const dir of dirs) mkdirSync(dir, { recursive: true });
+
+  let cursor = 0;
+  const workerCount = Math.min(COPY_CONCURRENCY, files.length);
+  await Promise.all(Array.from({ length: workerCount }, async () => {
+    while (cursor < files.length) {
+      const rel = /** @type {string} */ (files[cursor]);
+      cursor += 1;
+      await copyFile(path.join(REPO_ROOT, sourceOf(rel)), path.join(out, rel));
+    }
+  }));
+}
+
+async function main() {
   const args = process.argv.slice(2);
   const { files, oversized } = siteFiles();
   if (args.includes('--list')) {
@@ -289,12 +314,8 @@ function main() {
   if (args.includes('--check')) return;
   const out = path.join(REPO_ROOT, OUT_DIR);
   rmSync(out, { recursive: true, force: true });
-  for (const rel of files) {
-    const dest = path.join(out, rel);
-    mkdirSync(path.dirname(dest), { recursive: true });
-    copyFileSync(path.join(REPO_ROOT, sourceOf(rel)), dest);
-  }
+  await copySiteFiles(out, files);
   console.log(`Wrote ${OUT_DIR}/`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

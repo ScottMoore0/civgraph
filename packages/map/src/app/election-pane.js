@@ -317,9 +317,13 @@ export class ElectionPaneMethods {
       /** @type {import('./map-app').MapApp['electionModulePromise']} */
       this.electionModulePromise = import('../../app/election-manager.js');
     }
-    // The trends chart's rules are a lazy sheet (packages/map/app/election-trends.css), loaded with
-    // the manager's code so its first render is styled.
-    const [{ Test2ElectionManager }] = await Promise.all([this.electionModulePromise, loadLazyStylesheet('election-trends')]);
+    // The election pane and trends chart rules are lazy sheets (packages/map/app/election-pane.css
+    // and election-trends.css), loaded with the manager's code so its first render is styled.
+    const [{ Test2ElectionManager }] = await Promise.all([
+      this.electionModulePromise,
+      loadLazyStylesheet('election-pane'),
+      loadLazyStylesheet('election-trends')
+    ]);
     if (!this.elections) {
       // The manager's methods are partly installed from its method modules (installMethods), so the
       // class alone does not show them to the type check: ElectionManager is the class with them.

@@ -40,6 +40,7 @@ import { SiteChromeMethods } from '../src/app/site-chrome.js';
 import { PerformanceMethods } from '../src/app/performance.js';
 import { MessageMethods } from '../src/app/messages.js';
 import { MapUnavailableMethods } from '../src/app/map-unavailable.js';
+import { loadLazyStylesheet } from '../src/lazy-stylesheet.mjs';
 
 /** @typedef {import('../src/app/map-app').MapApp} MapApp */
 /** @typedef {import('../src/renderer/metadata-service.js').PortPlan} PortPlan */
@@ -219,7 +220,8 @@ class Test2App {
     await Promise.all([
       dataService.init({ loadBooks: false, loadGeographies: false }).then(() => { dataService.fuse = null; }),
       this.loadTimelineChangeIndex(),
-      this.metadataService.load()
+      this.metadataService.load(),
+      loadLazyStylesheet('maplibre-gl')
     ]);
 
     // The catalogue (ui-controller) reads from dataService (data/database/maps.json),

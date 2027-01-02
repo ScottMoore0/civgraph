@@ -41,7 +41,10 @@ const packageJson = JSON.parse(read('package.json'));
 // The retired Leaflet manifest and bundle.mjs used to be asserted present under
 // archive/. archive/ left the repository in November 2026 (see docs/ARCHIVE.md); the
 // tag leaflet-main-before-maplibre-root-20260612 still pins the Leaflet main.
-const buildScript = String(packageJson.scripts?.build || '');
+const buildScriptRaw = String(packageJson.scripts?.build || '');
+const buildScript = buildScriptRaw.includes('scripts/build/run-build.mjs')
+  ? `${buildScriptRaw}\n${read('scripts/build/run-build.mjs')}`
+  : buildScriptRaw;
 
 assert(appHtml.includes('Root MapLibre shell'), 'site/maps/index.html must carry the MapLibre marker.');
 assert(appHtml.includes('/app/build/app.bundle.js'), 'site/maps/index.html must load the MapLibre JS runtime from /app.');

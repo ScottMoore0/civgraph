@@ -5,7 +5,9 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { candidacyRows, partyTotals } from '../../site/apps/elections/lib/candidacies.js';
 import { TOOLS } from '@civgraph/core/elections-app-routes.mjs';
 import { keyOfSlug } from '../../site/apps/elections/lib/format.js';
@@ -17,6 +19,7 @@ import { sameNameComparison } from '../../site/pkg/registries/src/browser/electi
 import { MODULES_BLOCK, preloadLists, viewModules } from '../../scripts/lib/elections-preload.mjs';
 import { expectedImports, staticGraph } from '../../scripts/lib/import-map.mjs';
 import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
+import { SOURCES as ELECTIONS_STYLE_SOURCES } from '../../scripts/build/elections-app/styles.mjs';
 
 const read = (/** @type {string} */ p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 const en = new Set(Object.values(loadLanguageStrings('en').strings));
@@ -123,4 +126,34 @@ test('only the bodies of the registry are compared by name, general elections on
     assert.ok(en.has(SEAT_CHANGE_TEXT[key]), `not keyed: ${key}`);
     assert.doesNotMatch(SEAT_CHANGE_TEXT[key], /notional/i);
   }
+});
+
+test('elections stylesheet sources cover every cg-* component class used in site/apps/elections', () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const collectFiles = (/** @type {string} */ dir, /** @type {string[]} */ out = []) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) collectFiles(full, out);
+      else if (/\.(?:js|mjs|html|css)$/.test(entry.name) && entry.name !== 'index.html') out.push(full);
+    }
+    return out;
+  };
+  const used = new Set();
+  for (const file of collectFiles(path.join(root, 'site', 'apps', 'elections'))) {
+    for (const m of readFileSync(file, 'utf8').matchAll(/\bcg-[a-z0-9_-]+/g)) used.add(m[0]);
+  }
+  // Component classes defined by any stylesheet in packages/ui/assets/components/ must be covered
+  // by ELECTIONS_STYLE_SOURCES (or base.css / site-chrome.css).
+  const allComponentDefined = new Set();
+  const compDir = path.join(root, 'packages', 'ui', 'assets', 'components');
+  for (const name of readdirSync(compDir).filter((f) => f.endsWith('.css'))) {
+    for (const m of readFileSync(path.join(compDir, name), 'utf8').matchAll(/\.(cg-[a-z0-9_-]+)/g)) {
+      allComponentDefined.add(m[1]);
+    }
+  }
+  const bundledCss = [...ELECTIONS_STYLE_SOURCES, 'packages/ui/assets/base.css', 'site/assets/site/site-chrome.css']
+    .map((rel) => read(rel))
+    .join('\n');
+  const missing = [...used].filter((cls) => allComponentDefined.has(cls) && !bundledCss.includes(`.${cls}`));
+  assert.deepEqual(missing, [], `Elections uses cg-* classes missing from build/elections.css: ${missing.join(', ')}`);
 });

@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MAX_FILES, isSiteFile, siteFiles, sourceOf } from '../../scripts/build/site.mjs';
+import { BUILD_STEPS } from '../../scripts/build/run-build.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 // Served paths; sourceOf() gives the repository file (site/ since 8 Nov 2026).
@@ -74,4 +75,27 @@ test('the built, uncommitted files are in dist/: the worker, the template pages,
     assert.ok(files.includes(f), `${f} is missing from dist/`);
   }
   assert.ok(!files.some((f) => f.endsWith('.template.html') || f === 'sw.source.js'), 'a template or the worker source would be published');
+});
+
+test('the parallel build DAG (run-build.mjs) has valid scripts, known dependencies and no cycles', () => {
+  const byId = new Map();
+  for (const step of BUILD_STEPS) {
+    assert.ok(!byId.has(step.id), `duplicate step id: ${step.id}`);
+    byId.set(step.id, step);
+    assert.ok(existsSync(path.join(ROOT, step.script)), `missing build script: ${step.script}`);
+  }
+  const visiting = new Set();
+  const visited = new Set();
+  const visit = (id) => {
+    if (visited.has(id)) return;
+    assert.ok(!visiting.has(id), `cycle in BUILD_STEPS at ${id}`);
+    visiting.add(id);
+    const step = byId.get(id);
+    assert.ok(step, `unknown dependency: ${id}`);
+    for (const dep of step.after || []) visit(dep);
+    visiting.delete(id);
+    visited.add(id);
+  };
+  for (const step of BUILD_STEPS) visit(step.id);
+  assert.equal(visited.size, BUILD_STEPS.length);
 });

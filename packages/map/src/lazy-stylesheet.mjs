@@ -16,6 +16,11 @@
 /** @type {Map<string, Promise<void>>} */
 const loading = new Map();
 
+// Sheets whose rules belong BEFORE app.bundle.css (test2.css) in the cascade:
+// - election-pane: split out of shared main.css, which precedes app.bundle.css
+// - maplibre-gl: base MapLibre rules that test2.css overrides
+const BEFORE_BUNDLE = new Set(['election-pane', 'maplibre-gl']);
+
 /**
  * The served URL of a lazy sheet, or '' when the build defined none (outside the bundle).
  * @param {string} name
@@ -44,11 +49,18 @@ export function loadLazyStylesheet(name) {
     link.dataset['lazyStylesheet'] = name;
     link.addEventListener('load', () => resolve(), { once: true });
     link.addEventListener('error', () => resolve(), { once: true });
-    // After the bundle's link, and after any lazy sheet already there, in the order they load.
-    const lazy = document.querySelectorAll('link[data-lazy-stylesheet]');
-    const anchor = lazy[lazy.length - 1] || document.querySelector('link[rel="stylesheet"][href*="/app/build/app.bundle.css"]');
-    if (anchor?.parentNode) anchor.parentNode.insertBefore(link, anchor.nextSibling);
-    else document.head.appendChild(link);
+    const bundleLink = document.querySelector('link[rel="stylesheet"][href*="/app/build/app.bundle.css"]');
+    if (BEFORE_BUNDLE.has(name)) {
+      link.dataset['lazyStylesheetPos'] = 'before';
+      if (bundleLink?.parentNode) bundleLink.parentNode.insertBefore(link, bundleLink);
+      else document.head.appendChild(link);
+    } else {
+      // After the bundle's link, and after any post-bundle lazy sheet already there, in load order.
+      const lazy = document.querySelectorAll('link[data-lazy-stylesheet]:not([data-lazy-stylesheet-pos="before"])');
+      const anchor = lazy[lazy.length - 1] || bundleLink;
+      if (anchor?.parentNode) anchor.parentNode.insertBefore(link, anchor.nextSibling);
+      else document.head.appendChild(link);
+    }
   });
   loading.set(href, promise);
   return promise;

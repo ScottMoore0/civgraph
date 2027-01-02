@@ -117,8 +117,11 @@ test('the gallery draws the map components with the views renderers, from views/
     assert.match(String(s.render()), expect[s.id], s.id);
     // The count viewer's drawing is its classic scripts' (w41-r7-stv); its markup is still views/.
     assert.ok(s.source.startsWith(s.id === 'map-stv-viewer' ? 'packages/map/stv-viewer/' : 'packages/map/src/views/'), s.id);
-    // The trends chart and the Transfers view add their lazy sheets (packages/map/src/lazy-stylesheet.mjs),
+    // The election pane, trends chart and Transfers view add their lazy sheets (packages/map/src/lazy-stylesheet.mjs),
     // the count viewer its own two (packages/map/stv-viewer/, served at /app/election-viewer-package/css/).
+    const electionPane = new Set(['map-results', 'map-trends', 'map-transfers', 'map-stv-viewer']).has(s.id)
+      ? ['app/src/election-pane.css']
+      : [];
     const lazy = {
       'map-trends': ['app/src/election-trends.css'],
       'map-transfers': ['app/src/stv-transfers.css'],
@@ -127,7 +130,7 @@ test('the gallery draws the map components with the views renderers, from views/
       'map-statistic-key': ['app/src/statistic-strip.css'],
       'map-stv-viewer': ['app/election-viewer-package/css/election-viewer.css', 'app/election-viewer-package/css/stages.css'],
     }[s.id] || [];
-    assert.deepEqual(s.stylesheets, ['assets/css/main.css', 'app/src/test2.css', ...lazy], s.id);
+    assert.deepEqual(s.stylesheets, ['assets/css/main.css', ...electionPane, 'app/src/test2.css', ...lazy], s.id);
   }
   // Every frame style is rules for the frame's own #specimen, nothing global.
   for (const s of map.filter((x) => x.frameStyle)) {

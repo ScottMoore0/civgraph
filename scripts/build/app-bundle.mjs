@@ -70,7 +70,7 @@ const viewerAssetVersions = Object.fromEntries([
 // check:test2's "Entry CSS") and loaded with that code. Each is minified into chunks/ under a
 // content hash, like the JS chunks, so it can be served immutable (_headers /app/build/chunks/*).
 // Built before the bundle, which carries their URLs.
-const lazyStylesheets = await buildLazyStylesheets(['election-trends', 'stv-transfers', 'statistic-strip', 'census-returns']);
+const lazyStylesheets = await buildLazyStylesheets(['election-pane', 'election-trends', 'stv-transfers', 'statistic-strip', 'census-returns', 'maplibre-gl']);
 
 const result = await esbuild.build({
   entryPoints: ['packages/map/app/boot.js'],
@@ -170,9 +170,10 @@ async function buildLazyStylesheets(names) {
   mkdirSync(`${BUILD_DIR}/chunks`, { recursive: true });
   /** @type {Record<string, string>} */
   const urls = {};
-  for (const name of names) {
+  const builtAll = await Promise.all(names.map(async (name) => {
     const built = await esbuild.build({
       entryPoints: [`packages/map/app/${name}.css`],
+      external: ['/assets/fonts/*'],
       bundle: true,
       minify: true,
       write: false,
@@ -181,6 +182,9 @@ async function buildLazyStylesheets(names) {
       legalComments: 'eof',
       logLevel: 'warning'
     });
+    return { name, built };
+  }));
+  for (const { name, built } of builtAll) {
     sources.push(...Object.keys(built.metafile.inputs));
     const css = built.outputFiles.map((file) => file.text).join('').replace(/[ \t]+$/gm, '');
     const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);

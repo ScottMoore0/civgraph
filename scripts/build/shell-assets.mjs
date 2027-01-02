@@ -20,7 +20,6 @@ import {
   readdirSync,
   rmSync,
   statSync,
-  unlinkSync,
   writeFileSync
 } from 'node:fs';
 import { thumbnailMapId, thumbnailShown } from '@civgraph/core/thumbnail-shown.mjs';
@@ -216,33 +215,27 @@ async function buildMainCss() {
   }
 
   mkdirSync('build', { recursive: true });
-  mkdirSync('_tmp_css', { recursive: true });
-  writeFileSync('_tmp_css/shared-critical.css', source.slice(0, markerIndex));
-  writeFileSync('_tmp_css/shared-rest.css', source.slice(markerIndex));
-
-  await esbuild.build({
-    entryPoints: ['_tmp_css/shared-critical.css'],
-    // Site-absolute font URLs are served as they are, not bundled: esbuild would try to
-    // resolve /assets/fonts/... on disk relative to the CSS and fail the build.
-    external: ['/assets/fonts/*'],
-    outfile: 'build/main.critical.css',
-    minify: true,
-    bundle: true,
-    logLevel: 'silent'
-  });
-  await esbuild.build({
-    entryPoints: ['_tmp_css/shared-rest.css'],
-    // Site-absolute font URLs are served as they are, not bundled: esbuild would try to
-    // resolve /assets/fonts/... on disk relative to the CSS and fail the build.
-    external: ['/assets/fonts/*'],
-    outfile: 'build/main.css',
-    minify: true,
-    bundle: true,
-    logLevel: 'silent'
-  });
-
-  try { unlinkSync('_tmp_css/shared-critical.css'); } catch {}
-  try { unlinkSync('_tmp_css/shared-rest.css'); } catch {}
+  const resolveDir = process.cwd();
+  await Promise.all([
+    esbuild.build({
+      stdin: { contents: source.slice(0, markerIndex), resolveDir, loader: 'css' },
+      // Site-absolute font URLs are served as they are, not bundled: esbuild would try to
+      // resolve /assets/fonts/... on disk relative to the CSS and fail the build.
+      external: ['/assets/fonts/*'],
+      outfile: 'build/main.critical.css',
+      minify: true,
+      bundle: true,
+      logLevel: 'silent'
+    }),
+    esbuild.build({
+      stdin: { contents: source.slice(markerIndex), resolveDir, loader: 'css' },
+      external: ['/assets/fonts/*'],
+      outfile: 'build/main.css',
+      minify: true,
+      bundle: true,
+      logLevel: 'silent'
+    }),
+  ]);
 
   const criticalBytes = statSync('build/main.critical.css').size;
   const cssBytes = statSync('build/main.css').size;

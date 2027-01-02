@@ -1,0 +1,7 @@
+/*
+ * MapLibre GL base stylesheet, split out of the entry CSS (app.bundle.css) so first paint is not
+ * blocked by 68 KB of map-canvas/control CSS before the deferred runtime (app.js) mounts the map.
+ * Loaded by packages/map/app/app.js via loadLazyStylesheet('maplibre-gl') before app.bundle.css in
+ * the cascade (preserving test2.css override order) and awaited before map creation.
+ */
+@import 'maplibre-gl/dist/maplibre-gl.css';
