@@ -21,7 +21,7 @@
 
 .cg-table caption {
   caption-side: top;
-  text-align: left;
+  text-align: start;
   padding: var(--space-2) var(--space-3) var(--space-1);
   font-weight: var(--weight-semibold);
   color: var(--text-muted);
@@ -30,7 +30,7 @@
 .cg-table th,
 .cg-table td {
   padding: var(--space-1) var(--space-3);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
   border-bottom: 1px solid var(--table-rule);
 }
@@ -55,7 +55,7 @@
 
 .cg-table .cg-num,
 .cg-table th.cg-num {
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 
@@ -79,7 +79,7 @@
 .cg-table--sticky-first th:first-child,
 .cg-table--sticky-first td:first-child {
   position: sticky;
-  left: 0;
+  inset-inline-start: 0;
   background: var(--surface);
 }
 
@@ -171,7 +171,7 @@
     min-width: 0;
     padding: 0;
     border-bottom: 0;
-    text-align: left;
+    text-align: start;
     overflow-wrap: anywhere;
   }
 
@@ -210,7 +210,7 @@
 
   .cg-table--cards .cg-num,
   .cg-table--cards .cg-table__nowrap {
-    text-align: left;
+    text-align: start;
     white-space: normal;
   }
 

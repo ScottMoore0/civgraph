@@ -57,3 +57,43 @@ Status ¦ Stádas ¦
 Contribute ¦ Cuir leis ¦
 Contributors ¦ Rannpháirtithe ¦
 Volunteers ¦ Saorálaithe ¦
+
+# HIG Wave 4: plain-language glossary popovers and /maps/ contextual tip strip
+@glossary.close Close definition ¦ Dún an sainmhíniú ¦
+@glossary.category.electoral Elections ¦ Toghcháin ¦
+@glossary.category.geography Historic geography ¦ Tíreolaíocht stairiúil ¦
+@glossary.category.archive Archives ¦ Cartlanna ¦
+@glossary.category.gis Map data ¦ Sonraí léarscáile ¦
+@glossary.term.dea District Electoral Area (DEA) ¦ Toghcheantar Dúiche (DEA) ¦
+@glossary.def.dea A multi-seat local council constituency in Northern Ireland, typically electing 5 to 7 councillors. ¦ ¦
+@glossary.term.stv Single Transferable Vote (STV) ¦ Ionadaíocht chionmhar – vóta aonair inaistrithe (STV) ¦
+@glossary.def.stv A proportional ranked-choice voting system in multi-seat areas: voters number candidates 1, 2, 3 and votes transfer from elected surpluses or eliminated candidates. ¦ ¦
+@glossary.term.droop_quota Droop quota ¦ Cuóta Droop ¦
+@glossary.def.droop_quota The minimum votes needed to guarantee a seat under STV: floor(valid votes ÷ (seats + 1)) + 1. ¦ ¦
+@glossary.term.transferable_surplus Transferable surplus ¦ Barrachas inaistrithe ¦
+@glossary.def.transferable_surplus Votes above the Droop quota redistributed to voters’ next available preferences at a proportional transfer value. ¦ ¦
+@glossary.term.townland Townland ¦ Baile fearainn ¦
+@glossary.def.townland The smallest traditional land division across Ireland (over 61,000 in total), used in historic censuses, land valuation, and local maps. ¦ ¦
+@glossary.term.barony Barony ¦ Barúntacht ¦
+@glossary.def.barony A historic subdivision of an Irish county, widely used in 17th- to 19th-century censuses, surveys, and local administration. ¦ ¦
+@glossary.term.civil_parish Civil parish ¦ Paróiste sibhialta ¦
+@glossary.def.civil_parish A historic secular administrative unit (distinct from church parishes) used for 19th-century valuation, tithe, and census records across Ireland. ¦ ¦
+@glossary.term.poor_law_union Poor Law Union ¦ Aontas Dlí na mBocht ¦
+@glossary.def.poor_law_union A 19th- and early 20th-century administrative area centred on a market-town workhouse, used for poor relief, civil registration, and census returns. ¦ ¦
+@glossary.term.ded District Electoral Division (DED) ¦ Toghroinn Cheantair (DED) ¦
+@glossary.def.ded A historic subdivision of a Poor Law Union (now called an Electoral Division in the Republic of Ireland) used for local elections and small-area census statistics. ¦ ¦
+@glossary.term.lgd Local Government District (LGD) ¦ Ceantar Rialtais Áitiúil (LGD) ¦
+@glossary.def.lgd A local council area in Northern Ireland: 26 districts existed from 1973 to 2015, reorganised into 11 districts in 2015. ¦ ¦
+@glossary.term.proni_d_series PRONI D-series ¦ Sraith D de chuid PRONI ¦
+@glossary.def.proni_d_series Private-deposit collections at the Public Record Office of Northern Ireland (reference prefix D/), covering family papers, estate records, solicitors’ files, and community archives. ¦ ¦
+@glossary.term.pmtiles PMTiles ¦ PMTiles ¦
+@glossary.def.pmtiles A single-file, cloud-optimised vector tile archive that lets Civgraph stream zoomable map layers directly over HTTP range requests without a separate tile server. ¦ ¦
+@glossary.term.flatgeobuf FlatGeobuf ¦ FlatGeobuf ¦
+@glossary.def.flatgeobuf A compact binary GIS format (.fgb) with a built-in spatial index for fast streaming in the browser and direct opening in QGIS or other GIS software. ¦ ¦
+@maps.tip.region Map tips ¦ Leideanna léarscáile ¦
+@maps.tip.search search ¦ cuardach ¦
+@maps.tip.fullscreen full-screen ¦ lánscáileán ¦
+@maps.tip.shortcuts shortcuts ¦ aicearraí ¦
+@maps.tip.inspect Click any boundary to inspect ¦ Cliceáil ar aon teorainn chun í a iniúchadh ¦
+@maps.tip.dismiss Dismiss tip ¦ Dún an leid ¦
+@maps.tip.dismissed_status Map tip dismissed ¦ Leid léarscáile dúnta ¦

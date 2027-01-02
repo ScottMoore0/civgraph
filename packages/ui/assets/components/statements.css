@@ -22,7 +22,7 @@
 .cg-statement__value {
   position: relative;
   margin: 0 0 var(--space-1);
-  padding-left: var(--space-4);
+  padding-inline-start: var(--space-4);
 }
 
 /* The preferred value is marked with a bar and set bold; a deprecated one is struck through.
@@ -30,7 +30,7 @@
 .cg-statement__value--preferred::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.2em;
   bottom: 0.2em;
   width: 3px;

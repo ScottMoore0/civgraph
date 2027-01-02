@@ -21,8 +21,7 @@
 .cg-search [role="listbox"] {
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   z-index: var(--z-dropdown);
   margin: var(--space-1) 0 0;
   padding: var(--space-1);

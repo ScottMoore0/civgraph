@@ -2395,12 +2395,6 @@ button.catalogue-flat__toc-toplink {
 [data-theme="dark"] .map-card__name-link:hover {
   color: var(--map-ink-dark-1);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .map-card:hover .map-card__name,
-  :root:not([data-theme="light"]) .map-card__name-link:hover {
-    color: var(--map-ink-dark-1);
-  }
-}
 
 .map-card__meta {
   font-size: var(--text-xs);
@@ -4372,12 +4366,6 @@ button.catalogue-flat__toc-toplink {
   background: var(--color-primary-light, var(--map-bg-dark-25));
   color: var(--map-ink-dark-2);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .active-layers-toggle[aria-expanded="true"] {
-    background: var(--color-primary-light, var(--map-bg-dark-25));
-    color: var(--map-ink-dark-2);
-  }
-}
 
 .map-controls {
   position: absolute;
@@ -5251,81 +5239,6 @@ html:not([data-theme]) .feature-info__value,
   color: var(--map-ink-dark-1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .feature-info {
-    background: linear-gradient(135deg, var(--map-bg-dark-20) 0%, var(--map-bg-dark-17) 100%);
-    border: 1px solid var(--color-border, var(--map-line-dark-1));
-    color: var(--gray-50);
-    box-shadow:
-      0 4px 24px var(--map-shade-dark-4),
-      0 1px 3px var(--map-shade-dark-3);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__header {
-    background: linear-gradient(135deg, var(--map-bg-dark-28) 0%, transparent 100%);
-    border-bottom-color: var(--color-border, var(--map-line-dark-1));
-  }
-
-  :root:not([data-theme="light"]) .feature-info__title {
-    color: var(--map-ink-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__close {
-    color: var(--map-ink-dark-4);
-    background: var(--map-bg-dark-38);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__close:hover {
-    color: var(--map-ink-dark-2);
-    background: var(--map-bg-dark-40);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__pagination,
-  :root:not([data-theme="light"]) .feature-info__summary,
-  :root:not([data-theme="light"]) .feature-info__properties {
-    background: var(--map-bg-dark-4);
-    border-color: var(--color-border, var(--map-line-dark-1));
-    color: var(--map-ink-dark-4);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__summary:hover {
-    background: var(--gray-700);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__metrics {
-    background: linear-gradient(135deg, var(--map-bg-dark-27) 0%, var(--map-bg-dark-26) 100%);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__metric {
-    background: var(--map-bg-dark-37);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__metric--clickable:hover {
-    background: var(--map-bg-dark-39);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__property {
-    border-bottom-color: var(--color-border-light, var(--map-line-dark-3));
-  }
-
-  :root:not([data-theme="light"]) .feature-info__key {
-    color: var(--map-ink-dark-14);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__value {
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__expandable {
-    color: var(--map-ink-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .feature-info__expandable:hover {
-    color: var(--map-ink-dark-8);
-  }
-}
-
 /* Expandable numbers */
 .feature-info__expandable {
   cursor: pointer;
@@ -6095,17 +6008,6 @@ html:not([data-theme]) .feature-info__value,
     box-shadow: var(--shadow-lg);
   }
 
-  /* Push Leaflet zoom controls below the mobile toggle button.
-     CONSTRAINT: any future top-left map overlay (sandwich icon, sidebar
-     toggle, etc.) MUST NOT visually overlap the +/- zoom controls.
-     The mobile-toggle is 36px tall and sits at top:(header-height + space-3).
-     Zoom controls are pushed to top:64px (relative to map container) which
-     gives ~16px clearance below the toggle. Any new top-left overlay should
-     either (a) live above this offset, or (b) raise this offset further. */
-  .leaflet-top.leaflet-left {
-    top: 64px !important;
-  }
-
   /* Map controls adjustments for mobile */
   .map-controls {
     bottom: var(--space-4);
@@ -6215,11 +6117,6 @@ html:not([data-theme]) .feature-info__value,
   #map {
     width: 100%;
     height: 100%;
-  }
-
-  /* Hide Leaflet controls in print */
-  .leaflet-control-container {
-    display: none !important;
   }
 }
 
@@ -6666,31 +6563,6 @@ a.visually-hidden:focus-visible {
 .offline-indicator.visible {
   opacity: 1;
   visibility: visible;
-}
-
-/* ============================================
-   Leaflet Controls Dark Mode Fix
-   ============================================ */
-[data-theme="dark"] .leaflet-control-zoom a,
-[data-theme="dark"] .leaflet-bar a {
-  background-color: var(--color-surface-elevated);
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-[data-theme="dark"] .leaflet-control-zoom a:hover,
-[data-theme="dark"] .leaflet-bar a:hover {
-  background-color: var(--color-surface);
-  color: var(--color-text);
-}
-
-[data-theme="dark"] .leaflet-control-attribution {
-  background: var(--map-bg-dark-42);
-  color: var(--color-text-muted);
-}
-
-[data-theme="dark"] .leaflet-control-attribution a {
-  color: var(--color-primary-200);
 }
 
 /* ============================================
@@ -11853,17 +11725,6 @@ th.election-th--menu.election-th-btn--active {
   background-image: linear-gradient(var(--map-bg-dark-11), var(--map-bg-dark-11)) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) th.election-th--menu:hover {
-    background-image: linear-gradient(var(--map-bg-dark-10), var(--map-bg-dark-10)) !important;
-  }
-
-  :root:not([data-theme="light"]) th.election-th--menu.election-th-btn--open,
-  :root:not([data-theme="light"]) th.election-th--menu.election-th-btn--active {
-    background-image: linear-gradient(var(--map-bg-dark-11), var(--map-bg-dark-11)) !important;
-  }
-}
-
 .election-th-indicator {
   flex: 0 0 auto;
   font-size: 0.8em;
@@ -12680,16 +12541,6 @@ abbr.party-abbr {
   color: var(--map-ink-dark-19);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .election-elected-mark--yes {
-    color: var(--map-ink-dark-10);
-  }
-
-  :root:not([data-theme="light"]) .election-elected-mark--no {
-    color: var(--map-ink-dark-19);
-  }
-}
-
 .election-cell-strong {
   font-weight: 700;
 }
@@ -12801,12 +12652,6 @@ abbr.party-abbr {
 
 [data-theme="dark"] .election-na {
   color: var(--map-ink-dark-9);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .election-na {
-    color: var(--map-ink-dark-9);
-  }
 }
 
 .election-detail-toggle-btn--header {
@@ -13166,335 +13011,84 @@ abbr.party-abbr {
   background: var(--gray-700);
 }
 
-/* System dark mode must receive the same hardcoded-election-table overrides as
-   explicit dark mode. The root variables switch under prefers-color-scheme, but
-   these election panes also have older fixed light backgrounds for table rows,
-   sticky columns, filter menus, and animation frames. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .election-results-pane {
-    background: var(--map-bg-dark-5);
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
+/* Additional election dark-mode rules consolidated from duplicate system-dark block. */
+[data-theme="dark"] .election-pane__back,
+[data-theme="dark"] .election-pane__close {
+  color: var(--map-ink-dark-4);
+  border-color: var(--gray-600);
+}
 
-  :root:not([data-theme="light"]) .election-pane__header {
-    background: var(--map-bg-dark-43);
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
+[data-theme="dark"] .election-pane__back:hover,
+[data-theme="dark"] .election-pane__close:hover {
+  background: var(--map-bg-dark-49);
+  color: var(--map-ink-dark-2);
+}
 
-  :root:not([data-theme="light"]) .election-pane__title {
-    color: var(--map-ink-dark-8);
-  }
+[data-theme="dark"] .election-count-table thead tr:first-child th:nth-child(3),
+[data-theme="dark"] .election-count-table thead tr:first-child th:nth-child(4) {
+  box-shadow: 1px 0 0 var(--map-shade-dark-1), 0 1px 0 var(--map-shade-dark-1);
+}
 
-  :root:not([data-theme="light"]) .election-pane__back,
-  :root:not([data-theme="light"]) .election-pane__close {
-    color: var(--map-ink-dark-4);
-    border-color: var(--gray-600);
-  }
+[data-theme="dark"] .election-party-table--district-local-party-sticky4 tbody td:nth-child(4),
+[data-theme="dark"] .election-count-table--local-party-sticky4 tbody td:nth-child(3),
+[data-theme="dark"] .election-count-table--local-party-sticky4 tbody td:nth-child(4),
+[data-theme="dark"] .election-count-table--nonlocal-local-party-sticky3 tbody td:nth-child(3) {
+  background: var(--map-bg-dark-3);
+  color: var(--gray-50);
+  box-shadow: 1px 0 0 var(--map-shade-dark-1), 0 1px 0 var(--map-shade-dark-1);
+}
 
-  :root:not([data-theme="light"]) .election-pane__back:hover,
-  :root:not([data-theme="light"]) .election-pane__close:hover {
-    background: var(--map-bg-dark-49);
-    color: var(--map-ink-dark-2);
-  }
+[data-theme="dark"] .election-party-table--candidate-sticky3 tbody tr:nth-child(even) td:nth-child(3),
+[data-theme="dark"] .election-party-table--district-sticky3 tbody tr:nth-child(even) td:nth-child(3),
+[data-theme="dark"] .election-party-table--district-local-party-sticky4 tbody tr:nth-child(even) td:nth-child(4),
+[data-theme="dark"] .election-count-table--candidate-sticky3 tbody tr:nth-child(even) td:nth-child(3),
+[data-theme="dark"] .election-count-table--local-party-sticky4 tbody tr:nth-child(even) td:nth-child(3),
+[data-theme="dark"] .election-count-table--local-party-sticky4 tbody tr:nth-child(even) td:nth-child(4),
+[data-theme="dark"] .election-count-table--nonlocal-local-party-sticky3 tbody tr:nth-child(even) td:nth-child(3) {
+  background: var(--map-bg-dark-13);
+}
 
-  :root:not([data-theme="light"]) .election-party-wrapper,
-  :root:not([data-theme="light"]) .election-count-wrapper,
-  :root:not([data-theme="light"]) .election-animation-container,
-  :root:not([data-theme="light"]) .election-animation-container #animation {
-    background: var(--map-bg-dark-3);
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
+[data-theme="dark"] .election-cell-strong,
+[data-theme="dark"] .election-num,
+[data-theme="dark"] .election-party-table a,
+[data-theme="dark"] .election-count-table a {
+  color: inherit;
+}
 
-  :root:not([data-theme="light"]) .election-party-table,
-  :root:not([data-theme="light"]) .election-count-table {
-    background: var(--map-bg-dark-3);
-    color: var(--gray-50);
-  }
+[data-theme="dark"] .election-pane__title-link {
+  color: var(--map-ink-dark-1);
+}
 
-  :root:not([data-theme="light"]) .election-party-table th,
-  :root:not([data-theme="light"]) .election-party-table td,
-  :root:not([data-theme="light"]) .election-count-table th,
-  :root:not([data-theme="light"]) .election-count-table td {
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
+[data-theme="dark"] .election-pane__title-link:hover {
+  color: var(--map-ink-dark-8);
+}
 
-  :root:not([data-theme="light"]) .election-party-table th,
-  :root:not([data-theme="light"]) .election-count-table th,
-  :root:not([data-theme="light"]) .election-party-table th:first-child,
-  :root:not([data-theme="light"]) .election-count-table th:first-child {
-    background: var(--map-bg-dark-2);
-    color: var(--gray-50);
-  }
+[data-theme="dark"] .election-th-btn--open {
+  border-color: var(--map-line-dark-10);
+  background: var(--map-bg-dark-23);
+  color: var(--map-ink-dark-18);
+}
 
-  :root:not([data-theme="light"]) .election-party-table--grouped thead tr:nth-child(1) th,
-  :root:not([data-theme="light"]) .election-count-table--grouped thead tr:nth-child(1) th {
-    background: var(--map-bg-dark-48);
-    box-shadow: 0 1px 0 var(--map-shade-dark-1);
-  }
+[data-theme="dark"] .election-filter-menu__action:hover,
+[data-theme="dark"] .election-filter-menu__mini:hover,
+[data-theme="dark"] .election-filter-menu__value:hover {
+  background: var(--map-bg-dark-8);
+}
 
-  :root:not([data-theme="light"]) .election-party-table--grouped thead tr:nth-child(2) th,
-  :root:not([data-theme="light"]) .election-count-table--grouped thead tr:nth-child(2) th,
-  :root:not([data-theme="light"]) .election-party-table--grouped thead tr:nth-child(3) th,
-  :root:not([data-theme="light"]) .election-count-table--grouped thead tr:nth-child(3) th {
-    background: var(--map-bg-dark-2);
-    box-shadow: 0 1px 0 var(--map-shade-dark-1);
-  }
+[data-theme="dark"] .election-filter-menu__divider {
+  border-color: var(--map-line-dark-1);
+}
 
-  :root:not([data-theme="light"]) .election-party-table thead tr:first-child th,
-  :root:not([data-theme="light"]) .election-count-table thead tr:first-child th {
-    box-shadow: 0 1px 0 var(--map-shade-dark-1);
-  }
+[data-theme="dark"] .election-entity-section {
+  background: var(--map-bg-dark-3);
+  border-color: var(--map-line-dark-1);
+  color: var(--gray-50);
+}
 
-  :root:not([data-theme="light"]) .election-party-table thead tr:first-child th:nth-child(1),
-  :root:not([data-theme="light"]) .election-party-table thead tr:first-child th:nth-child(2),
-  :root:not([data-theme="light"]) .election-count-table thead tr:first-child th:nth-child(1),
-  :root:not([data-theme="light"]) .election-count-table thead tr:first-child th:nth-child(2),
-  :root:not([data-theme="light"]) .election-count-table thead tr:first-child th:nth-child(3),
-  :root:not([data-theme="light"]) .election-count-table thead tr:first-child th:nth-child(4) {
-    box-shadow: 1px 0 0 var(--map-shade-dark-1), 0 1px 0 var(--map-shade-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .election-party-table tbody td,
-  :root:not([data-theme="light"]) .election-count-table tbody td {
-    background: var(--map-bg-dark-3);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-count-table tbody tr:nth-child(even) td,
-  :root:not([data-theme="light"]) .election-party-table tbody tr:nth-child(even) td {
-    background: var(--map-bg-dark-13);
-  }
-
-  :root:not([data-theme="light"]) .election-party-table tbody td:nth-child(1),
-  :root:not([data-theme="light"]) .election-party-table tbody td:nth-child(2),
-  :root:not([data-theme="light"]) .election-party-table--candidate-sticky3 tbody td:nth-child(3),
-  :root:not([data-theme="light"]) .election-party-table--district-sticky3 tbody td:nth-child(3),
-  :root:not([data-theme="light"]) .election-party-table--district-local-party-sticky4 tbody td:nth-child(4),
-  :root:not([data-theme="light"]) .election-count-table tbody td:nth-child(1),
-  :root:not([data-theme="light"]) .election-count-table tbody td:nth-child(2),
-  :root:not([data-theme="light"]) .election-count-table tbody td:nth-child(3),
-  :root:not([data-theme="light"]) .election-count-table tbody td:nth-child(4),
-  :root:not([data-theme="light"]) .election-count-table--candidate-sticky3 tbody td:nth-child(3),
-  :root:not([data-theme="light"]) .election-count-table--local-party-sticky4 tbody td:nth-child(3),
-  :root:not([data-theme="light"]) .election-count-table--local-party-sticky4 tbody td:nth-child(4),
-  :root:not([data-theme="light"]) .election-count-table--nonlocal-local-party-sticky3 tbody td:nth-child(3) {
-    background: var(--map-bg-dark-3);
-    color: var(--gray-50);
-    box-shadow: 1px 0 0 var(--map-shade-dark-1), 0 1px 0 var(--map-shade-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .election-count-table tbody tr:nth-child(even) td:nth-child(1),
-  :root:not([data-theme="light"]) .election-count-table tbody tr:nth-child(even) td:nth-child(2),
-  :root:not([data-theme="light"]) .election-count-table tbody tr:nth-child(even) td:nth-child(3),
-  :root:not([data-theme="light"]) .election-count-table tbody tr:nth-child(even) td:nth-child(4),
-  :root:not([data-theme="light"]) .election-party-table tbody tr:nth-child(even) td:nth-child(1),
-  :root:not([data-theme="light"]) .election-party-table tbody tr:nth-child(even) td:nth-child(2),
-  :root:not([data-theme="light"]) .election-party-table--candidate-sticky3 tbody tr:nth-child(even) td:nth-child(3),
-  :root:not([data-theme="light"]) .election-party-table--district-sticky3 tbody tr:nth-child(even) td:nth-child(3),
-  :root:not([data-theme="light"]) .election-party-table--district-local-party-sticky4 tbody tr:nth-child(even) td:nth-child(4),
-  :root:not([data-theme="light"]) .election-count-table--candidate-sticky3 tbody tr:nth-child(even) td:nth-child(3),
-  :root:not([data-theme="light"]) .election-count-table--local-party-sticky4 tbody tr:nth-child(even) td:nth-child(3),
-  :root:not([data-theme="light"]) .election-count-table--local-party-sticky4 tbody tr:nth-child(even) td:nth-child(4),
-  :root:not([data-theme="light"]) .election-count-table--nonlocal-local-party-sticky3 tbody tr:nth-child(even) td:nth-child(3) {
-    background: var(--map-bg-dark-13);
-  }
-
-  :root:not([data-theme="light"]) .election-count-table tbody tr:hover td,
-  :root:not([data-theme="light"]) .election-count-table tbody tr:hover td:first-child,
-  :root:not([data-theme="light"]) .election-party-table tbody tr:hover td,
-  :root:not([data-theme="light"]) .election-party-table tbody tr:hover td:first-child,
-  :root:not([data-theme="light"]) .election-party-table tbody tr:hover td:nth-child(2) {
-    background: var(--map-bg-dark-8);
-  }
-
-  :root:not([data-theme="light"]) .election-cell-strong,
-  :root:not([data-theme="light"]) .election-rank-col,
-  :root:not([data-theme="light"]) .election-num,
-  :root:not([data-theme="light"]) .election-party-table a,
-  :root:not([data-theme="light"]) .election-count-table a {
-    color: inherit;
-  }
-
-  :root:not([data-theme="light"]) .election-entity-link,
-  :root:not([data-theme="light"]) .election-pane__title-link {
-    color: var(--map-ink-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .election-entity-link:hover,
-  :root:not([data-theme="light"]) .election-pane__title-link:hover {
-    color: var(--map-ink-dark-8);
-  }
-
-  :root:not([data-theme="light"]) .election-party-label,
-  :root:not([data-theme="light"]) .election-summary__stats {
-    color: var(--map-ink-dark-14);
-  }
-
-  :root:not([data-theme="light"]) .election-summary__stats strong,
-  :root:not([data-theme="light"]) .election-table-title {
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-summary__table th {
-    background: var(--map-bg-dark-2);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-summary__table td {
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-summary__table tbody tr:nth-child(even) td {
-    background: var(--map-bg-dark-13);
-  }
-
-  :root:not([data-theme="light"]) .election-summary__table tbody tr:hover td {
-    background: var(--map-bg-dark-8);
-  }
-
-  :root:not([data-theme="light"]) .election-th-btn {
-    border-color: var(--map-line-dark-9);
-    background: var(--map-bg-dark-29);
-    color: var(--map-ink-dark-4);
-  }
-
-  :root:not([data-theme="light"]) .election-th-btn:hover {
-    background: var(--map-bg-dark-32);
-  }
-
-  :root:not([data-theme="light"]) .election-th-btn--active,
-  :root:not([data-theme="light"]) .election-th-btn--open {
-    border-color: var(--map-line-dark-10);
-    background: var(--map-bg-dark-23);
-    color: var(--map-ink-dark-18);
-  }
-
-  :root:not([data-theme="light"]) .election-filter-menu {
-    background: var(--map-bg-dark-3);
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-filter-menu__action,
-  :root:not([data-theme="light"]) .election-filter-menu__mini,
-  :root:not([data-theme="light"]) .election-filter-menu__search,
-  :root:not([data-theme="light"]) .election-filter-menu__values {
-    background: var(--map-bg-dark-2);
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-filter-menu__action:hover,
-  :root:not([data-theme="light"]) .election-filter-menu__mini:hover,
-  :root:not([data-theme="light"]) .election-filter-menu__value:hover {
-    background: var(--map-bg-dark-8);
-  }
-
-  :root:not([data-theme="light"]) .election-filter-menu__divider {
-    border-color: var(--map-line-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .election-view-tab {
-    background: var(--map-bg-dark-2);
-    border-color: var(--map-line-dark-1);
-    color: var(--map-ink-dark-4);
-  }
-
-  :root:not([data-theme="light"]) .election-view-tab:hover {
-    background: var(--map-bg-dark-8);
-    color: var(--map-ink-dark-2);
-  }
-
-  :root:not([data-theme="light"]) .election-view-tab--active {
-    background: var(--map-bg-dark-24);
-    border-color: var(--map-line-dark-4);
-    color: var(--map-ink-dark-2);
-  }
-
-  :root:not([data-theme="light"]) .election-view-tab--active:hover {
-    color: var(--map-ink-dark-2);
-  }
-
-  :root:not([data-theme="light"]) .election-table-note-row td,
-  :root:not([data-theme="light"]) .election-table-summary-row td {
-    background: var(--map-bg-dark-2);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-entity-page__hero,
-  :root:not([data-theme="light"]) .election-entity-metric,
-  :root:not([data-theme="light"]) .election-entity-section {
-    background: var(--map-bg-dark-3);
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .election-entity-link,
-  :root:not([data-theme="light"]) .catalogue-detail__entity-link--text,
-  :root:not([data-theme="light"]) .catalogue-detail__attr-link {
-    color: var(--map-ink-dark-3);
-  }
-
-  :root:not([data-theme="light"]) .election-entity-link:hover,
-  :root:not([data-theme="light"]) .catalogue-detail__entity-link--text:hover,
-  :root:not([data-theme="light"]) .catalogue-detail__attr-link:hover,
-  :root:not([data-theme="light"]) .catalogue-detail__attr-link:focus-visible {
-    color: var(--map-ink-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__card,
-  :root:not([data-theme="light"]) .catalogue-detail__meta,
-  :root:not([data-theme="light"]) .catalogue-detail__table-wrap,
-  :root:not([data-theme="light"]) .catalogue-detail__description,
-  :root:not([data-theme="light"]) .catalogue-detail__variant,
-  :root:not([data-theme="light"]) .catalogue-detail__attr-table {
-    background: var(--map-bg-dark-3);
-    border-color: var(--map-line-dark-1);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__name,
-  :root:not([data-theme="light"]) .catalogue-detail__description,
-  :root:not([data-theme="light"]) .election-entity-page__title,
-  :root:not([data-theme="light"]) .election-entity-metric strong {
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__date,
-  :root:not([data-theme="light"]) .catalogue-detail__meta-label,
-  :root:not([data-theme="light"]) .catalogue-detail__section-title,
-  :root:not([data-theme="light"]) .catalogue-detail__ref,
-  :root:not([data-theme="light"]) .catalogue-detail__ref-note,
-  :root:not([data-theme="light"]) .catalogue-detail__ref-accessed,
-  :root:not([data-theme="light"]) .election-entity-page__subtitle,
-  :root:not([data-theme="light"]) .election-entity-page__eyebrow,
-  :root:not([data-theme="light"]) .election-entity-metric__label {
-    color: var(--map-ink-dark-16);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__meta-row {
-    border-color: var(--map-line-dark-1);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__attr-table-header {
-    background: var(--map-bg-dark-2);
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__attr-table-header:hover {
-    background: var(--map-bg-dark-21);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__badge--hidden,
-  :root:not([data-theme="light"]) .catalogue-detail__meta-value--mono {
-    background: var(--map-bg-dark-2);
-    border-color: var(--map-line-dark-1);
-  }
+[data-theme="dark"] .election-entity-page__subtitle,
+[data-theme="dark"] .election-entity-page__eyebrow,
+[data-theme="dark"] .election-entity-metric__label {
+  color: var(--map-ink-dark-16);
 }
 
 .raster-tile--pixelated {
@@ -13521,78 +13115,71 @@ abbr.party-abbr {
 /* ============================================
    Dark Mode — Catalogue Buttons & Active Layers
    ============================================ */
-@media (prefers-color-scheme: dark) {
-  /* Catalogue action buttons — ensure visible on dark backgrounds */
-  :root:not([data-theme="light"]) .btn.btn--icon.btn--xs {
-    color: var(--color-text-muted);
-    background: var(--color-surface-elevated);
-    border: 1px solid var(--color-border);
-  }
+[data-theme="dark"] .btn.btn--icon.btn--xs {
+  color: var(--color-text-muted);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+}
 
-  :root:not([data-theme="light"]) .btn.btn--icon.btn--xs:hover {
-    color: var(--color-text);
-    background: var(--color-gray-200);
-    border-color: var(--color-gray-300);
-  }
+[data-theme="dark"] .btn.btn--icon.btn--xs:hover {
+  color: var(--color-text);
+  background: var(--color-gray-200);
+  border-color: var(--color-gray-300);
+}
 
-  /* Variants toggle triangle */
-  :root:not([data-theme="light"]) .variants-toggle {
-    color: var(--color-text);
-    background: var(--color-surface-elevated);
-    border-color: var(--color-border);
-  }
+[data-theme="dark"] .variants-toggle {
+  color: var(--color-text);
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
+}
 
-  :root:not([data-theme="light"]) .variants-toggle:hover {
-    background: var(--color-gray-200);
-  }
+[data-theme="dark"] .variants-toggle:hover {
+  background: var(--color-gray-200);
+}
 
-  /* Variant items in dropdown */
-  :root:not([data-theme="light"]) .variant-item {
-    background: var(--color-surface-elevated);
-    border-color: var(--color-border);
-  }
+[data-theme="dark"] .variant-item {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
+}
 
-  :root:not([data-theme="light"]) .variant-item:hover {
-    border-color: var(--color-gray-300);
-  }
+[data-theme="dark"] .variant-item:hover {
+  border-color: var(--color-gray-300);
+}
 
-  :root:not([data-theme="light"]) .variant-item__name {
-    color: var(--color-text);
-  }
+[data-theme="dark"] .variant-item__name {
+  color: var(--color-text);
+}
 
-  :root:not([data-theme="light"]) .variant-item__description {
-    color: var(--color-text-muted);
-  }
+[data-theme="dark"] .variant-item__description {
+  color: var(--color-text-muted);
+}
 
-  /* Active Layers panel */
-  :root:not([data-theme="light"]) .active-layer-item {
-    background: var(--color-surface-elevated);
-    border-color: var(--color-border);
-  }
+[data-theme="dark"] .active-layer-item {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
+}
 
-  :root:not([data-theme="light"]) .active-layer-item__name {
-    color: var(--color-text);
-  }
+[data-theme="dark"] .active-layer-item__name {
+  color: var(--color-text);
+}
 
-  :root:not([data-theme="light"]) .active-layer-item__meta {
-    color: var(--color-text-muted);
-  }
+[data-theme="dark"] .active-layer-item__meta {
+  color: var(--color-text-muted);
+}
 
-  :root:not([data-theme="light"]) .active-layer-item__btn {
-    color: var(--color-text-muted);
-    background: var(--color-surface);
-    border-color: var(--color-border);
-  }
+[data-theme="dark"] .active-layer-item__btn {
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
 
-  :root:not([data-theme="light"]) .active-layer-item__btn:hover {
-    color: var(--color-text);
-    background: var(--color-gray-200);
-  }
+[data-theme="dark"] .active-layer-item__btn:hover {
+  color: var(--color-text);
+  background: var(--color-gray-200);
+}
 
-  /* Overflow menu */
-  :root:not([data-theme="light"]) .overflow-menu__trigger {
-    color: var(--color-text-muted);
-  }
+[data-theme="dark"] .overflow-menu__trigger {
+  color: var(--color-text-muted);
 }
 
 /* Late dark-mode hardening for promoted MapLibre catalogue and Browse/info surfaces. */
@@ -13689,103 +13276,6 @@ abbr.party-abbr {
   background: var(--map-bg-dark-35);
   border: 1px solid var(--map-line-dark-2);
   filter: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .catalogue-flat__toc-toplink,
-  :root:not([data-theme="light"]) button.catalogue-flat__toc-toplink,
-  :root:not([data-theme="light"]) .catalogue-flat__toc-toplink:visited {
-    color: var(--map-ink-dark-15) !important;
-  }
-
-  :root:not([data-theme="light"]) .catalogue-flat__toc-toplink:hover,
-  :root:not([data-theme="light"]) button.catalogue-flat__toc-toplink:hover {
-    color: var(--map-ink-dark-17) !important;
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail,
-  :root:not([data-theme="light"]) .election-entity-page,
-  :root:not([data-theme="light"]) .election-entity-page__hero,
-  :root:not([data-theme="light"]) .election-entity-metric,
-  :root:not([data-theme="light"]) .browse-page,
-  :root:not([data-theme="light"]) .browse-card {
-    background: var(--color-surface, var(--map-bg-dark-5));
-    border-color: var(--color-border, var(--map-line-dark-1));
-    color: var(--color-text, var(--gray-50));
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail a,
-  :root:not([data-theme="light"]) .catalogue-detail button.link-button,
-  :root:not([data-theme="light"]) .election-entity-page a,
-  :root:not([data-theme="light"]) .election-entity-page button.link-button,
-  :root:not([data-theme="light"]) .browse-page a {
-    color: var(--map-ink-dark-11);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-detail__meta-label,
-  :root:not([data-theme="light"]) .catalogue-detail__summary,
-  :root:not([data-theme="light"]) .election-entity-page__eyebrow,
-  :root:not([data-theme="light"]) .election-entity-page__subtitle,
-  :root:not([data-theme="light"]) .election-entity-metric__label {
-    color: var(--map-ink-dark-13);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-flat__toc-thumbzoom,
-  :root:not([data-theme="light"]) .catalogue-flat__toc-thumbzoom img,
-  :root:not([data-theme="light"]) .map-card__thumbnail,
-  :root:not([data-theme="light"]) .variant-item__thumb,
-  :root:not([data-theme="light"]) .book-card__thumbnail,
-  :root:not([data-theme="light"]) .c1-entry__thumbnail {
-    background: var(--map-bg-dark-12);
-    border-color: var(--map-line-dark-7);
-    background-clip: padding-box;
-    box-shadow: inset 0 0 0 1px var(--map-shade-dark-5);
-  }
-
-  :root:not([data-theme="light"]) .map-card__thumbnail img,
-  :root:not([data-theme="light"]) .variant-item__thumb img,
-  :root:not([data-theme="light"]) .book-card__thumbnail img,
-  :root:not([data-theme="light"]) .c1-entry__thumbnail img {
-    background-color: var(--map-bg-dark-12);
-  }
-
-  :root:not([data-theme="light"]) .class-member .thumb-zone,
-  :root:not([data-theme="light"]) .flat-election-entry .thumb-zone {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-  }
-
-  :root:not([data-theme="light"]) .class-member img.class-member__thumbnail,
-  :root:not([data-theme="light"]) .flat-election-entry img.class-member__thumbnail {
-    background: var(--map-bg-dark-33);
-    border-color: var(--map-line-dark-2);
-    box-shadow: none;
-    opacity: 0.95;
-    padding: 1px;
-  }
-
-  :root:not([data-theme="light"]) .catalogue-flat__toc-thumbwrap {
-    overflow: hidden;
-    background: var(--map-bg-dark-34);
-    border: 1px solid var(--map-line-dark-11);
-    box-shadow: none;
-  }
-
-  :root:not([data-theme="light"]) .catalogue-flat__toc-thumbwrap img.catalogue-flat__toc-thumb,
-  :root:not([data-theme="light"]) img.catalogue-flat__toc-thumb {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    padding: 1px;
-    filter: drop-shadow(0 0 1px var(--map-shade-dark-6));
-  }
-
-  :root:not([data-theme="light"]) .catalogue-flat__toc-thumb--fallback {
-    background: var(--map-bg-dark-35);
-    border: 1px solid var(--map-line-dark-2);
-    filter: none;
-  }
 }
 
 /* ===========================================================================

@@ -15,7 +15,7 @@
 
 .cg-section-nav li + li::before {
   content: '/';
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   color: var(--gray-400);
 }
 

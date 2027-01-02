@@ -179,6 +179,10 @@ export class MapDetailsMethods {
         // "Group" is the old layer list's word: the catalogue lists the map's parts.
         if (map.isGroup && !nextCatalogue) badges.push('<span class="catalogue-detail__badge catalogue-detail__badge--group">Group</span>');
         if (map.hidden) badges.push('<span class="catalogue-detail__badge catalogue-detail__badge--hidden">Hidden</span>');
+        if (map.files?.fgb) badges.push('<span class="catalogue-detail__badge"><button type="button" class="cg-glossary-term" data-glossary-term="flatgeobuf" aria-haspopup="dialog" aria-expanded="false">FlatGeobuf</button></span>');
+        if (/** @type {{ pmtilesUrl?: string }} */ (/** @type {unknown} */ (map)).pmtilesUrl || /** @type {{ pmtiles?: unknown }} */ (/** @type {unknown} */ (map.files || {})).pmtiles) {
+            badges.push('<span class="catalogue-detail__badge"><button type="button" class="cg-glossary-term" data-glossary-term="pmtiles" aria-haspopup="dialog" aria-expanded="false">PMTiles</button></span>');
+        }
         if (badges.length > 0) {
             badgesHtml = `<div class="catalogue-detail__badges">${badges.join('')}</div>`;
         }
@@ -323,7 +327,7 @@ export class MapDetailsMethods {
         let aboutFailed = false;
 
         detailView.innerHTML = `
-            <button class="catalogue-detail__back" id="catalogueBackLink">Back to Catalogue</button>
+            <button class="catalogue-detail__back" id="catalogueBackLink">Back to catalogue</button>
 
             <div class="catalogue-detail__card">
                 <div class="catalogue-detail__color" style="background-color: ${color}"></div>
@@ -352,7 +356,7 @@ export class MapDetailsMethods {
 
             ${statistic ? '' : `<div class="catalogue-detail__attr-table" id="catalogueAttrTable">
                 <div class="catalogue-detail__attr-table-header" id="catalogueAttrTableHeader">
-                    <span class="catalogue-detail__attr-table-title">Feature Attributes</span>
+                    <span class="catalogue-detail__attr-table-title">Feature attributes</span>
                     <span class="catalogue-detail__attr-table-toggle">&#9660;</span>
                 </div>
                 <div class="catalogue-detail__attr-table-body" id="catalogueAttrTableBody">

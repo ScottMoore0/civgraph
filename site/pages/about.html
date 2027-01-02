@@ -33,11 +33,11 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=a125461c0a7e',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=eca1ca27580d">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=042ef1b16082">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
-<link rel="stylesheet" href="/assets/ui/base.css?v=2766f02df4cd">
+<link rel="stylesheet" href="/assets/ui/base.css?v=96d6646e38e3">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=dea3a50139c2">
-<script defer src="/assets/site/site-chrome.js?v=f34a76040359"></script>
+<script defer src="/assets/site/site-chrome.js?v=fa2028ac6f36"></script>
 <!-- /site:head -->
 <link rel="stylesheet" href="/assets/pages/css/shared.css">
 <link rel="stylesheet" href="/assets/pages/css/about.css?v=47fd44933677">
@@ -145,14 +145,14 @@
 <ol class="method-steps">
 <li>Use whatever’s already been digitised as your starting point. In our case, that would be the 1992 ward boundaries.</li>
 <li>Obtain the boundaries’ legal definitions. In our case, they can be found at <a href="https://www.legislation.gov.uk/nisr/1984/208/contents/made" rel="noopener">legislation.gov.uk</a> (the order refers to a series of maps, which Scott was able to obtain from the Ordnance Survey of Northern Ireland).</li>
-<li>If the boundaries are derived from other sets of boundaries (e.g. Dáil constituencies from electoral divisions, district electoral areas from wards), make use of those boundaries. In our case, a map of townlands was used, and some of the boundary lines aligned with historic constituency boundaries already digitised by <a href="https://parlconst.org" rel="noopener">parlconst.org</a>.</li>
+<li>If the boundaries are derived from other sets of boundaries (e.g. Dáil constituencies from electoral divisions, <button type="button" class="cg-glossary-term" data-glossary-term="dea" aria-haspopup="dialog" aria-expanded="false">district electoral areas</button> from wards), make use of those boundaries. In our case, a map of <button type="button" class="cg-glossary-term" data-glossary-term="townland" aria-haspopup="dialog" aria-expanded="false">townlands</button> was used, and some of the boundary lines aligned with historic constituency boundaries already digitised by <a href="https://parlconst.org" rel="noopener">parlconst.org</a>.</li>
 <li>If the boundaries need to be drawn from scratch (e.g. <a href="https://en.wikipedia.org/wiki/Metes_and_bounds" rel="noopener">metes and bounds</a> descriptions), make sure to use maps from the time period as a reference. University College Dublin Library has <a href="https://libguides.ucd.ie/findingmaps/intro" rel="noopener">an excellent directory of such maps</a> (and is also kind enough to include Civgraph on it. Thank you UCD!). In our case, the aforementioned Ordnance Survey maps were utilised.</li>
 </ol>
 <p>After much time (which may or may not include spending weeks tracking down the relevant sources) and effort (unless you’re lucky and had most of the boundaries already), you will have a complete custom-made Irish boundary map. Congratulations!</p>
 </section>
 <section id="place-names">
 <h2>Place names</h2>
-<p>Numerous place names in Northern Ireland are politically contested. These include the town of Craigavon, named after the baronial title of the former Prime Minister of Northern Ireland; Royal Hillsborough, which has acquired a 'Royal' prefix in recent years; the name of Northern Ireland itself, which did not exist in law before the 1920s; various streets, settlements and places named after British royal or state figures, such as Chichester Street and Cromwell Street in Belfast; historic wards and DEAs carrying names such as "Royal Portrush" and "Victoria"; and the city, county, council district and historic constituencies variably known as Derry or Londonderry. The same is true south of the border, where many names were changed after independence: Queen's County and King's County became Laois and Offaly, Maryborough became Portlaoise, Kingstown became Dún Laoghaire and Queenstown became Cobh. Civgraph holds maps from both before and after those changes, so both forms appear in the data.</p>
+<p>Numerous place names in Northern Ireland are politically contested. These include the town of Craigavon, named after the baronial title of the former Prime Minister of Northern Ireland; Royal Hillsborough, which has acquired a 'Royal' prefix in recent years; the name of Northern Ireland itself, which did not exist in law before the 1920s; various streets, settlements and places named after British royal or state figures, such as Chichester Street and Cromwell Street in Belfast; historic wards and <button type="button" class="cg-glossary-term" data-glossary-term="dea" aria-haspopup="dialog" aria-expanded="false">DEAs</button> carrying names such as "Royal Portrush" and "Victoria"; and the city, county, council district and historic constituencies variably known as Derry or Londonderry. The same is true south of the border, where many names were changed after independence: Queen's County and King's County became Laois and Offaly, Maryborough became Portlaoise, Kingstown became Dún Laoghaire and Queenstown became Cobh. Civgraph holds maps from both before and after those changes, so both forms appear in the data.</p>
 <p>Civgraph seeks, in part, to record and document the administrative history of Ireland, so all place names used in the datasets reflect the names used in the original sources. The pre-1973 county borough is recorded as "Londonderry", while the post-1973 district council used "Derry" from the 1980s onwards. NISRA, which compiles settlement population statistics, has referred to "Derry City" since at least 2011, and also to "County Londonderry", and these are reflected in the settlement and county maps.</p>
 </section>
 <section id="contributing">
@@ -172,7 +172,7 @@
 <li>Local Electoral Areas</li>
 <li>Legal Towns/Urban Districts</li>
 <li>County Electoral Divisions (Northern Ireland)</li>
-<li>District Electoral Divisions (Northern Ireland)</li>
+<li><button type="button" class="cg-glossary-term" data-glossary-term="ded" aria-haspopup="dialog" aria-expanded="false">District Electoral Divisions</button> (Northern Ireland)</li>
 </ul>
 </section>
 <!-- Phelim Birch's Citation section (their page-text Doc, 21 Dec 2026), verbatim (owner approval, 23 Dec

@@ -23,8 +23,7 @@
 .cg-timeline__points::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   top: calc(var(--space-2) - 1px);
   border-top: 2px solid var(--border);
 }

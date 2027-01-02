@@ -11,6 +11,7 @@ import { readStored, writeStored } from '../storage-keys.mjs';
 import { DEFAULT_BASE_MAP_ID, resolveBaseMapId } from '../renderer/basemap.mjs';
 import { mountMapFullscreen } from '../ui/map-fullscreen.js';
 import { mountFeaturesInView } from '../ui/features-in-view.js';
+import { mountContextualTip } from '../ui/contextual-tip.js';
 
 /**
  * The app as these methods see it: the controls' own state is set on first use.
@@ -18,7 +19,8 @@ import { mountFeaturesInView } from '../ui/features-in-view.js';
  *   _outsideMapHighlightClearInstalled?: boolean | undefined,
  *   _lastClearedSelection?: import('../renderer/map-controller.js').FeatureSelection | null | undefined,
  *   _fullscreenController?: ReturnType<typeof mountMapFullscreen> | undefined,
- *   _featuresInViewController?: ReturnType<typeof mountFeaturesInView> | undefined
+ *   _featuresInViewController?: ReturnType<typeof mountFeaturesInView> | undefined,
+ *   _contextualTipController?: ReturnType<typeof mountContextualTip> | undefined
  * }} MapControlApp
  */
 
@@ -148,6 +150,15 @@ export class MapControlMethods {
       announce: (msg) => this.announce?.(msg),
     });
     this._fullscreenController = fullscreenController;
+
+    // HIG Wave 4: Non-blocking, single-line, dismissible contextual tip strip for first-time visitors.
+    /** @type {ReturnType<typeof mountContextualTip>} */
+    const contextualTipController = mountContextualTip({
+      signal: this.lifecycle.signal,
+      onResize: () => this.mapController?.invalidateSize?.(),
+      announce: (msg) => this.announce?.(msg),
+    });
+    this._contextualTipController = contextualTipController;
 
     /** @type {ReturnType<typeof mountFeaturesInView>} */
     const featuresInViewController = mountFeaturesInView({

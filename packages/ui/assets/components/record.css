@@ -128,8 +128,8 @@
   flex: none;
   width: 0.5em;
   height: 0.5em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
   transform: rotate(-45deg);
   transition: transform var(--transition-fast);
 }

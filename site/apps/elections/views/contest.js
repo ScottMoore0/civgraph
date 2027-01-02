@@ -190,12 +190,12 @@ export async function render(root, route, ctx) {
     <header class="el-head el-head--chamber" style="--chamber:${chamberColour(detail.bodySlug)}">
       <div class="el-head__main">
       <h1>${esc(c['name'] || c['constituency'])}</h1>
-      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))}${systemName(system) ? ` · <span data-system>${esc(systemName(system))}</span>` : ''}</p>
+      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))}${systemName(system) ? ` · <span data-system>${stv ? `<button type="button" class="cg-glossary-term" data-glossary-term="stv" aria-haspopup="dialog" aria-expanded="false">${esc(systemName(system))}</button>` : esc(systemName(system))}</span>` : ''}</p>
       </div>
       <span class="el-head__glyph" aria-hidden="true">${icon('hemicycle', { size: 34 })}</span>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
-    <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>
+    <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${k === 'Quota' ? '<button type="button" class="cg-glossary-term" data-glossary-term="droop-quota" aria-haspopup="dialog" aria-expanded="false">Quota</button>' : esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>
     ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}${partial}
     ${limits.notes.map((l) => limitHtml(l, esc, 'cg-notice', l.id === 'losers' ? methodLink('losers') : '')).join('')}${votesNote ? limitHtml(votesNote, esc) : ''}
     <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : sheet.kind === 'ballots' ? BALLOT_TEXT.heading : 'Result'}</h2>${valuesSwitchHtml(sheet)}${stvp?.stepper ? `<p class="el-narrow-only"><button type="button" class="cg-button" data-sheet-toggle aria-expanded="false" aria-controls="el-sheet-full">${esc(STV_VIEW_TEXT.fullTable)}</button></p>` : ''}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>

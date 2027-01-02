@@ -16,11 +16,11 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=a125461c0a7e',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=eca1ca27580d">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=042ef1b16082">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
-<link rel="stylesheet" href="/assets/ui/base.css?v=2766f02df4cd">
+<link rel="stylesheet" href="/assets/ui/base.css?v=96d6646e38e3">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=dea3a50139c2">
-<script defer src="/assets/site/site-chrome.js?v=f34a76040359"></script>
+<script defer src="/assets/site/site-chrome.js?v=fa2028ac6f36"></script>
 <!-- /site:head -->
 <link rel="stylesheet" href="/assets/pages/css/shared.css">
 <link rel="stylesheet" href="/assets/pages/css/about.css?v=47fd44933677">
@@ -101,7 +101,7 @@
 <li>get from the top of any page to its main content with a "Skip to main content" link;</li>
 <li>navigate most of the website using just a keyboard or speech recognition software;</li>
 <li>listen to most of the website using a screen reader;</li>
-<li>use the site in a light or dark theme: it follows your device's setting, and the moon and sun button switches it;</li>
+<li>use the site in a light, dark or system theme: it follows your device’s setting by default, and the header theme button cycles cleanly through System, Light and Dark while announcing its current state and next switch;</li>
 <li>turn off animation: we follow your device's "reduce motion" setting.</li>
 </ul>
 <p>We have also tried to make the text as simple as we can, given that much of the site is a record of historical documents. <a href="https://mcmw.abilitynet.org.uk/">AbilityNet</a> has advice on making your device easier to use if you have a disability.</p>
@@ -109,10 +109,8 @@
 <h2>What is not yet accessible</h2>
 <p>We know some parts of this website are not fully accessible:</p>
 <ul>
-<li><strong>The interactive map is a picture drawn by your browser.</strong> You can move it with the arrow keys and zoom with + and −, and map camera animations respect your device’s “reduce motion” setting, but a screen reader cannot read the shapes on the canvas directly. The same information is available as text through the map’s search box, a map’s own page in Browse (which lists every feature in a table) and the election pages (which give every result as a table). A keyboard-navigable “Features in view” list is scheduled in our next accessibility wave (Wave 3).</li>
+<li><strong>The interactive map is a picture drawn by your browser.</strong> You can move it with the arrow keys and zoom with + and −, map camera animations respect your device’s “reduce motion” setting, and a keyboard-navigable “Features in view” panel lets you list, filter and open visible map features without a pointer. However, a screen reader cannot read the shapes on the WebGL canvas directly. The same data is also available as text through the map’s search box, a map’s own page in Browse (which lists every feature in a table) and the election pages (which give every result as a table).</li>
 <li><strong>Many sources are scans of old documents and maps</strong>, from PRONI, the Internet Archive, newspapers and printed books. We transcribe the figures we use into tables, but the scans themselves are images.</li>
-<li>Some small controls on the map, such as the close button on the feature panel and the timeline controls, are smaller than recommended for touch and pointer use (scheduled for Wave 3).</li>
-<li>The theme button’s full state announcement is being upgraded alongside our adaptive appearance tokens (Wave 1).</li>
 </ul>
 </section><section>
 <h2>Feedback and contact information</h2>
@@ -125,24 +123,24 @@
 <h2>Technical information</h2>
 <p>Civgraph is not a public sector body, so the UK and EU public sector accessibility regulations do not apply to it. We follow their model statement voluntarily, because readers recognise its layout.</p>
 <p>Civgraph aims to meet the Web Content Accessibility Guidelines (WCAG) version 2.2, level AA. It is <strong>partially compliant</strong>, because of the problems listed below.</p>
-<h3>Problems we are fixing</h3>
-<p>In our Wave 2 accessibility pass (1 January 2027), we resolved the audit findings for 1.4.1 (inline prose link underlines in Browse and Records), 1.4.3 (WCAG AA contrast on map catalogue selected chips), 1.4.10 (Elections home page table reflow at 400% zoom), 2.4.3 and 4.1.3 (focus movement and polite announcements when opening PRONI and Elections records), 2.4.7 (map skip-link stacking above the fixed header and visible 2px focus rings on PRONI inputs), 2.4.11 (<code>scroll-padding-top</code> on sticky scroll regions and map feature-panel clearance from the Active Layers button), and 4.1.2 (<code>aria-pressed</code> on PRONI A–Z filters and native <code>&lt;dialog&gt;</code> focus management for the Support dialog and PRONI quick-view), as well as honouring <code>prefers-reduced-motion</code> on MapLibre camera transitions.</p>
-<p>The remaining WCAG 2.2 AA items still scheduled are:</p>
+<h3>Problems we have fixed</h3>
+<p>Across our Waves 1–3 accessibility and adaptive UI passes (1 January 2027), we resolved all catalogued WCAG 2.2 AA audit findings:</p>
 <ul>
-<li>2.5.8 Target Size (Minimum): some small map controls (scheduled in Wave 3).</li>
-<li>4.1.2 Name, Role, Value: the header theme button state announcement (handled in Wave 1).</li>
+<li><strong>Wave 1 (adaptive appearance &amp; theme state):</strong> upgraded the header theme button (<code>#themeToggle</code>) to a three-state System / Light / Dark cycle announcing its current mode and next switch (4.1.2), enabled native dark-mode controls on <code>/maps/</code>, respected browser text-size preferences, and added <code>prefers-contrast: more</code>, <code>forced-colors: active</code>, and <code>prefers-reduced-transparency: reduce</code> support.</li>
+<li><strong>Wave 2 (focus, contrast, reflow &amp; dialogs):</strong> resolved 1.4.1 (inline prose link underlines in Browse and Records), 1.4.3 (WCAG AA contrast on map catalogue selected chips), 1.4.10 (Elections home page table reflow at 400% zoom), 2.4.3 and 4.1.3 (focus movement and polite announcements when opening PRONI and Elections records), 2.4.7 (map skip-link stacking above the fixed header and visible 2px focus rings on PRONI inputs), 2.4.11 (<code>scroll-padding-top</code> on sticky scroll regions and map feature-panel clearance from the Active layers button), and 4.1.2 (<code>aria-pressed</code> on PRONI A–Z filters and native <code>&lt;dialog&gt;</code> focus management for the Support dialog and PRONI quick-view), as well as honouring <code>prefers-reduced-motion</code> on MapLibre camera transitions.</li>
+<li><strong>Wave 3 (map touch targets &amp; keyboard alternatives):</strong> resolved 2.5.8 Target Size (Minimum) by expanding interactive buttons, map close buttons, timeline controls and toolbar controls to at least 44×44px on touch screens (<code>@media (pointer: coarse)</code>), made the map split-pane divider keyboard-operable, added full-screen map focus mode (<code>F</code>), and shipped the keyboard-navigable “Features in view” panel alongside the map canvas.</li>
 </ul>
 <h3>Interactive maps</h3>
-<p>The map canvas cannot be made fully accessible to screen-reader users. We provide the same information as text through map search, each map’s feature table in Browse and the election tables, and a keyboard-navigable “Features in view” list is scheduled in Wave 3.</p>
+<p>The WebGL map canvas cannot be read directly by a screen reader. We provide equivalent text and keyboard access through the map’s “Features in view” panel, map search, each map’s feature table in Browse and the election tables.</p>
 <h3>Content outside the scope of this statement</h3>
 <ul>
 <li><strong>Scans of historical documents, maps and newspapers</strong> that we link to or show as sources. We provide the facts we take from them as accessible text and tables, but do not plan to make the scans themselves accessible.</li>
 <li><strong>Third-party content</strong> that we do not control: the base maps (OpenFreeMap, OpenStreetMap), the address search (Photon), the PRONI eCatalogue, the Internet Archive, and the support pages on Ko-fi and Substack.</li>
-<li><strong>Downloadable data files</strong> (CSV, GeoJSON, shapefiles, PMTiles). CSV files open in any spreadsheet or screen-reader-friendly tool.</li>
+<li><strong>Downloadable data files</strong> (CSV, GeoJSON, FlatGeobuf, shapefiles, PMTiles). CSV files open in any spreadsheet or screen-reader-friendly tool.</li>
 </ul>
 </section><section>
 <h2>How we tested this website</h2>
-<p>We tested civgraph.net on 11 November 2026 and re-verified our Wave 2 fixes on 1 January 2027, covering every type of page: the home page, the maps (with a layer and a feature selected), the classic catalogue, each kind of Browse record, Records and the Catalogue, PRONI search and records, the Census Explorer, Words in parliament, the Apps and About pages, and the “page not found” page.</p>
+<p>We tested civgraph.net on 11 November 2026 and re-verified our Waves 1–4 updates on 1 January 2027, covering every type of page: the home page, the maps (with a layer and a feature selected), the classic catalogue, each kind of Browse record, Records and the Catalogue, PRONI search and records, the Census Explorer, Words in parliament, the Apps and About pages, and the “page not found” page.</p>
 <p>Each page was tested at desktop width and at phone width (375 pixels), in the light and the dark theme: with automated checks (axe-core, against WCAG 2.2 A and AA); by keyboard alone; by inspecting what is exposed to screen readers (landmarks, headings, names, live regions, tables and chart alternatives); and for contrast, reduced motion, zoom to 200% and 400%, text spacing and target size. We have not yet listened to the site with a screen reader; that check comes next.</p>
 </section><section>
 <h2>Preparation of this statement</h2>

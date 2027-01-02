@@ -641,18 +641,6 @@ body.test2-election-pane-resizing .test2-election-pane-resizer {
   background: var(--map-resizer-grip-dark);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .test2-election-pane-resizer {
-    background: var(--map-resizer-bg-dark);
-    border-top-color: var(--map-resizer-edge-top-dark);
-    border-bottom-color: var(--map-resizer-edge-bottom-dark);
-  }
-
-  :root:not([data-theme="light"]) .test2-election-pane-resizer::before {
-    background: var(--map-resizer-grip-dark);
-  }
-}
-
 body.test2-election-pane-resizing,
 body.test2-election-pane-resizing * {
   cursor: row-resize !important;
@@ -904,20 +892,6 @@ body.test2-election-pane-resizing * {
   border-color: var(--map-notice-edge-dark);
   background: var(--map-notice-bg-dark);
   color: var(--map-notice-ink-dark);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) #test2Status.map-error {
-    border-color: var(--map-alert-edge-dark);
-    background: var(--map-alert-bg-dark);
-    color: var(--map-alert-ink-dark);
-  }
-
-  :root:not([data-theme="light"]) #test2Status.map-error--info {
-    border-color: var(--map-notice-edge-dark);
-    background: var(--map-notice-bg-dark);
-    color: var(--map-notice-ink-dark);
-  }
 }
 
 /* A pane over the map (the list of changes, the legend, a notice: packages/map/src/renderer/map-overlay.mjs)
@@ -1664,13 +1638,6 @@ body.test2-election-pane-resizing * {
   color: var(--map-source-link-dark);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .test2-election-source-note a,
-  :root:not([data-theme="light"]) .test2-election-sources a {
-    color: var(--map-source-link-dark);
-  }
-}
-
 .test2-election-coverage-notice p {
   margin: 4px 0 0;
 }
@@ -1863,59 +1830,6 @@ body.test2-election-pane-resizing * {
 [data-theme="dark"] .test2-election-table__event-row th {
   background: var(--map-event-row-bg-dark);
   color: var(--map-event-row-ink-dark);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .flat-election-entry--active {
-    background: var(--map-election-current-bg-dark);
-    box-shadow: inset 3px 0 0 var(--map-election-current-mark-dark);
-  }
-
-  :root:not([data-theme="light"]) .flat-election-entry--active .flat-election-date {
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .flat-election-entry--active .flat-election-body,
-  :root:not([data-theme="light"]) .flat-election-entry--active .flat-election-separator {
-    color: var(--map-election-current-ink-dark);
-  }
-
-  :root:not([data-theme="light"]) .test2-source-panel,
-  :root:not([data-theme="light"]) .test2-election-panel,
-  :root:not([data-theme="light"]) .test2-election-table-wrap,
-  :root:not([data-theme="light"]) .test2-election-source-note,
-  :root:not([data-theme="light"]) .test2-election-coverage-notice,
-  :root:not([data-theme="light"]) .test2-election-animation-ready,
-  :root:not([data-theme="light"]) .test2-fptp-vote-graphic.transfer-animation-preview {
-    background: var(--color-surface);
-    border-color: var(--color-border);
-    color: var(--color-text, var(--gray-50));
-  }
-
-  :root:not([data-theme="light"]) .test2-source-panel__header,
-  :root:not([data-theme="light"]) .test2-source-panel__group,
-  :root:not([data-theme="light"]) .test2-election-table th,
-  :root:not([data-theme="light"]) .test2-election-table__summary,
-  :root:not([data-theme="light"]) .test2-fptp-vote-graphic__title {
-    background: var(--color-surface-elevated);
-    border-color: var(--color-border);
-    color: var(--color-text, var(--gray-50));
-  }
-
-  :root:not([data-theme="light"]) .test2-election-table td,
-  :root:not([data-theme="light"]) .test2-source-panel__record + .test2-source-panel__record {
-    border-color: var(--color-border);
-  }
-
-  :root:not([data-theme="light"]) .test2-fptp-vote-graphic__candidate-label,
-  :root:not([data-theme="light"]) .test2-fptp-vote-graphic__meta {
-    color: var(--color-text, var(--gray-50));
-  }
-
-  :root:not([data-theme="light"]) .test2-election-table__event-row th {
-    background: var(--map-event-row-bg-dark);
-    color: var(--map-event-row-ink-dark);
-  }
 }
 
 .test2-election-panel__mode select {
@@ -2281,40 +2195,6 @@ body.test2-election-pane-resizing * {
   color: var(--color-text-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .catalogue-flat__toc-toplink,
-  :root:not([data-theme="light"]) .catalogue-flat__toc-map-btn,
-  :root:not([data-theme="light"]) .catalogue-search__title,
-  :root:not([data-theme="light"]) .catalogue-search__summary span,
-  :root:not([data-theme="light"]) .flat-election-body,
-  :root:not([data-theme="light"]) .flat-election-separator {
-    color: var(--gray-50);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-search__title-link {
-    color: var(--map-result-link-dark);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-search__title-link:hover,
-  :root:not([data-theme="light"]) .catalogue-search__title-link:focus-visible {
-    color: var(--map-result-link-hover-dark);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-flat__toc-map-btn,
-  :root:not([data-theme="light"]) .catalogue-search__result,
-  :root:not([data-theme="light"]) .catalogue-search__thumb {
-    background: var(--color-surface);
-    border-color: var(--color-border);
-  }
-
-  :root:not([data-theme="light"]) .catalogue-search__summary,
-  :root:not([data-theme="light"]) .catalogue-search__type,
-  :root:not([data-theme="light"]) .catalogue-search__meta,
-  :root:not([data-theme="light"]) .catalogue-search__empty {
-    color: var(--color-text-muted);
-  }
-}
-
 /* ------------------------------------------------------------------------------------------
    Election pane tables (By Party, By Candidate, By Local Party), restyled to sit with the
    Trends chart: white surface, hairline row rules, no vertical grid, quiet bold headers,
@@ -2643,15 +2523,6 @@ body.test2-election-pane-resizing * {
   --table-link: var(--map-table-link-dark);
   --table-link-rule: var(--map-table-link-rule-dark);
   --table-muted: var(--color-text-muted);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .election-pane__content,
-  :root:not([data-theme="light"]) .catalogue-detail__table-wrap {
-    --table-link: var(--map-table-link-dark);
-    --table-link-rule: var(--map-table-link-rule-dark);
-    --table-muted: var(--color-text-muted);
-  }
 }
 
 /* ======================================================================================
@@ -3130,10 +3001,8 @@ body.test2-election-pane-resizing * {
   display: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .timeline-changes-panel__type {
-    color: var(--map-change-tag-ink-dark);
-  }
+[data-theme="dark"] .timeline-changes-panel__type {
+  color: var(--map-change-tag-ink-dark);
 }
 
 /* The folded results bar: one line of seats in place of the view tabs. */
@@ -4262,13 +4131,6 @@ body.test2-election-collapsed .election-pane__peek {
   --ni-hatch-ink: var(--map-hatch-ink-dark);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .ni-local,
-  :root:not([data-theme="light"]) .test2-map-legend__swatch--hatch {
-    --ni-hatch-ink: var(--map-hatch-ink-dark);
-  }
-}
-
 @media (max-width: 640px) {
   .ni-seg {
     grid-template-columns: 1fr;
@@ -4818,8 +4680,4 @@ body.test2-party-strip-open {
 .official-check__sources { font-size: 0.875em; margin: 4px 0; }
 .official-check__from { font-weight: 600; }
 
-/* A map reference's facts as fields (packages/core/src/reference-fields.mjs). */
-.catalogue-detail__ref-fields { margin: 2px 0 6px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 10px; font-size: 0.92em; }
-.catalogue-detail__ref-fields > div { display: contents; }
-.catalogue-detail__ref-fields dt { font-weight: 600; }
-.catalogue-detail__ref-fields dd { margin: 0; }
+

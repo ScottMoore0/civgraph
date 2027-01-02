@@ -391,9 +391,46 @@
     }, { signal: pageLifetime.signal });
   }
 
+  function ensureGlossaryStylesheet() {
+    if (document.querySelector('link[data-cg-glossary-css]')) return;
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i += 1) {
+      var item = links[i];
+      var href = (item && item.getAttribute('href')) || '';
+      if (href.indexOf('components.css') !== -1 || href.indexOf('glossary.css') !== -1) return;
+    }
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/assets/ui/components/glossary.css';
+    link.setAttribute('data-cg-glossary-css', '');
+    document.head.appendChild(link);
+  }
+
+  function setupGlossaryPopovers() {
+    if (document.querySelector('[data-glossary-term]')) {
+      ensureGlossaryStylesheet();
+    }
+    var glossaryLoaded = false;
+    document.addEventListener('click', function (event) {
+      if (glossaryLoaded || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      var trigger = target.closest('[data-glossary-term]');
+      if (!(trigger instanceof HTMLElement)) return;
+      var matchedTrigger = trigger;
+      event.preventDefault();
+      event.stopPropagation();
+      glossaryLoaded = true;
+      void import('/assets/ui/glossary-popover.js').then(function (mod) {
+        mod.openGlossaryForTrigger(matchedTrigger, { signal: pageLifetime.signal });
+      });
+    }, { signal: pageLifetime.signal });
+  }
+
   function init() {
     setupCommandPalette();
     setupSourceDrawer();
+    setupGlossaryPopovers();
     var header = /** @type {ChromeElement | null} */ (document.querySelector('.app-header[data-site-chrome]'));
     if (!header) return;
     setupTheme(header);

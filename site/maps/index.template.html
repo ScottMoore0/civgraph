@@ -119,6 +119,7 @@
     <link rel="stylesheet" href="/build/main.css?v=13b0d3fe6010">
   <link rel="stylesheet" href="/app/build/app.bundle.css?v=2749902f9220">
   <link rel="stylesheet" href="/assets/ui/components/map-ergonomics.css">
+  <link rel="stylesheet" href="/assets/ui/components/glossary.css">
 
   <!-- Election Viewer & Animation CSS (deferred — not needed for first paint) -->
   <link rel="stylesheet" href="/app/election-viewer-package/css/election-viewer.css?v=653592d18790" media="print" onload="this.media='all'">
@@ -392,7 +393,7 @@
             <option value="maps">Maps</option>
             <option value="allFeatures">All Features</option>
             <option value="books">Books</option>
-            <option value="features">Loaded Features</option>
+            <option value="features">Loaded features</option>
           </select>
         </div>
 
@@ -453,7 +454,7 @@
         <!-- Entity Info Pane (shown when an entity is selected) -->
         <div id="exploreInfo" class="explore-info hidden">
           <div class="explore-info__header">
-            <h3 id="exploreInfoTitle" class="explore-info__title">Entity Details</h3>
+            <h3 id="exploreInfoTitle" class="explore-info__title">Entity details</h3>
             <button type="button" id="exploreInfoClose" class="btn btn--icon btn--sm" title="Close">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M18 6L6 18M6 6l12 12" />
@@ -479,7 +480,7 @@
       <div id="map">
         <!-- Active Layers Toggle (triangle) -->
         <button type="button" id="activeLayersToggle" class="active-layers-toggle" aria-expanded="false"
-          title="Active Layers">
+          title="Active layers">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
             <path d="M7 10l5 5 5-5z" />
           </svg>
@@ -489,7 +490,7 @@
         <div class="map-controls">
           <!-- Settings Button -->
           <button type="button" id="mapControlsToggle" class="map-controls-toggle" aria-expanded="false"
-            title="Map Settings">
+            title="Map settings">
             <!-- Gear icon -->
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="3" />
@@ -507,7 +508,7 @@
           <div id="mapControlPanel" class="map-control-panel map-control-panel--collapsed">
             <!-- Base Map Selector -->
             <div class="control-group mb-3">
-              <label class="control-label" for="baseMapSelect">Base Map</label>
+              <label class="control-label" for="baseMapSelect">Base map</label>
               <select id="baseMapSelect" class="control-select">
                 <!-- CARTO (Dark, Voyager, Positron, Dark-No-Labels) and Stamen Terrain removed
                        2026-08-26. CARTO now requires an API key and serves tiles with
@@ -545,7 +546,7 @@
             <!-- Outline Transparency -->
             <div class="control-group mb-3">
               <label class="control-label flex justify-between">
-                <span>Outline Transparency</span>
+                <span>Outline transparency</span>
                 <span id="transparencyValue" class="text-muted">0%</span>
               </label>
               <input type="range" id="transparencySlider" min="0" max="100" value="0" class="control-slider"
@@ -555,7 +556,7 @@
             <!-- Fill Transparency -->
             <div class="control-group mb-3">
               <label class="control-label flex justify-between">
-                <span>Fill Transparency</span>
+                <span>Fill transparency</span>
                 <span id="fillTransparencyValue" class="text-muted">100%</span>
               </label>
               <input type="range" id="fillTransparencySlider" min="0" max="100" value="100" class="control-slider"
@@ -570,7 +571,7 @@
 
             <!-- Text Size Controls -->
             <div class="control-group control-group--inline mt-4">
-              <label class="control-label">Text Size</label>
+              <label class="control-label">Text size</label>
               <div class="text-size-controls">
                 <button type="button" id="textSizeDecrease" class="text-size-btn" title="Decrease text size"
                   aria-label="Decrease text size">A−</button>
@@ -666,7 +667,7 @@
       <!-- Active Layers Panel -->
       <div id="activeLayers" class="active-layers hidden" role="dialog" aria-label="Active layers">
         <div class="active-layers__header">
-          <h3 class="active-layers__title">Active Layers</h3>
+          <h3 class="active-layers__title">Active layers</h3>
           <button id="activeLayersClose" class="active-layers__close" aria-label="Close panel">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 6L6 18M6 6l12 12" />
@@ -682,7 +683,7 @@
       <!-- Feature Info Panel -->
       <div id="featureInfo" class="feature-info hidden" role="dialog" aria-label="Feature details">
         <div class="feature-info__header">
-          <h2 class="feature-info__title">Feature Details</h2>
+          <h2 class="feature-info__title">Feature details</h2>
           <button id="featureInfoClose" class="feature-info__close" aria-label="Close panel">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 6L6 18M6 6l12 12" />
