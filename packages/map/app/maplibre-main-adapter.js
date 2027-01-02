@@ -276,6 +276,8 @@ export class Test2MapLibreMainAdapter {
     this.groupStates = new Map();
     /** @type {Map<string, string>} */
     this.mainToTest = new Map();
+    /** @type {Map<string, number>} */
+    this._loadGeneration = new Map();
     // Load-order colours (layer-palette.mjs): which palette colour each boundary or point map holds.
     this.paletteSlots = new PaletteSlots(LOAD_ORDER_PALETTE.length);
     /** @type {Map<string, string>} */
@@ -430,6 +432,9 @@ export class Test2MapLibreMainAdapter {
       throw error;
     }
 
+    const loadGen = (this._loadGeneration.get(mainId) || 0) + 1;
+    this._loadGeneration.set(mainId, loadGen);
+
     // Hydrate deferred render/label/popup fields from the per-layer detail shard before drawing
     // (packages/core/src/layer-index.js omits them from the startup index).
     if (typeof this.metadataService.loadLayerDetails === 'function') {
@@ -437,11 +442,13 @@ export class Test2MapLibreMainAdapter {
         const baseLayer = this.resolveLayer(layer.geographyId);
         if (baseLayer && !baseLayer.detailLoaded && baseLayer.detailUrl) {
           await this.metadataService.loadLayerDetails(baseLayer.id).catch(() => null);
+          if (this._loadGeneration.get(mainId) !== loadGen) return null;
           /** @type {AdapterCaches} */ (this).censusOverlayLayers?.delete(mainId);
           layer = this.resolveLayer(mainId) || layer;
         }
       } else if (!layer.detailLoaded && layer.detailUrl) {
         await this.metadataService.loadLayerDetails(layer.id).catch(() => null);
+        if (this._loadGeneration.get(mainId) !== loadGen) return null;
       }
     }
 
@@ -454,12 +461,17 @@ export class Test2MapLibreMainAdapter {
     // A census statistic: its figures are fetched before the layer is added, so the
     // boundaries never flash up unshaded and a missing CSV fails the load outright.
     const overlay = options.overlay || (runtimeLayer.censusOverlay ? (await this.prepareCensusOverlay(runtimeLayer.censusOverlay))[0] : null);
+    if (this._loadGeneration.get(mainId) !== loadGen) {
+      if (!this.layerStates.has(mainId)) this.paletteSlots.release(mainId);
+      return null;
+    }
     this.mainToTest.set(mainId, runtimeLayer.id);
     this.testToMain.set(runtimeLayer.id, mainId);
     // init() made the renderer before any layer is asked for.
     await /** @type {TestMapLibreController} */ (this.renderer).loadLayer(runtimeLayer, { fit: options.fit !== false });
-    // Taken off while it loaded (the renderer's layer-load machine cancelled it): record nothing.
-    if (/** @type {TestMapLibreController} */ (this.renderer).layers instanceof Map && !/** @type {TestMapLibreController} */ (this.renderer).layers.has(runtimeLayer.id)) {
+    // Taken off while it loaded (either before renderer.loadLayer or via renderer's cancellation): record nothing.
+    if (this._loadGeneration.get(mainId) !== loadGen || (/** @type {TestMapLibreController} */ (this.renderer).layers instanceof Map && !/** @type {TestMapLibreController} */ (this.renderer).layers.has(runtimeLayer.id))) {
+      if (this._loadGeneration.get(mainId) !== loadGen) this.renderer?.unloadLayer(runtimeLayer.id);
       if (!this.layerStates.has(mainId)) this.paletteSlots.release(mainId);
       return null;
     }
@@ -546,6 +558,7 @@ export class Test2MapLibreMainAdapter {
 
   /** @param {string} mainId */
   unloadLayer(mainId) {
+    this._loadGeneration.set(mainId, (this._loadGeneration.get(mainId) || 0) + 1);
     const groupState = this.groupStates.get(mainId);
     if (groupState) {
       for (const childId of groupState.childIds || []) this.unloadLayer(childId);
