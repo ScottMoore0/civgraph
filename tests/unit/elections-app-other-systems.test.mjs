@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { compareSystems, rowShown, standsAlone, systemsContests, systemsOffered } from '../../site/apps/elections/lib/other-systems.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const cand = (name, party, firstPrefs, elected = false, extra = {}) => ({ name, party, firstPrefs, elected, status: elected ? 'Elected' : 'Not elected', ...extra });
 const seatsOf = (cmp, party) => cmp.rows.find((r) => r.party === party)?.seats;
@@ -154,7 +155,7 @@ test('rows: colours from the party summary; small seatless parties fold away', (
 
 test('every word of the panel is keyed for translation in en.json (R10)', async () => {
   const { SYSTEMS_STRINGS } = await import('../../site/apps/elections/views/other-systems.js');
-  const english = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
+  const english = new Set(Object.values(loadLanguageStrings('en').strings));
   for (const s of SYSTEMS_STRINGS) assert.ok(english.has(s), `not keyed: ${s}`);
 });
 

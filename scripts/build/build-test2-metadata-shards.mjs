@@ -87,6 +87,30 @@ function removeStaleJsonFiles(dir, expectedNames) {
   return removed;
 }
 
+/**
+ * Write the startup index with one compact JSON line per layer so it stays small to parse and
+ * transfer while keeping git diffs one line per layer.
+ * @param {string} file
+ * @param {Record<string, unknown> & { layers: readonly unknown[] }} doc
+ */
+function writeCompactIndexIfChanged(file, doc) {
+  const parts = [];
+  for (const [key, value] of Object.entries(doc)) {
+    if (key === 'layers') {
+      const rows = doc.layers.map((entry) => JSON.stringify(entry)).join(',\n');
+      parts.push(`"layers":[\n${rows}\n]`);
+    } else {
+      parts.push(`${JSON.stringify(key)}:${JSON.stringify(value)}`);
+    }
+  }
+  const nextText = `{\n${parts.join(',\n')}\n}\n`;
+  const before = existsSync(file) ? readFileSync(file, 'utf8') : null;
+  if (before === nextText) return false;
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, nextText, 'utf8');
+  return true;
+}
+
 function build() {
   const raw = readJson(INPUT);
   mkdirSync(DETAIL_DIR, { recursive: true });
@@ -115,7 +139,7 @@ function build() {
   });
 
   const index = indexDocument(raw, layers);
-  writeJsonIfChanged(INDEX_OUTPUT, index);
+  writeCompactIndexIfChanged(INDEX_OUTPUT, index);
   const portPlanJson = clientPortPlanJson(readJson(PORT_PLAN));
   if (!existsSync(CLIENT_PORT_PLAN) || readFileSync(CLIENT_PORT_PLAN, 'utf8') !== portPlanJson) {
     writeFileSync(CLIENT_PORT_PLAN, portPlanJson);

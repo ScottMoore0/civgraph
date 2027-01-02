@@ -14,6 +14,7 @@ import { contestPollStatus, isWinnersOnlyRecord, summaryPollStatus, WINNERS_ONLY
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { NOTE, contestLimits, winnersOnly } from '../../site/apps/elections/lib/limits.js';
 import { checkContest } from '../../scripts/check/rules/contest-arithmetic.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const FIXTURE = JSON.parse(readFileSync(new URL('../fixtures/winners-only/labour-panel.json', import.meta.url), 'utf8'));
 /** The same file without the field: three winners for three seats and no votes. */
@@ -78,7 +79,7 @@ test('the Elections app: "Only the winners are on record", never "Returned unopp
   assert.deepEqual(limits.notes, [{ id: 'winners', sentences: [NOTE.winnersOnly] }]);
   assert.equal(limits.losersMissing, true, 'no runner-up, so no majority');
   assert.equal(NOTE.winnersOnly, 'Only the winners are on record: the other candidates and the votes are not known.');
-  const english = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const english = loadLanguageStrings('en').strings;
   assert.equal(english['elections.limits.winners_only'], NOTE.winnersOnly, 'the note is keyed (R10)');
   // The contest view shows the note in place of the kind's own ("only the candidates are known").
   const view = readFileSync(new URL('../../site/apps/elections/views/contest.js', import.meta.url), 'utf8');

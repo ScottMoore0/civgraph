@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { LIVE_STRINGS, countSheetHtml, fillLive, mapColours, partyColours } from '../../site/apps/elections/lib/live.js';
 import { applyLiveEvent } from '@civgraph/core/live-count.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const setup = {
   op: /** @type {const} */ ('setup'),
@@ -38,7 +39,7 @@ test('the map: declared contests take the colour of the party with the most seat
 });
 
 test('every fixed sentence of election night is keyed for translation in en.json (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   for (const s of LIVE_STRINGS) assert.ok(english.has(s), `not keyed: ${s}`);
 });

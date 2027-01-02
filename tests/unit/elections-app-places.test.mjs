@@ -26,6 +26,7 @@ import { areaState } from '../../site/apps/elections/views/area.js';
 import { personState } from '../../site/apps/elections/views/person.js';
 import { searchHref, searchState } from '../../site/apps/elections/views/search-box.js';
 import { areaHistoryAnswer } from '@civgraph/api/handlers/elections/index.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const fmt = (/** @type {number} */ n) => n.toLocaleString('en-GB');
 
@@ -243,7 +244,7 @@ test('the API groups an area history by contest, its candidates elected as boole
 });
 
 test('every word of the area pages, search and person page is keyed for translation (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   for (const s of Object.values(TEXT)) assert.ok(english.has(s), `not keyed: ${s}`);
   assert.equal(fill(TEXT.gain, { party: 'A', previous: 'B' }), 'A gain from B');

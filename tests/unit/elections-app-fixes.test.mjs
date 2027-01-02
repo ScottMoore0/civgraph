@@ -19,6 +19,7 @@ import { esc, fmtDelta, fmtInt, fmtPct } from '../../site/apps/elections/lib/for
 import { SOURCE_WORDS, sourceWords } from '../../site/apps/elections/lib/source-words.js';
 import { REFERENDUM_WORDS, referendumAreas, referendumOptions, referendumTotals, resultWords } from '../../site/apps/elections/lib/referendum.js';
 import { A11Y_WORDS, announcement, focusAfter, scrollAreaName } from '../../site/apps/elections/lib/a11y.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const fmt = (/** @type {number} */ n) => fmtInt(n);
 
@@ -198,7 +199,7 @@ test('the announcer says a short line; focus returns to the control or goes to t
 });
 
 test('every new wording is keyed for translation in en.json (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   const all = [...Object.values(WINNER_WORDS), ...Object.values(SWING_WORDS), NOTE.partyFolded, ...Object.values(A11Y_WORDS),
     ...Object.values(SOURCE_WORDS), ...Object.values(REFERENDUM_WORDS), DIMENSIONS.party_folded.label];

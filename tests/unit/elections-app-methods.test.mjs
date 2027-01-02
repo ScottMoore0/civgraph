@@ -16,6 +16,7 @@ import { SWING_LIMIT } from '../../site/apps/elections/state-machines.js';
 import { allocate } from '../../site/apps/elections/lib/project.js';
 import { parseRoute } from '../../site/apps/elections/lib/route.js';
 import { MEASURES } from '../../site/apps/elections/lib/pivot.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const method = (id) => METHODS.find((m) => m.id === id);
 
@@ -73,7 +74,7 @@ test('the checked date is the latest day of a source that agreed with every comp
 });
 
 test('every word of the notes, the methods page and the checked dates is keyed for translation in en.json (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   for (const s of [...METHOD_STRINGS, ...Object.values(METHODS_PAGE), ...Object.values(CHECKED_TEXT)]) assert.ok(english.has(s), `not keyed: ${s}`);
 });

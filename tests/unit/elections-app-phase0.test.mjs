@@ -17,9 +17,10 @@ import { partyRows } from '../../site/apps/elections/views/election.js';
 import { EXTRACT_COLUMNS, NO_PARTY, NO_PARTY_IDS, bodyToolStats, extractRow, partyOf } from '../../scripts/build/elections-app/model.mjs';
 import { buildTables, byElectionCounts } from '../../scripts/build/elections-app/bodies-model.mjs';
 import { PUBLISHABLE_COLUMNS } from '../../scripts/build/elections-app/data.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const esc = (/** @type {string} */ s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const en = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
+const en = new Set(Object.values(loadLanguageStrings('en').strings));
 
 // ------------------------------------------------------------------ O2: STV seat estimates hidden
 

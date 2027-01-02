@@ -119,6 +119,49 @@ def rewrite(bare):
     return bare
 
 
+_LAYER_DETAILS_LOCK = threading.Lock()
+_LAYER_DETAILS_CACHE = None
+
+
+def _layer_detail_file(layer_id):
+    """Per-layer full metadata file under tmp/layer-metadata/layer-details-test2/.
+
+    Returns the pre-built shard when present; otherwise materialises it on demand from
+    render/metadata/maps-test.json so Playwright runs in a fresh worktree work too.
+    """
+    if not layer_id or '/' in layer_id or '\\' in layer_id or '..' in layer_id:
+        return None
+    clean = layer_id[:-5] if layer_id.endswith('.json') else layer_id
+    out_dir = os.path.join(REPO, 'tmp', 'layer-metadata', 'layer-details-test2')
+    target = os.path.join(out_dir, clean + '.json')
+    if os.path.exists(target):
+        return target
+    global _LAYER_DETAILS_CACHE
+    with _LAYER_DETAILS_LOCK:
+        if os.path.exists(target):
+            return target
+        if _LAYER_DETAILS_CACHE is None:
+            full = os.path.join(REPO, 'render', 'metadata', 'maps-test.json')
+            try:
+                with open(full, encoding='utf-8') as f:
+                    doc = json.load(f)
+                _LAYER_DETAILS_CACHE = {
+                    re.sub(r'[^A-Za-z0-9_.-]+', '-', str(l.get('id') or 'layer')): l
+                    for l in doc.get('layers', [])
+                }
+            except OSError:
+                _LAYER_DETAILS_CACHE = {}
+        record = _LAYER_DETAILS_CACHE.get(clean)
+        if record is None:
+            return target
+        os.makedirs(out_dir, exist_ok=True)
+        half = f'{target}.{os.getpid()}'
+        with open(half, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(json.dumps(record, ensure_ascii=False, separators=(',', ':')) + '\n')
+        os.replace(half, target)
+    return target
+
+
 def _api_file(path, query):
     """The file a phase-3 maps API URL answers with, or None (functions/_api/layers,
     functions/_api/catalogue): the tracked sources, and the per-layer sidecars that
@@ -133,10 +176,16 @@ def _api_file(path, query):
         if '..' in rest:
             return None
         if len(rest) == 1:
-            return os.path.join(REPO, 'tmp', 'layer-metadata', 'layer-details-test2', rest[0] + '.json')
+            return _layer_detail_file(rest[0])
         if len(rest) == 2 and rest[1] == 'duplicates':
             return os.path.join(REPO, 'tmp', 'layer-metadata', 'duplicate-feature-ids', rest[0] + '.json')
         return None
+    if parts[:3] == ['render', 'metadata', 'layer-details-test2'] and len(parts) == 4:
+        return _layer_detail_file(parts[3])
+    if parts[:3] == ['render', 'metadata', 'duplicate-feature-ids'] and len(parts) == 4:
+        if '..' in parts[3]:
+            return None
+        return os.path.join(REPO, 'tmp', 'layer-metadata', 'duplicate-feature-ids', parts[3])
     if parts == ['_api', 'catalogue']:
         if view in CATALOGUE_VIEWS:
             return os.path.join(REPO, 'data', 'catalogue', CATALOGUE_VIEWS[view])
@@ -272,7 +321,7 @@ class Handler(SimpleHTTPRequestHandler):
         bare = rewrite(bare)
         if bare != path.split('#', 1)[0].partition('?')[0]:
             path = bare
-        api = _api_file(unquote(bare), query) if bare.startswith('/_api/') else None
+        api = _api_file(unquote(bare), query) if bare.startswith(('/_api/', '/render/metadata/layer-details-test2/', '/render/metadata/duplicate-feature-ids/')) else None
         if api:
             return api
         for served, source in SERVED_FROM.items():

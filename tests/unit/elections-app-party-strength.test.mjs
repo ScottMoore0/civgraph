@@ -13,13 +13,14 @@ import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { strengthParties, strengthSnapshots } from '../../site/pkg/registries/src/browser/party-strength-facts.mjs';
 import { STRENGTH_TEXT, citationPlace, strengthNames, strengthOf, strengthSlugs, strengthTable } from '../../site/apps/elections/lib/party-strength.js';
 import { partyStrengthHtml } from '../../site/apps/elections/views/party-strength.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const facts = JSON.parse(readFileSync(new URL('../../data/elections/parties/party-strength.json', import.meta.url), 'utf8'));
 const registry = JSON.parse(readFileSync(new URL('../../data/elections/parties/party_registry.json', import.meta.url), 'utf8'));
 // The site's party resolver: the one name every place a party is counted shows it by.
 const site = createPartyResolver(loadRegistry('parties'));
 const nameOf = strengthNames(strengthParties);
-const en = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
+const en = new Set(Object.values(loadLanguageStrings('en').strings));
 const byId = (/** @type {string} */ id) => {
   const s = strengthSnapshots.find((x) => x.id === id);
   assert.ok(s, id);

@@ -61,7 +61,7 @@
    * One language as languages.json gives it (packages/registries/src/languages.mjs runtimeLanguages).
    * @typedef {{ name: string, htmlLang: string | null, locale: string, dir: 'ltr' | 'rtl', translatesDates: boolean, placeNameFields: boolean }} RuntimeLanguage
    */
-  /** @typedef {{ source?: string, languages?: Record<string, RuntimeLanguage> }} LanguagesFile  languages.json */
+  /** @typedef {{ source?: string, languages?: Record<string, RuntimeLanguage>, slices?: Record<string, string[]> }} LanguagesFile  languages.json */
   /** @typedef {{ strings?: Record<string, string> }} StringsFile  <lang>.json */
   /** @typedef {{ names?: Record<string, string> }} NamesFile  names.<lang>.json */
   /** @typedef {{ layers?: Record<string, string>, hints?: string[] }} PlaceFieldsFile  place-name-fields.json */
@@ -95,6 +95,8 @@
   // language needs no change here (acceptance test A5). Filled in place once the file has loaded.
   /** @type {Record<string, RuntimeLanguage>} */
   var LANGS = {};
+  /** Which route-scoped slices each language ships (from languages.json). @type {Record<string, string[]>} */
+  var SLICES = {};
   /** The source language (English): every key's text and the fallback. Set with LANGS. */
   var SOURCE = '';
 
@@ -906,13 +908,70 @@
     compilePatterns();
   }
 
+  /**
+   * Which route-scoped i18n slice(s) the current page path needs beyond the core bundle.
+   * @param {string} pathname
+   * @returns {string[]}
+   */
+  function routeSlices(pathname) {
+    var p = String(pathname || '/').toLowerCase();
+    if (/^\/(?:maps|test2)(?:\/|$)/.test(p)) return ['maps'];
+    if (/^\/(?:apps\/)?elections(?:\/|$)/.test(p)) return ['elections'];
+    if (/^\/browse(?:\/|$)/.test(p)) return ['browse'];
+    if (/^\/(?:proni|qub|libraries|apps\/proni-search|apps\/qub-catalogue)(?:\/|$)/.test(p)) return ['search'];
+    if (/^\/(?:apps\/)?(?:lawmakers|words)(?:\/|$)/.test(p)) return ['lawmakers'];
+    return ['pages'];
+  }
+
+  /**
+   * Whether the current route shows map, catalogue or constituency names (names.<lang>.json).
+   * @param {string} pathname
+   * @returns {boolean}
+   */
+  function needsNames(pathname) {
+    var slices = routeSlices(pathname);
+    return slices.indexOf('maps') >= 0 || slices.indexOf('elections') >= 0 || slices.indexOf('browse') >= 0;
+  }
+
+  /**
+   * Load core `<code >.json` plus any route-scoped `<code >.<slice>.json` files the language ships.
+   * @param {string} code
+   * @param {string[]} slices
+   * @returns {Promise<StringsFile>}
+   */
+  function loadStringsBundle(code, slices) {
+    var available = SLICES[code] || [];
+    var files = [code + '.json'];
+    for (var i = 0; i < slices.length; i++) {
+      var s = /** @type {string} */ (slices[i]);
+      if (available.indexOf(s) >= 0) files.push(code + '.' + s + '.json');
+    }
+    return Promise.all(files.map(load)).then(function (docs) {
+      /** @type {Record<string, string>} */
+      var merged = {};
+      for (var j = 0; j < docs.length; j++) {
+        var part = /** @type {StringsFile | null | undefined} */ (docs[j]);
+        var map = (part && part.strings) || {};
+        var keys = Object.keys(map);
+        for (var k = 0; k < keys.length; k++) {
+          var key = /** @type {string} */ (keys[k]);
+          merged[key] = /** @type {string} */ (map[key]);
+        }
+      }
+      return { strings: merged };
+    });
+  }
+
   /** @param {string} lang @returns {Promise<void>} */
   function loadLanguage(lang) {
+    var pathname = window.location.pathname || '/';
+    var slices = routeSlices(pathname);
+    var conf = LANGS[lang] || null;
     return Promise.all([
-      load(SOURCE + '.json'),
-      lang === SOURCE ? Promise.resolve({}) : load(lang + '.json'),
-      lang === SOURCE ? Promise.resolve({}) : load('names.' + lang + '.json'),
-      load('place-name-fields.json')
+      loadStringsBundle(SOURCE, slices),
+      lang === SOURCE ? Promise.resolve({}) : loadStringsBundle(lang, slices),
+      lang !== SOURCE && needsNames(pathname) ? load('names.' + lang + '.json') : Promise.resolve({}),
+      conf && conf.placeNameFields ? load('place-name-fields.json') : Promise.resolve({})
     ]).then(function (res) {
       applyLanguageData(lang, /** @type {StringsFile} */ (res[0]), /** @type {StringsFile} */ (res[1]), /** @type {NamesFile} */ (res[2]), /** @type {PlaceFieldsFile} */ (res[3]));
     });
@@ -1025,6 +1084,8 @@
     if (!table || !table.source || !list[table.source]) return false;
     SOURCE = table.source;
     Object.keys(list).forEach(function (code) { LANGS[code] = /** @type {RuntimeLanguage} */ (list[code]); });
+    var sliceMap = (table && table.slices) || {};
+    Object.keys(sliceMap).forEach(function (code) { SLICES[code] = /** @type {string[]} */ (sliceMap[code]); });
     return true;
   }
 

@@ -56,11 +56,13 @@ import { stripeImage } from '../../core/src/seat-ties.mjs';
  *   censusOverlay?: CensusEntry,
  *   migration?: { sourceMapId?: string },
  *   geographyId?: string,
- *   nameProperty?: string
+ *   nameProperty?: string,
+ *   detailUrl?: string,
+ *   detailLoaded?: boolean
  * }} RuntimeLayer
  */
 
-/** What the adapter uses of the metadata service (packages/map/src/renderer/metadata-service.js). @typedef {{ getLayer(id: string): RuntimeLayer | null | undefined, layers?: RuntimeLayer[] }} LayerIndex */
+/** What the adapter uses of the metadata service (packages/map/src/renderer/metadata-service.js). @typedef {{ getLayer(id: string): RuntimeLayer | null | undefined, loadLayerDetails?(id: string): Promise<unknown>, layers?: RuntimeLayer[] }} LayerIndex */
 
 /**
  * A catalogue map as the adapter keeps it with a loaded layer: the catalogue's record
@@ -415,7 +417,7 @@ export class Test2MapLibreMainAdapter {
     const statistic = this.options.getDataEntry?.(mainId);
     if (statistic?.parts?.length && this.resolveLayer(mainId)?.loadable) return this.loadStatisticParts(statistic, config, options);
 
-    const layer = this.resolveLayer(mainId);
+    let layer = this.resolveLayer(mainId);
     if (!layer) {
       const error = new Error(`${config?.name || mainId} is not converted for the MapLibre route yet.`);
       this.options.onError?.(error, { mainId, config });
@@ -426,6 +428,21 @@ export class Test2MapLibreMainAdapter {
       const error = Object.assign(new Error(`${layer.name || config?.name || mainId} cannot be shown on the map.`), { nothingToRetry: true });
       this.options.onError?.(error, { mainId, config, layer });
       throw error;
+    }
+
+    // Hydrate deferred render/label/popup fields from the per-layer detail shard before drawing
+    // (packages/core/src/layer-index.js omits them from the startup index).
+    if (typeof this.metadataService.loadLayerDetails === 'function') {
+      if (layer.censusOverlay && layer.geographyId) {
+        const baseLayer = this.resolveLayer(layer.geographyId);
+        if (baseLayer && !baseLayer.detailLoaded && baseLayer.detailUrl) {
+          await this.metadataService.loadLayerDetails(baseLayer.id).catch(() => null);
+          /** @type {AdapterCaches} */ (this).censusOverlayLayers?.delete(mainId);
+          layer = this.resolveLayer(mainId) || layer;
+        }
+      } else if (!layer.detailLoaded && layer.detailUrl) {
+        await this.metadataService.loadLayerDetails(layer.id).catch(() => null);
+      }
     }
 
     const mainConfig = config || this.options.getMainMap?.(mainId) || this.options.getMainMap?.(layer.sourceMapId) || null;

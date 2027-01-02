@@ -17,6 +17,7 @@ import { SANKEY_TEXT, countSankey, heldVotes } from '../../site/apps/elections/l
 import { STV_VIEW_TEXT, afterSheetHtml, matrixHtml, quotaSectionHtml, signed, stvParts, transferRows } from '../../site/apps/elections/views/stv-contest.js';
 import { STV_ELECTION_TEXT, closestSeatsHtml, electionStvHtml, partyTransfersHtml } from '../../site/apps/elections/views/stv-election.js';
 import { STV_TRANSFERS } from '../../site/apps/elections/state-machines.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 /** A candidate with a total at each count (null: no cell at that count). */
 function cand(id, party, totals, extra = {}) {
@@ -306,7 +307,7 @@ test('STV_TRANSFERS: read once when opened; every move not in its table is refus
 });
 
 test('every word is keyed for translation in en.json (R10)', () => {
-  const en = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
+  const en = new Set(Object.values(loadLanguageStrings('en').strings));
   for (const table of [STV_TEXT, SANKEY_TEXT, STV_VIEW_TEXT, STV_ELECTION_TEXT]) {
     for (const s of Object.values(table)) if (/[A-Za-z]/.test(s)) assert.ok(en.has(s), `not keyed: ${s}`);
   }

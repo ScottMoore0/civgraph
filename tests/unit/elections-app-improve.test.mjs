@@ -16,9 +16,10 @@ import { PAIR_MAPS, boundaryMapOf, pairFor } from '../../site/apps/elections/lib
 import { changeBars, lineChart, stackedColumns } from '../../site/apps/elections/lib/charts.js';
 import { fill } from '../../site/apps/elections/lib/stv.js';
 import { designations, governments, resultVolumes } from '../../site/pkg/registries/src/browser/election-context-facts.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const registry = loadRegistry('election-context');
-const en = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
+const en = new Set(Object.values(loadLanguageStrings('en').strings));
 
 test('election-context: the registry passes its schema and checks, and its checks catch what they should', () => {
   assert.deepEqual(registryErrors('election-context', registry), []);

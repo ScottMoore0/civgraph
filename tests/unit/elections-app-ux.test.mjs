@@ -16,9 +16,10 @@ import { seatsSentence } from '../../site/apps/elections/views/seat-change.js';
 import { sameNameComparison } from '../../site/pkg/registries/src/browser/election-context-facts.mjs';
 import { MODULES_BLOCK, preloadLists, viewModules } from '../../scripts/lib/elections-preload.mjs';
 import { expectedImports, staticGraph } from '../../scripts/lib/import-map.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const read = (/** @type {string} */ p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
-const en = new Set(Object.values(JSON.parse(read('site/assets/i18n/en.json')).strings));
+const en = new Set(Object.values(loadLanguageStrings('en').strings));
 
 test('candidacies: a row each, with the merged party, first preferences and seat', () => {
   const rows = candidacyRows({ bodySlug: 'dail-eireann', results: [{ constituency: 'Cork East', candidates: [

@@ -10,6 +10,7 @@ import test from 'node:test';
 import { POLL_STRINGS, averageInput, byGroup, fillWords, latestDay, projectionContests, seatsWon, trendSeries } from '../../site/apps/elections/lib/polls.js';
 import { OTHERS, averageSeries, pollAverage } from '@civgraph/core/poll-average.mjs';
 import { pollsDir, readPolls } from '../../scripts/build/elections-app/polls-data.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const dir = pollsDir();
 
@@ -52,7 +53,7 @@ test('the average of the polls held: shares add to 100 and every interval holds 
 });
 
 test('every fixed sentence of the polls page is keyed for translation in en.json (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   for (const s of POLL_STRINGS) assert.ok(english.has(s), `not keyed: ${s}`);
 });

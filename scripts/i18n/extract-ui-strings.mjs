@@ -26,6 +26,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { loadLanguageStrings } from './bundles.mjs';
 import { electionManagerSourceFiles, mapAppSourceFiles, uiControllerSourceFiles } from '../lib/map-app-source.mjs';
 import { browseSourceFiles } from '../lib/browse-source.mjs';
 
@@ -393,7 +394,7 @@ export function todoCount(text) {
 export function buildReview(root = process.cwd()) {
   const read = (/** @type {string} */ rel) => readFileSync(path.join(root, rel), 'utf8');
   /** @type {{ strings?: Record<string, string> }} */
-  const en = JSON.parse(read('site/assets/i18n/en.json'));
+  const en = loadLanguageStrings('en', root);
   // Map, series and election-body names are translated through the names overlay, not en.json.
   /** @type {import('@civgraph/types').MapEntry[]} */
   const maps = JSON.parse(read('data/database/maps.json')).maps || [];

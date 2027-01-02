@@ -16,6 +16,16 @@
  * @typedef {{ id?: string | number | null }} FeatureIndexItem  one feature of a feature index
  */
 
+/**
+ * Fields retained in the startup index (`maps-test-index.json` and `/_api/layers?view=index`).
+ *
+ * Non-startup fields (`keywords`, `labelStyle`, `labelPropertyFallbacks`, `labelMinZoom`,
+ * `labelMaxZoom`, `labelPointsUrl`, `popupProperties`, `categoricalProperties`,
+ * `numericProperties`, `description`, `notes`, `generatedFrom`, `sourceFile`,
+ * `sourceDatasetLayer`, `metadataUrl`, `tilesFallback`, `tilePackage`, plus `tiles` on PMTiles
+ * layers) stay on the full per-layer detail shard (`detailUrl`), which `loadLayer` and
+ * `openSourcePanel` hydrate transparently via `TestMetadataService.loadLayerDetails()`.
+ */
 export const COMPACT_LAYER_FIELDS = [
   'id',
   'sourceMapId',
@@ -28,8 +38,6 @@ export const COMPACT_LAYER_FIELDS = [
   'date',
   'dateAdded',
   'dateEffective',
-  'description',
-  'notes',
   'sourceType',
   'geometryType',
   'renderer',
@@ -43,10 +51,7 @@ export const COMPACT_LAYER_FIELDS = [
   'sourceLayer',
   'tileUrl',
   'tiles',
-  'tilesFallback',
-  'tilePackage',
   'tileSize',
-  'metadataUrl',
   'imageUrl',
   'rasterOpacity',
   // 3D raster-dem terrain fields
@@ -70,37 +75,24 @@ export const COMPACT_LAYER_FIELDS = [
   'vertexColors',
   'style',
   'labelProperty',
-  'labelPropertyFallbacks',
   'labelCanonicalProperty',
-  'labelMinZoom',
-  'labelMaxZoom',
   'labelMinZoomProperty',
   'labelRankProperty',
   'labelDensity',
-  'labelStyle',
   'promoteId',
   'idProperty',
   // the spatial index's id property, where it is not promoteId (config/spatial-index-sources.json)
   'spatialIdProperty',
   // retired feature ids and the ids they became (data/database/retired-feature-ids.json; url-compat.mjs followFeatureIdRedirect)
   'featureIdRedirects',
-  'sourceFile',
-  'sourceDatasetLayer',
   'featureIndexUrl',
-  // one label point per area (packages/maps-pipeline/src/tiles/label-points.mjs, packages/map/src/renderer/label-text.mjs)
-  'labelPointsUrl',
-  'numericProperties',
-  'categoricalProperties',
-  'popupProperties',
   // dotted approximate stretches of a reconstructed edition (packages/map/src/renderer/approximate-segments.js)
   'approximateSegments',
   'variants',
   'aliasOf',
   'aliasTargetLayerId',
   'cloneOf',
-  'generatedFrom',
   'warning',
-  'keywords',
   'isGroup',
   'members'
 ];
@@ -130,21 +122,26 @@ export const FILE_URLS = {
 
 /**
  * The compact copy of one layer record.
+ * Omits null, empty-string and empty-array fields, drops `tiles` on PMTiles layers (where `tileUrl`
+ * is the primary source and `tilesFallback` lives on the detail shard), and retains `description`
+ * only for 3D layers (`point-cloud` / `raster-dem`) that the map app injects into the catalogue.
  * @param {LayerRecord} layer
  * @returns {Record<string, unknown>}
  */
 export function compactLayer(layer) {
   /** @type {Record<string, unknown>} */
   const compact = {};
+  const isPmtiles = layer['sourceType'] === 'pmtiles';
   for (const field of COMPACT_LAYER_FIELDS) {
-    if (layer[field] !== undefined) compact[field] = layer[field];
+    if (field === 'tiles' && isPmtiles) continue;
+    const value = layer[field];
+    if (value === undefined || value === null || value === '') continue;
+    if (Array.isArray(value) && value.length === 0) continue;
+    compact[field] = value;
   }
-  // The startup index needs only how a package is served (the app) and where it lives locally
-  // (verify-pmtiles-cdn-urls). Its build record -- source hash, byte counts, verification
-  // dates -- stays in the full record, where the checks that use it read it.
-  if (layer.tilePackage && typeof layer.tilePackage === 'object') {
-    const { serving, localPath } = /** @type {{ serving?: unknown, localPath?: unknown }} */ (layer.tilePackage);
-    compact['tilePackage'] = Object.fromEntries(Object.entries({ serving, localPath }).filter(([, value]) => value !== undefined));
+  const sourceType = layer['sourceType'];
+  if ((sourceType === 'point-cloud' || sourceType === 'raster-dem') && typeof layer['description'] === 'string' && layer['description']) {
+    compact['description'] = layer['description'];
   }
   return compact;
 }

@@ -45,8 +45,9 @@
  *                  validated against this checkout's schema either way
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { SLICES, sliceForSurface } from './bundles.mjs';
 import { languageFileStatus } from './translation-status.mjs';
 import { parseStringFile } from './string-files.mjs';
 import { registryErrors } from '@civgraph/registries/index.mjs';
@@ -195,10 +196,19 @@ function readSources() {
 }
 
 /**
+ * Pretty-printed JSON for human-reviewed artefacts under data/i18n/review/.
  * @param {unknown} obj   a JSON document
  */
 function stable(obj) {
   return `${JSON.stringify(obj, null, 1)}\n`;
+}
+
+/**
+ * Minified JSON for browser-fetched assets under site/assets/i18n/.
+ * @param {unknown} obj   a JSON document
+ */
+function compactJson(obj) {
+  return `${JSON.stringify(obj)}\n`;
 }
 
 /**
@@ -224,39 +234,111 @@ function build() {
   const { entries, problems } = readSources();
   /** @type {Map<string, string>} */
   const outputs = new Map();
+  const allLangs = [SOURCE, ...LANGS];
   /** @type {Record<string, Record<string, string>>} */
-  const strings = { [SOURCE]: {}, ...Object.fromEntries(LANGS.map((lang) => [lang, {}])) };
-  const sourceStrings = /** @type {Record<string, string>} */ (strings[SOURCE]);
+  const strings = Object.fromEntries(allLangs.map((lang) => [lang, {}]));
+  /** @type {Record<string, Record<string, Record<string, string>>>} lang -> bundle ('core' | slice) -> strings */
+  const byBundle = Object.fromEntries(allLangs.map((lang) => [
+    lang,
+    Object.fromEntries(['core', ...SLICES].map((bundle) => [bundle, {}]))
+  ]));
+  // Same-English translations in another slice: before slicing, en.json + <lang>.json pooled
+  // every surface so a translation in catalogue.txt ("{n} maps" -> "{n} léarscáil") also served
+  // pages.txt's untranslated @pages.downloads.n_maps. Propagate canonical translations across
+  // slices when core does not already carry that English wording (review TSVs and coverage.json
+  // still count only each source line's own translation).
+  /** @type {Record<string, Map<string, string>>} */
+  const canonicalByEnglish = Object.fromEntries(LANGS.map((lang) => [lang, new Map()]));
+  /** @type {Record<string, Set<string>>} */
+  const coreTranslatedEnglish = Object.fromEntries(LANGS.map((lang) => [lang, new Set()]));
   for (const e of entries) {
-    sourceStrings[e.key] = e.en;
+    if (e.surface === 'units' || e.key.startsWith('months.')) continue;
+    const bundle = sliceForSurface(e.surface, e.en);
     for (const lang of LANGS) {
       const t = textOf(e, lang);
-      if (t) /** @type {Record<string, string>} */ (strings[lang])[e.key] = t;
+      if (!t) continue;
+      if (!canonicalByEnglish[lang]?.has(e.en)) canonicalByEnglish[lang]?.set(e.en, t);
+      if (bundle === 'core') coreTranslatedEnglish[lang]?.add(e.en);
+    }
+  }
+  const sourceStrings = /** @type {Record<string, string>} */ (strings[SOURCE]);
+  for (const e of entries) {
+    const bundle = sliceForSurface(e.surface, e.en);
+    sourceStrings[e.key] = e.en;
+    /** @type {Record<string, string>} */ (/** @type {Record<string, Record<string, string>>} */ (byBundle[SOURCE])[bundle])[e.key] = e.en;
+    const canShare = e.surface !== 'units' && !e.key.startsWith('months.');
+    for (const lang of LANGS) {
+      const own = textOf(e, lang);
+      if (own) {
+        /** @type {Record<string, string>} */ (strings[lang])[e.key] = own;
+        /** @type {Record<string, string>} */ (/** @type {Record<string, Record<string, string>>} */ (byBundle[lang])[bundle])[e.key] = own;
+      } else if (canShare && !coreTranslatedEnglish[lang]?.has(e.en)) {
+        const shared = canonicalByEnglish[lang]?.get(e.en);
+        if (shared) {
+          /** @type {Record<string, string>} */ (/** @type {Record<string, Record<string, string>>} */ (byBundle[lang])[bundle])[e.key] = shared;
+        }
+      }
     }
   }
   const total = entries.length;
-  outputs.set(`${OUT_DIR}/${SOURCE}.json`, stable({ _status: 'source', _meta: { ...languageFileMeta(LANGUAGES, SOURCE), keys: total }, strings: sourceStrings }));
-  for (const lang of LANGS) {
-    const meta = languageFileMeta(LANGUAGES, lang);
-    const own = /** @type {Record<string, string>} */ (strings[lang]);
-    // draft until the registry's reviewedBy names a reviewer (translation-status.mjs).
-    const status = languageFileStatus(meta);
-    outputs.set(`${OUT_DIR}/${lang}.json`, stable({
-      _status: status,
-      _meta: {
-        ...meta, keys: Object.keys(own).length, of: total,
-        note: status === 'reviewed'
-          ? `Reviewed by ${meta.reviewedBy} (data/i18n/README.md).`
-          : 'DRAFT: not reviewed by a fluent speaker. Not for publication until reviewed (data/i18n/README.md).'
-      },
-      strings: own
+  const sourceBundles = /** @type {Record<string, Record<string, string>>} */ (byBundle[SOURCE]);
+  const sourceCore = /** @type {Record<string, string>} */ (sourceBundles['core']);
+  const coreTotal = Object.keys(sourceCore).length;
+  /** @type {Record<string, string[]>} */
+  const langSlices = {};
+
+  outputs.set(`${OUT_DIR}/${SOURCE}.json`, compactJson({
+    _status: 'source',
+    _meta: { ...languageFileMeta(LANGUAGES, SOURCE), keys: coreTotal },
+    strings: sourceCore
+  }));
+  langSlices[SOURCE] = [];
+  for (const slice of SLICES) {
+    const sliceStrings = /** @type {Record<string, string>} */ (sourceBundles[slice]);
+    const count = Object.keys(sliceStrings).length;
+    if (!count) continue;
+    langSlices[SOURCE].push(slice);
+    outputs.set(`${OUT_DIR}/${SOURCE}.${slice}.json`, compactJson({
+      _status: 'source',
+      _meta: { ...languageFileMeta(LANGUAGES, SOURCE), slice, keys: count },
+      strings: sliceStrings
     }));
   }
+
+  for (const lang of LANGS) {
+    const meta = languageFileMeta(LANGUAGES, lang);
+    const bundles = /** @type {Record<string, Record<string, string>>} */ (byBundle[lang]);
+    const ownCore = /** @type {Record<string, string>} */ (bundles['core']);
+    // draft until the registry's reviewedBy names a reviewer (translation-status.mjs).
+    const status = languageFileStatus(meta);
+    const note = status === 'reviewed'
+      ? `Reviewed by ${meta.reviewedBy} (data/i18n/README.md).`
+      : 'DRAFT: not reviewed by a fluent speaker. Not for publication until reviewed (data/i18n/README.md).';
+    outputs.set(`${OUT_DIR}/${lang}.json`, compactJson({
+      _status: status,
+      _meta: { ...meta, keys: Object.keys(ownCore).length, of: coreTotal, note },
+      strings: ownCore
+    }));
+    langSlices[lang] = [];
+    for (const slice of SLICES) {
+      const sliceStrings = /** @type {Record<string, string>} */ (bundles[slice]);
+      const count = Object.keys(sliceStrings).length;
+      if (!count) continue;
+      const sliceTotal = Object.keys(/** @type {Record<string, string>} */ (sourceBundles[slice])).length;
+      langSlices[lang].push(slice);
+      outputs.set(`${OUT_DIR}/${lang}.${slice}.json`, compactJson({
+        _status: status,
+        _meta: { ...meta, slice, keys: count, of: sliceTotal, note },
+        strings: sliceStrings
+      }));
+    }
+  }
   // The runtime's table of the languages (site/assets/i18n/i18n.js reads it first).
-  outputs.set(`${OUT_DIR}/languages.json`, stable({
+  outputs.set(`${OUT_DIR}/languages.json`, compactJson({
     _status: 'generated',
     _meta: { note: 'The interface languages, in the order the language control lists them. Generated from data/registries/languages.json by scripts/i18n/build-i18n.mjs.' },
-    ...runtimeLanguages(LANGUAGES)
+    ...runtimeLanguages(LANGUAGES),
+    slices: langSlices
   }));
 
   // Names: map names from the generated overlay (complete translations only).
@@ -273,7 +355,7 @@ function build() {
       const value = draftName(rec, lang);
       if (value && rec.en && value !== rec.en) names[rec.en] = value;
     }
-    outputs.set(`${OUT_DIR}/names.${lang}.json`, stable({
+    outputs.set(`${OUT_DIR}/names.${lang}.json`, compactJson({
       _status: 'draft',
       _meta: { note: 'English map / catalogue name -> translation. Generated from data/i18n/map-names.overlay.json by scripts/i18n/build-i18n.mjs; DRAFT, not reviewed.', count: Object.keys(names).length },
       names: Object.fromEntries(Object.entries(names).sort(([a], [b]) => a.localeCompare(b)))
@@ -324,6 +406,18 @@ for (const [file, content] of outputs) {
   else {
     mkdirSync(path.dirname(target), { recursive: true });
     writeFileSync(target, content);
+  }
+}
+// Remove any obsolete <lang>.<slice>.json files left over from earlier builds.
+const outDirAbs = under(OUT_DIR);
+if (existsSync(outDirAbs)) {
+  const sliceRe = new RegExp(`^[a-z0-9-]+\\.(?:${SLICES.join('|')})\\.json$`);
+  for (const name of readdirSync(outDirAbs)) {
+    if (!sliceRe.test(name)) continue;
+    const rel = `${OUT_DIR}/${name}`;
+    if (outputs.has(rel)) continue;
+    if (CHECK) stale.push(rel);
+    else unlinkSync(path.join(outDirAbs, name));
   }
 }
 if (CHECK && stale.length) {

@@ -20,6 +20,7 @@ import { mapStateQuery, parseMapState } from '../../site/apps/elections/lib/map-
 import { MAP_MODES, mapModeShown } from '../../site/apps/elections/state-machines.js';
 import { VIEW_TEXT, closeTableHtml, legendHtml } from '../../site/apps/elections/views/map.js';
 import { rampColours } from '../../site/pkg/registries/src/browser/colour-palettes.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 /** A candidate of a bundle: name, party, first preferences, elected, and totals by count. */
 function cand(name, party, first, elected = false, totals = [], extra = {}) {
@@ -216,7 +217,7 @@ test('the key and the close-contests list: words with every colour, sort state o
 });
 
 test('every word of the map is keyed for translation in en.json (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   for (const s of [...Object.values(MAP_TEXT), ...Object.values(MAP_PATTERNS), ...Object.values(VIEW_TEXT), ...MAP_MODES.map((m) => m.label)]) {
     assert.ok(english.has(s), `not keyed: ${s}`);

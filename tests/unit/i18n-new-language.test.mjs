@@ -14,6 +14,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { NEW_LANGUAGE, REPO_ROOT, buildNewLanguageTree } from '../i18n/new-language-fixture.mjs';
+import { SLICES, loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const dir = buildNewLanguageTree();
 test.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -27,6 +28,13 @@ test('A5: English, Irish and Ulster-Scots build exactly as committed when a four
   for (const file of ['en.json', 'ga.json', 'sco.json', 'names.ga.json', 'names.sco.json']) {
     assert.equal(read(dir, `site/assets/i18n/${file}`), read(REPO_ROOT, `site/assets/i18n/${file}`), file);
   }
+  for (const lang of ['en', 'ga', 'sco']) {
+    for (const slice of SLICES) {
+      const rel = `site/assets/i18n/${lang}.${slice}.json`;
+      assert.equal(existsSync(path.join(dir, rel)), existsSync(path.join(REPO_ROOT, rel)), rel);
+      if (existsSync(path.join(REPO_ROOT, rel))) assert.equal(read(dir, rel), read(REPO_ROOT, rel), rel);
+    }
+  }
   for (const file of ['strings-ga.tsv', 'strings-sco.tsv']) {
     assert.equal(read(dir, `data/i18n/review/${file}`), read(REPO_ROOT, `data/i18n/review/${file}`), file);
   }
@@ -34,23 +42,32 @@ test('A5: English, Irish and Ulster-Scots build exactly as committed when a four
 
 test('A5: the new language gets its language file, names file and review list', () => {
   const file = readJson(dir, `site/assets/i18n/${code}.json`);
-  const en = readJson(REPO_ROOT, 'site/assets/i18n/en.json');
+  const enCore = readJson(REPO_ROOT, 'site/assets/i18n/en.json');
+  const enAll = loadLanguageStrings('en', REPO_ROOT);
+  const newAll = loadLanguageStrings(code, dir);
   assert.equal(file._status, 'draft');
   assert.deepEqual(Object.keys(file._meta), ['language', 'bcp47', 'standard', 'reviewedBy', 'keys', 'of', 'note']);
   assert.equal(file._meta.language, NEW_LANGUAGE.entry.englishName);
   assert.equal(file._meta.bcp47, NEW_LANGUAGE.entry.bcp47);
-  assert.equal(file._meta.of, en._meta.keys);
-  // Every fixture translation lands under the key its English has in en.json.
+  assert.equal(file._meta.of, enCore._meta.keys);
+  // Every fixture translation lands under the key its English has across core + scoped slices.
   /** @type {Record<string, string>} */
-  const expected = {};
-  for (const [key, english] of Object.entries(/** @type {Record<string, string>} */ (en.strings))) {
+  const expectedCore = {};
+  for (const [key, english] of Object.entries(/** @type {Record<string, string>} */ (enCore.strings))) {
     const translation = NEW_LANGUAGE.translations[english];
-    if (translation) expected[key] = translation;
+    if (translation) expectedCore[key] = translation;
   }
-  assert.ok(Object.keys(expected).length >= 5, 'the fixture translates strings the files hold');
-  assert.deepEqual(file.strings, expected);
-  assert.equal(file._meta.keys, Object.keys(expected).length);
-  assert.equal(expected['chrome.language'], 'Langue', 'a line with its own key reads its new column too');
+  /** @type {Record<string, string>} */
+  const expectedAll = {};
+  for (const [key, english] of Object.entries(enAll.strings)) {
+    const translation = NEW_LANGUAGE.translations[english];
+    if (translation) expectedAll[key] = translation;
+  }
+  assert.ok(Object.keys(expectedAll).length >= 5, 'the fixture translates strings the files hold');
+  assert.deepEqual(file.strings, expectedCore);
+  assert.equal(file._meta.keys, Object.keys(expectedCore).length);
+  assert.deepEqual(newAll.strings, expectedAll);
+  assert.equal(expectedAll['chrome.language'], 'Langue', 'a line with its own key reads its new column too');
 
   const names = readJson(dir, `site/assets/i18n/names.${code}.json`);
   assert.deepEqual(names.names, {});
@@ -59,7 +76,7 @@ test('A5: the new language gets its language file, names file and review list', 
   assert.equal(review.length, read(REPO_ROOT, 'data/i18n/review/strings-ga.tsv').split('\n').length);
   const coverage = readJson(dir, 'data/i18n/review/coverage.json');
   assert.deepEqual(Object.keys(coverage.interfaceStrings), ['total', 'ga', 'sco', code]);
-  assert.equal(coverage.interfaceStrings[code], Object.keys(expected).length);
+  assert.equal(coverage.interfaceStrings[code], Object.keys(expectedAll).length);
   assert.ok(read(dir, 'data/i18n/review/map-names.tsv').startsWith(`map_id\tenglish\tdraft_ga\tdraft_sco\tdraft_${code}\tstatus\tdescription\n`));
 });
 

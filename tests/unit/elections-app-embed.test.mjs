@@ -12,6 +12,7 @@ import {
 } from '../../site/apps/elections/lib/embed.js';
 import { LEDGER } from '../../scripts/build/build-licence-page.mjs';
 import { OUT, licenceSlice } from '../../scripts/build/elections-app/embed-licences.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const read = (/** @type {string} */ rel) => readFileSync(new URL(`../../${rel}`, import.meta.url), 'utf8');
 
@@ -66,7 +67,7 @@ test('each source\'s licence is named by its link\'s host, the most specific mat
 test('every word of the widget and the panel is keyed for translation in en.json (R10)', async () => {
   globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ hostname: 'civgraph.net', origin: 'https://civgraph.net', search: '' }));
   const { EMBED_TEXT, embedOfferSection } = await import('../../site/apps/elections/views/embed-offer.js');
-  const english = new Set(Object.values(JSON.parse(read('site/assets/i18n/en.json')).strings));
+  const english = new Set(Object.values(loadLanguageStrings('en').strings));
   for (const s of [...Object.values(EMBED_TEXT), ...Object.values(WIDGET_TEXT)]) assert.ok(english.has(s), `not keyed: ${s}`);
   // Off: the panel is not drawn at all.
   assert.equal(embedOfferSection({ election: 'e', title: 't' }), '');

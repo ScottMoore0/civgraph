@@ -11,6 +11,7 @@ import {
   INDICATOR_LABELS, areaContext, areaKey, baseOf, censusFor, contestLinker, displayName, figure, rankOf, setFor, similarAreas, totalOf,
 } from '../../site/apps/elections/lib/census-context.js';
 import { areaKey as buildAreaKey, parseCsv } from '../../scripts/build/elections-app/census-context.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const read = (/** @type {string} */ rel) => JSON.parse(readFileSync(new URL(`../../${rel}`, import.meta.url), 'utf8'));
 /** @type {import('../../site/apps/elections/lib/census-context.js').CensusData} */
@@ -153,7 +154,7 @@ test('the build script reads quoted CSV fields', () => {
 
 test('every word of the component is keyed for translation in en.json (R10)', async () => {
   const { AREA_STRINGS, areaContextSection } = await import('../../site/apps/elections/views/area-context.js');
-  const english = new Set(Object.values(read('site/assets/i18n/en.json').strings));
+  const english = new Set(Object.values(loadLanguageStrings('en').strings));
   for (const s of AREA_STRINGS) assert.ok(english.has(s), `not keyed: ${s}`);
   for (const s of data.sets.flatMap((x) => x.censuses.flatMap((c) => [c.source, c.geography]))) assert.ok(english.has(s), `not keyed: ${s}`);
   assert.match(areaContextSection(), /<h2 id="el-census">The area in the census<\/h2>/);

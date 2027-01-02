@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { SURFACES, TRIAGE_FILE, collect, parseTriage, unkeyed } from '../../scripts/i18n/extract-ui-strings.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const read = (/** @type {string} */ rel) => readFileSync(rel, 'utf8');
 
@@ -18,7 +19,7 @@ test('the search surface lists the apps\' files, and each exists', () => {
 });
 
 test('every string of the search apps is keyed or triaged', () => {
-  const en = JSON.parse(read('site/assets/i18n/en.json')).strings || {};
+  const en = loadLanguageStrings('en').strings;
   const { classes } = parseTriage(read(TRIAGE_FILE));
   const ours = collect().filter((c) => c.surfaces.includes('search'));
   assert.ok(ours.length > 100, `${ours.length} candidates`);
@@ -27,8 +28,8 @@ test('every string of the search apps is keyed or triaged', () => {
 });
 
 test('the search strings are built, with Irish drafts flagged for review', () => {
-  const en = JSON.parse(read('site/assets/i18n/en.json'));
-  const ga = JSON.parse(read('site/assets/i18n/ga.json'));
+  const en = loadLanguageStrings('en');
+  const ga = loadLanguageStrings('ga');
   const keys = Object.keys(en.strings).filter((k) => k.startsWith('search.'));
   assert.ok(keys.length >= 120, `${keys.length} search keys`);
   assert.equal(en.strings['search.advanced_search'], 'Advanced search ▾');

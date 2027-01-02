@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { SURFACES, TRIAGE_FILE, collect, parseTriage, unkeyed } from '../../scripts/i18n/extract-ui-strings.mjs';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const read = (/** @type {string} */ rel) => readFileSync(rel, 'utf8');
 const APP = 'site/apps/lawmakers/words.js';
@@ -17,7 +18,7 @@ test('the words surface lists the app\'s files, and each exists', () => {
 });
 
 test('every string of the Words app is keyed or triaged', () => {
-  const en = JSON.parse(read('site/assets/i18n/en.json')).strings || {};
+  const en = loadLanguageStrings('en').strings;
   const { classes } = parseTriage(read(TRIAGE_FILE));
   const ours = collect().filter((c) => c.surfaces.includes('words'));
   // 143 on 9 Dec 2026, when the page's head (its title and share text) went with the move into Lawmakers.
@@ -27,8 +28,8 @@ test('every string of the Words app is keyed or triaged', () => {
 });
 
 test('the words strings are built, with Irish drafts flagged for review', () => {
-  const en = JSON.parse(read('site/assets/i18n/en.json'));
-  const ga = JSON.parse(read('site/assets/i18n/ga.json'));
+  const en = loadLanguageStrings('en');
+  const ga = loadLanguageStrings('ga');
   const keys = Object.keys(en.strings).filter((k) => k.startsWith('words.'));
   assert.ok(keys.length >= 110, `${keys.length} words keys`);
   // The page, a control, a chart pattern, a speakers-table pattern and a notice.
@@ -42,7 +43,7 @@ test('the words strings are built, with Irish drafts flagged for review', () => 
   assert.equal(review.length, keys.length, 'every words string is on the Irish review list');
   assert.ok(review.every((l) => /\tdraft - needs review$/.test(l)), 'each is a draft that needs review');
   // No Ulster-Scots is drafted for the app: those lines stay English.
-  const sco = JSON.parse(read('site/assets/i18n/sco.json'));
+  const sco = loadLanguageStrings('sco');
   assert.deepEqual(keys.filter((k) => sco.strings[k]), []);
 });
 

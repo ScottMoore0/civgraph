@@ -10,6 +10,7 @@ import {
   CHART_DATA_TEXT, CHART_TEXT, chartCsv, chartData, csvFileName, csvHref, fill,
 } from '../../site/apps/elections/lib/chart-data.js';
 import { fmtInt, fmtPct } from '../../site/apps/elections/lib/format.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const SPEC = {
   id: 'seats',
@@ -61,7 +62,7 @@ test('file names and patterns', () => {
 });
 
 test('every word of the control and of the chart tables is keyed for translation in en.json (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   for (const s of [...Object.values(CHART_DATA_TEXT), ...Object.values(CHART_TEXT)]) assert.ok(english.has(s), `not keyed: ${s}`);
 });

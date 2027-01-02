@@ -23,7 +23,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const CHECK = process.argv.includes('--check');
-const INDEX = 'render/metadata/maps-test-index.json';
+const INDEX = 'render/metadata/maps-test.json';
 const OUT = 'site/assets/i18n/place-name-fields.json';
 const REVIEW = 'data/i18n/review/place-name-fields.tsv';
 

@@ -39,6 +39,7 @@ import { cutNote } from '@civgraph/core/text-cut.mjs';
 import { combinedDerivedFromLines, derivedFromLines, rowCreditGroups } from '@civgraph/core/credits.mjs';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/paths.mjs';
+import { loadLanguageStrings } from '../../i18n/bundles.mjs';
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
 import { currentLabel, editionYears, fullNames, rowYears } from './row-years.mjs';
@@ -165,7 +166,7 @@ const source = withStatistics(read('data/catalogue/catalogue.source.json'), read
 // A row's other names, which search indexes (alt-names.mjs): Irish names, and the names of the
 // rows merged into it or renamed to it.
 const ALT = {
-  irishNames: catalogueIrishNames(read('site/assets/i18n/en.json').strings || {}, read('site/assets/i18n/ga.json').strings || {}),
+  irishNames: catalogueIrishNames(loadLanguageStrings('en', ROOT).strings, loadLanguageStrings('ga', ROOT).strings),
   overlay: /** @type {Record<string, { ga?: string }>} */ (read('data/i18n/map-names.overlay.json').maps || {}),
   oldIds: oldIdsByRow(source.seriesRedirects || {}, new Set(source.series.flatMap((s) => (s.topics || []).map((t) => t.id)))),
   subjectIds: source.subjects.map((/** @type {{ id: string }} */ s) => s.id),

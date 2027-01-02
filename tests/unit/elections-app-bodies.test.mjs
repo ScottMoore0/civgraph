@@ -15,6 +15,7 @@ import * as control from '../../site/apps/elections/lib/control.js';
 import { TEXT, TEXT_KEYS, fill } from '../../site/apps/elections/lib/bodies-text.js';
 import { toCsvText } from '../../site/apps/elections/lib/csv.js';
 import { parseRoute } from '../../site/apps/elections/lib/route.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -162,7 +163,7 @@ test('the routes: /elections/byelections/ and /elections/control/ are tools with
 });
 
 test('every word of the two views is keyed for translation (R10)', () => {
-  const en = JSON.parse(readFileSync(path.join(ROOT, 'site/assets/i18n/en.json'), 'utf8'));
+  const en = loadLanguageStrings('en', ROOT);
   const values = new Set(Object.values(en.strings || en).map(String));
   for (const s of TEXT_KEYS) assert.ok(values.has(s), `not keyed: ${s}`);
   for (const label of ['Bye-elections', 'Council control']) assert.ok(values.has(label), label);

@@ -14,6 +14,7 @@ import { contestPollStatus, isUncontestedResult, isUnionRollRecord, isWinnersOnl
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { NOTE, contestLimits, unionRoll, winnersOnly } from '../../site/apps/elections/lib/limits.js';
 import { MAP_TEXT, contestMargin } from '../../site/apps/elections/lib/map-modes.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const DIR = path.join(process.cwd(), 'data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1801-01-01');
 const FILES = readdirSync(DIR).filter((f) => f.endsWith('.json')).sort();
@@ -55,7 +56,7 @@ test('the Elections app: the contest note says no poll, and the map says no poll
   assert.match(NOTE.unionRoll, /^No poll: /);
   assert.deepEqual(contestMargin(/** @type {any} */ ({ poll: 'unopposed', union: true, candidates: [] })), { reason: MAP_TEXT.union });
   assert.deepEqual(contestMargin(/** @type {any} */ ({ poll: 'unopposed', union: false, candidates: [] })), { reason: MAP_TEXT.unopposed });
-  const english = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const english = loadLanguageStrings('en').strings;
   assert.equal(english['elections.limits.union_roll'], NOTE.unionRoll);
   assert.equal(english['elections.map.union'], MAP_TEXT.union);
 });

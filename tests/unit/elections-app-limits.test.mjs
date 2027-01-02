@@ -13,6 +13,7 @@ import {
 import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { esc, fmtInt } from '../../site/apps/elections/lib/format.js';
+import { loadLanguageStrings } from '../../scripts/i18n/bundles.mjs';
 
 const cand = (name, firstPrefs, elected = true, extra = {}) => ({ name, firstPrefs, elected, status: elected ? 'Elected' : 'Not elected', counts: firstPrefs === null ? [] : [{ count: 1, total: firstPrefs }], ...extra });
 
@@ -113,7 +114,7 @@ test('O10: Northern Ireland council results 1921-67 carry the under-review note,
   for (const [bodySlug, date] of [['antrim-county-council', '1920-06-03'], ['belfast-county-borough-council', '1968-05-01'], ['local-government', '1973-05-30'], ['dail-eireann', '1927-09-15'], ['ireland-local', '1950-06-01'], ['antrim-county-council', '']]) {
     assert.equal(underReviewLimit({ bodySlug, date }), null, `${bodySlug} ${date}`);
   }
-  const english = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
+  const english = new Set(Object.values(loadLanguageStrings('en').strings));
   assert.ok(english.has(UNDER_REVIEW_TEXT.note), 'the note is keyed (R10)');
 });
 
@@ -124,7 +125,7 @@ test('a note is one span a sentence, escaped, with its limit named', () => {
 });
 
 test('every note is keyed for translation in en.json (R10)', () => {
-  const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
+  const en = loadLanguageStrings('en').strings;
   const english = new Set(Object.values(en));
   for (const s of [...Object.values(NOTE), ...COUNTED_PATTERNS]) assert.ok(english.has(s), `not keyed: ${s}`);
 });
