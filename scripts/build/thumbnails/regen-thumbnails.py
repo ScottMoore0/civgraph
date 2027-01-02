@@ -432,10 +432,8 @@ def render_thumbnail(map_config, land_polys, out_path, geoms=None, raster=None, 
     fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
     fig.savefig(out_path, dpi=DPI, transparent=False, facecolor=BG_COLOR, bbox_inches='tight', pad_inches=0.02)
     plt.close(fig)
-    # Also emit a WebP sibling — ~30-50% smaller than PNG at visually-identical
-    # quality for thumbnails this small. HTML uses <picture><source srcset=".webp">
-    # with PNG fallback for browsers that don't support WebP (effectively none
-    # on the catalogue's target audience as of 2026, but cheap safety net).
+    # Emit WebP thumbnails (120px + 60px srcset variant) and drop the intermediate
+    # PNG once WebP succeeds — site/assets/thumbnails/ serves WebP only.
     try:
         from PIL import Image
         with Image.open(out_path) as im:
@@ -447,6 +445,8 @@ def render_thumbnail(map_config, land_polys, out_path, geoms=None, raster=None, 
             scale = 60.0 / max(w, h)
             small = im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
             small.save(stem + '-60.webp', 'WEBP', quality=78, method=6)
+        if out_path.lower().endswith('.png') and os.path.exists(out_path):
+            os.remove(out_path)
     except Exception as e:
         print(f'  (webp encode failed: {e})')
     return True
@@ -502,7 +502,7 @@ def main():
         # advertising the wrong dated map as the thumbnail source.
         out_name = f'{mid}.png'
         out_path = os.path.join(THUMB_DIR, out_name)
-        if missing_only and out_name in existing_thumbs:
+        if missing_only and f'{mid}.webp' in existing_thumbs:
             continue
 
         print(f'  {mid}... ', end='', flush=True)

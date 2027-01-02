@@ -28,6 +28,7 @@ import path from 'node:path';
 import { createCanvas } from 'canvas';
 import { deserialize } from 'flatgeobuf/lib/mjs/geojson.js';
 import { SITE } from '@civgraph/config/node';
+import { formatCompactCollectionJson } from '../compact-metadata.mjs';
 import { groupUnits } from '../spatial-index.mjs';
 
 const ROOT = process.cwd();
@@ -840,7 +841,8 @@ async function main() {
   }
 
   writeJson(path.join(args.output, '_render-report.json'), report);
-  writeJson(args.registry, registry);
+  fs.mkdirSync(path.dirname(args.registry), { recursive: true });
+  fs.writeFileSync(args.registry, formatCompactCollectionJson(registry, ['maps']), 'utf8');
   console.log(JSON.stringify({
     outputRoot: report.outputRoot,
     imageFormat: extension,

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { formatCompactCollectionJson } from '../compact-metadata.mjs';
 
 const ROOT = process.cwd();
 const SPATIAL_INDEX = path.join(ROOT, 'data/database/spatial-index.json');
@@ -53,9 +54,9 @@ function readJson(filePath, fallback = null) {
   }
 }
 
-/** @param {unknown} value */
+/** @param {Record<string, unknown>} value */
 function stableJson(value) {
-  return JSON.stringify(value, null, 2) + '\n';
+  return formatCompactCollectionJson(value, ['maps']);
 }
 
 /** @param {unknown} id */

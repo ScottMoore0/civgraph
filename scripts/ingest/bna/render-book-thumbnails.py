@@ -7,7 +7,7 @@ A book with a PDF gets its first page. A book with none -- the NI Parliamentary 
 published as transcriptions only, and a report whose scan is withheld -- gets a plain title
 cover instead: its title and year set on a coloured board, which stands for the book
 without pretending to be a scan of it. Output matches the existing book thumbnails:
-assets/thumbnails/book-<id>.png and .webp at 150x215, and book-<id>-60.webp.
+assets/thumbnails/book-<id>.webp at 150x215, and book-<id>-60.webp.
 """
 import json
 import os
@@ -43,7 +43,6 @@ def font(name, size):
 def save(im, book_id):
     stem = os.path.join(THUMBS, f'book-{book_id}')
     im = im.convert('RGB')
-    im.save(stem + '.png')
     im.save(stem + '.webp', 'WEBP', quality=82, method=6)
     im.resize((60, round(60 * im.height / im.width)), Image.LANCZOS).save(stem + '-60.webp', 'WEBP', quality=80, method=6)
 

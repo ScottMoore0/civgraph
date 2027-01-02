@@ -122,4 +122,9 @@ test('formatCompactCollectionJson and formatMapsTestJson emit one compact JSON l
 
   const manifestText = formatCompactCollectionJson({ schemaVersion: 1, assets: [{ layerId: 'a' }, { layerId: 'b' }], commands: [] }, ['assets', 'commands']);
   assert.deepEqual(JSON.parse(manifestText), { schemaVersion: 1, assets: [{ layerId: 'a' }, { layerId: 'b' }], commands: [] });
+
+  const mapDoc = { schemaVersion: 2, maps: { a: { ids: ['1', '2'] }, b: { ids: ['3'] } }, empty: {} };
+  const mapText = formatCompactCollectionJson(mapDoc, ['maps', 'empty']);
+  assert.equal(mapText.trim().split('\n').length, 8);
+  assert.deepEqual(JSON.parse(mapText), mapDoc);
 });

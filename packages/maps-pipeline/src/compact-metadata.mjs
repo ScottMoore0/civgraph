@@ -140,8 +140,8 @@ export function pruneLayerMetadataDefaults(layer) {
 
 /**
  * Serialize a top-level JSON object with one compact JSON line per item in each named array
- * collection (`collectionKeys`), eliminating multi-megabyte indentation while preserving clean
- * line-oriented git diffs.
+ * or plain-object map collection (`collectionKeys`), eliminating multi-megabyte indentation while
+ * preserving clean line-oriented git diffs.
  *
  * @param {Record<string, unknown>} doc
  * @param {readonly string[]} collectionKeys
@@ -157,6 +157,14 @@ export function formatCompactCollectionJson(doc, collectionKeys) {
       } else {
         const rows = value.map((entry) => JSON.stringify(entry)).join(',\n');
         parts.push(`${JSON.stringify(key)}:[\n${rows}\n]`);
+      }
+    } else if (expanded.has(key) && value && typeof value === 'object') {
+      const entries = Object.entries(value);
+      if (entries.length === 0) {
+        parts.push(`${JSON.stringify(key)}:{}`);
+      } else {
+        const rows = entries.map(([entryKey, entryVal]) => `${JSON.stringify(entryKey)}:${JSON.stringify(entryVal)}`).join(',\n');
+        parts.push(`${JSON.stringify(key)}:{\n${rows}\n}`);
       }
     } else {
       parts.push(`${JSON.stringify(key)}:${JSON.stringify(value)}`);
