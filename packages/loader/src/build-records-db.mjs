@@ -64,7 +64,7 @@ import { closeSync, existsSync, openSync, readFileSync, readdirSync, renameSync,
 import path from 'node:path';
 import { writeUnitPlan } from './units.mjs';
 import { openSqliteHandle } from '@civgraph/storage/node';
-import { createDatabase, tableChecksums, TableWriter, transaction } from './db.mjs';
+import { createDatabase, finalizeDatabase, tableChecksums, TableWriter, transaction } from './db.mjs';
 import { ingestBrowseEntities } from './ingest-browse-entities.mjs';
 import { ingestBrowseLists } from './ingest-browse-lists.mjs';
 import { ingestMaps } from './ingest-maps.mjs';
@@ -110,6 +110,8 @@ const BUILD_ABS = path.join(REPO_ROOT, BUILD_REL);
 const NEXT = path.join(BUILD_ABS, 'civgraph-records.next.sqlite');
 const STATE = path.join(BUILD_ABS, 'transforms.json');
 const INCREMENTAL = path.join(BUILD_ABS, 'incremental-manifest.json');
+const GRAPH_HANDOFF = path.join(BUILD_ABS, 'handoff-graph.ndjson');
+const VOTES_HANDOFF = path.join(BUILD_ABS, 'handoff-votes.ndjson');
 const LAST_LOADED = path.join(REPO_ROOT, '.claude', 'publish', 'work', 'last-loaded.sqlite');
 const TRACER = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'trace-reads.cjs');
 const PY_TRACER = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'trace_reads.py');
@@ -237,7 +239,7 @@ function transformSteps(votesDir) {
     { id: 'browse', cmds: [[node, 'scripts/build/build-browse-indexes.mjs'], [node, 'scripts/build/build-party-profiles.mjs'], [node, 'scripts/build/build-office-pages.mjs']] },
   ];
   if (!skip.has('graph')) steps.push({ id: 'graph', cmds: [[node, 'scripts/build/graph/build-semantic-graph.mjs']] });
-  if (votesDir && !skip.has('votes')) steps.push({ id: 'votes', cmds: [['python', 'scripts/build/build_browse_votes.py', '--votes-dir', votesDir, '--out', path.join(P.BROWSE_DIR, 'votes')]] });
+  if (votesDir && !skip.has('votes')) steps.push({ id: 'votes', cmds: [['python', 'scripts/build/build_browse_votes.py', '--votes-dir', votesDir, '--out', path.join(P.BROWSE_DIR, 'votes'), '--handoff', VOTES_HANDOFF]] });
   if (!flag('--no-source-checks')) steps.push({ id: 'source-checks', cmds: SOURCE_VALIDATORS.map((s) => [node, s]) });
   return steps;
 }
@@ -355,7 +357,12 @@ async function transform(s, ledger, { wait = true } = {}) {
   const each = [];
   const go = async () => {
     for (const [i, cmd] of s.cmds.entries()) {
-      const t = traced(cmd, /** @type {string} */ (traceFiles[i]), { CIVGRAPH_UNIT_PLAN: planFile, CIVGRAPH_UNIT_MODE: decision?.modes[i] || 'all' });
+      const extraEnv = {
+        CIVGRAPH_UNIT_PLAN: planFile,
+        CIVGRAPH_UNIT_MODE: decision?.modes[i] || 'all',
+        ...(s.id === 'graph' ? { CIVGRAPH_GRAPH_HANDOFF: GRAPH_HANDOFF } : {}),
+      };
+      const t = traced(cmd, /** @type {string} */ (traceFiles[i]), extraEnv);
       const cmdStart = Date.now();
       if (wait) run(t.program, t.argv, { env: t.env });
       else await runAsync(t.program, t.argv, { env: t.env, log: path.join(BUILD_ABS, `step-${s.id}.log`) });
@@ -403,12 +410,13 @@ function sourceChecks(s, ledger) {
  */
 class Ingest {
   /**
-   * @param {{ ledger: Ledger, db: import('@civgraph/storage/node').SqliteHandle, votesDir: string | null }} input
+   * @param {{ ledger: Ledger, db: import('@civgraph/storage/node').SqliteHandle, votesDir: string | null, votesHandoff?: string | null }} input
    */
-  constructor({ ledger, db, votesDir }) {
+  constructor({ ledger, db, votesDir, votesHandoff = null }) {
     this.ledger = ledger;
     this.db = db;
     this.votesDir = votesDir;
+    this.votesHandoff = votesHandoff;
     /** @type {Record<string, number>} */
     this.counts = {};
     /** @type {DocumentRow[]} */
@@ -458,7 +466,13 @@ class Ingest {
     const traceFile = path.join(BUILD_ABS, `trace-group-${id}.jsonl`);
     const resultFile = path.join(BUILD_ABS, `group-${id}.json`);
     for (const f of [traceFile, resultFile]) rmSync(f, { force: true });
-    const t = traced(['node', GROUP_RUNNER, '--group', id, '--db', NEXT, '--out', resultFile, ...(id === 'votes' && this.votesDir ? ['--votes-dir', this.votesDir] : [])], traceFile);
+    const groupArgs = [
+      'node', GROUP_RUNNER, '--group', id, '--db', NEXT, '--out', resultFile,
+      ...(id === 'votes' && this.votesDir ? ['--votes-dir', this.votesDir] : []),
+      ...(id === 'votes' && this.votesHandoff ? ['--votes-handoff', this.votesHandoff] : []),
+      ...(id === 'graph' && existsSync(GRAPH_HANDOFF) ? ['--graph-handoff', GRAPH_HANDOFF] : []),
+    ];
+    const t = traced(groupArgs, traceFile);
     await runAsync(t.program, t.argv, { env: t.env, log: path.join(BUILD_ABS, `step-group-${id}.log`) });
     /** @type {GroupResult & { tables: string[], tablesRead: string[], stats?: unknown, unmatched?: number }} */
     const out = JSON.parse(readFileSync(resultFile, 'utf8'));
@@ -609,7 +623,7 @@ async function main() {
 
   // 2. Ingest groups: copied when unchanged, else run in their own process.
   const db = createDatabase(NEXT);
-  const ingest = new Ingest({ ledger, db, votesDir: votes.dir || null });
+  const ingest = new Ingest({ ledger, db, votesDir: votes.dir || null, votesHandoff: votes.from === 'built' && existsSync(VOTES_HANDOFF) ? VOTES_HANDOFF : null });
   const ids = GROUP_IDS.filter((id) => (id !== 'votes' || votes.dir) && (id !== 'graph' || !skip.has('graph')));
   const early = ids.filter((id) => id !== 'graph');
   const carried = carryPlan(early, ledger);
@@ -694,6 +708,7 @@ async function main() {
     // The licence and credit travel inside the downloaded database (citations review S15).
     for (const [key, value] of Object.entries(downloadLicence(SITE.origin))) ins.run(key, value);
   });
+  finalizeDatabase(db);
   db.close();
   clearBuiltManifest(BUILD_ENV);
   rmSync(INCREMENTAL, { force: true });
@@ -743,6 +758,7 @@ function mainMapsOnly() {
     // The licence and credit travel inside the downloaded database (citations review S15).
     for (const [key, value] of Object.entries(downloadLicence(SITE.origin))) ins.run(key, value);
   });
+  finalizeDatabase(db);
   db.close();
   for (const suffix of ['', '-journal']) rmSync(out + suffix, { force: true });
   renameSync(next, out);

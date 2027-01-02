@@ -23,6 +23,22 @@ const EVERYWHERE = [
 const IN_JSON = new RegExp(`${DRIVE}(?:\\\\\\\\|/(?!/))`, 'g');
 const IN_TEXT = new RegExp(`${DRIVE}(?:\\\\|/(?!/))`, 'g');
 
+/**
+ * Single-pass superset prefilters: if none of these appear in a text, none of EVERYWHERE or
+ * IN_JSON/IN_TEXT can match, avoiding six separate global regex scans over clean files.
+ */
+const QUICK_JSON = /[A-Za-z]:(?:\\\\|\/(?!\/))|drive|disk|staging review|\/Users\/|OneDrive|My Drive|civgraph-(?:intake|sources|work)/i;
+const QUICK_TEXT = /[A-Za-z]:(?:\\|\/(?!\/))|drive|disk|staging review|\/Users\/|OneDrive|My Drive|civgraph-(?:intake|sources|work)/i;
+
+/**
+ * Fast prefilter check (safe on latin1-decoded UTF-8 buffers because every pattern is pure ASCII).
+ * @param {string} text
+ * @param {{ json?: boolean }} [how]
+ */
+export function mayNameLocalPlace(text, { json = false } = {}) {
+  return (json ? QUICK_JSON : QUICK_TEXT).test(text);
+}
+
 /** A path that is nobody's own: the folder every Windows computer has. */
 const NOT_OURS = [/^.:\\{1,2}Program Files/];
 
@@ -33,6 +49,7 @@ const NOT_OURS = [/^.:\\{1,2}Program Files/];
  * @returns {LocalPlace[]}
  */
 export function localPlacesIn(text, { json = false } = {}) {
+  if (!mayNameLocalPlace(text, { json })) return [];
   /** @type {LocalPlace[]} */
   const out = [];
   for (const [pattern, what] of [...EVERYWHERE, /** @type {[RegExp, string]} */ ([json ? IN_JSON : IN_TEXT, 'a drive path'])]) {

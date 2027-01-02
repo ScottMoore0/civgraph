@@ -29,15 +29,36 @@ export function migrationFiles(dir = MIGRATIONS_DIR) {
   return readdirSync(dir).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort().map((f) => path.join(dir, f));
 }
 
+/** High-throughput SQLite PRAGMAs for building a temporary `.next.sqlite` database from scratch. */
+export const BUILD_PRAGMAS = 'PRAGMA journal_mode = MEMORY; PRAGMA synchronous = OFF; PRAGMA temp_store = MEMORY; PRAGMA cache_size = -512000; PRAGMA foreign_keys = OFF;';
+
 /**
- * A new SQLite file with every migration applied, WAL off. Replaces any file at `file`.
+ * Apply high-throughput build PRAGMAs on an open writable temporary database.
+ * Call `finalizeDatabase(db)` before closing and renaming the finished file into place.
+ * @param {SqliteHandle} db
+ */
+export function applyBuildPragmas(db) {
+  db.exec(BUILD_PRAGMAS);
+}
+
+/**
+ * Switch a finished build database back to standard crash-safe rollback-journal mode before
+ * closing and atomically renaming it into place.
+ * @param {SqliteHandle} db
+ */
+export function finalizeDatabase(db) {
+  db.exec('PRAGMA journal_mode = DELETE; PRAGMA synchronous = NORMAL;');
+}
+
+/**
+ * A new SQLite file with every migration applied and build PRAGMAs active. Replaces any file at `file`.
  * @param {string} file
  */
 export function createDatabase(file) {
   mkdirSync(path.dirname(file), { recursive: true });
   for (const suffix of ['', '-journal', '-wal', '-shm']) rmSync(file + suffix, { force: true });
   const db = openSqliteHandle(file);
-  db.exec('PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; PRAGMA foreign_keys = OFF;');
+  applyBuildPragmas(db);
   for (const migration of migrationFiles()) db.exec(readFileSync(migration, 'utf8'));
   return db;
 }
@@ -137,6 +158,10 @@ export class TableWriter {
     this.spec = spec;
     this.valueColumns = spec.columns.map((c) => c.name).filter((n) => n !== 'row_hash' && n !== 'row_hash_n');
     this.known = new Set(this.valueColumns);
+    this.notNullChecks = spec.columns
+      .filter((col) => col.notNull && col.name !== 'row_hash' && col.name !== 'row_hash_n')
+      .map((col) => ({ index: this.valueColumns.indexOf(col.name), name: col.name }));
+    this.hasVolatile = Boolean(spec.volatileJson);
     const cols = spec.columns.map((c) => c.name);
     this.stmt = db.prepare(`INSERT INTO ${spec.name} (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`);
     this.count = 0;
@@ -144,14 +169,28 @@ export class TableWriter {
 
   /** @param {RowObject} row */
   add(row) {
-    for (const key of Object.keys(row)) if (!this.known.has(key)) throw new Error(`${this.spec.name}: unknown column ${key}`);
-    const values = this.valueColumns.map((name) => { const v = bindable(row[name]); return typeof v === 'string' ? publicText(v) : v; });
-    for (const col of this.spec.columns) {
-      if (col.notNull && col.name !== 'row_hash' && col.name !== 'row_hash_n' && values[this.valueColumns.indexOf(col.name)] === null) {
-        throw new Error(`${this.spec.name}: ${col.name} is null in ${JSON.stringify(row).slice(0, 300)}`);
+    for (const key in row) {
+      if (Object.prototype.hasOwnProperty.call(row, key) && !this.known.has(key)) {
+        throw new Error(`${this.spec.name}: unknown column ${key}`);
       }
     }
-    if (this.spec.hashed) values.push(...rowHash(hashValues(this.spec, row, values, this.valueColumns)));
+    const len = this.valueColumns.length;
+    /** @type {BoundValue[]} */
+    const values = new Array(len);
+    for (let i = 0; i < len; i += 1) {
+      const v = bindable(row[/** @type {string} */ (this.valueColumns[i])]);
+      values[i] = typeof v === 'string' ? publicText(v) : v;
+    }
+    for (let i = 0; i < this.notNullChecks.length; i += 1) {
+      const check = /** @type {{ index: number, name: string }} */ (this.notNullChecks[i]);
+      if (values[check.index] === null) {
+        throw new Error(`${this.spec.name}: ${check.name} is null in ${JSON.stringify(row).slice(0, 300)}`);
+      }
+    }
+    if (this.spec.hashed) {
+      const [h, hn] = rowHash(this.hasVolatile ? hashValues(this.spec, row, values, this.valueColumns) : values);
+      values.push(h, hn);
+    }
     this.stmt.run(...values);
     this.count += 1;
   }

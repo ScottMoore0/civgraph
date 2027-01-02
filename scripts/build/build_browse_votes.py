@@ -282,6 +282,8 @@ def main():
     ap.add_argument("--votes-dir", default=os.environ.get("CIVGRAPH_VOTES_DIR"),
                     help="folder holding tidy/divisions.csv and tidy/votes.csv (default: $CIVGRAPH_VOTES_DIR)")
     ap.add_argument("--out", default=os.path.join(REPO, "data", "browse", "votes"))
+    ap.add_argument("--handoff", default=None,
+                    help="optional single-file NDJSON handoff stream for packages/loader/src/ingest-votes.mjs")
     a = ap.parse_args()
     if not a.votes_dir:
         ap.error("give --votes-dir or set CIVGRAPH_VOTES_DIR")
@@ -393,6 +395,7 @@ def main():
 
     n_persons = 0
     persons_written = set()
+    persons_by_id = {}
     for pid, rows in person_rows.items():
         rows.sort(key=lambda x: (x[1], x[0]), reverse=True)
         summary = defaultdict(lambda: {"voted": 0, "aye": 0, "no": 0, "abstain": 0, "againstParty": 0,
@@ -417,12 +420,15 @@ def main():
                 tindex[title] = len(titles)
                 titles.append(title)
             compact.append([did, date, body, tindex[title], vote, tell, result, mj])
+        person_doc = {"schemaVersion": 1, "personId": pid, "terms": terms_out, "titles": titles,
+                      "columns": ["divisionId", "date", "body", "titleIndex", "vote", "teller", "result", "partyMajority"],
+                      "divisions": compact}
         write_json(os.path.join(a.out, "persons", f"{pid}.json"),
-                   {"schemaVersion": 1, "personId": pid, "terms": terms_out, "titles": titles,
-                    "columns": ["divisionId", "date", "body", "titleIndex", "vote", "teller", "result", "partyMajority"],
-                    "divisions": compact},
+                   person_doc,
                    ensure_ascii=False, separators=(",", ":"))
         persons_written.add(f"{pid}.json")
+        if a.handoff:
+            persons_by_id[str(pid)] = person_doc
         n_persons += 1
     shards_written = set()
     for k, recs in div_shards.items():
@@ -431,6 +437,7 @@ def main():
         shards_written.add(f"{k:03d}.json")
     n_parties = 0
     written = set()
+    parties_by_slug = {}
     for party, bt in party_stats.items():
         slug = pslug.get(party.strip().lower()) or slugify(party)
         out = []
@@ -450,20 +457,35 @@ def main():
         else:
             n_parties += 1
         written.add(slug)
-        write_json(p, {"schemaVersion": 1, "slug": slug, "labels": sorted(labels), "terms": out},
+        party_doc = {"schemaVersion": 1, "slug": slug, "labels": sorted(labels), "terms": out}
+        write_json(p, party_doc,
                    ensure_ascii=False, separators=(",", ":"))
+        if a.handoff:
+            parties_by_slug[slug] = party_doc
     cover = defaultdict(lambda: {"divisions": 0, "first": "9999", "last": "0000"})
     for d in divisions.values():
         c = cover[d["body"]]
         c["divisions"] += 1
         c["first"], c["last"] = min(c["first"], d["date"]), max(c["last"], d["date"])
-    json.dump({"schemaVersion": 1, "shards": SHARDS, "bodies": {b: {"label": BODIES[b]["label"], **cover[b]} for b in cover},
-               "persons": n_persons, "parties": n_parties, "sources": SOURCES,
-               "notes": ["House of Commons divisions hold only the votes of members for Irish (to 1922) and Northern "
-                         "Ireland (from 1922) constituencies.",
-                         "A vote's party is the party the member was elected for at the latest election of that body.",
-                         f"Parliament of Northern Ireland (House of Commons) 1921-45: {n_stormont} divisions. " + STORMONT_NOTE]},
-              open(os.path.join(a.out, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    index_doc = {"schemaVersion": 1, "shards": SHARDS, "bodies": {b: {"label": BODIES[b]["label"], **cover[b]} for b in cover},
+                 "persons": n_persons, "parties": n_parties, "sources": SOURCES,
+                 "notes": ["House of Commons divisions hold only the votes of members for Irish (to 1922) and Northern "
+                           "Ireland (from 1922) constituencies.",
+                           "A vote's party is the party the member was elected for at the latest election of that body.",
+                           f"Parliament of Northern Ireland (House of Commons) 1921-45: {n_stormont} divisions. " + STORMONT_NOTE]}
+    with open(os.path.join(a.out, "index.json"), "w", encoding="utf-8") as f:
+        json.dump(index_doc, f, ensure_ascii=False, indent=1)
+    if a.handoff:
+        os.makedirs(os.path.dirname(os.path.abspath(a.handoff)), exist_ok=True)
+        with open(a.handoff, "w", encoding="utf-8", buffering=1024 * 1024) as hf:
+            hf.write(json.dumps({"t": "i", "d": index_doc}, ensure_ascii=False, separators=(",", ":")) + "\n")
+            for k in sorted(div_shards.keys()):
+                for did, rec in div_shards[k].items():
+                    hf.write(json.dumps({"t": "d", "s": k, "id": did, "r": rec}, ensure_ascii=False, separators=(",", ":")) + "\n")
+            for pid_str in sorted(persons_by_id.keys(), key=lambda x: f"{x}.json"):
+                hf.write(json.dumps({"t": "p", "id": pid_str, "r": persons_by_id[pid_str]}, ensure_ascii=False, separators=(",", ":")) + "\n")
+            for slug in sorted(parties_by_slug.keys(), key=lambda x: f"{x}.json"):
+                hf.write(json.dumps({"t": "g", "id": slug, "r": parties_by_slug[slug]}, ensure_ascii=False, separators=(",", ":")) + "\n")
     # What an earlier run left that this one did not write: gone, so this tree is what a clean build makes.
     for sub, kept in (("persons", persons_written), ("divisions", shards_written),
                       ("parties", {f"{slug}.json" for slug in written})):

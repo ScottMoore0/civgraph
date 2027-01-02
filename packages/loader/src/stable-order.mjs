@@ -230,6 +230,7 @@ function seedGroupReader(seed, table, { group, sort, idCols, orderBy }) {
 export function stabiliseOrder(db, seedFile, { tables = STABLE_ORDER_TABLES, log = () => {} } = {}) {
   if (!seedFile || !existsSync(seedFile)) return null;
   const seed = openSqliteHandle(seedFile, { readOnly: true });
+  seed.exec('PRAGMA temp_store = MEMORY; PRAGMA cache_size = -256000;');
   /** @type {Record<string, { changed: number, seeded: boolean }>} */
   const result = {};
   try {

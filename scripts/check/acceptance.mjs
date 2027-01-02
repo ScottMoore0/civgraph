@@ -22,8 +22,10 @@
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import * as espree from 'espree';
 import { createContext, excusedBy } from './architecture/lib.mjs';
 import { C6 } from './architecture/state.mjs';
@@ -40,14 +42,45 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
  * @typedef {{ ok: boolean, detail: string }} Outcome
  */
 
+/** @type {Map<string, string>} */
+const textCache = new Map();
 /** @param {string} rel */
-const readText = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
+const readText = (rel) => {
+  let body = textCache.get(rel);
+  if (body === undefined) {
+    body = readFileSync(path.join(ROOT, rel), 'utf8');
+    textCache.set(rel, body);
+  }
+  return body;
+};
 /** @param {string} rel @returns {unknown} */
 const readJson = (rel) => JSON.parse(readText(rel));
 
+/** @type {string[] | null} */
+let allTrackedCache = null;
+/** Every tracked file in the repository, read from git once per process. */
+function allTracked() {
+  if (!allTrackedCache) {
+    allTrackedCache = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter(Boolean);
+  }
+  return allTrackedCache;
+}
+
+/**
+ * Convert a git pathspec (where `*` matches across `/`) into a RegExp.
+ * @param {string} spec
+ */
+function pathspecRegExp(spec) {
+  const escaped = spec.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.');
+  return new RegExp(`^${escaped}$`);
+}
+
 /** Tracked files matching git pathspecs. @param {string[]} specs */
 function tracked(specs) {
-  return execFileSync('git', ['ls-files', '-z', '--', ...specs], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\0').filter(Boolean);
+  const all = allTracked();
+  if (specs.length === 1 && specs[0] === '*') return all;
+  const patterns = specs.map(pathspecRegExp);
+  return all.filter((f) => patterns.some((re) => re.test(f)));
 }
 
 /** A source without comments. @param {string} source */
@@ -113,34 +146,142 @@ export function codeFiles(file = acceptanceFile()) {
     .filter((f) => !/^(?:tests|docs|data)\//.test(f) && !/\.test\.[cm]?js$/.test(f) && !/\.min\.js$/.test(f) && !under(f, exclude));
 }
 
+/** @type {Promise<Set<string>> | null} */
+let typeCheckedCache = null;
+
 /**
- * Every file some type-check config or package project compiles: its tracked roots and every file
- * they import (what `tsc --listFilesOnly` lists), over all of them. Parsed files are shared.
+ * Compute the tracked files compiled by a subset of tsconfig files (used in-process and by workers).
+ * Parsed files, filesystem stats, and module resolutions are shared across configs, and lib/@types
+ * plus third-party node_modules .d.ts loading is skipped since only tracked repository code files
+ * are checked.
+ * @param {string[]} configs
+ * @param {string[]} allFiles
+ * @returns {Promise<string[]>}
  */
-async function typeCheckedFiles() {
+async function typeCheckedFilesFor(configs, allFiles) {
   const ts = (await import('typescript')).default;
-  const known = new Set(tracked(['*']));
+  const known = new Set(allFiles);
   /** @type {Map<string, import('typescript').SourceFile | undefined>} */
-  const cache = new Map();
+  const sfCache = new Map();
+  /** @type {Map<string, boolean>} */
+  const fileExistsCache = new Map();
+  /** @type {Map<string, boolean>} */
+  const dirExistsCache = new Map();
+  /** @type {Map<string, string | undefined>} */
+  const readFileCache = new Map();
+  /** @type {Map<string, string>} */
+  const realpathCache = new Map();
+  /** @type {Map<string, string[]>} */
+  const dirsCache = new Map();
+  /** @type {Map<string, import('typescript').ModuleResolutionCache>} */
+  const modResCaches = new Map();
+  const canonical = (/** @type {string} */ f) => (process.platform === 'win32' ? f.toLowerCase() : f);
   /** @type {Set<string>} */
   const out = new Set();
-  const configs = tracked(['*tsconfig*.json']).filter((f) => f !== 'config/tsconfig.packages.json' && !/^(?:tests|docs|data)\//.test(f));
   for (const rel of configs) {
     const abs = path.join(ROOT, rel);
     const read = ts.readConfigFile(abs, ts.sys.readFile);
     const parsed = ts.parseJsonConfigFileContent(read.config, ts.sys, path.dirname(abs), undefined, abs);
-    const host = ts.createCompilerHost(parsed.options);
-    const parse = host.getSourceFile.bind(host);
+    /** @type {import('typescript').CompilerOptions} */
+    const options = { ...parsed.options, noLib: true, types: [] };
+    const host = ts.createCompilerHost(options);
+    const origParse = host.getSourceFile.bind(host);
+    const origFileExists = host.fileExists.bind(host);
+    const origReadFile = host.readFile.bind(host);
+    const origDirExists = host.directoryExists?.bind(host);
+    const origRealpath = host.realpath?.bind(host);
+    const origGetDirs = host.getDirectories?.bind(host);
+    host.fileExists = (name) => {
+      let hit = fileExistsCache.get(name);
+      if (hit === undefined) { hit = origFileExists(name); fileExistsCache.set(name, hit); }
+      return hit;
+    };
+    host.readFile = (name) => {
+      if (!readFileCache.has(name)) readFileCache.set(name, origReadFile(name));
+      return readFileCache.get(name);
+    };
+    if (origDirExists) {
+      host.directoryExists = (name) => {
+        let hit = dirExistsCache.get(name);
+        if (hit === undefined) { hit = origDirExists(name); dirExistsCache.set(name, hit); }
+        return hit;
+      };
+    }
+    if (origRealpath) {
+      host.realpath = (name) => {
+        let hit = realpathCache.get(name);
+        if (hit === undefined) { hit = origRealpath(name); realpathCache.set(name, hit); }
+        return hit;
+      };
+    }
+    if (origGetDirs) {
+      host.getDirectories = (name) => {
+        let hit = dirsCache.get(name);
+        if (hit === undefined) { hit = origGetDirs(name); dirsCache.set(name, hit); }
+        return hit;
+      };
+    }
+    const resKey = JSON.stringify([options.moduleResolution, options.baseUrl, options.paths, options.rootDirs]);
+    let modResCache = modResCaches.get(resKey);
+    if (!modResCache) {
+      modResCache = ts.createModuleResolutionCache(ROOT, canonical, options);
+      modResCaches.set(resKey, modResCache);
+    }
+    host.getModuleResolutionCache = () => modResCache;
     host.getSourceFile = (name, version, onError, fresh) => {
+      const norm = name.replace(/\\/g, '/');
+      if (norm.includes('/node_modules/') && !norm.includes('/node_modules/@civgraph/')) return undefined;
       const key = `${name}|${typeof version === 'object' ? `${version.languageVersion}:${version.impliedNodeFormat}` : version}`;
-      if (!cache.has(key)) cache.set(key, parse(name, version, onError, fresh));
-      return cache.get(key);
+      if (!sfCache.has(key)) sfCache.set(key, origParse(name, version, onError, fresh));
+      return sfCache.get(key);
     };
     const rootNames = parsed.fileNames.filter((f) => known.has(path.relative(ROOT, f).split(path.sep).join('/')));
-    const program = ts.createProgram({ rootNames, options: parsed.options, host, ...(parsed.projectReferences ? { projectReferences: parsed.projectReferences } : {}) });
+    const program = ts.createProgram({ rootNames, options, host, ...(parsed.projectReferences ? { projectReferences: parsed.projectReferences } : {}) });
     for (const sf of program.getSourceFiles()) out.add(path.relative(ROOT, sf.fileName).split(path.sep).join('/'));
   }
-  return out;
+  return [...out];
+}
+
+/**
+ * Every file some type-check config or package project compiles: its tracked roots and every file
+ * they import (what `tsc --listFilesOnly` lists), over all of them. Runs across worker threads so
+ * the 30+ tsconfigs do not serialize on one core.
+ */
+async function typeCheckedFiles() {
+  if (typeCheckedCache) return typeCheckedCache;
+  typeCheckedCache = (async () => {
+    const allFiles = allTracked();
+    const configs = tracked(['*tsconfig*.json']).filter((f) => f !== 'config/tsconfig.packages.json' && !/^(?:tests|docs|data)\//.test(f));
+    const workerCount = Math.min(Math.max(1, availableParallelism()), 4, configs.length);
+    if (workerCount <= 1 || configs.length < 4) return new Set(await typeCheckedFilesFor(configs, allFiles));
+    /** @type {string[][]} */
+    const chunks = Array.from({ length: workerCount }, () => []);
+    for (let i = 0; i < configs.length; i += 1) /** @type {string[]} */ (chunks[i % workerCount]).push(/** @type {string} */ (configs[i]));
+    const scriptUrl = new URL(import.meta.url);
+    /** @type {Worker[]} */
+    const workers = [];
+    try {
+      const batches = await Promise.all(chunks.map((chunk) => new Promise((resolve, reject) => {
+        const worker = new Worker(scriptUrl, { workerData: { kind: 'ts', configs: chunk, files: allFiles } });
+        workers.push(worker);
+        /** @type {string[] | null} */
+        let result = null;
+        worker.on('message', (msg) => { result = /** @type {string[]} */ (msg); });
+        worker.on('error', reject);
+        worker.on('exit', (code) => {
+          if (code !== 0) reject(new Error(`acceptance TS worker exited ${code}`));
+          else resolve(result ?? []);
+        });
+      })));
+      /** @type {Set<string>} */
+      const out = new Set();
+      for (const batch of /** @type {string[][]} */ (batches)) for (const f of batch) out.add(f);
+      return out;
+    } finally {
+      await Promise.allSettled(workers.map((w) => w.terminate()));
+    }
+  })();
+  return typeCheckedCache;
 }
 
 /** A source's scripts: an HTML file's <script> bodies (its links are not reads), any other file whole. @param {string} rel */
@@ -249,20 +390,106 @@ export function rawTokenUses() {
     .reduce((n, f) => n + (readText(f).match(/var\(\s*--raw-[0-9a-f]/gi)?.length ?? 0), 0);
 }
 
-/** State-machine lint (C6, R7) over every line, not only changed ones: the findings no R7 exception marker excuses. */
-export function c6AllUnexcused() {
-  const config = /** @type {{ checks: Record<string, unknown> }} */ (readJson('config/architecture.json'));
-  const ctx = createContext({ root: ROOT, config: config.checks, changedLines: null, all: true, checkIds: ['C6'] });
+/**
+ * Count unexcused C6 findings on a subset of files (used both synchronously and by workers).
+ * @param {string[]} files
+ * @param {Record<string, unknown>} checksConfig
+ */
+function countC6UnexcusedIn(files, checksConfig) {
+  const ctx = createContext({ root: ROOT, files, config: checksConfig, changedLines: null, all: true, checkIds: ['C6'] });
   return C6.run(ctx).filter((f) => !excusedBy(ctx.lines(f.file), f.line, C6.rule)).length;
 }
 
+/** @type {number | null} */
+let c6Prefetched = null;
+
+/** State-machine lint (C6, R7) over every line, not only changed ones: the findings no R7 exception marker excuses. */
+export function c6AllUnexcused() {
+  if (c6Prefetched !== null) return c6Prefetched;
+  const config = /** @type {{ checks: Record<string, unknown> }} */ (readJson('config/architecture.json'));
+  return countC6UnexcusedIn(allTracked(), config.checks);
+}
+
+/** Parallel version of c6AllUnexcused for the acceptance runner, always terminating every worker. */
+async function c6AllUnexcusedAsync() {
+  const config = /** @type {{ checks: Record<string, unknown> }} */ (readJson('config/architecture.json'));
+  const files = allTracked();
+  const workerCount = Math.min(Math.max(1, availableParallelism()), 4);
+  if (workerCount <= 1 || files.length < 200) return countC6UnexcusedIn(files, config.checks);
+  /** @type {string[][]} */
+  const chunks = Array.from({ length: workerCount }, () => []);
+  for (let i = 0; i < files.length; i += 1) /** @type {string[]} */ (chunks[i % workerCount]).push(/** @type {string} */ (files[i]));
+  const scriptUrl = new URL(import.meta.url);
+  /** @type {Worker[]} */
+  const workers = [];
+  try {
+    const counts = await Promise.all(chunks.map((chunk) => new Promise((resolve, reject) => {
+      const worker = new Worker(scriptUrl, { workerData: { kind: 'c6', files: chunk, checksConfig: config.checks } });
+      workers.push(worker);
+      let count = 0;
+      worker.on('message', (msg) => { count = Number(msg); });
+      worker.on('error', reject);
+      worker.on('exit', (code) => {
+        if (code !== 0) reject(new Error(`acceptance C6 worker exited ${code}`));
+        else resolve(count);
+      });
+    })));
+    return /** @type {number[]} */ (counts).reduce((sum, n) => sum + n, 0);
+  } finally {
+    await Promise.allSettled(workers.map((w) => w.terminate()));
+  }
+}
+
+/**
+ * The file patterns in eslint.config.mjs that can ever emit a warning (a `'warn'`/1 rule or
+ * `reportUnusedDisableDirectives: 'warn'`), or `['.']` if a warning block applies to all files.
+ */
+async function eslintWarningTargets() {
+  /** @type {Array<{ files?: Array<string | string[]>, rules?: Record<string, unknown>, linterOptions?: { reportUnusedDisableDirectives?: unknown } }>} */
+  const blocks = (await import('../../eslint.config.mjs')).default;
+  /** @type {Set<string>} */
+  const globs = new Set();
+  for (const block of blocks) {
+    const hasWarnRule = Object.values(block.rules ?? {}).some((entry) => {
+      const sev = Array.isArray(entry) ? entry[0] : entry;
+      return sev === 'warn' || sev === 1;
+    });
+    const warnDirectives = block.linterOptions?.reportUnusedDisableDirectives === 'warn' || block.linterOptions?.reportUnusedDisableDirectives === 1;
+    if (!hasWarnRule && !warnDirectives) continue;
+    if (!block.files || !block.files.length) return ['.'];
+    for (const f of block.files) if (typeof f === 'string') globs.add(f);
+  }
+  return globs.size ? [...globs] : ['.'];
+}
+
+/** @type {Promise<number> | null} */
+let lintWarningsCache = null;
+
 /** ESLint warnings in tracked files (untracked build output such as dist/ left out), as `npm run lint` reports them. */
 async function lintWarnings() {
-  const { ESLint } = await import('eslint');
-  const known = new Set(tracked(['*']));
-  const eslint = new ESLint({ cwd: ROOT, cache: true, cacheStrategy: 'content', cacheLocation: path.join(ROOT, 'tmp', 'acceptance-eslint-cache') });
-  const results = await eslint.lintFiles(['.']);
-  return results.filter((r) => known.has(path.relative(ROOT, r.filePath).split(path.sep).join('/'))).reduce((n, r) => n + r.warningCount, 0);
+  if (lintWarningsCache) return lintWarningsCache;
+  lintWarningsCache = (async () => {
+    const { ESLint } = await import('eslint');
+    const known = new Set(tracked(['*']));
+    const targets = await eslintWarningTargets();
+    const eslint = new ESLint({
+      cwd: ROOT,
+      cache: true,
+      cacheStrategy: 'content',
+      cacheLocation: path.join(ROOT, 'tmp', 'acceptance-eslint-cache'),
+      errorOnUnmatchedPattern: false,
+    });
+    let filesToLint = targets;
+    if (!(targets.length === 1 && targets[0] === '.')) {
+      const candidates = tracked(targets.map((g) => g.replace(/\*\*\//g, '*')));
+      const checks = await Promise.all(candidates.map(async (f) => ((await eslint.isPathIgnored(f)) ? null : f)));
+      filesToLint = checks.filter((f) => f !== null);
+    }
+    if (!filesToLint.length) return 0;
+    const results = await eslint.lintFiles(filesToLint);
+    return results.filter((r) => known.has(path.relative(ROOT, r.filePath).split(path.sep).join('/'))).reduce((n, r) => n + r.warningCount, 0);
+  })();
+  return lintWarningsCache;
 }
 
 /** @type {Record<string, (arg: string) => number | Promise<number>>} */
@@ -451,36 +678,60 @@ async function main() {
     await pool(jobs, 6);
   }
 
-  const report = [];
-  let failed = shape.length > 0;
-  for (const c of criteria) {
+  // Pre-warm the heavy async/worker-parallel measures concurrently so C6 workers overlap with
+  // TypeScript project discovery and ESLint rather than running sequentially on the main thread.
+  const usedMeasures = new Set(criteria.flatMap((c) => [
+    ...(c.gaps ?? []).map((g) => parts(g.measure)[0]),
+    ...(c.ratchets ?? []).map((g) => parts(g.measure)[0]),
+    ...(c.evidence.asserts ?? []).filter((a) => a.startsWith('measure-zero:')).map((a) => parts(a.slice('measure-zero:'.length))[0]),
+  ]));
+  /** @type {Promise<unknown>[]} */
+  const prewarm = [];
+  if (usedMeasures.has('c6-all-unexcused')) prewarm.push(c6AllUnexcusedAsync().then((n) => { c6Prefetched = n; }));
+  if (usedMeasures.has('lint-warnings')) prewarm.push(lintWarnings());
+  if (usedMeasures.has('code-files-outside-type-projects')) prewarm.push(typeCheckedFiles());
+  if (prewarm.length) await Promise.all(prewarm);
+
+  const evaluated = await Promise.all(criteria.map(async (c) => {
     /** @type {string[]} */
     const problems = [];
     for (const key of [...(c.evidence.tests ?? []), ...(c.evidence.npm ?? []).map((s) => `npm:${s}`), ...(browser ? c.evidence.browser ?? [] : []).map((s) => `npm:${s}`)]) {
       const r = results.get(key);
       if (r && !r.ok) problems.push(`${key} failed:\n${r.detail.replace(/^/gm, '      ')}`);
     }
-    for (const a of c.evidence.asserts ?? []) {
+    const assertOutcomes = await Promise.all((c.evidence.asserts ?? []).map(async (a) => {
       const [name, arg] = parts(a);
       const r = await /** @type {(arg: string) => Outcome | Promise<Outcome>} */ (ASSERTS[name])(arg);
+      return { a, r };
+    }));
+    for (const { a, r } of assertOutcomes) {
       if (!r.ok) problems.push(`assertion ${a} does not hold (${r.detail})`);
     }
     /** @type {(list: Gap[]) => Promise<{ measure: string, value: number, now: number }[]>} */
     const measureAll = async (list) => {
-      const out = [];
-      for (const g of list) {
+      const items = await Promise.all(list.map(async (g) => {
         const [name, arg] = parts(g.measure);
         const measure = MEASURES[name];
-        if (!measure) continue; // reported by shapeProblems
+        if (!measure) return null; // reported by shapeProblems
         const now = await measure(arg);
-        const verdict = judgeGap(g, now);
+        return { g, now };
+      }));
+      const out = [];
+      for (const item of items) {
+        if (!item) continue;
+        const verdict = judgeGap(item.g, item.now);
         if (!verdict.ok) problems.push(verdict.detail);
-        out.push({ measure: g.measure, value: g.value, now });
+        out.push({ measure: item.g.measure, value: item.g.value, now: item.now });
       }
       return out;
     };
-    const gaps = await measureAll(c.gaps ?? []);
-    const ratchets = await measureAll(c.ratchets ?? []);
+    const [gaps, ratchets] = await Promise.all([measureAll(c.gaps ?? []), measureAll(c.ratchets ?? [])]);
+    return { c, problems, gaps, ratchets };
+  }));
+
+  const report = [];
+  let failed = shape.length > 0;
+  for (const { c, problems, gaps, ratchets } of evaluated) {
     if (problems.length) failed = true;
     const mark = problems.length ? 'FAIL' : c.status === 'met' ? 'MET ' : 'OPEN';
     console.log(`${mark} ${c.id} ${c.title}`);
@@ -496,6 +747,13 @@ async function main() {
   return failed ? 1 : 0;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (!isMainThread && parentPort) {
+  const payload = /** @type {{ kind?: string, files?: string[], configs?: string[], checksConfig?: Record<string, unknown> }} */ (workerData);
+  if (payload?.kind === 'c6' && payload.files && payload.checksConfig) {
+    parentPort.postMessage(countC6UnexcusedIn(payload.files, payload.checksConfig));
+  } else if (payload?.kind === 'ts' && payload.configs && payload.files) {
+    typeCheckedFilesFor(payload.configs, payload.files).then((list) => parentPort?.postMessage(list));
+  }
+} else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().then((code) => { process.exitCode = code; });
 }

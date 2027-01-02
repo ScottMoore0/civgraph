@@ -83,12 +83,14 @@ export async function writeBrowseRecordToEntity(mapping) {
     }, { pretty: false });
     byType[type] = `/data/graph/indexes/${file}`;
   }
-  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'browse-record-to-entity.json'), {
+  const doc = {
     schemaVersion: 1,
     generatedAt: GENERATED_AT,
     total: Object.keys(mapping).length,
     byType
-  });
+  };
+  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'browse-record-to-entity.json'), doc);
+  return doc;
 }
 
 /** @param {Record<string, EntitySummary>} entitySummaryById */
@@ -111,13 +113,14 @@ export async function writeEntitySearchIndex(entitySummaryById) {
   const url = '/data/graph/indexes/entity-search.json';
   // In parts, like entity-slugs.json: the single file passed the 25 MiB per-file limit.
   const parts = await writeIndexParts('entity-search', [items], ([piece]) => ({ items: piece }));
-  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'entity-search.json'), {
+  const doc = {
     schemaVersion: 1,
     generatedAt: GENERATED_AT,
     total: items.length,
     parts
-  }, { pretty: false });
-  return { url, count: items.length };
+  };
+  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'entity-search.json'), doc, { pretty: false });
+  return { url, count: items.length, items, doc };
 }
 
 /**
@@ -163,7 +166,7 @@ export async function writeRelatedIndex(prefix, relationMap) {
     totalSubjects: entries.length,
     items: entityToShard
   });
-  return { mapUrl, shards, entityToShardIndex, prefix };
+  return { mapUrl, shards, entityToShardIndex, prefix, entries };
 }
 
 /**

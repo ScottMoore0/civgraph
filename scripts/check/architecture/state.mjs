@@ -27,6 +27,15 @@ import { nameOfFile } from '../../lib/package-names.mjs';
 /** @typedef {import('./lib.mjs').Context} Context @typedef {import('./lib.mjs').Finding} Finding @typedef {import('./lib.mjs').AstNode} AstNode */
 
 const STATE_NAME = /(state|status|mode|phase|stage|step|view|kind|tab)$/i;
+/** Fast raw-text prefilter for C6: if none of the three shapes can occur, skip espree parsing. */
+const MAY_HAVE_STATE_NAME = /(?:state|status|mode|phase|stage|step|view|kind|tab)\b/i;
+/** @param {string} source */
+function mayHaveStateCandidates(source) {
+  if (MAY_HAVE_STATE_NAME.test(source)) return true;
+  if (source.includes('true') && source.includes('false')) return true;
+  if (source.includes('let') && source.includes('catch') && source.includes('null')) return true;
+  return false;
+}
 /** A state value is a token (`ready`, `not-held`, `no_poll`); prose with spaces is display text. */
 const TOKEN = /^[A-Za-z][\w-]*$/;
 /** A JSDoc type tag narrower than string (a named union or literal type), not string or any. */
@@ -207,6 +216,7 @@ export const C6 = {
     const out = [];
     for (const file of ctx.select(cfg)) {
       if (changed && !changed.has(file)) continue;
+      if (!mayHaveStateCandidates(ctx.read(file))) continue;
       const { ast, comments } = ctx.parse(file);
       for (const c of stateCandidates(ast, comments)) {
         const lines = changed ? c.lines.filter((l) => /** @type {Set<number>} */ (changed.get(file)).has(l)) : c.lines;

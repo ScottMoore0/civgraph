@@ -1,3 +1,4 @@
+import { createWriteStream } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
@@ -83,26 +84,28 @@ async function main() {
   const compactBySubject = buildCompactStatementsBySubject(sortedStatements, publicEntityIds);
   const entitySummaryById = buildEntitySummaryById(sortedEntities, publicEntityIds);
 
-  await writeJson(path.join(OUTPUT_DIR, 'entity-types.json'), {
+  const entityTypesDoc = {
     schemaVersion: entityTypeRegistry.schemaVersion || 1,
     generatedAt: GENERATED_AT,
     types: entityTypes
-  });
-  await writeJson(path.join(OUTPUT_DIR, 'properties.json'), {
+  };
+  await writeJson(path.join(OUTPUT_DIR, 'entity-types.json'), entityTypesDoc);
+  const propertiesDoc = {
     schemaVersion: propertyRegistry.schemaVersion || 1,
     generatedAt: GENERATED_AT,
     properties
-  });
+  };
+  await writeJson(path.join(OUTPUT_DIR, 'properties.json'), propertiesDoc);
 
   await fs.mkdir(path.join(OUTPUT_DIR, 'indexes'), { recursive: true });
   const slugIndex = await writeEntitySlugIndex(sortedEntities, publicEntityIds);
-  await writeBrowseRecordToEntity(browseRecordToEntity);
+  const browseRecordToEntityDoc = await writeBrowseRecordToEntity(browseRecordToEntity);
   const entityAliases = await writeEntityAliases(sortedEntities);
   const subjectStatementIndex = await writeSubjectStatementShards(compactBySubject);
   const entitySearch = await writeEntitySearchIndex(entitySummaryById);
   const reverseEntityValueIndex = await writeReverseEntityValueIndex(sortedStatements, entitySummaryById);
   const sourceStatementIndex = await writeSourceStatementIndex(sortedStatements, entitySummaryById);
-  await writePropertySummary(sortedStatements);
+  const propertySummaryDoc = await writePropertySummary(sortedStatements);
   // Last of the index files: its version is a digest of all of them.
   const lookupIndex = await writeLookupIndex({
     browseMapping: browseRecordToEntity,
@@ -180,6 +183,32 @@ async function main() {
   };
   await writeJson(path.join(OUTPUT_DIR, 'manifest.json'), manifest);
 
+  const handoffFile = process.env['CIVGRAPH_GRAPH_HANDOFF'];
+  if (handoffFile) {
+    await writeGraphHandoff(handoffFile, {
+      sortedEntities,
+      slugEntries: slugIndex.entries,
+      bySlug: slugIndex.bySlug,
+      searchItems: entitySearch.items,
+      browseRecordToEntity,
+      entityAliases,
+      compactBySubject,
+      reverseEntries: reverseEntityValueIndex.entries,
+      sourceEntries: sourceStatementIndex.entries,
+      docs: [
+        ['graph/manifest.json', manifest],
+        ['graph/entity-types.json', entityTypesDoc],
+        ['graph/properties.json', propertiesDoc],
+        ['graph/indexes/property-summary.json', propertySummaryDoc],
+        ['graph/quality/validation-summary.json', summary],
+        ['graph/indexes/lookup.json', withoutStampObj(lookupIndex.doc)],
+        ['graph/indexes/browse-record-to-entity.json', withoutStampObj(browseRecordToEntityDoc)],
+        ['graph/indexes/entity-slugs.json', withoutStampObj(slugIndex.doc)],
+        ['graph/indexes/entity-search.json', withoutStampObj(entitySearch.doc)],
+      ],
+    });
+  }
+
   const removed = await removeUnwrittenOutputs();
   console.log(`Built Civgraph semantic graph: ${sortedEntities.length.toLocaleString('en-GB')} entities, ${sortedStatements.length.toLocaleString('en-GB')} statements, ${Object.keys(browseRecordToEntity).length.toLocaleString('en-GB')} Browse mappings.`);
   console.log(`  ${Object.keys(entityAliases.ids).length.toLocaleString('en-GB')} published id(s) the graph no longer has answer through aliases (indexes/entity-aliases.json)${entityAliases.unresolved.length ? `; ${entityAliases.unresolved.length} cannot be answered (the records check fails): ${entityAliases.unresolved.slice(0, 5).join(', ')}` : ''}.`);
@@ -253,14 +282,15 @@ async function writeEntitySlugIndex(items, allowedEntityIds) {
   // 1832-1922 Westminster results were added. entity-slugs.json lists the parts; browse.js
   // loads them and merges bySlug and byIdShard.
   const parts = await writeIndexParts('entity-slugs', [bySlug, byIdShard], ([slugs, ids]) => ({ bySlug: slugs, byIdShard: ids }));
-  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'entity-slugs.json'), {
+  const slugDoc = {
     schemaVersion: 1,
     generatedAt: GENERATED_AT,
     total: entries.length,
     parts,
     shards
-  });
-  return { entries, bySlug };
+  };
+  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'entity-slugs.json'), slugDoc);
+  return { entries, bySlug, doc: slugDoc };
 }
 
 /**
@@ -358,12 +388,100 @@ async function writePropertySummary(statements) {
   const items = Object.entries(counts)
     .map(([propertyId, count]) => ({ propertyId, propertyLabel: propertyLabels.get(propertyId) || propertyId, count }))
     .sort((a, b) => b.count - a.count || a.propertyId.localeCompare(b.propertyId, 'en'));
-  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'property-summary.json'), {
+  const doc = {
     schemaVersion: 1,
     generatedAt: GENERATED_AT,
     total: items.length,
     items
-  });
+  };
+  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'property-summary.json'), doc);
+  return doc;
+}
+
+/** @param {Record<string, unknown>} obj */
+const withoutStampObj = ({ generatedAt: _g, ...rest }) => rest;
+
+/**
+ * Write a single sequential NDJSON handoff stream for packages/loader/src/ingest-graph.mjs so
+ * `ingest graph` does not have to open and JSON.parse ~10,300 shard and lookup files on disk.
+ * @param {string} handoffFile
+ * @param {{
+ *   sortedEntities: GraphEntity[],
+ *   slugEntries: [string, SlugSummary][],
+ *   bySlug: Record<string, string>,
+ *   searchItems: import('./semantic-graph/types.mjs').SearchEntry[],
+ *   browseRecordToEntity: Record<string, string>,
+ *   entityAliases: { ids: Record<string, string>, slugs: Record<string, string> },
+ *   compactBySubject: Record<string, Record<string, unknown>[]>,
+ *   reverseEntries: readonly (readonly [string, Relation[]])[],
+ *   sourceEntries: readonly (readonly [string, Relation[]])[],
+ *   docs: Array<[string, Record<string, unknown>]>
+ * }} payload
+ */
+async function writeGraphHandoff(handoffFile, payload) {
+  await fs.mkdir(path.dirname(path.resolve(handoffFile)), { recursive: true });
+  const summaryById = new Map(payload.slugEntries);
+  /** @type {Map<string, import('./semantic-graph/types.mjs').SearchEntry>} */
+  const searchById = new Map();
+  for (const item of payload.searchItems) {
+    if (item?.entityId && !searchById.has(item.entityId)) searchById.set(item.entityId, item);
+  }
+  const stream = createWriteStream(handoffFile, { encoding: 'utf8', highWaterMark: 1024 * 1024 });
+  /** @param {string} line */
+  const writeLine = (line) => {
+    if (!stream.write(line)) {
+      return new Promise((resolve) => { stream.once('drain', () => resolve(undefined)); });
+    }
+    return null;
+  };
+  try {
+    for (let i = 0; i < payload.sortedEntities.length; i += 1) {
+      const entity = /** @type {GraphEntity} */ (payload.sortedEntities[i]);
+      const shard = Math.floor(i / ENTITY_SHARD_SIZE);
+      const ord = i % ENTITY_SHARD_SIZE;
+      const p = writeLine(`${JSON.stringify({ t: 'e', s: shard, o: ord, e: entity, m: summaryById.get(entity.id) ?? null, q: searchById.get(entity.id) ?? null })}\n`);
+      if (p) await p;
+    }
+    for (const [k, id] of Object.entries(payload.browseRecordToEntity)) {
+      const p = writeLine(`${JSON.stringify({ t: 'k', k, id })}\n`);
+      if (p) await p;
+    }
+    for (const [slug, id] of Object.entries(payload.bySlug)) {
+      const p = writeLine(`${JSON.stringify({ t: 'k', k: `slug:${slug}`, id })}\n`);
+      if (p) await p;
+    }
+    for (const [old, id] of Object.entries(payload.entityAliases.ids || {})) {
+      const p = writeLine(`${JSON.stringify({ t: 'k', k: `alias:${old}`, id })}\n`);
+      if (p) await p;
+    }
+    for (const [old, id] of Object.entries(payload.entityAliases.slugs || {})) {
+      const p = writeLine(`${JSON.stringify({ t: 'k', k: `slug:${old}`, id })}\n`);
+      if (p) await p;
+    }
+    for (const [subject, list] of Object.entries(payload.compactBySubject)) {
+      const p = writeLine(`${JSON.stringify({ t: 'st', id: subject, l: list })}\n`);
+      if (p) await p;
+    }
+    for (const [entityId, list] of payload.reverseEntries) {
+      const p = writeLine(`${JSON.stringify({ t: 'rv', id: entityId, l: list })}\n`);
+      if (p) await p;
+    }
+    for (const [sourceId, list] of payload.sourceEntries) {
+      const p = writeLine(`${JSON.stringify({ t: 'ss', id: sourceId, l: list })}\n`);
+      if (p) await p;
+    }
+    for (const [name, body] of payload.docs) {
+      const p = writeLine(`${JSON.stringify({ t: 'doc', n: name, b: body })}\n`);
+      if (p) await p;
+    }
+    await new Promise((resolve, reject) => {
+      stream.once('error', reject);
+      stream.end(() => resolve(undefined));
+    });
+  } catch (error) {
+    stream.destroy();
+    throw error;
+  }
 }
 
 /**

@@ -13,14 +13,21 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { REPO_ROOT, recordPaths } from '@civgraph/config/node';
-import { localPlacesIn } from '../../lib/local-places.mjs';
+import { localPlacesIn, mayNameLocalPlace } from '../../lib/local-places.mjs';
 
 export const ROOTS = ['data', 'render/metadata', 'site', 'packages/registries/src/browser', 'tests'];
 const TEXT = /\.(?:json|jsonl|ndjson|geojson|csv|tsv|txt|md|html|xml|svg)$/;
 const JSON_TEXT = /\.(?:json|jsonl|ndjson|geojson)$/;
+
+/**
+ * @typedef {{ idx: number, abs: string, label: string, kind: 'tracked' | 'built', own: boolean }} ScanTask
+ * @typedef {{ trackedCount: number, ownBuiltCount: number, problems: Array<{ idx: number, lines: string[] }>, snapshot: number }} ScanResult
+ */
 
 /**
  * What a file says that it may not.
@@ -35,10 +42,43 @@ export function placeProblems(file, text) {
   });
 }
 
-/** The tracked text files under ROOTS. @returns {string[]} */
+/**
+ * Scan a batch of files synchronously (used both by workers and for small in-process runs).
+ * Reads raw bytes and runs the pure-ASCII prefilter on latin1 first to avoid UTF-8 decoding
+ * clean files; any potential hit is decoded as UTF-8 for exact line/column matching.
+ * @param {ScanTask[]} tasks
+ * @returns {ScanResult}
+ */
+function scanBatch(tasks) {
+  let trackedCount = 0;
+  let ownBuiltCount = 0;
+  let snapshot = 0;
+  /** @type {Array<{ idx: number, lines: string[] }>} */
+  const problems = [];
+  for (const task of tasks) {
+    let raw;
+    try {
+      raw = readFileSync(task.abs);
+    } catch (error) {
+      if (/** @type {NodeJS.ErrnoException} */ (error).code === 'ENOENT') continue;
+      throw error;
+    }
+    if (task.kind === 'tracked') trackedCount += 1;
+    else if (task.own) ownBuiltCount += 1;
+    const isJson = JSON_TEXT.test(task.label);
+    if (!mayNameLocalPlace(raw.toString('latin1'), { json: isJson })) continue;
+    const hits = placeProblems(task.label, raw.toString('utf8'));
+    if (!hits.length) continue;
+    if (task.kind === 'tracked' || task.own) problems.push({ idx: task.idx, lines: hits });
+    else snapshot += 1;
+  }
+  return { trackedCount, ownBuiltCount, problems, snapshot };
+}
+
+/** The tracked text files under ROOTS (missing files are filtered on read to avoid extra stat calls). @returns {string[]} */
 function tracked() {
   return execFileSync('git', ['ls-files', '-z', '--', ...ROOTS], { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 1 << 28 })
-    .split('\0').filter((f) => TEXT.test(f) && existsSync(path.join(REPO_ROOT, f)));
+    .split('\0').filter((f) => TEXT.test(f));
 }
 
 /** The files of the records build that is present, and whether they are this tree's own. @returns {{ file: string, own: boolean }[]} */
@@ -52,16 +92,64 @@ function built() {
     });
 }
 
-function main() {
+/**
+ * Scan tasks across worker_threads with round-robin balancing (so large GeoJSON/JSON directories
+ * spread evenly across workers), restoring deterministic task order and always terminating workers.
+ * @param {ScanTask[]} tasks
+ * @returns {Promise<{ trackedCount: number, ownBuiltCount: number, problems: string[], snapshot: number }>}
+ */
+async function scanParallel(tasks) {
+  const workerCount = Math.min(Math.max(1, availableParallelism()), 16, Math.ceil(tasks.length / 250));
+  if (workerCount <= 1 || tasks.length < 500) {
+    const r = scanBatch(tasks);
+    return { trackedCount: r.trackedCount, ownBuiltCount: r.ownBuiltCount, snapshot: r.snapshot, problems: r.problems.flatMap((p) => p.lines) };
+  }
+  /** @type {ScanTask[][]} */
+  const chunks = Array.from({ length: workerCount }, () => []);
+  for (let i = 0; i < tasks.length; i += 1) /** @type {ScanTask[]} */ (chunks[i % workerCount]).push(/** @type {ScanTask} */ (tasks[i]));
+  const scriptUrl = new URL(import.meta.url);
+  /** @type {Worker[]} */
+  const workers = [];
+  try {
+    const results = await Promise.all(chunks.map((chunk) => new Promise((resolve, reject) => {
+      const worker = new Worker(scriptUrl, { workerData: chunk });
+      workers.push(worker);
+      /** @type {ScanResult | null} */
+      let result = null;
+      worker.on('message', (msg) => { result = /** @type {ScanResult} */ (msg); });
+      worker.on('error', reject);
+      worker.on('exit', (code) => {
+        if (code !== 0) reject(new Error(`public-record-places worker exited ${code}`));
+        else resolve(result ?? { trackedCount: 0, ownBuiltCount: 0, problems: [], snapshot: 0 });
+      });
+    })));
+    let trackedCount = 0;
+    let ownBuiltCount = 0;
+    let snapshot = 0;
+    /** @type {Array<{ idx: number, lines: string[] }>} */
+    const grouped = [];
+    for (const r of /** @type {ScanResult[]} */ (results)) {
+      trackedCount += r.trackedCount;
+      ownBuiltCount += r.ownBuiltCount;
+      snapshot += r.snapshot;
+      grouped.push(...r.problems);
+    }
+    grouped.sort((a, b) => a.idx - b.idx);
+    return { trackedCount, ownBuiltCount, snapshot, problems: grouped.flatMap((p) => p.lines) };
+  } finally {
+    await Promise.allSettled(workers.map((w) => w.terminate()));
+  }
+}
+
+async function main() {
   const files = tracked();
   const build = process.argv.includes('--tracked') ? [] : built();
-  const problems = files.flatMap((f) => placeProblems(f, readFileSync(path.join(REPO_ROOT, f), 'utf8')));
-  let snapshot = 0;
-  for (const { file, own } of build) {
-    const hits = placeProblems(path.relative(REPO_ROOT, file).replace(/\\/g, '/'), readFileSync(file, 'utf8'));
-    if (own) problems.push(...hits);
-    else if (hits.length) snapshot += 1;
-  }
+  /** @type {ScanTask[]} */
+  const tasks = [
+    ...files.map((f, idx) => ({ idx, abs: path.join(REPO_ROOT, f), label: f, kind: /** @type {const} */ ('tracked'), own: true })),
+    ...build.map(({ file, own }, i) => ({ idx: files.length + i, abs: file, label: path.relative(REPO_ROOT, file).replace(/\\/g, '/'), kind: /** @type {const} */ ('built'), own })),
+  ];
+  const { trackedCount, ownBuiltCount, problems, snapshot } = await scanParallel(tasks);
   if (snapshot) console.warn(`WARN: ${snapshot} files of the shared records snapshot name a local place; the next records build replaces them.`);
   if (problems.length) {
     for (const p of problems.slice(0, 40)) console.error(`FAIL: ${p}`);
@@ -69,7 +157,11 @@ function main() {
     console.error('A public record never names a local drive or folder: say what the source is, not where a copy is. If only built files are named, build them again.');
     process.exit(1);
   }
-  console.log(`public-record-places OK: ${files.length} data files${build.some((b) => b.own) ? ` and ${build.filter((b) => b.own).length} built record files` : ' (no records build of this tree here)'} name no local drive or folder`);
+  console.log(`public-record-places OK: ${trackedCount} data files${ownBuiltCount ? ` and ${ownBuiltCount} built record files` : ' (no records build of this tree here)'} name no local drive or folder`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (!isMainThread && parentPort) {
+  parentPort.postMessage(scanBatch(/** @type {ScanTask[]} */ (workerData)));
+} else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}

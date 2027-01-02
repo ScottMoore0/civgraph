@@ -60,10 +60,21 @@ export async function writeLookupIndex({ browseMapping, entitySummaries, bySlug,
     /** @type {Record<string, unknown>[]} */
     const buckets = Array.from({ length: count }, () => ({}));
     for (const [key, value] of entries) /** @type {Record<string, unknown>} */ (buckets[lookupBucket(key, count)])[key] = value;
+    await fs.mkdir(path.join(dir, kind), { recursive: true });
+    // Pre-register every bucket's index digest in exact deterministic bucket order, then issue
+    // disk writes in bounded concurrent batches so NTFS I/O overlaps across buckets.
+    const prepared = [];
     for (let index = 0; index < count; index += 1) {
-      await writeJson(path.join(dir, kind, `${String(index).padStart(4, '0')}.json`), {
-        schemaVersion: 1, generatedAt: GENERATED_AT, items: buckets[index]
-      }, { pretty: false });
+      const filePath = path.join(dir, kind, `${String(index).padStart(4, '0')}.json`);
+      const text = `${JSON.stringify({ schemaVersion: 1, generatedAt: GENERATED_AT, items: buckets[index] })}\n`;
+      const resolved = path.resolve(filePath);
+      const stripped = withoutStamp(text);
+      noteIndexContent(resolved, stripped);
+      prepared.push({ filePath, text, stripped });
+    }
+    const CONCURRENCY = 32;
+    for (let i = 0; i < prepared.length; i += CONCURRENCY) {
+      await Promise.all(prepared.slice(i, i + CONCURRENCY).map((p) => writeIfChanged(p.filePath, p.text, { skipIndexDigest: true, stripped: p.stripped })));
     }
   };
   await write('browse', Object.entries(browseMapping));
@@ -77,7 +88,7 @@ export async function writeLookupIndex({ browseMapping, entitySummaries, bySlug,
 
   indexDigestValue = indexDigest.digest('hex').slice(0, 12);
   const url = '/data/graph/indexes/lookup.json';
-  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'lookup.json'), {
+  const doc = {
     schemaVersion: 1,
     generatedAt: GENERATED_AT,
     version: indexDigestValue,
@@ -95,8 +106,9 @@ export async function writeLookupIndex({ browseMapping, entitySummaries, bySlug,
       reverse: { url: `/data/graph/indexes/${reverseIndex.prefix}-shards/${reverseIndex.prefix}-{n}.json`, pad: 3 },
       sourceStatements: { url: `/data/graph/indexes/${sourceIndex.prefix}-shards/${sourceIndex.prefix}-{n}.json`, pad: 3 }
     }
-  });
-  return { url, version: indexDigestValue };
+  };
+  await writeJson(path.join(OUTPUT_DIR, 'indexes', 'lookup.json'), doc);
+  return { url, version: indexDigestValue, doc };
 }
 
 /**
@@ -225,13 +237,13 @@ function noteIndexContent(resolved, text) {
  * from its generatedAt stamp, in which case it is kept, stamp and all.
  * @param {string} filePath
  * @param {string} text
- * @param {{ gzipped?: boolean }} [options]
+ * @param {{ gzipped?: boolean, skipIndexDigest?: boolean, stripped?: string }} [options]
  */
-export async function writeIfChanged(filePath, text, { gzipped = false } = {}) {
+export async function writeIfChanged(filePath, text, { gzipped = false, skipIndexDigest = false, stripped: preStripped } = {}) {
   const resolved = path.resolve(filePath);
   writtenOutputs.add(resolved);
-  const stripped = withoutStamp(text);
-  noteIndexContent(resolved, stripped);
+  const stripped = preStripped ?? withoutStamp(text);
+  if (!skipIndexDigest) noteIndexContent(resolved, stripped);
   // Of the text without its stamps, so a new commit's stamp alone still finds the file unchanged.
   const digest = DIGESTS ? sha1(stripped) : '';
   if (previousOutputs.has(resolved)) {

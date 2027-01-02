@@ -11,14 +11,33 @@
  *   graph_source_statements  source-statements shards
  * plus the small registries and the index heads as documents. The bulk exports stay files
  * (records:downloads); so do the full statement shards, which no table holds.
+ *
+ * Supports three inputs with identical row output:
+ *   - `ingestGraphData(db, data)`     in-process handoff (zero JSON-shard roundtrip);
+ *   - `ingestGraphStream(db, file)`   single-file NDJSON stream from build-semantic-graph.mjs;
+ *   - `ingestGraph(db, { graphDir, handoffFile })`  uses `handoffFile` when present, else reads
+ *     the sharded JSON directory under `graphDir`.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 import path from 'node:path';
 import { TableWriter, readJson, transaction } from './db.mjs';
 import { foldSearchText } from '@civgraph/core/format.js';
 
 /** @typedef {import('./db.mjs').DocumentRow} DocumentRow */
+/** @typedef {import('@civgraph/storage/node').SqliteHandle} SqliteHandle */
 /** An entity-search item: the entity's id and its search fields. @typedef {{ entityId?: string, [key: string]: unknown }} SearchItem */
+/**
+ * Structured in-memory graph payload for direct zero-shard ingestion.
+ * @typedef {object} GraphInMemoryData
+ * @property {Iterable<{ shard: number, ord: number, entity: { id: string, label?: string, [key: string]: unknown }, summary?: { slug?: string, label?: string, [key: string]: unknown } | null, search?: SearchItem | null }>} entities
+ * @property {Iterable<[string, string]>} browseKeys
+ * @property {Iterable<[string, string]>} slugKeys
+ * @property {{ ids?: Record<string, string>, slugs?: Record<string, string> } | null} [aliases]
+ * @property {Iterable<[string, Array<{ id?: string, propertyId?: string, [key: string]: unknown }>]>} statementsBySubject
+ * @property {Iterable<[string, unknown[]]>} reverseByEntity
+ * @property {Iterable<[string, unknown[]]>} sourceStatements
+ * @property {DocumentRow[]} docs
+ */
 
 const fold = (/** @type {unknown} */ value) => foldSearchText(value || '');
 
@@ -58,10 +77,189 @@ function readParts(headFile, graphDir, onPart = () => {}) {
 const withoutGeneratedAt = (/** @type {Record<string, unknown>} */ { generatedAt: _g, ...rest }) => rest;
 
 /**
- * @param {import('@civgraph/storage/node').SqliteHandle} db
- * @param {{ graphDir: string }} options
+ * Stream lines synchronously from a UTF-8 NDJSON file in fixed chunks so large handoff streams
+ * never allocate the entire file as one string.
+ * @param {string} file
+ * @returns {Generator<string, void, unknown>}
  */
-export function ingestGraph(db, { graphDir }) {
+function* iterLinesSync(file) {
+  const fd = openSync(file, 'r');
+  const buf = Buffer.allocUnsafe(1024 * 1024);
+  let carry = '';
+  try {
+    for (;;) {
+      const n = readSync(fd, buf, 0, buf.length, null);
+      if (n === 0) break;
+      const chunk = carry + buf.toString('utf8', 0, n);
+      let start = 0;
+      for (;;) {
+        const nl = chunk.indexOf('\n', start);
+        if (nl < 0) break;
+        const line = nl > start && chunk.charCodeAt(nl - 1) === 13 ? chunk.slice(start, nl - 1) : chunk.slice(start, nl);
+        if (line.length) yield line;
+        start = nl + 1;
+      }
+      carry = chunk.slice(start);
+    }
+    if (carry.length) yield carry;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/**
+ * Ingest pre-built in-memory graph structures directly into SQLite without reading JSON shards.
+ * @param {SqliteHandle} db
+ * @param {GraphInMemoryData} data
+ */
+export function ingestGraphData(db, data) {
+  const out = transaction(db, () => {
+    const ent = new TableWriter(db, 'graph_entities');
+    for (const row of data.entities) {
+      const { shard, ord, entity, summary = null, search = null } = row;
+      ent.add({
+        entity_id: entity.id, shard, ord, slug: summary?.slug ?? null,
+        label: entity.label ?? summary?.label ?? null, label_norm: fold(entity.label ?? summary?.label),
+        entity: JSON.stringify(entity), summary: summary ? JSON.stringify(summary) : null,
+        search: search ? JSON.stringify(search) : null,
+      });
+    }
+    const keys = new TableWriter(db, 'graph_browse_keys');
+    /** @type {Set<string>} */
+    const seenKeys = new Set();
+    /** @param {string} key @param {string} id */
+    const addKey = (key, id) => {
+      if (seenKeys.has(key)) return;
+      seenKeys.add(key);
+      keys.add({ browse_key: key, entity_id: String(id) });
+    };
+    for (const [key, id] of data.browseKeys) addKey(key, id);
+    for (const [slug, id] of data.slugKeys) addKey(`slug:${slug}`, id);
+    if (data.aliases) {
+      for (const [old, id] of Object.entries(data.aliases.ids || {})) addKey(`alias:${old}`, id);
+      for (const [old, id] of Object.entries(data.aliases.slugs || {})) addKey(`slug:${old}`, id);
+    }
+    const st = new TableWriter(db, 'graph_statements');
+    for (const [subject, list] of data.statementsBySubject) {
+      for (let ord = 0; ord < list.length; ord += 1) {
+        const s = /** @type {{ id?: string, propertyId?: string }} */ (list[ord]);
+        st.add({
+          subject_id: subject, ord, statement_id: s.id ?? null, property_id: s.propertyId ?? null, statement: JSON.stringify(s),
+        });
+      }
+    }
+    const rv = new TableWriter(db, 'graph_reverse');
+    for (const [entity, list] of data.reverseByEntity) {
+      for (let ord = 0; ord < list.length; ord += 1) {
+        rv.add({ entity_id: entity, ord, item: JSON.stringify(list[ord]) });
+      }
+    }
+    const ss = new TableWriter(db, 'graph_source_statements');
+    for (const [source, list] of data.sourceStatements) {
+      for (let ord = 0; ord < list.length; ord += 1) {
+        ss.add({ source_id: source, ord, item: JSON.stringify(list[ord]) });
+      }
+    }
+    return {
+      graph_entities: ent.finish(), graph_browse_keys: keys.finish(), graph_statements: st.finish(),
+      graph_reverse: rv.finish(), graph_source_statements: ss.finish(),
+    };
+  });
+  return { counts: out, docs: [...data.docs] };
+}
+
+/**
+ * Stream graph records from a single sequential NDJSON handoff file directly into SQLite
+ * (avoids opening and parsing ~10,300 JSON shard/lookup files).
+ * @param {SqliteHandle} db
+ * @param {string} streamFile
+ */
+export function ingestGraphStream(db, streamFile) {
+  /** @type {DocumentRow[]} */
+  const docs = [];
+  const out = transaction(db, () => {
+    const ent = new TableWriter(db, 'graph_entities');
+    const keys = new TableWriter(db, 'graph_browse_keys');
+    const st = new TableWriter(db, 'graph_statements');
+    const rv = new TableWriter(db, 'graph_reverse');
+    const ss = new TableWriter(db, 'graph_source_statements');
+    /** @type {Set<string>} */
+    const seenKeys = new Set();
+
+    for (const line of iterLinesSync(streamFile)) {
+      const rec = /** @type {Record<string, unknown>} */ (JSON.parse(line));
+      switch (rec['t']) {
+        case 'e': {
+          const entity = /** @type {{ id: string, label?: string }} */ (rec['e']);
+          const summary = /** @type {{ slug?: string, label?: string } | null} */ (rec['m'] ?? null);
+          const search = /** @type {SearchItem | null} */ (rec['q'] ?? null);
+          ent.add({
+            entity_id: entity.id,
+            shard: /** @type {number} */ (rec['s']),
+            ord: /** @type {number} */ (rec['o']),
+            slug: summary?.slug ?? null,
+            label: entity.label ?? summary?.label ?? null,
+            label_norm: fold(entity.label ?? summary?.label),
+            entity: JSON.stringify(entity),
+            summary: summary ? JSON.stringify(summary) : null,
+            search: search ? JSON.stringify(search) : null,
+          });
+          break;
+        }
+        case 'k': {
+          const key = /** @type {string} */ (rec['k']);
+          if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            keys.add({ browse_key: key, entity_id: String(rec['id']) });
+          }
+          break;
+        }
+        case 'st': {
+          const subject = /** @type {string} */ (rec['id']);
+          const list = /** @type {Array<{ id?: string, propertyId?: string }>} */ (rec['l'] || []);
+          for (let ord = 0; ord < list.length; ord += 1) {
+            const s = /** @type {{ id?: string, propertyId?: string }} */ (list[ord]);
+            st.add({
+              subject_id: subject, ord, statement_id: s.id ?? null, property_id: s.propertyId ?? null, statement: JSON.stringify(s),
+            });
+          }
+          break;
+        }
+        case 'rv': {
+          const entity = /** @type {string} */ (rec['id']);
+          const list = /** @type {unknown[]} */ (rec['l'] || []);
+          for (let ord = 0; ord < list.length; ord += 1) rv.add({ entity_id: entity, ord, item: JSON.stringify(list[ord]) });
+          break;
+        }
+        case 'ss': {
+          const source = /** @type {string} */ (rec['id']);
+          const list = /** @type {unknown[]} */ (rec['l'] || []);
+          for (let ord = 0; ord < list.length; ord += 1) ss.add({ source_id: source, ord, item: JSON.stringify(list[ord]) });
+          break;
+        }
+        case 'doc': {
+          docs.push({ name: /** @type {string} */ (rec['n']), body: JSON.stringify(rec['b']) });
+          break;
+        }
+        default:
+          throw new Error(`ingestGraphStream: unknown record type ${String(rec['t'])}`);
+      }
+    }
+    return {
+      graph_entities: ent.finish(), graph_browse_keys: keys.finish(), graph_statements: st.finish(),
+      graph_reverse: rv.finish(), graph_source_statements: ss.finish(),
+    };
+  });
+  return { counts: out, docs };
+}
+
+/**
+ * @param {SqliteHandle} db
+ * @param {{ graphDir: string, handoffFile?: string | null }} options
+ */
+export function ingestGraph(db, { graphDir, handoffFile = null }) {
+  if (handoffFile && existsSync(handoffFile)) return ingestGraphStream(db, handoffFile);
+
   const idx = path.join(graphDir, 'indexes');
   /** @type {Map<string, { slug?: string, label?: string, [key: string]: unknown }>} */
   const lookupEntry = new Map();

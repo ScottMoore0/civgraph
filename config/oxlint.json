@@ -1,0 +1,77 @@
+{
+  "$schema": "../node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "off"
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    ".claude/**",
+    "site/app/build/**",
+    "site/app/js/**",
+    "dist/**",
+    "archive/**",
+    "data/elections-source/**",
+    "synth-osm/**",
+    "tmp/**",
+    "test-results/**",
+    "src/libs/**",
+    "src/sql.js-httpvfs/**",
+    "tests/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "packages/map/app/**/*.js",
+        "src/**/*.js",
+        "site/browse/**/*.js",
+        "functions/**/*.js",
+        "packages/**/*.js"
+      ],
+      "env": {
+        "browser": true,
+        "worker": true,
+        "es2024": true
+      },
+      "rules": {
+        "eslint/no-unused-vars": ["warn", { "args": "none", "varsIgnorePattern": "^_", "caughtErrors": "none" }],
+        "eslint/no-undef": "warn"
+      }
+    },
+    {
+      "files": ["packages/map/src/**/*.js"],
+      "globals": {
+        "mapController": "readonly",
+        "Fuse": "readonly",
+        "L": "readonly",
+        "flatgeobuf": "readonly",
+        "__VIEWER_ASSET_VERSIONS__": "readonly"
+      }
+    },
+    {
+      "files": ["packages/map/stv-viewer/**/*.js"],
+      "globals": {
+        "$": "readonly",
+        "module": "readonly"
+      },
+      "rules": {
+        "eslint/no-unused-vars": "off",
+        "eslint/no-undef": "off"
+      }
+    },
+    {
+      "files": [
+        "site/apps/elections/**/*.js",
+        "site/pkg/**/*.js",
+        "site/pkg/**/*.mjs"
+      ],
+      "env": {
+        "browser": true,
+        "es2024": true
+      },
+      "rules": {
+        "eslint/no-unused-vars": ["error", { "args": "none", "varsIgnorePattern": "^_", "caughtErrors": "none" }],
+        "eslint/no-undef": "error"
+      }
+    }
+  ]
+}

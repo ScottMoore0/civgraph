@@ -215,14 +215,31 @@ export function ingestBrowse(db, { browseDir, paths = recordPaths() }) {
     // ---- sources (card + the detail shard record)
     {
       const { manifest, items } = readIndex(at('sources.json'), paths);
-      /** @type {Map<string, BrowseItem[]>} */
+      /** @type {Map<string, { bySlug: Map<string, { idx: number, item: BrowseItem }>, byId: Map<string, { idx: number, item: BrowseItem }> }>} */
       const shards = new Map();
       const detailFor = (/** @type {BrowseItem} */ item) => {
         if (!item.detailUrl) return null;
-        if (!shards.has(item.detailUrl)) shards.set(item.detailUrl, readDocument(localPathForUrl(item.detailUrl, paths), { items: [] }).items || []);
-        const slug = String(item.slug || '').toLowerCase();
-        const id = String(item.id || '').toLowerCase();
-        return /** @type {BrowseItem[]} */ (shards.get(item.detailUrl)).find((c) => String(c.slug || '').toLowerCase() === slug || String(c.id || '').toLowerCase() === id) || null;
+        let index = shards.get(item.detailUrl);
+        if (!index) {
+          const list = readDocument(localPathForUrl(item.detailUrl, paths), { items: [] }).items || [];
+          /** @type {Map<string, { idx: number, item: BrowseItem }>} */
+          const bySlug = new Map();
+          /** @type {Map<string, { idx: number, item: BrowseItem }>} */
+          const byId = new Map();
+          for (let idx = 0; idx < list.length; idx += 1) {
+            const c = /** @type {BrowseItem} */ (list[idx]);
+            const s = String(c.slug || '').toLowerCase();
+            const d = String(c.id || '').toLowerCase();
+            if (!bySlug.has(s)) bySlug.set(s, { idx, item: c });
+            if (!byId.has(d)) byId.set(d, { idx, item: c });
+          }
+          index = { bySlug, byId };
+          shards.set(item.detailUrl, index);
+        }
+        const slugHit = index.bySlug.get(String(item.slug || '').toLowerCase());
+        const idHit = index.byId.get(String(item.id || '').toLowerCase());
+        if (slugHit && idHit) return slugHit.idx <= idHit.idx ? slugHit.item : idHit.item;
+        return slugHit?.item ?? idHit?.item ?? null;
       };
       const w = new TableWriter(db, 'sources');
       items.forEach((item, ord) => {

@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { TABLES } from '@civgraph/schema';
+import { applyBuildPragmas } from './db.mjs';
 import { ingestBrowse } from './ingest-browse.mjs';
 import { ingestBrowseEntities } from './ingest-browse-entities.mjs';
 import { ingestBrowseLists } from './ingest-browse-lists.mjs';
@@ -44,10 +45,10 @@ const asResult = (r) => ({ counts: /** @type {Record<string, number>} */ (r.coun
  * Run group `id` into `db`.
  * @param {string} id
  * @param {SqliteHandle} db
- * @param {{ votesDir?: string | null, env?: NodeJS.ProcessEnv }} [options]
+ * @param {{ votesDir?: string | null, votesHandoff?: string | null, graphHandoff?: string | null, env?: NodeJS.ProcessEnv }} [options]
  * @returns {GroupResult}
  */
-export function runGroup(id, db, { votesDir = null, env = process.env } = {}) {
+export function runGroup(id, db, { votesDir = null, votesHandoff = null, graphHandoff = null, env = process.env } = {}) {
   const P = recordPaths(env);
   switch (id) {
     case 'elections': {
@@ -64,9 +65,9 @@ export function runGroup(id, db, { votesDir = null, env = process.env } = {}) {
     case 'browse': return asResult(ingestBrowse(db, { browseDir: P.BROWSE_DIR, paths: P }));
     case 'votes': {
       if (!votesDir) throw new Error('ingest-group votes: no --votes-dir');
-      return asResult(ingestVotes(db, { votesDir }));
+      return asResult(ingestVotes(db, { votesDir, handoffFile: votesHandoff }));
     }
-    case 'graph': return asResult(ingestGraph(db, { graphDir: P.GRAPH_DIR }));
+    case 'graph': return asResult(ingestGraph(db, { graphDir: P.GRAPH_DIR, handoffFile: graphHandoff }));
     case 'maps': return asResult(ingestMaps(db, { browseDir: P.BROWSE_DIR }));
     case 'entities': {
       const r = ingestBrowseEntities(db);
@@ -111,9 +112,13 @@ function main() {
   const out = option('--out');
   if (!id || !dbFile || !out) throw new Error('usage: ingest-group.mjs --group <id> --db <file> --out <result.json>');
   const db = openSqliteHandle(path.resolve(dbFile));
-  db.exec('PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; PRAGMA foreign_keys = OFF;');
+  applyBuildPragmas(db);
   const recorder = sqlRecorder(db);
-  const result = runGroup(id, recorder.handle, { votesDir: option('--votes-dir') || null });
+  const result = runGroup(id, recorder.handle, {
+    votesDir: option('--votes-dir') || null,
+    votesHandoff: option('--votes-handoff') || null,
+    graphHandoff: option('--graph-handoff') || null,
+  });
   db.close();
   const tables = recorder.tables();
   writeFileSync(out, JSON.stringify({ ...result, tables: tables.written, tablesRead: tables.read }));
