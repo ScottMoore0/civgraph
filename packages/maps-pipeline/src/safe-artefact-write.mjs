@@ -26,6 +26,7 @@
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { formatCompactCollectionJson } from './compact-metadata.mjs';
 
 /**
  * @param {string} path        artefact to write
@@ -35,9 +36,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
  * @param {string} [opts.idKey]     record identity field (default 'id')
  * @param {boolean} [opts.allowDeletions]  set from an explicit --allow-deletions flag
  * @param {string} [opts.label]     name used in messages
+ * @param {boolean} [opts.compact]  write one compact JSON line per collection item
  */
 export function writeArtefactJson(path, next, opts) {
-  const { collection, idKey = 'id', allowDeletions = false, label = path } = opts;
+  const { collection, idKey = 'id', allowDeletions = false, label = path, compact = false } = opts;
   const removed = existsSync(path) ? findRemoved(path, next, collection, idKey) : [];
 
   if (removed.length && !allowDeletions) {
@@ -52,7 +54,10 @@ export function writeArtefactJson(path, next, opts) {
     );
   }
 
-  writeFileSync(path, `${JSON.stringify(next, null, 2)}\n`);
+  const text = compact
+    ? formatCompactCollectionJson(/** @type {Record<string, unknown>} */ (next), [collection])
+    : `${JSON.stringify(next, null, 2)}\n`;
+  writeFileSync(path, text);
   return { removed: removed.length };
 }
 

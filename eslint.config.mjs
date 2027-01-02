@@ -31,12 +31,48 @@ export default [
     ignores: [
       '**/node_modules/**',
       '.claude/**',
+      '.github/**',
+      'boundary-gazette/**',
+      'build/**',
       'site/app/build/**',
       'site/app/js/**',                    // the build's copy of packages/map/src/jquery-shim.js
+      'site/assets/css/**',
+      'site/assets/fonts/**',
+      'site/assets/images/**',
+      'site/assets/thumbnails/**',
       'dist/**',                           // the assembled site (scripts/build/site.mjs)
       'archive/**',                        // left the repository (docs/ARCHIVE.md); ignored so a
                                            // temporarily restored copy is never linted.
+      // Non-JS data and tile trees (30,000+ JSON/CSV/image files): skipping traversal avoids
+      // seconds of directory walking while preserving exact JS/MJS/CJS lint coverage
+      // (data/review-inputs/** and render/sw.js stay un-ignored).
+      'data/catalogue/**',
+      'data/catalogues/**',
+      'data/census/**',
+      'data/database/**',
+      'data/elections/**',
       'data/elections-source/**',
+      'data/facts/**',
+      'data/i18n/**',
+      'data/intake/**',
+      'data/offices/**',
+      'data/palettes/**',
+      'data/polling/**',
+      'data/portraits/**',
+      'data/posts/**',
+      'data/proni/**',
+      'data/provider-mirror-audit/**',
+      'data/registries/**',
+      'data/schemas/**',
+      'data/status/**',
+      'data/surveys/**',
+      'data/tables/**',
+      'data/texts/**',
+      'data/timeline-changes/**',
+      'render/metadata/**',
+      'render/pmtiles/**',
+      'render/source-cache/**',
+      'render/tiles/**',
       'synth-osm/**',
       'tmp/**',
       'test-results/**',
@@ -78,7 +114,7 @@ export default [
   {
     files: ['packages/map/src/**/*.js'],
     languageOptions: {
-      globals: { mapController: 'readonly', Fuse: 'readonly', L: 'readonly', flatgeobuf: 'readonly', __VIEWER_ASSET_VERSIONS__: 'readonly' },
+      globals: { mapController: 'readonly', Fuse: 'readonly', L: 'readonly', flatgeobuf: 'readonly', __VIEWER_ASSET_VERSIONS__: 'readonly', __MAPLIBRE_WORKER_URL__: 'readonly' },
     },
   },
   // The STV viewer's classic scripts (packages/map/stv-viewer/, served at

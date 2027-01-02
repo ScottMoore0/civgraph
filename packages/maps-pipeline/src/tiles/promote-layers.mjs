@@ -11,6 +11,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { writeArtefactJson, allowDeletionsFlag } from '../safe-artefact-write.mjs';
+import { pruneLayerMetadataDefaults } from '../compact-metadata.mjs';
 import { isValidBounds } from '../layer-bounds.mjs';
 import { SITE } from '@civgraph/config/node';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
@@ -163,14 +164,15 @@ const categories = mergeCategories(test.categories || [], layers);
 const next = {
   ...test,
   categories,
-  layers
+  layers: layers.map((layer) => pruneLayerMetadataDefaults(layer))
 };
 
 writeArtefactJson(TEST_PATH, next, {
   collection: 'layers',
   idKey: 'id',
   allowDeletions: allowDeletionsFlag(),
-  label: 'render/metadata/maps-test.json'
+  label: 'render/metadata/maps-test.json',
+  compact: true
 });
 syncPortPlan(layers);
 console.log(`Promoted ${promotedVectorLayers.length} vector layer(s).`);

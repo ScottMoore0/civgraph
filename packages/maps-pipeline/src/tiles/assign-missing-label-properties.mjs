@@ -37,6 +37,7 @@ import { gunzipSync } from 'node:zlib';
 import { PMTiles } from 'pmtiles';
 import { VectorTile } from '@mapbox/vector-tile';
 import Protobuf from 'pbf';
+import { formatMapsTestJson } from '../compact-metadata.mjs';
 
 const CATALOGUE = 'data/database/maps.json';
 const RENDER = 'render/metadata/maps-test.json';
@@ -225,7 +226,7 @@ if (WRITE && chosen.length) {
     const layer = layerByMapId.get(row.id);
     if (layer) layer.labelProperty = row.field;
   }
-  writeFileSync(RENDER, `${JSON.stringify(render, null, 2)}\n`);
+  writeFileSync(RENDER, formatMapsTestJson(render));
   console.log(`\nWrote ${chosen.length} labelProperty value(s) into ${CATALOGUE} and ${RENDER}.`);
 } else if (chosen.length) {
   console.log('\n(dry run -- pass --write to apply)');

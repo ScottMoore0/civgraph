@@ -547,6 +547,9 @@ export class TestMapLibreController {
   }
 
   init() {
+    if (typeof __MAPLIBRE_WORKER_URL__ === 'string' && __MAPLIBRE_WORKER_URL__ && typeof maplibregl.setWorkerUrl === 'function') {
+      maplibregl.setWorkerUrl(__MAPLIBRE_WORKER_URL__);
+    }
     if (Number.isFinite(this.runtimeProfile.workerCount)) {
       /** @type {MapLibreGlobal} */ (maplibregl).workerCount = this.runtimeProfile.workerCount;
     }

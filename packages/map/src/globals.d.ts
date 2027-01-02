@@ -62,6 +62,13 @@ declare global {
   const __LAZY_STYLESHEETS__: Readonly<Record<string, string>> | undefined;
 
   /**
+   * The content-hashed URL of MapLibre's CSP Web Worker chunk (scripts/build/app-bundle.mjs
+   * defines it at build time; packages/map/src/renderer/map-controller.js passes it to
+   * maplibregl.setWorkerUrl). Undefined outside the bundle.
+   */
+  const __MAPLIBRE_WORKER_URL__: string | undefined;
+
+  /**
    * Leaflet, when a page has loaded it (the retired Leaflet map did): feature-loader.js's
    * getBufferedBounds, which nothing on the MapLibre map calls, makes its bounds with it.
    */

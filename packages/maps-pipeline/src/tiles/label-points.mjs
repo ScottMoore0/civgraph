@@ -51,6 +51,7 @@ import { boundaryLevelOf } from '../boundary-levels.mjs';
 import { describeClashes, idClashes } from '../area-ids.mjs';
 import { centreInIreland, extentIsIrelandLonLat, isTileArchive, labelPointColumns, labelPointSourcePaths, publishedFgbUrls } from '../label-data.mjs';
 import { readAreaRows } from './area-rows.mjs';
+import { formatMapsTestJson } from '../compact-metadata.mjs';
 
 const ROOT = resolve(process.cwd());
 const METADATA_PATH = resolve(ROOT, 'render/metadata/maps-test.json');
@@ -199,7 +200,7 @@ if (args.includes('--apply')) {
     if (wanted && layer.labelPointsUrl !== wanted) { layer.labelPointsUrl = wanted; set += 1; }
     if (!wanted && layer.labelPointsUrl) { delete layer.labelPointsUrl; cleared += 1; }
   }
-  writeFileSync(METADATA_PATH, `${JSON.stringify(metadata, null, 2)}\n`);
+  writeFileSync(METADATA_PATH, formatMapsTestJson(metadata));
   console.log(`labelPointsUrl set on ${set} layer(s), cleared on ${cleared}.`);
   process.exit(0);
 }

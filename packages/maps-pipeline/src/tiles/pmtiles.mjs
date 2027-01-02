@@ -26,6 +26,7 @@ import { readAreaRows } from './area-rows.mjs';
 import { SITE } from '@civgraph/config/node';
 import { fgbDownloads, sourceVerdict } from '../source-download.mjs';
 import { EXTENTS_FILE, boundsExtent, extentFault, localArchiveFacts, readExtents, writeExtents } from '../tile-extents.mjs';
+import { formatMapsTestJson } from '../compact-metadata.mjs';
 
 // The layers drawn from vector tiles (the layer-types registry's vectorTiles types: mvt, pmtiles).
 const VECTOR_TILE_TYPES = typesWithBehaviour(loadRegistry('layers'), 'vectorTiles');
@@ -338,7 +339,7 @@ function syncMetadata(report) {
       tilePackage: archive
     };
   });
-  writeFileSync(METADATA_PATH, `${JSON.stringify({ ...metadata, layers: nextLayers }, null, 2)}\n`);
+  writeFileSync(METADATA_PATH, formatMapsTestJson({ ...metadata, layers: nextLayers }));
   return { preferred, oversized };
 }
 

@@ -53,6 +53,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isPublicMap } from '@civgraph/map/public-map.mjs';
+import { formatMapsTestJson } from '@civgraph/maps-pipeline/compact-metadata.mjs';
 
 const CATALOGUE = 'data/database/maps.json';
 const RENDER = 'render/metadata/maps-test.json';
@@ -234,7 +235,7 @@ render.publicMapCount = (catalogue.maps || [])
   .filter((/** @type {CatalogueMap} */ map) => isPublicMap(map, (id) => mapById.get(id), (id) => layerByMapId.has(id)))
   .length;
 
-writeFileSync(RENDER, `${JSON.stringify(render, null, 2)}\n`);
+writeFileSync(RENDER, formatMapsTestJson(render));
 const total = chains.reduce((sum, c) => sum + c.maps.length, 0);
 console.log(`Wrote ${chains.length} chain(s), ${total} entr(ies), into ${RENDER}.`);
 for (const chain of chains) {

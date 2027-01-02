@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { assertKnownFlags } from '@civgraph/maps-pipeline/safe-artefact-write.mjs';
+import { formatMapsTestJson } from '@civgraph/maps-pipeline/compact-metadata.mjs';
 import { checkLayerTransition, contentRangeTotal, mvtDirectoryState, pmtilesLayerState } from './layer-lifecycle.mjs';
 
 assertKnownFlags(['--ids']);
@@ -148,7 +149,7 @@ const layers = (metadata.layers || []).map((layer) => {
   };
 });
 
-writeFileSync(METADATA_PATH, `${JSON.stringify({ ...metadata, layers }, null, 2)}\n`);
+writeFileSync(METADATA_PATH, formatMapsTestJson({ ...metadata, layers }));
 if (ONLY_IDS.size) console.log(`Scoped to ${ONLY_IDS.size} layer id(s); every other layer left exactly as it was.`);
 console.log(`Switched ${switched} PMTiles layer(s) to CDN URLs.`);
 console.log(`Switched ${switchedMvtDirectories} MVT director${switchedMvtDirectories === 1 ? 'y' : 'ies'} to CDN URL templates.`);

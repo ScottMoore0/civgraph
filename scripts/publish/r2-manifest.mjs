@@ -17,6 +17,7 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { assertKnownFlags, mergeArtefactRecords } from '@civgraph/maps-pipeline/safe-artefact-write.mjs';
+import { formatCompactCollectionJson } from '@civgraph/maps-pipeline/compact-metadata.mjs';
 import { pmtilesTargetSuffix } from './pmtiles-keys.mjs';
 import { contentRangeTotal } from './layer-lifecycle.mjs';
 import { SITE } from '@civgraph/config/node';
@@ -140,7 +141,7 @@ const mergedAssets = mergeArtefactRecords(OUTPUT_PATH, assets, { collection: 'as
 manifest.assets = mergedAssets.records;
 
 mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
+writeFileSync(OUTPUT_PATH, formatCompactCollectionJson(manifest, ['assets', 'commands']));
 console.log(`Wrote ${relative(ROOT, OUTPUT_PATH).replaceAll('\\', '/')}`);
 console.log(`Assets: ${manifest.assets.length} (${mergedAssets.kept} carried forward from earlier runs).`);
 console.log(`PMTiles keys from: ${Object.entries(keySources).map(([source, n]) => `${source} ${n}`).join(', ') || 'none'}.`);

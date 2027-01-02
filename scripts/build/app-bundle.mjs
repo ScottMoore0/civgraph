@@ -72,14 +72,23 @@ const viewerAssetVersions = Object.fromEntries([
 // Built before the bundle, which carries their URLs.
 const lazyStylesheets = await buildLazyStylesheets(['election-pane', 'election-trends', 'stv-transfers', 'statistic-strip', 'census-returns', 'maplibre-gl']);
 
+// Use MapLibre's official CSP worker-split build (`maplibre-gl-csp.js` + `maplibre-gl-csp-worker.js`)
+// so the worker bundle is emitted as its own immutable chunk rather than inlined into the main-thread
+// MapLibre chunk. Reduces the largest lazy JS chunk and avoids parsing worker JS on the main thread.
+const maplibreWorkerUrl = copyMapLibreCspWorker();
+
 const result = await esbuild.build({
   entryPoints: ['packages/map/app/boot.js'],
   bundle: true,
   minify: true,
+  alias: {
+    'maplibre-gl': 'maplibre-gl/dist/maplibre-gl-csp.js'
+  },
   define: {
     __METADATA_INDEX_VERSION__: JSON.stringify(metadataIndexVersion),
     __VIEWER_ASSET_VERSIONS__: JSON.stringify(viewerAssetVersions),
-    __LAZY_STYLESHEETS__: JSON.stringify(lazyStylesheets)
+    __LAZY_STYLESHEETS__: JSON.stringify(lazyStylesheets),
+    __MAPLIBRE_WORKER_URL__: JSON.stringify(maplibreWorkerUrl)
   },
   // Keep inline @license banners that packages ship in their source. Only
   // maplibre-gl has one; the rest declare a licence but carry no comment, which
@@ -193,6 +202,27 @@ async function buildLazyStylesheets(names) {
     urls[name] = `${APP_BASE}/build/${file}`;
   }
   return urls;
+}
+
+/**
+ * Copy MapLibre's official pre-minified CSP worker script into chunks/ under a content hash
+ * (immutable caching under /app/build/chunks/*), stripping the trailing sourceMappingURL comment.
+ * @returns {string} served URL of the worker chunk
+ */
+function copyMapLibreCspWorker() {
+  const source = 'node_modules/maplibre-gl/dist/maplibre-gl-csp-worker.js';
+  if (!existsSync(source)) {
+    throw new Error(`Missing MapLibre CSP worker asset: ${source}`);
+  }
+  sources.push(source);
+  mkdirSync(`${BUILD_DIR}/chunks`, { recursive: true });
+  const workerJs = readFileSync(source, 'utf8')
+    .replace(/\r?\n\/\/# sourceMappingURL=[^\r\n]*\s*$/, '\n')
+    .replace(/[ \t]+$/gm, '');
+  const hash = createHash('sha256').update(workerJs).digest('hex').slice(0, 12);
+  const file = `chunks/maplibre-gl-csp-worker-${hash}.js`;
+  writeFileSync(`${BUILD_DIR}/${file}`, workerJs);
+  return `${APP_BASE}/build/${file}`;
 }
 
 function contentHash(/** @type {string} */ file) {

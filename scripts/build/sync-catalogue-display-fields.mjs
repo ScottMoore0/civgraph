@@ -40,6 +40,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { labelFieldsFromCatalogue } from '../lib/catalogue-label-fields.mjs';
 import { documentDescription, soleMapRows } from '../lib/document-descriptions.mjs';
+import { formatMapsTestJson } from '@civgraph/maps-pipeline/compact-metadata.mjs';
 
 const CATALOGUE = 'data/database/maps.json';
 const RENDER = 'render/metadata/maps-test.json';
@@ -240,7 +241,7 @@ if (CHECK) {
 }
 
 if (documentTexts) writeFileSync(CATALOGUE, `${JSON.stringify(catalogue, null, 2)}\n`);
-writeFileSync(RENDER, `${JSON.stringify(render, null, 2)}\n`);
+writeFileSync(RENDER, formatMapsTestJson(render));
 console.log(`Synced ${keywordsAdded} keyword(s) into ${keywordLayers} layer(s), `
   + `${stylePropsAdded} style propert(ies) into ${styleLayers} layer(s), `
   + `${providersAdded} provider credit(s) into ${providerLayers} layer(s), `
