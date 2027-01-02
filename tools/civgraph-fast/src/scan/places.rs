@@ -8,6 +8,7 @@ use serde::Serialize;
 use std::fs;
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::OnceLock;
 
 #[derive(Args)]
@@ -134,6 +135,38 @@ fn utf16_offset(text: &str, byte_pos: usize) -> usize {
 
 fn line_number(bytes: &[u8], byte_pos: usize) -> usize {
     memchr_iter(b'\n', &bytes[..byte_pos]).count() + 1
+}
+
+fn has_drive_path_candidate(bytes: &[u8], is_json: bool) -> bool {
+    for colon in memchr_iter(b':', bytes) {
+        if colon < 1 {
+            continue;
+        }
+        let start = colon - 1;
+        if !bytes[start].is_ascii_alphabetic() {
+            continue;
+        }
+        if start > 0 && matches!(bytes[start - 1], b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'%') {
+            continue;
+        }
+        let next1 = bytes.get(colon + 1);
+        let next2 = bytes.get(colon + 2);
+        let matched = if is_json {
+            (next1 == Some(&b'\\') && next2 == Some(&b'\\'))
+                || (next1 == Some(&b'/') && next2 != Some(&b'/'))
+        } else {
+            next1 == Some(&b'\\') || (next1 == Some(&b'/') && next2 != Some(&b'/'))
+        };
+        if matched {
+            return true;
+        }
+    }
+    false
+}
+
+/// Fast raw-byte prefilter: returns false only when `local_places_in` is guaranteed to return empty.
+pub fn may_contain_local_place(bytes: &[u8], is_json: bool) -> bool {
+    matchers().prefilter_words.is_match(bytes) || has_drive_path_candidate(bytes, is_json)
 }
 
 /// Exact Rust port of `localPlacesIn(text, { json })` from `scripts/lib/local-places.mjs`.
@@ -308,15 +341,10 @@ fn collect_targets(args: &PlacesArgs) -> Result<Vec<(String, PathBuf)>, String> 
             fs::read_to_string(list_path)
                 .map_err(|e| format!("failed reading {}: {e}", list_path.display()))?
         };
-        let parts: Vec<&str> = if args.nul_delimited {
-            raw.split('\0').collect()
-        } else {
-            raw.lines().collect()
-        };
-        for entry in parts {
+        let mut push_entry = |entry: &str| {
             let trimmed = entry.trim();
             if trimmed.is_empty() {
-                continue;
+                return;
             }
             let p = PathBuf::from(trimmed);
             let full = if p.is_absolute() {
@@ -324,13 +352,22 @@ fn collect_targets(args: &PlacesArgs) -> Result<Vec<(String, PathBuf)>, String> 
             } else {
                 args.root.join(&p)
             };
-            if is_text_path(&full) && full.exists() {
+            if is_text_path(&full) {
                 let disp = if p.is_absolute() {
                     normalize_display_path(&args.root, &full)
                 } else {
                     trimmed.replace('\\', "/")
                 };
                 targets.push((disp, full));
+            }
+        };
+        if args.nul_delimited {
+            for entry in raw.split('\0') {
+                push_entry(entry);
+            }
+        } else {
+            for entry in raw.lines() {
+                push_entry(entry);
             }
         }
     }
@@ -341,14 +378,12 @@ fn collect_targets(args: &PlacesArgs) -> Result<Vec<(String, PathBuf)>, String> 
         } else {
             args.root.join(f)
         };
-        if full.exists() {
-            let disp = if f.is_absolute() {
-                normalize_display_path(&args.root, &full)
-            } else {
-                f.to_string_lossy().replace('\\', "/")
-            };
-            targets.push((disp, full));
-        }
+        let disp = if f.is_absolute() {
+            normalize_display_path(&args.root, &full)
+        } else {
+            f.to_string_lossy().replace('\\', "/")
+        };
+        targets.push((disp, full));
     }
 
     for dir in &args.dirs {
@@ -380,13 +415,22 @@ fn collect_targets(args: &PlacesArgs) -> Result<Vec<(String, PathBuf)>, String> 
 
 pub fn run(args: PlacesArgs) -> Result<(), String> {
     let targets = collect_targets(&args)?;
-    let files_scanned = targets.len();
+    let files_scanned = AtomicUsize::new(0);
 
     let findings: Vec<FilePlaceFindings> = targets
         .par_iter()
         .filter_map(|(disp, full)| {
-            let text = fs::read_to_string(full).ok()?;
-            let res = place_problems(disp, &text);
+            let bytes = match fs::read(full) {
+                Ok(b) => b,
+                Err(e) if e.kind() == io::ErrorKind::NotFound => return None,
+                Err(_) => return None,
+            };
+            files_scanned.fetch_add(1, Ordering::Relaxed);
+            if !may_contain_local_place(&bytes, is_json_path(disp)) {
+                return None;
+            }
+            let text = std::str::from_utf8(&bytes).ok()?;
+            let res = place_problems(disp, text);
             if res.problems.is_empty() {
                 None
             } else {
@@ -397,7 +441,7 @@ pub fn run(args: PlacesArgs) -> Result<(), String> {
 
     let problem_count: usize = findings.iter().map(|f| f.problems.len()).sum();
     let report = PlacesReport {
-        files_scanned,
+        files_scanned: files_scanned.load(Ordering::Relaxed),
         files_with_problems: findings.len(),
         problem_count,
         findings,

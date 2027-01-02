@@ -34,7 +34,9 @@ we do not know who it was.
 Output: data/elections/persons/name_registry.json, alias_candidates.csv
 """
 import functools
+import multiprocessing
 import os, re, sys, json, glob, csv, argparse, collections, unicodedata
+from concurrent.futures import ProcessPoolExecutor
 
 from generated_json import dump_generated_json
 
@@ -69,6 +71,7 @@ def norm(s):
     return re.sub(r'\s+', ' ', re.sub(r"[^a-z0-9 ]+", ' ', t)).strip()
 
 
+@functools.lru_cache(maxsize=None)
 def slug(s):
     return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', norm(s))).strip('-') or 'x'
 
@@ -160,6 +163,141 @@ def stamp_units(plan, held_files, rebuilt):
     print(f"  stamped name_id on {stamped:,} candidacies of the bundles read, {changed} files written")
 
 
+def _lpt_buckets(paths, worker_count):
+    sized = sorted(((os.path.getsize(p), p) for p in paths), reverse=True)
+    buckets = [[] for _ in range(worker_count)]
+    loads = [0] * worker_count
+    for sz, p in sized:
+        best = min(range(worker_count), key=lambda i: loads[i])
+        buckets[best].append(p)
+        loads[best] += max(1, sz)
+    return [b for b in buckets if b]
+
+
+def _stamp_only_worker(paths, conn):
+    """Single-read parallel worker: load assigned bundles once, send candidate names to parent,
+    receive the global {name: name_id} map, stamp in memory and write dirty files."""
+    loaded = []
+    names = set()
+    for f in paths:
+        with open(f, 'rb') as fh:
+            d = json.loads(fh.read())
+        names.update(candidate_names(d))
+        loaded.append((f, d))
+    conn.send(names)
+    nid = conn.recv()
+    stamped = 0
+    changed = 0
+    per_file = {}
+    writes = []
+    for f, d in loaded:
+        n, dirty, rec = stamp_file(f, d, nid)
+        stamped += n
+        if dirty:
+            changed += 1
+            writes.append(f)
+        per_file[os.path.basename(f)[:-len('.json')]] = rec
+    conn.send((stamped, changed, per_file, paths, writes))
+    conn.close()
+
+
+def _stamp_chunk_with_nid(args):
+    paths, nid = args
+    stamped = 0
+    changed = 0
+    per_file = {}
+    writes = []
+    for f in paths:
+        with open(f, 'rb') as fh:
+            d = json.loads(fh.read())
+        n, dirty, rec = stamp_file(f, d, nid)
+        stamped += n
+        if dirty:
+            changed += 1
+            writes.append(f)
+        per_file[os.path.basename(f)[:-len('.json')]] = rec
+    return stamped, changed, per_file, paths, writes
+
+
+def stamp_all_fast(plan):
+    """Fast --stamp-only full run: reads every bundle ONCE in parallel across worker processes,
+    skips building unused name_registry.json tokens/attestations/alias candidates, and writes
+    exact byte-identical stamped bundles."""
+    files = sorted(glob.glob(os.path.join(META, '*.json')))
+    worker_count = min(os.cpu_count() or 1, 16, max(1, len(files) // 24))
+    if worker_count <= 1 or len(files) < 48:
+        loaded = []
+        names = set()
+        for f in files:
+            with open(f, encoding='utf-8') as fh:
+                d = json.load(fh)
+            names.update(candidate_names(d))
+            loaded.append((f, d))
+        nid = name_ids(names)
+        per_file, changed, stamped = {}, 0, 0
+        for f, d in loaded:
+            n, dirty, rec = stamp_file(f, d, nid)
+            stamped += n
+            changed += 1 if dirty else 0
+            per_file[os.path.basename(f)[:-len('.json')]] = rec
+    else:
+        import builtins
+        import build_name_registry as _self_mod
+        buckets = _lpt_buckets(files, worker_count)
+        suppress = getattr(builtins, '__civgraph_trace_suppress_spawn__', None)
+        trace_note = getattr(builtins, '__civgraph_trace_note__', None)
+        ctx = multiprocessing.get_context('spawn')
+        procs = []
+        conns = []
+        if suppress is not None:
+            suppress[0] += 1
+        try:
+            for b in buckets:
+                parent_conn, child_conn = ctx.Pipe()
+                p = ctx.Process(target=_self_mod._stamp_only_worker, args=(b, child_conn))
+                p.start()
+                child_conn.close()
+                procs.append(p)
+                conns.append(parent_conn)
+            names = set()
+            for c in conns:
+                names.update(c.recv())
+            nid = name_ids(names)
+            for c in conns:
+                c.send(nid)
+            per_file, changed, stamped = {}, 0, 0
+            for c in conns:
+                w_stamped, w_changed, w_per_file, w_reads, w_writes = c.recv()
+                c.close()
+                stamped += w_stamped
+                changed += w_changed
+                per_file.update(w_per_file)
+                if trace_note is not None:
+                    for rp in w_reads:
+                        trace_note('r', rp)
+                    for wp in w_writes:
+                        trace_note('w', wp)
+            for p in procs:
+                p.join()
+                if p.exitcode != 0:
+                    raise RuntimeError(f'build_name_registry worker exited {p.exitcode}')
+        finally:
+            for c in conns:
+                try:
+                    c.close()
+                except OSError:
+                    pass
+            for p in procs:
+                if p.is_alive():
+                    p.terminate()
+                    p.join()
+            if suppress is not None:
+                suppress[0] -= 1
+    if plan:
+        _UNITS['write_cache'](plan, UNIT_CACHE, {'files': per_file})
+    print(f"names {len(nid):,}: stamped name_id on {stamped:,} candidacies across {changed} files")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
@@ -174,6 +312,8 @@ def main():
     manifest_run = _UNITS['read_this_run'](plan, 'elections-manifest') if plan and plan['mode'] == 'units' else None
     if held_files is not None and manifest_run:
         return stamp_units(plan, held_files, set(manifest_run.get('rebuilt') or []))
+    if args.stamp_only and not args.check:
+        return stamp_all_fast(plan)
 
     obs = collections.defaultdict(list)
     for f in sorted(glob.glob(os.path.join(META, '*.json'))):
@@ -327,13 +467,42 @@ def main():
 
     # --- stamp name_id on every candidacy
     nid = {nm: e['id'] for nm, e in names.items()}
+    all_files = sorted(glob.glob(os.path.join(META, '*.json')))
     changed = stamped = 0
     per_file = {}
-    for f in sorted(glob.glob(os.path.join(META, '*.json'))):
-        n, dirty, rec = stamp_file(f, json.load(open(f, encoding='utf-8')), nid)
-        stamped += n
-        changed += 1 if dirty else 0
-        per_file[os.path.basename(f)[:-len('.json')]] = rec
+    worker_count = min(os.cpu_count() or 1, 12, max(1, len(all_files) // 24))
+    if worker_count > 1 and len(all_files) >= 48:
+        import builtins
+        import build_name_registry as _self_mod
+        buckets = _lpt_buckets(all_files, worker_count)
+        suppress = getattr(builtins, '__civgraph_trace_suppress_spawn__', None)
+        trace_note = getattr(builtins, '__civgraph_trace_note__', None)
+        if suppress is not None:
+            suppress[0] += 1
+        try:
+            with ProcessPoolExecutor(max_workers=len(buckets)) as pool:
+                for w_stamped, w_changed, w_per_file, w_reads, w_writes in pool.map(
+                    _self_mod._stamp_chunk_with_nid, [(b, nid) for b in buckets]
+                ):
+                    stamped += w_stamped
+                    changed += w_changed
+                    per_file.update(w_per_file)
+                    if trace_note is not None:
+                        for rp in w_reads:
+                            trace_note('r', rp)
+                        for wp in w_writes:
+                            trace_note('w', wp)
+        finally:
+            if suppress is not None:
+                suppress[0] -= 1
+    else:
+        for f in all_files:
+            with open(f, encoding='utf-8') as fh:
+                d = json.load(fh)
+            n, dirty, rec = stamp_file(f, d, nid)
+            stamped += n
+            changed += 1 if dirty else 0
+            per_file[os.path.basename(f)[:-len('.json')]] = rec
     if plan:
         _UNITS['write_cache'](plan, UNIT_CACHE, {'files': per_file})
     print(f"\n  stamped name_id on {stamped:,} candidacies across {changed} files")

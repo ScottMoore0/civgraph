@@ -21,6 +21,16 @@ import { repairFeatureProperties } from '@civgraph/map/renderer/feature-property
 /** @type {Map<string, AnchorIndex>} */
 const anchorCache = new Map();
 
+/** @returns {Array<[string, AnchorIndex]>} */
+export function exportAnchorCache() {
+  return [...anchorCache.entries()];
+}
+
+/** @param {Array<[string, AnchorIndex]>} entries */
+export function seedAnchorCache(entries) {
+  for (const [id, anchorIndex] of entries) anchorCache.set(id, anchorIndex);
+}
+
 /**
  * @param {MapLayer | null | undefined} layer
  * @param {FeatureIndex | null} featureIndex

@@ -35,7 +35,8 @@ A name shared by two entities is left unresolved rather than guessed. That is th
 conservatism the registry is built on: an unresolved candidacy is visible, a wrongly
 attributed one is not.
 """
-import os, re, sys, json, glob, argparse, collections, unicodedata
+import os, re, sys, json, glob, argparse, collections, unicodedata, functools
+from concurrent.futures import ProcessPoolExecutor
 
 from generated_json import dump_generated_json
 import person_lifespans
@@ -70,6 +71,7 @@ def name_keyed_id(cid):
     return '|' in str(cid or '')
 
 
+@functools.lru_cache(maxsize=65536)
 def matchkey(v):
     t = re.sub(r'\s+', ' ', str(v or '')).strip()
     t = unicodedata.normalize('NFKD', t)
@@ -78,21 +80,8 @@ def matchkey(v):
     return re.sub(r'\s+', ' ', re.sub(r"[^a-z0-9 ]+", ' ', t)).strip()
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--check', action='store_true')
-    ap.add_argument('--meta', default=DEFAULT_META,
-                    help='directory of election metadata JSON (default: render/metadata/elections-test2)')
-    args = ap.parse_args()
-    meta = args.meta
-
-    files = sorted(glob.glob(os.path.join(meta, '*.json')))
-    if not files:
-        sys.exit(f'FAIL: no election JSON found in {meta}\n'
-                 '  Nothing would be stamped. Check the path rather than the data:\n'
-                 '  the live metadata lives in render/metadata/elections-test2.')
-
-    doc = json.load(open(REG, encoding='utf-8'))
+def _build_state(reg_path):
+    doc = json.load(open(reg_path, encoding='utf-8'))
     # Registered non-candidates (non-candidate-persons.json) stood in no election: no candidacy
     # may ever be stamped with one, so they take no part in any rung.
     entities = [e for e in doc['entities'] if e.get('keyedBy') != 'registered']
@@ -111,28 +100,8 @@ def main():
         for m in e['matchKeys']:
             (local_names if e.get('localArea') else name_hits)[m].add(e['personId'])
 
-    def pick(options, year):
-        if not options:
-            return None
-        if len(options) == 1:
-            return options[0][2]
-        # The narrowest era holding the year: a person split off by official id or lifespan
-        # has the years of his own rows, the rest of the id keeps [0, 9999].
-        holding = [o for o in options if o[0] <= year <= o[1]]
-        if holding:
-            return min(holding, key=lambda o: (o[1] - o[0], o[2]))[2]
-        return min(options, key=lambda o: min(abs(year - o[0]), abs(year - o[1])))[2]
-
     explicit_era = {e['personId']: tuple(e['era']) for e in entities
                     if e.get('era') and str(e.get('eraReason') or '').startswith(('split by its official', 'rows of a name'))}
-
-    def narrow(pids, year):
-        """Entities of one name, less those split off for years that do not hold this one."""
-        pids = set(pids)
-        held = {p for p in pids if p in explicit_era and explicit_era[p][0] <= year <= explicit_era[p][1]}
-        if held:
-            return held
-        return {p for p in pids if p not in explicit_era} or pids
 
     # An official person id (Oireachtas, NI Assembly, UK Parliament, Democracy Club) names
     # exactly one person, and decides before anything else.
@@ -162,41 +131,86 @@ def main():
     # The registry keeps a Republic councillor's id-less rows to his council area: a name there
     # can be several people, one per area and run of years, told apart by where and when.
     local_area = {e['personId']: (e['localArea'], tuple(e['era'])) for e in entities if e.get('localArea')}
-    councils = {}
+    # A row whose label was blanked under the printed-label rule keeps the candidacy id it had
+    # before as its identity key, exactly as the registry build groups it (see
+    # label_blanked_identity_keys in build_person_registry_v2.py).
+    blanked = label_blanked_identity_keys()
+    life_book = person_lifespans.load()
+    by_pid = {e['personId']: e for e in entities}
+    return {
+        'by_person': by_person,
+        'by_srcid': by_srcid,
+        'name_hits': name_hits,
+        'local_names': local_names,
+        'explicit_era': explicit_era,
+        'by_official': by_official,
+        'by_name': by_name,
+        'ambiguous': ambiguous,
+        'by_name_group': by_name_group,
+        'span': span,
+        'local_area': local_area,
+        'blanked': blanked,
+        'life_book': life_book,
+        'by_pid': by_pid,
+        'lives': {},
+        'councils': {},
+    }
+
+
+def _stamp_one_file(state, path, check):
+    by_person = state['by_person']
+    by_srcid = state['by_srcid']
+    name_hits = state['name_hits']
+    local_names = state['local_names']
+    explicit_era = state['explicit_era']
+    by_official = state['by_official']
+    by_name = state['by_name']
+    ambiguous = state['ambiguous']
+    by_name_group = state['by_name_group']
+    span = state['span']
+    local_area = state['local_area']
+    blanked = state['blanked']
+    life_book = state['life_book']
+    by_pid = state['by_pid']
+    lives = state['lives']
+    councils = state['councils']
+
+    def pick(options, year):
+        if not options:
+            return None
+        if len(options) == 1:
+            return options[0][2]
+        holding = [o for o in options if o[0] <= year <= o[1]]
+        if holding:
+            return min(holding, key=lambda o: (o[1] - o[0], o[2]))[2]
+        return min(options, key=lambda o: min(abs(year - o[0]), abs(year - o[1])))[2]
+
+    def narrow(pids, year):
+        pids = set(pids)
+        held = {p for p in pids if p in explicit_era and explicit_era[p][0] <= year <= explicit_era[p][1]}
+        if held:
+            return held
+        return {p for p in pids if p not in explicit_era} or pids
+
+    reads = [path]
+    writes = []
 
     def area_of(result):
         sf = result.get('sourceFile')
         if not sf:
             return ''
         if sf not in councils:
+            full = os.path.join(REPO, sf)
+            reads.append(full)
             try:
-                councils[sf] = council_area(json.load(open(os.path.join(REPO, sf), encoding='utf-8')).get('council') or '')
+                with open(full, encoding='utf-8') as fh:
+                    councils[sf] = council_area(json.load(fh).get('council') or '')
             except (OSError, ValueError):
                 councils[sf] = ''
         return councils[sf]
 
     def modern_for(mk):
         return [p for p in name_hits.get(mk, ()) if span.get(p, (0, 9999))[1] >= 1918]
-
-    # A row whose label was blanked under the printed-label rule keeps the candidacy id it had
-    # before as its identity key, exactly as the registry build groups it (see
-    # label_blanked_identity_keys in build_person_registry_v2.py).
-    blanked, blanked_used = label_blanked_identity_keys(), set()
-    cur = {'used': set()}  # the blanked keys the file being stamped uses
-
-    def identity(c, constituency):
-        """(candidacy id, source person id) as the registry groups the row: a listed row's declared
-        key outranks its ElectionsIreland or IrelandElection id (declared_identity)."""
-        cid, spid = str(c.get('id') or '').strip(), str(c.get('sourcePersonId') or '').strip()
-        k = declared_row(blanked, doc2.get('key'), constituency, c)
-        if k in blanked:
-            cur['used'].add(k)
-            return declared_identity(blanked[k], cid, spid)
-        return cid, spid
-
-    life_book = person_lifespans.load()
-    by_pid = {e['personId']: e for e in entities}
-    lives = {}
 
     def life_of(pid):
         if pid not in lives:
@@ -207,22 +221,217 @@ def main():
     def outside_life(pid, when):
         return life_book.outside(when, life_of(pid), pid) if pid is not None else None
 
-    life_rows = []
+    uid = os.path.basename(path)[:-len('.json')]
+    used = set()
+    file_life = []
+    file_stats = collections.Counter()
+    with open(path, 'rb') as fh:
+        doc2 = json.loads(fh.read())
+    dirty = False
+    date = str(doc2.get('date') or '')
+    year = int(date[:4]) if date[:4].isdigit() else 0
+    local_contest = doc2.get('bodySlug') == 'ireland-local'
+    here = {'area': ''}
+
+    def identity(c, constituency):
+        cid, spid = str(c.get('id') or '').strip(), str(c.get('sourcePersonId') or '').strip()
+        k = declared_row(blanked, doc2.get('key'), constituency, c)
+        if k in blanked:
+            used.add(k)
+            return declared_identity(blanked[k], cid, spid)
+        return cid, spid
 
     def note_life(action, pid, why, c, constituency, how, when):
         life = life_of(pid) or {}
-        life_rows.append([action, pid, why, how, doc2.get('key'), constituency or '', c.get('name') or '', when,
+        file_life.append([action, pid, why, how, doc2.get('key'), constituency or '', c.get('name') or '', when,
                           c.get('sourcePersonId') or '', ' '.join(c.get('officialPersonIds') or []),
                           life.get('born') or '', life.get('died') or '', life.get('source') or ''])
 
+    def alive(options):
+        ok = [o for o in options if not outside_life(o[2], date)]
+        return ok or options
+
+    def stamp(c, constituency):
+        nonlocal dirty
+        cid, spid = identity(c, constituency)
+        owners = {p for o in c.get('officialPersonIds') or [] for p in by_official.get(o, ())}
+        pid = next(iter(owners)) if len(owners) == 1 else None
+        how = 'by-official-id' if pid else None
+        if not pid:
+            pid = pick(alive(by_person.get(spid, [])), year) if spid else None
+            how = 'by-source-person' if pid else None
+        if not pid:
+            pid = pick(alive(by_srcid.get(cid, [])), year)
+            how = ('by-name-id' if name_keyed_id(cid) else 'by-id') if pid else None
+        if not pid and local_contest:
+            mk = matchkey(c.get('name') or '')
+            mine = [p for p in local_names.get(mk, ()) if p in local_area
+                    and local_area[p][0] == here['area'] and local_area[p][1][0] <= year <= local_area[p][1][1]]
+            if len(mine) == 1:
+                pid, how = mine[0], 'by-name-local'
+        if not pid:
+            mk = matchkey(c.get('name') or '')
+            split_name = mk in ambiguous and any(p in explicit_era for p in name_hits.get(mk, ()))
+            narrowed = narrow(name_hits.get(mk, ()), year) if split_name else set()
+            if len(narrowed) == 1:
+                pid, how = next(iter(narrowed)), 'by-name'
+            elif mk in by_name:
+                pid, how = by_name[mk], 'by-name'
+            elif mk in by_name_group and not spid:
+                pid, how = by_name_group[mk], 'by-name-group'
+            elif mk in ambiguous and year >= 1918 and len(modern_for(mk)) == 1:
+                pid, how = modern_for(mk)[0], 'by-name-modern'
+            elif mk in ambiguous:
+                how = 'ambiguous-name'
+            else:
+                how = 'unresolved'
+        why = outside_life(pid, date)
+        if why and how in WEAK_RUNGS:
+            note_life('vetoed', pid, why, c, constituency, how, date)
+            pid, how = None, 'outside-life'
+        elif why:
+            note_life('kept', pid, why, c, constituency, how, date)
+        if how == 'by-name-id':
+            how = 'by-id'
+        file_stats[how] += 1
+        if c.get('personId') != pid:
+            c['personId'] = pid
+            dirty = True
+
+    referendum = str(doc2.get('contestType') or '') == 'referendum'
+    for r in doc2.get('results') or []:
+        here['area'] = area_of(r) if local_contest else ''
+        for c in (r.get('candidates') or []):
+            if referendum or c.get('candidacyKind') == 'party-list':
+                if c.pop('personId', None) is not None:
+                    dirty = True
+            elif (c.get('name') or '').strip():
+                stamp(c, r.get('constituency'))
+    stamped = collections.defaultdict(set)
+    for r in doc2.get('results') or []:
+        for c in (r.get('candidates') or []):
+            stamped[(str(r.get('constituency') or '').strip(), (c.get('name') or '').strip())].add(c.get('personId'))
+    for c in (doc2.get('mainLikeCandidateSummary') or []):
+        if referendum:
+            if c.pop('personId', None) is not None:
+                dirty = True
+            continue
+        if (c.get('name') or '').strip():
+            cid, spid = identity(c, c.get('constituency'))
+            mk = matchkey(c.get('name') or '')
+            own = stamped.get((str(c.get('constituency') or '').strip(), (c.get('name') or '').strip()), set())
+            pid = (next(iter(own)) if len(own) == 1 and None not in own else None) or (
+                   (pick(alive(by_person.get(spid, [])), year) if spid else None) or pick(alive(by_srcid.get(cid, [])), year)
+                   or by_name.get(mk) or (by_name_group.get(mk) if not spid else None))
+            if pid is not None and not own and not spid and outside_life(pid, date) \
+                    and (not cid or name_keyed_id(cid) or not by_srcid.get(cid)):
+                pid = None
+            if c.get('personId') != pid:
+                c['personId'] = pid
+                dirty = True
+    if dirty:
+        if not check:
+            dump_generated_json(path, doc2)
+            writes.append(path)
+    rec = {'used': sorted((list(k) for k in used), key=json.dumps), 'life': file_life, 'stats': dict(file_stats)}
+    return uid, dirty, list(used), file_life, dict(file_stats), rec, reads, writes
+
+
+_WORKER_STATE = None
+
+
+def _init_worker(reg_path):
+    global _WORKER_STATE
+    _WORKER_STATE = _build_state(reg_path)
+
+
+def _stamp_chunk(args):
+    paths, check = args
+    return [_stamp_one_file(_WORKER_STATE, p, check) for p in paths]
+
+
+def _lpt_buckets(paths, worker_count):
+    sized = sorted(((os.path.getsize(p), p) for p in paths), reverse=True)
+    buckets = [[] for _ in range(worker_count)]
+    loads = [0] * worker_count
+    for sz, p in sized:
+        best = min(range(worker_count), key=lambda i: loads[i])
+        buckets[best].append(p)
+        loads[best] += max(1, sz)
+    return [b for b in buckets if b]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--meta', default=DEFAULT_META,
+                    help='directory of election metadata JSON (default: render/metadata/elections-test2)')
+    args = ap.parse_args()
+    meta = args.meta
+
+    files = sorted(glob.glob(os.path.join(meta, '*.json')))
+    if not files:
+        sys.exit(f'FAIL: no election JSON found in {meta}\n'
+                 '  Nothing would be stamped. Check the path rather than the data:\n'
+                 '  the live metadata lives in render/metadata/elections-test2.')
+
+    # Build state in parent so trace_reads.py records REG, blanked-key sources, and lifespan books.
+    state = _build_state(REG)
+    blanked = state['blanked']
+    ambiguous = state['ambiguous']
+
     stats = collections.Counter()
     changed = 0
+    life_rows = []
+    blanked_used = set()
     plan = _UNITS['plan']()
     held_files = (_UNITS['read_cache'](plan, UNIT_CACHE) or {}).get('files')
     manifest_run = _UNITS['read_this_run'](plan, 'elections-manifest') if plan and plan['mode'] == 'units' else None
     # Only with this run's manifest step's list and the last run's cache: else every file is stamped.
     rebuilt = set(manifest_run.get('rebuilt') or []) if manifest_run and held_files is not None else None
     per_file = {}
+
+    to_process = []
+    for path in files:
+        uid = os.path.basename(path)[:-len('.json')]
+        held = held_files.get(uid) if rebuilt is not None else None
+        if held is not None and uid not in rebuilt:
+            continue
+        to_process.append(path)
+
+    results_by_uid = {}
+    worker_count = min(os.cpu_count() or 1, 16, max(1, len(to_process) // 24))
+    if worker_count > 1 and len(to_process) >= 48:
+        import builtins
+        import apply_person_ids_v2 as _self_mod
+        buckets = _lpt_buckets(to_process, worker_count)
+        suppress = getattr(builtins, '__civgraph_trace_suppress_spawn__', None)
+        trace_note = getattr(builtins, '__civgraph_trace_note__', None)
+        if suppress is not None:
+            suppress[0] += 1
+        try:
+            with ProcessPoolExecutor(
+                max_workers=len(buckets),
+                initializer=_self_mod._init_worker,
+                initargs=(REG,),
+            ) as pool:
+                for chunk_out in pool.map(_self_mod._stamp_chunk, [(b, args.check) for b in buckets]):
+                    for res in chunk_out:
+                        results_by_uid[res[0]] = res
+                        if trace_note is not None:
+                            for rp in res[6]:
+                                trace_note('r', rp)
+                            for wp in res[7]:
+                                trace_note('w', wp)
+        finally:
+            if suppress is not None:
+                suppress[0] -= 1
+    else:
+        for path in to_process:
+            res = _stamp_one_file(state, path, args.check)
+            results_by_uid[res[0]] = res
+
+    # Merge in exact sorted `files` order for 100% deterministic life_rows, stats, and caches.
     for path in files:
         uid = os.path.basename(path)[:-len('.json')]
         held = held_files.get(uid) if rebuilt is not None else None
@@ -232,121 +441,13 @@ def main():
             stats.update(held['stats'])
             per_file[uid] = held
             continue
-        cur['used'], rows_before, stats_before = set(), len(life_rows), stats.copy()
-        doc2 = json.load(open(path, encoding='utf-8'))
-        dirty = False
-        date = str(doc2.get('date') or '')
-        year = int(date[:4]) if date[:4].isdigit() else 0
-
-        local_contest = doc2.get('bodySlug') == 'ireland-local'
-        here = {'area': ''}
-
-        def alive(options):
-            """The (lo, hi, pid) options whose person was alive and 18 at the contest, or all of
-            them where none was (the caller decides what a choice outside the life means)."""
-            ok = [o for o in options if not outside_life(o[2], date)]
-            return ok or options
-
-        def stamp(c, constituency):
-            nonlocal dirty
-            cid, spid = identity(c, constituency)
-            owners = {p for o in c.get('officialPersonIds') or [] for p in by_official.get(o, ())}
-            pid = next(iter(owners)) if len(owners) == 1 else None
-            how = 'by-official-id' if pid else None
-            if not pid:
-                pid = pick(alive(by_person.get(spid, [])), year) if spid else None
-                how = 'by-source-person' if pid else None
-            if not pid:
-                pid = pick(alive(by_srcid.get(cid, [])), year)
-                how = ('by-name-id' if name_keyed_id(cid) else 'by-id') if pid else None
-            if not pid and local_contest:
-                mk = matchkey(c.get('name') or '')
-                mine = [p for p in local_names.get(mk, ()) if p in local_area
-                        and local_area[p][0] == here['area'] and local_area[p][1][0] <= year <= local_area[p][1][1]]
-                if len(mine) == 1:
-                    pid, how = mine[0], 'by-name-local'
-            if not pid:
-                mk = matchkey(c.get('name') or '')
-                # A name made ambiguous only by a split-off person (official id, lifespan) still
-                # names one person in a year outside that split.
-                split_name = mk in ambiguous and any(p in explicit_era for p in name_hits.get(mk, ()))
-                narrowed = narrow(name_hits.get(mk, ()), year) if split_name else set()
-                if len(narrowed) == 1:
-                    pid, how = next(iter(narrowed)), 'by-name'
-                elif mk in by_name:
-                    pid, how = by_name[mk], 'by-name'
-                elif mk in by_name_group and not spid:
-                    pid, how = by_name_group[mk], 'by-name-group'
-                elif mk in ambiguous and year >= 1918 and len(modern_for(mk)) == 1:
-                    # The 1832-1918 Westminster results added namesakes -- a James Cosgrave
-                    # of 1914, a William Browne of 1841 -- to names that were unique among the
-                    # post-1918 records, and made them ambiguous. A post-1918 contest takes
-                    # the one post-1918 person of that name, exactly as it did before; a name
-                    # shared among post-1918 people stays unresolved, as it always has.
-                    pid, how = modern_for(mk)[0], 'by-name-modern'
-                elif mk in ambiguous:
-                    how = 'ambiguous-name'
-                else:
-                    how = 'unresolved'
-            why = outside_life(pid, date)
-            if why and how in WEAK_RUNGS:
-                note_life('vetoed', pid, why, c, constituency, how, date)
-                pid, how = None, 'outside-life'
-            elif why:
-                note_life('kept', pid, why, c, constituency, how, date)
-            if how == 'by-name-id':
-                how = 'by-id'
-            stats[how] += 1
-            if c.get('personId') != pid:
-                c['personId'] = pid
-                dirty = True
-
-        # Referendum options are not people: strip any personId rather than stamp one.
-        referendum = str(doc2.get('contestType') or '') == 'referendum'
-        for r in doc2.get('results') or []:
-            here['area'] = area_of(r) if local_contest else ''
-            for c in (r.get('candidates') or []):
-                # A party's list (candidacyKind "party-list", the 1996 Forum) is not a person
-                # either (owner, 4 Dec 2026): no personId.
-                if referendum or c.get('candidacyKind') == 'party-list':
-                    if c.pop('personId', None) is not None:
-                        dirty = True
-                elif (c.get('name') or '').strip():
-                    stamp(c, r.get('constituency'))
-        # A summary row restates a candidacy stamped just above, so it takes that stamp.
-        # Re-derived from the summary row's own fields, 25 rows carried an id their own
-        # candidacy did not.
-        stamped = collections.defaultdict(set)
-        for r in doc2.get('results') or []:
-            for c in (r.get('candidates') or []):
-                stamped[(str(r.get('constituency') or '').strip(), (c.get('name') or '').strip())].add(c.get('personId'))
-        for c in (doc2.get('mainLikeCandidateSummary') or []):
-            if referendum:
-                if c.pop('personId', None) is not None:
-                    dirty = True
-                continue
-            if (c.get('name') or '').strip():
-                cid, spid = identity(c, c.get('constituency'))
-                mk = matchkey(c.get('name') or '')
-                own = stamped.get((str(c.get('constituency') or '').strip(), (c.get('name') or '').strip()), set())
-                pid = (next(iter(own)) if len(own) == 1 and None not in own else None) or (
-                       (pick(alive(by_person.get(spid, [])), year) if spid else None) or pick(alive(by_srcid.get(cid, [])), year)
-                       or by_name.get(mk) or (by_name_group.get(mk) if not spid else None))
-                # The candidacy above's veto, for a summary row stamped on its own fields: never a
-                # person who was dead or under 18, on a name or a name-and-party id.
-                if pid is not None and not own and not spid and outside_life(pid, date) \
-                        and (not cid or name_keyed_id(cid) or not by_srcid.get(cid)):
-                    pid = None
-                if c.get('personId') != pid:
-                    c['personId'] = pid
-                    dirty = True
+        _, dirty, used_list, file_life, file_stats, rec, _, _ = results_by_uid[uid]
         if dirty:
             changed += 1
-            if not args.check:
-                dump_generated_json(path, doc2)
-        blanked_used |= cur['used']
-        per_file[uid] = {'used': sorted((list(k) for k in cur['used']), key=json.dumps), 'life': life_rows[rows_before:],
-                         'stats': dict(stats - stats_before)}
+        blanked_used.update(used_list)
+        life_rows.extend(file_life)
+        stats.update(file_stats)
+        per_file[uid] = rec
 
     check_label_blanked_used(blanked, blanked_used)
     if not args.check:

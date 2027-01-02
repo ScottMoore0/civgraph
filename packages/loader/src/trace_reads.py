@@ -61,6 +61,8 @@ def install(trace_file):
             return bool(flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND))
         return False
 
+    suppress_spawn = [0]
+
     def hook(event, args):
         try:
             if event == 'open':
@@ -77,7 +79,8 @@ def install(trace_file):
                 note('r', args[0])
                 note('w', args[1])
             elif event in ('subprocess.Popen', 'os.system', 'os.exec', 'os.spawn', 'os.posix_spawn', 'os.startfile'):
-                note(None, why=f'runs a command ({event})')
+                if not suppress_spawn[0]:
+                    note(None, why=f'runs a command ({event})')
         except Exception:  # a trace never changes the call
             pass
 
@@ -89,6 +92,8 @@ def install(trace_file):
 
     import builtins
     builtins.__civgraph_trace_declare__ = declare
+    builtins.__civgraph_trace_note__ = note
+    builtins.__civgraph_trace_suppress_spawn__ = suppress_spawn
 
     real_stat, real_lstat = os.stat, os.lstat
 

@@ -305,7 +305,7 @@ export function createPartyResolver(registry) {
       const slug = retired.get(narrowed.id) || narrowed.id;
       return { id: slug, name: /** @type {string} */ (nameOf.get(`party:${slug}`)), folded: true };
     }
-    const hit = cache.get(key);
+    const hit = cache.get(text);
     if (hit) return hit;
     /** @type {ResolvedParty} */
     let out;
@@ -319,7 +319,7 @@ export function createPartyResolver(registry) {
       const name = nameOf.get(`party:${slug}`) || text;
       out = { id: slug, name, folded: partyNameKey(name) !== key };
     }
-    cache.set(key, out);
+    cache.set(text, out);
     return out;
   };
   /** @param {string} id  a resolved id: is it the absence of a party? */

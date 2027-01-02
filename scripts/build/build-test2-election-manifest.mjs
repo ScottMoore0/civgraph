@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { ELECTION_BUNDLE_DIR, ELECTION_REPORT, ELECTION_SUMMARY_DIR } from '@civgraph/loader/paths.mjs';
 import { carry, declareKeyed, declareOutput, declareRoot, inUnit, mayKeep, readUnitCache, unitPlan, writeUnitCache } from '@civgraph/loader/units.mjs';
 import { electionBody } from '@civgraph/registries/election-bodies.mjs';
 import { areaResultsFirst, areaResultsSubtitle } from '@civgraph/core/area-results.mjs';
+import { writeNewGeneratedJson } from '../lib/stable-generated-json.mjs';
 import { ROOT, OUT_ANCHOR_DIR, OUT_MANIFEST, ELECTION_BODIES, ELECTION_ROOT } from './election-manifest/context.mjs';
 import { readJson, writeJson } from './election-manifest/records.mjs';
 import { buildLayerLookup, featureIndexForLayer, loadFeatureIndexes } from './election-manifest/feature-indexes.mjs';
 import { resultsOnlyElection, electionKey, compareElectionEntries } from './election-manifest/classify.mjs';
 import { resolveElectionGeography, buildReferendumGeographyModes, buildAreaResultsGeographyModes, resolveLocalGovernmentCouncilGeography } from './election-manifest/geography.mjs';
+import { exportAnchorCache, loadOrBuildAnchorIndex, seedAnchorCache } from './election-manifest/anchors.mjs';
 import { assertFeatureIndexesPresent } from './election-manifest/feature-index-check.mjs';
 import { buildUniqueElectionEntries, preserveExistingSummaryUrls, buildPreviousElectionKeyLookup } from './election-manifest/entries.mjs';
 import { buildElectionBundle } from './election-manifest/bundle.mjs';
@@ -40,10 +44,10 @@ const UNIT_CACHE = 'elections-manifest';
  * @param {ElectionEntry} entry
  * @param {string | null} previousKey
  * @param {string} args
- * @param {{ layerBySource: Map<string, MapLayer>, featureIndexes: Map<string, FeatureIndex> }} shared
+ * @param {{ layerBySource: Map<string, MapLayer>, featureIndexes: Map<string, FeatureIndex>, freshDir?: boolean }} shared
  * @returns {Promise<ElectionUnit>}
  */
-async function buildUnit(entry, previousKey, args, { layerBySource, featureIndexes }) {
+async function buildUnit(entry, previousKey, args, { layerBySource, featureIndexes, freshDir = false }) {
   const geography = resolveElectionGeography(entry);
   const councilGeography = resolveLocalGovernmentCouncilGeography(entry);
   const layer = geography?.sourceMapId ? layerBySource.get(geography.sourceMapId) : null;
@@ -69,7 +73,8 @@ async function buildUnit(entry, previousKey, args, { layerBySource, featureIndex
   const areaSubtitle = areaResultsSubtitle(geographyModes, areaResults?.units, areaResults?.unit);
   if (areaSubtitle) bundle.displaySubtitle = areaSubtitle;
   const bundlePath = path.join(OUT_DIR, `${bundle.key}.json`);
-  writeJson(bundlePath, bundle);
+  if (freshDir) writeNewGeneratedJson(bundlePath, bundle);
+  else writeJson(bundlePath, bundle);
 
   const manifestEntry = {
     key: bundle.key,
@@ -186,23 +191,162 @@ async function main() {
   let totalUnmatched = 0;
   /** @type {Record<string, ElectionUnit>} */
   const units = {};
-  /** @type {string[]} */
-  const rebuilt = [];
 
-  for (const entry of buildable) {
+  /** @typedef {{ idx: number, id: string, entry: ElectionEntry, previousKey: string | null, args: string }} BuildTask */
+  /** @type {Array<ElectionUnit | null>} */
+  const builtUnits = new Array(buildable.length).fill(null);
+  /** @type {BuildTask[]} */
+  const toBuild = [];
+
+  for (let idx = 0; idx < buildable.length; idx += 1) {
+    const entry = /** @type {ElectionEntry} */ (buildable[idx]);
     const id = electionKey(entry);
     const previousKey = previousKeyByKey.get(id) || null;
     const args = createHash('sha1').update(JSON.stringify({ entry, previousKey })).digest('hex');
     const before = keeping ? cached?.units?.[id] : undefined;
-    /** @type {ElectionUnit} */
-    let unit;
     if (before && before.args === args && mayKeep(plan, id) && existsSync(path.join(OUT_DIR, `${id}.json`))) {
       carry(id);
-      unit = before;
+      builtUnits[idx] = before;
     } else {
-      unit = await inUnit(id, () => buildUnit(entry, previousKey, args, { layerBySource, featureIndexes }));
-      rebuilt.push(id);
+      toBuild.push({ idx, id, entry, previousKey, args });
     }
+  }
+
+  /** @type {string[]} */
+  const rebuilt = toBuild.map((task) => task.id);
+  const freshDir = !keeping;
+  const workerCount = Math.min(Math.max(1, availableParallelism()), 16, Math.ceil(toBuild.length / 16));
+
+  if (workerCount <= 1 || toBuild.length < 32) {
+    for (const task of toBuild) {
+      builtUnits[task.idx] = await inUnit(task.id, () => buildUnit(task.entry, task.previousKey, task.args, { layerBySource, featureIndexes, freshDir }));
+    }
+  } else {
+    // Pre-warm anchor caches on the main thread so workers never race writing OUT_ANCHOR_DIR
+    // and never re-parse FlatGeobuf geometry files redundantly.
+    const warmedLayers = new Set();
+    /** @type {Map<string, FeatureIndex>} */
+    const workerFeatureIndexes = new Map();
+    const attachIndex = (/** @type {MapLayer | null | undefined} */ layer) => {
+      if (!layer) return;
+      const fi = featureIndexForLayer(featureIndexes, layer);
+      if (!fi) return;
+      if (layer.id) workerFeatureIndexes.set(layer.id, fi);
+      if (layer.sourceMapId) workerFeatureIndexes.set(layer.sourceMapId, fi);
+      if (layer.aliasTargetLayerId) workerFeatureIndexes.set(layer.aliasTargetLayerId, fi);
+    };
+    for (const task of toBuild) {
+      const geography = resolveElectionGeography(task.entry);
+      const layer = geography?.sourceMapId ? layerBySource.get(geography.sourceMapId) : null;
+      if (layer?.id && !warmedLayers.has(layer.id)) {
+        warmedLayers.add(layer.id);
+        attachIndex(layer);
+        await loadOrBuildAnchorIndex(layer, featureIndexForLayer(featureIndexes, layer));
+      }
+      const councilGeography = resolveLocalGovernmentCouncilGeography(task.entry);
+      const councilLayer = councilGeography?.sourceMapId ? layerBySource.get(councilGeography.sourceMapId) : null;
+      if (councilLayer?.id && !warmedLayers.has(councilLayer.id)) {
+        warmedLayers.add(councilLayer.id);
+        attachIndex(councilLayer);
+      }
+    }
+    const anchorEntries = exportAnchorCache();
+    // Prune MapLayer objects to the fields the election manifest uses so structuredClone to
+    // workers takes milliseconds instead of cloning 10 MB of map style/paint metadata per worker.
+    /** @type {Map<string, MapLayer>} */
+    const slimLayerBySource = new Map();
+    /** @type {Map<MapLayer, MapLayer>} */
+    const slimmed = new Map();
+    for (const [k, l] of layerBySource) {
+      let s = slimmed.get(l);
+      if (!s) {
+        s = {
+          id: l.id,
+          ...(l.sourceMapId !== undefined ? { sourceMapId: l.sourceMapId } : {}),
+          ...(l.labelProperty !== undefined ? { labelProperty: l.labelProperty } : {}),
+          ...(l.geometryType !== undefined ? { geometryType: l.geometryType } : {}),
+          ...(l.promoteId !== undefined ? { promoteId: l.promoteId } : {}),
+          ...(l.sourceFile !== undefined ? { sourceFile: l.sourceFile } : {}),
+          ...(l.featureIndexUrl !== undefined ? { featureIndexUrl: l.featureIndexUrl } : {}),
+          ...(l.aliasOf !== undefined ? { aliasOf: l.aliasOf } : {}),
+          ...(l.aliasTargetLayerId !== undefined ? { aliasTargetLayerId: l.aliasTargetLayerId } : {}),
+        };
+        slimmed.set(l, s);
+      }
+      slimLayerBySource.set(k, s);
+    }
+
+    // Longest-processing-time (LPT) bin packing by constituency count balances large local elections evenly.
+    const ordered = [...toBuild].sort((a, b) => (b.entry.constituencies?.length || 1) - (a.entry.constituencies?.length || 1));
+    /** @type {BuildTask[][]} */
+    const buckets = Array.from({ length: workerCount }, () => []);
+    const bucketLoads = new Array(workerCount).fill(0);
+    for (const task of ordered) {
+      let best = 0;
+      for (let w = 1; w < workerCount; w += 1) {
+        if (bucketLoads[w] < bucketLoads[best]) best = w;
+      }
+      /** @type {BuildTask[]} */ (buckets[best]).push(task);
+      bucketLoads[best] += Math.max(1, task.entry.constituencies?.length || 1);
+    }
+
+    const baseTrace = process.env['CIVGRAPH_TRACE_FILE'];
+    const scriptUrl = new URL(import.meta.url);
+    /** @type {string[]} */
+    const workerTraceFiles = [];
+    /** @type {Worker[]} */
+    const workers = [];
+    /** @type {Array<{ idx: number, unit: ElectionUnit, warnings: string[] }>} */
+    const completed = [];
+
+    try {
+      const results = await Promise.all(buckets.map((tasks, wIdx) => new Promise((resolve, reject) => {
+        const wTrace = baseTrace ? `${baseTrace}.w${wIdx}` : undefined;
+        if (wTrace) {
+          rmSync(wTrace, { force: true });
+          workerTraceFiles.push(wTrace);
+        }
+        const env = wTrace ? { ...process.env, CIVGRAPH_TRACE_FILE: wTrace } : process.env;
+        const worker = new Worker(scriptUrl, {
+          env,
+          workerData: { tasks, layerBySource: slimLayerBySource, featureIndexes: workerFeatureIndexes, anchorEntries, freshDir }
+        });
+        workers.push(worker);
+        /** @type {Array<{ idx: number, unit: ElectionUnit, warnings: string[] }> | null} */
+        let payload = null;
+        worker.on('message', (msg) => { payload = /** @type {Array<{ idx: number, unit: ElectionUnit, warnings: string[] }>} */ (msg); });
+        worker.on('error', reject);
+        worker.on('exit', (code) => {
+          if (code !== 0) reject(new Error(`election-manifest worker ${wIdx} exited ${code}`));
+          else resolve(payload || []);
+        });
+      })));
+      for (const batch of /** @type {Array<Array<{ idx: number, unit: ElectionUnit, warnings: string[] }>>} */ (results)) {
+        completed.push(...batch);
+      }
+    } finally {
+      await Promise.allSettled(workers.map((w) => w.terminate()));
+      if (baseTrace) {
+        for (const wTrace of workerTraceFiles) {
+          if (existsSync(wTrace)) {
+            appendFileSync(baseTrace, readFileSync(wTrace, 'utf8'));
+            rmSync(wTrace, { force: true });
+          }
+        }
+      }
+    }
+
+    completed.sort((a, b) => a.idx - b.idx);
+    for (const item of completed) {
+      for (const warning of item.warnings) console.warn(warning);
+      builtUnits[item.idx] = item.unit;
+    }
+  }
+
+  for (let idx = 0; idx < buildable.length; idx += 1) {
+    const entry = /** @type {ElectionEntry} */ (buildable[idx]);
+    const id = electionKey(entry);
+    const unit = /** @type {ElectionUnit} */ (builtUnits[idx]);
     units[id] = unit;
     totalMatched += unit.matched;
     totalUnmatched += unit.unmatched;
@@ -254,7 +398,37 @@ async function main() {
   console.log(`- report: ${path.relative(ROOT, OUT_REPORT)}`);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+async function runWorker() {
+  const { tasks, layerBySource, featureIndexes, anchorEntries, freshDir } = /** @type {{ tasks: Array<{ idx: number, id: string, entry: ElectionEntry, previousKey: string | null, args: string }>, layerBySource: Map<string, MapLayer>, featureIndexes: Map<string, FeatureIndex>, anchorEntries: Array<[string, import('./election-manifest/types.mjs').AnchorIndex]>, freshDir: boolean }} */ (workerData);
+  seedAnchorCache(anchorEntries);
+  /** @type {Array<{ idx: number, unit: ElectionUnit, warnings: string[] }>} */
+  const out = [];
+  const origWarn = console.warn;
+  /** @type {string[]} */
+  let currentWarnings = [];
+  console.warn = (...args) => {
+    currentWarnings.push(args.map(String).join(' '));
+  };
+  try {
+    for (const task of tasks) {
+      currentWarnings = [];
+      const unit = await inUnit(task.id, () => buildUnit(task.entry, task.previousKey, task.args, { layerBySource, featureIndexes, freshDir }));
+      out.push({ idx: task.idx, unit, warnings: currentWarnings });
+    }
+  } finally {
+    console.warn = origWarn;
+  }
+  parentPort?.postMessage(out);
+}
+
+if (!isMainThread && parentPort) {
+  runWorker().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+} else {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

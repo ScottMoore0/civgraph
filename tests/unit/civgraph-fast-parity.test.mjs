@@ -35,6 +35,7 @@ import {
   recordsValidateFast,
   scanFgbPromoteIdFast,
   scanPlacesFast,
+  scanSemanticGraphFast,
   scanSourceCacheFast,
   scanTilesFast,
   withCivgraphFast,
@@ -66,6 +67,7 @@ describe('civgraph-fast bridge & graceful fallback', () => {
 
     assert.equal(scanPlacesFast({ bin: null, files: [] }), null);
     assert.equal(scanFgbPromoteIdFast({ bin: null }), null);
+    assert.equal(scanSemanticGraphFast({ bin: null }), null);
     assert.equal(scanSourceCacheFast({ bin: null }), null);
     assert.equal(scanTilesFast({ bin: null }), null);
     assert.equal(recordsStableOrderFast({ bin: null, db: 'a', seed: 'b' }), null);
@@ -121,7 +123,8 @@ describe('civgraph-fast scan parity', { skip: !HAS_BIN }, () => {
     }
 
     const nodeProblems = relFiles.flatMap((f) => placeProblems(f, readFileSync(path.join(dir, f), 'utf8')));
-    const rustReport = scanPlacesFast({ root: dir, files: relFiles });
+    // Include a nonexistent path to verify ENOENT is skipped gracefully without inflating files_scanned.
+    const rustReport = scanPlacesFast({ root: dir, files: [...relFiles, 'does-not-exist.json'] });
     assert.ok(rustReport);
     assert.equal(rustReport.files_scanned, relFiles.length);
     const rustProblems = rustReport.findings.flatMap((f) => f.problems);
@@ -328,6 +331,253 @@ describe('civgraph-fast scan parity', { skip: !HAS_BIN }, () => {
     assert.equal(rust.mismatched[0]?.id, 'layer-bad');
     assert.equal(rust.mismatched[0]?.recorded, okSha);
     assert.equal(rust.mismatched[0]?.actual, changedSha);
+  });
+
+  it('scan semantic-graph matches scripts/check/rules/semantic-graph.mjs 100% (pass and fail)', async () => {
+    const { gzipSync } = await import('node:zlib');
+    const dir = path.join(TMP, 'semantic-graph-fixture');
+    const gdir = path.join(dir, 'data', 'graph');
+    const bdir = path.join(dir, 'data', 'browse');
+    mkdirSync(path.join(gdir, 'entity-shards'), { recursive: true });
+    mkdirSync(path.join(gdir, 'statement-shards'), { recursive: true });
+    mkdirSync(path.join(gdir, 'indexes', 'lookup', 'browse'), { recursive: true });
+    mkdirSync(path.join(gdir, 'indexes', 'lookup', 'entity'), { recursive: true });
+    mkdirSync(path.join(gdir, 'indexes', 'statements-by-subject-shards'), { recursive: true });
+    mkdirSync(path.join(gdir, 'exports'), { recursive: true });
+    mkdirSync(path.join(bdir, 'details'), { recursive: true });
+
+    const ts = '2027-01-01T00:00:00.000Z';
+    const writeJ = (/** @type {string} */ p, /** @type {unknown} */ d) => writeFileSync(p, JSON.stringify(d));
+    const bucketOf = (/** @type {string} */ key, /** @type {number} */ count) => {
+      let hash = 0x811c9dc5;
+      for (let i = 0; i < key.length; i += 1) {
+        hash ^= key.charCodeAt(i);
+        hash = Math.imul(hash, 0x01000193);
+      }
+      return (hash >>> 0) % count;
+    };
+
+    writeJ(path.join(gdir, 'entity-types.json'), {
+      types: [
+        { id: 'cg:entity-type:body', label: 'Body' },
+        { id: 'cg:entity-type:office', label: 'Office' },
+        { id: 'cg:entity-type:person', label: 'Person' },
+        { id: 'cg:entity-type:political-party', label: 'Party' },
+        { id: 'cg:entity-type:election', label: 'Election' },
+        { id: 'cg:entity-type:contest', label: 'Contest' },
+        { id: 'cg:entity-type:candidature', label: 'Candidature' },
+        { id: 'cg:entity-type:register-record', label: 'Register Record' },
+        { id: 'cg:entity-type:register-interest', label: 'Register Interest' },
+        { id: 'cg:entity-type:map-layer', label: 'Map Layer' },
+        { id: 'cg:entity-type:source', label: 'Source' },
+        { id: 'cg:entity-type:source-file', label: 'Source File' },
+        { id: 'cg:entity-type:feature-group', label: 'Feature Group' },
+        { id: 'cg:entity-type:geographic-feature', label: 'Geographic Feature' },
+      ],
+    });
+    writeJ(path.join(gdir, 'properties.json'), {
+      properties: [
+        { id: 'cg:property:register-record', label: 'Register record', valueType: 'entity' },
+        { id: 'cg:property:declared-interest', label: 'Declared interest', valueType: 'entity' },
+        { id: 'cg:property:has-candidature', label: 'Has candidature', valueType: 'entity' },
+        { id: 'cg:property:appeared-in-election', label: 'Appeared in election', valueType: 'entity' },
+        { id: 'cg:property:source-file', label: 'Source file', valueType: 'entity' },
+        { id: 'cg:property:download', label: 'Download', valueType: 'entity' },
+        { id: 'cg:property:provider', label: 'Provider', valueType: 'string' },
+        { id: 'cg:property:feature-in-layer', label: 'Feature in layer', valueType: 'entity' },
+        { id: 'cg:property:has-feature', label: 'Has feature', valueType: 'entity' },
+      ],
+    });
+
+    const entities = [
+      { id: 'cg:body:house-of-commons', label: 'House of Commons', typeIds: ['cg:entity-type:body'] },
+      { id: 'cg:body:northern-ireland-assembly', label: 'Northern Ireland Assembly', typeIds: ['cg:entity-type:body'] },
+      { id: 'cg:office:mp', label: 'MP', typeIds: ['cg:entity-type:office'] },
+      { id: 'cg:office:mla', label: 'MLA', typeIds: ['cg:entity-type:office'] },
+      { id: 'cg:person:carla-lockhart', label: 'Carla Lockhart', typeIds: ['cg:entity-type:person'] },
+      { id: 'cg:party:dup', label: 'DUP', typeIds: ['cg:entity-type:political-party'] },
+      { id: 'cg:election:ni-2022', label: 'NI 2022', typeIds: ['cg:entity-type:election'] },
+      { id: 'cg:contest:upper-bann-2022', label: 'Upper Bann 2022', typeIds: ['cg:entity-type:contest'] },
+      { id: 'cg:candidature:carla-2022', label: 'Carla 2022', typeIds: ['cg:entity-type:candidature'] },
+      { id: 'cg:reg:carla', label: 'Carla Register', typeIds: ['cg:entity-type:register-record'] },
+      { id: 'cg:reg-int:carla-1', label: 'Interest 1', typeIds: ['cg:entity-type:register-interest'] },
+      { id: 'cg:map:counties', label: 'Counties', typeIds: ['cg:entity-type:map-layer'] },
+      { id: 'cg:source:eoni', label: 'EONI', typeIds: ['cg:entity-type:source'] },
+      { id: 'cg:file:map-src', label: 'Map Src', typeIds: ['cg:entity-type:source-file'], attributes: { url: 'https://example.test/map.fgb' } },
+      { id: 'cg:file:dl', label: 'DL', typeIds: ['cg:entity-type:source-file'], attributes: { url: 'https://example.test/eoni.csv' } },
+      { id: 'cg:fgroup:counties', label: 'Counties FG', typeIds: ['cg:entity-type:feature-group'] },
+      { id: 'cg:gfeat:antrim', label: 'Antrim', typeIds: ['cg:entity-type:geographic-feature'] },
+    ];
+    const statements = [
+      { id: 's1', subjectId: 'cg:person:carla-lockhart', propertyId: 'cg:property:register-record', value: { type: 'entity', id: 'cg:reg:carla' }, references: [{ sourceId: 'cg:source:eoni' }] },
+      { id: 's2', subjectId: 'cg:reg:carla', propertyId: 'cg:property:declared-interest', value: { type: 'entity', id: 'cg:reg-int:carla-1' }, references: [{ sourceId: 'cg:source:eoni' }] },
+      { id: 's3', subjectId: 'cg:person:carla-lockhart', propertyId: 'cg:property:has-candidature', value: { type: 'entity', id: 'cg:candidature:carla-2022' } },
+      { id: 's4', subjectId: 'cg:party:dup', propertyId: 'cg:property:appeared-in-election', value: { type: 'entity', id: 'cg:election:ni-2022' } },
+      { id: 's5', subjectId: 'cg:map:counties', propertyId: 'cg:property:source-file', value: { type: 'entity', id: 'cg:file:map-src' } },
+      { id: 's6', subjectId: 'cg:source:eoni', propertyId: 'cg:property:download', value: { type: 'entity', id: 'cg:file:dl' } },
+      { id: 's7', subjectId: 'cg:source:eoni', propertyId: 'cg:property:provider', value: { type: 'string', value: 'EONI' } },
+      { id: 's8', subjectId: 'cg:fgroup:counties', propertyId: 'cg:property:feature-in-layer', value: { type: 'entity', id: 'cg:map:counties' } },
+      { id: 's9', subjectId: 'cg:fgroup:counties', propertyId: 'cg:property:has-feature', value: { type: 'entity', id: 'cg:gfeat:antrim' } },
+    ];
+    writeJ(path.join(gdir, 'entity-shards', 'entities-000.json'), { items: entities });
+    writeJ(path.join(gdir, 'statement-shards', 'statements-000.json'), { items: statements });
+
+    const mappingItems = {
+      'maps:counties': 'cg:map:counties',
+      'persons:carla-lockhart': 'cg:person:carla-lockhart',
+      'parties:dup': 'cg:party:dup',
+      'elections:ni-2022': 'cg:election:ni-2022',
+      'sources:eoni': 'cg:source:eoni',
+      'register-interests:reg-carla': 'cg:reg:carla',
+    };
+    writeJ(path.join(gdir, 'indexes', 'browse-record-to-entity.json'), { items: mappingItems });
+
+    // Build 2-bucket lookup tables matching exact FNV-1a UTF-16 hash
+    /** @type {Record<string, string>[]} */
+    const bBuckets = [{}, {}];
+    for (const [k, v] of Object.entries(mappingItems)) {
+      /** @type {Record<string, string>} */ (bBuckets[bucketOf(k, 2)])[k] = v;
+    }
+    writeJ(path.join(gdir, 'indexes', 'lookup', 'browse', '0000.json'), { items: bBuckets[0] });
+    writeJ(path.join(gdir, 'indexes', 'lookup', 'browse', '0001.json'), { items: bBuckets[1] });
+
+    const subjectMapItems = { 'cg:person:carla-lockhart': '/data/graph/indexes/statements-by-subject-shards/statements-by-subject-0000.json' };
+    writeJ(path.join(gdir, 'indexes', 'statements-by-subject-map.json'), { items: subjectMapItems });
+    writeJ(path.join(gdir, 'indexes', 'statements-by-subject-shards', 'statements-by-subject-0000.json'), {
+      items: { 'cg:person:carla-lockhart': [statements[0]] },
+    });
+    /** @type {Record<string, { st: number }>[]} */
+    const eBuckets = [{}, {}];
+    /** @type {Record<string, { st: number }>} */ (eBuckets[bucketOf('cg:person:carla-lockhart', 2)])['cg:person:carla-lockhart'] = { st: 0 };
+    writeJ(path.join(gdir, 'indexes', 'lookup', 'entity', '0000.json'), { items: eBuckets[0] });
+    writeJ(path.join(gdir, 'indexes', 'lookup', 'entity', '0001.json'), { items: eBuckets[1] });
+    writeJ(path.join(gdir, 'indexes', 'lookup.json'), {
+      buckets: { browse: 2, entity: 2 },
+      bucketPad: 4,
+      urls: {
+        browse: '/data/graph/indexes/lookup/browse/{bucket}.json',
+        entity: '/data/graph/indexes/lookup/entity/{bucket}.json',
+      },
+      shards: { statements: { url: '/data/graph/indexes/statements-by-subject-shards/statements-by-subject-{n}.json', pad: 4 } },
+    });
+
+    // Browse files
+    writeJ(path.join(bdir, 'maps.json'), {
+      generatedAt: ts,
+      items: [{ slug: 'counties', sourceFiles: [{ url: 'https://example.test/map.fgb' }], downloads: [] }],
+    });
+    writeJ(path.join(bdir, 'persons.json'), {
+      generatedAt: ts,
+      items: [{ slug: 'carla-lockhart', name: 'Carla Lockhart', elections: [{ key: 'ni-2022', constituency: 'Upper Bann', party: 'DUP', status: 'Elected' }] }],
+    });
+    writeJ(path.join(bdir, 'parties.json'), { generatedAt: ts, items: [{ slug: 'dup', title: 'DUP' }] });
+    writeJ(path.join(bdir, 'elections.json'), { generatedAt: ts, items: [{ key: 'ni-2022', title: 'NI 2022' }] });
+    writeJ(path.join(bdir, 'sources.json'), {
+      generatedAt: ts,
+      items: [
+        { slug: 'eoni', id: 'eoni', detailUrl: '/data/browse/details/src-0.json' },
+        { slug: 'excluded-pxstat', id: 'approved-publication:cso-pxstat-001', downloads: [{ url: 'https://example.test/ignored.csv' }] },
+      ],
+    });
+    writeJ(path.join(bdir, 'details', 'src-0.json'), {
+      items: [{ slug: 'eoni', id: 'eoni', downloads: [{ url: 'https://example.test/eoni.csv' }] }],
+    });
+    writeJ(path.join(bdir, 'register-interests.json'), {
+      generatedAt: ts,
+      items: [{ slug: 'reg-carla', id: 'reg-carla', title: 'Carla Register', detailUrl: '/data/browse/details/reg-0.json' }],
+    });
+    writeJ(path.join(bdir, 'details', 'reg-0.json'), {
+      items: [{ slug: 'reg-carla', id: 'reg-carla', interests: [{ sourceRefs: ['ref1'] }] }],
+    });
+    writeJ(path.join(bdir, 'features.json'), {
+      generatedAt: ts,
+      items: [{ slug: 'counties', sampleFeatures: [{ name: 'Antrim' }] }],
+    });
+
+    // Exports
+    writeFileSync(path.join(gdir, 'exports', 'entities-000.jsonld.gz'), gzipSync(JSON.stringify({ '@graph': entities })));
+    writeFileSync(path.join(gdir, 'exports', 'statements-000.jsonld.gz'), gzipSync(JSON.stringify({ '@graph': statements })));
+    writeFileSync(path.join(gdir, 'exports', 'rdf-000.ndjson.gz'), gzipSync(statements.map((s) => JSON.stringify(s)).join('\n')));
+    writeFileSync(path.join(gdir, 'exports', 'prov-000.json.gz'), gzipSync(JSON.stringify({ items: [{ r: 1 }, { r: 2 }] })));
+    writeJ(path.join(gdir, 'exports', 'manifest.json'), { counts: { entities: entities.length, statements: statements.length, provenanceReferences: 2 } });
+    writeJ(path.join(gdir, 'exports', 'jsonld.json'), {
+      '@context': {},
+      entityCount: entities.length,
+      statementCount: statements.length,
+      entityShards: [{ url: '/data/graph/exports/entities-000.jsonld.gz', count: entities.length }],
+      statementShards: [{ url: '/data/graph/exports/statements-000.jsonld.gz', count: statements.length }],
+    });
+    writeFileSync(path.join(gdir, 'exports', 'rdf.ndjson'), [
+      JSON.stringify({ recordType: 'manifest', statementCount: statements.length }),
+      JSON.stringify({ recordType: 'shard', url: '/data/graph/exports/rdf-000.ndjson.gz', count: statements.length }),
+    ].join('\n'));
+    writeJ(path.join(gdir, 'exports', 'provenance.json'), {
+      referenceCount: 2,
+      shards: [{ url: '/data/graph/exports/prov-000.json.gz', count: 2 }],
+    });
+
+    writeJ(path.join(gdir, 'manifest.json'), {
+      inputs: { 'maps.json': ts, 'persons.json': ts },
+      registries: { entityTypes: '/data/graph/entity-types.json', properties: '/data/graph/properties.json' },
+      entities: { total: entities.length, shards: [{ url: '/data/graph/entity-shards/entities-000.json', count: entities.length }] },
+      statements: { total: statements.length, shards: [{ url: '/data/graph/statement-shards/statements-000.json', count: statements.length }] },
+      indexes: {
+        browseRecordToEntity: '/data/graph/indexes/browse-record-to-entity.json',
+        lookup: '/data/graph/indexes/lookup.json',
+        statementsBySubjectMap: '/data/graph/indexes/statements-by-subject-map.json',
+      },
+      exports: {
+        manifest: '/data/graph/exports/manifest.json',
+        jsonld: '/data/graph/exports/jsonld.json',
+        rdfNdjson: '/data/graph/exports/rdf.ndjson',
+        provenance: '/data/graph/exports/provenance.json',
+      },
+    });
+
+    const runPair = () => {
+      const cliArgs = ['scripts/check/rules/semantic-graph.mjs', '--root', dir, '--graph-dir', gdir, '--browse-dir', bdir];
+      const nodeRes = spawnSync(process.execPath, cliArgs, {
+        cwd: REPO_ROOT,
+        env: { ...process.env, CIVGRAPH_FAST_BIN: '0' },
+        encoding: 'utf8',
+      });
+      const envFast = { ...process.env };
+      delete envFast['CIVGRAPH_FAST_BIN'];
+      const rustRes = spawnSync(process.execPath, cliArgs, {
+        cwd: REPO_ROOT,
+        env: envFast,
+        encoding: 'utf8',
+      });
+      return { nodeRes, rustRes };
+    };
+
+    // 1. Clean passing graph
+    const passPair = runPair();
+    assert.equal(passPair.nodeRes.status, 0, passPair.nodeRes.stderr);
+    assert.equal(passPair.rustRes.status, 0, passPair.rustRes.stderr);
+    assert.equal(passPair.rustRes.stdout, passPair.nodeRes.stdout);
+    assert.equal(passPair.rustRes.stderr, passPair.nodeRes.stderr);
+
+    // 2. Inject multiple faults (stale input, unknown type, missing entity ref, broken lookup)
+    writeJ(path.join(bdir, 'maps.json'), {
+      generatedAt: '2027-01-02T00:00:00.000Z',
+      items: [{ slug: 'counties', sourceFiles: [{ url: 'https://example.test/map.fgb' }], downloads: [{ url: 'https://example.test/missing.csv' }] }],
+    });
+    const badStatements = [
+      ...statements,
+      { id: 's-bad', subjectId: 'cg:entity:ghost', propertyId: 'cg:property:unknown', value: { type: 'string', value: null } },
+    ];
+    writeJ(path.join(gdir, 'statement-shards', 'statements-000.json'), { items: badStatements });
+    const m = JSON.parse(readFileSync(path.join(gdir, 'manifest.json'), 'utf8'));
+    m.statements.total = badStatements.length;
+    m.statements.shards[0].count = badStatements.length;
+    writeJ(path.join(gdir, 'manifest.json'), m);
+
+    const failPair = runPair();
+    assert.equal(failPair.nodeRes.status, 1);
+    assert.equal(failPair.rustRes.status, 1);
+    assert.equal(failPair.rustRes.stdout, failPair.nodeRes.stdout);
+    assert.equal(failPair.rustRes.stderr, failPair.nodeRes.stderr);
   });
 });
 

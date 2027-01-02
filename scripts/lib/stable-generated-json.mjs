@@ -133,6 +133,24 @@ export function writeStableGeneratedJson(file, data, options = {}) {
   return nextData;
 }
 
+/**
+ * Write a freshly generated JSON file into a directory known not to hold a prior copy of `file`,
+ * applying the exact same 24 MiB Cloudflare Pages compact fallback and lock retry as
+ * `writeStableGeneratedJson` without redundant existence/read checks.
+ * @template T
+ * @param {string} file
+ * @param {T} data  JSON-serialisable
+ * @returns {T}
+ */
+export function writeNewGeneratedJson(file, data) {
+  const indented = `${JSON.stringify(data, null, 2)}\n`;
+  const nextText = Buffer.byteLength(indented, 'utf8') > PAGES_SAFE_BYTES
+    ? `${JSON.stringify(data)}\n`
+    : indented;
+  writeWithLockRetry(file, nextText);
+  return data;
+}
+
 // Windows Defender and the search indexer briefly lock a large file just written or read, and
 // the write then fails with UNKNOWN / EBUSY / EPERM. The lock clears within seconds, so wait and
 // retry rather than fail a long build on one file. scripts/ingest/persons/generated_json.py does the same.

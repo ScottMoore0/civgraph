@@ -55,6 +55,8 @@ export {
  * @typedef {{ same: number, writtenDown: number, noLocal: number, known: string[], faults: string[] }} FastSourceCacheReport
  * @typedef {{ id: string, recorded: string, actual: string, message: string }} FastTileMismatch
  * @typedef {{ checked: number, skipped: number, aliases: number, unrecorded: string[], baselineUnrecorded: number, mismatched: FastTileMismatch[] }} FastTilesReport
+ * @typedef {{ path: string, bytes: number }} FastOversizedFile
+ * @typedef {{ missingManifest: boolean, entityCount: number, statementCount: number, referenceCount: number, registerRecordCount: number, declaredInterestCount: number, carlaId: string | null, carlaStatementShardUrl: string | null, errorsBeforeExports: string[], oversizedFiles: FastOversizedFile[] }} FastSemanticGraphReport
  * @typedef {{ fingerprints: Record<string, string>, listFingerprint: string | null, emptyFingerprint: string }} FastTypeFingerprint
  * @typedef {{ types: Record<string, FastTypeFingerprint | null> }} FastSitemapFingerprintReport
  */
@@ -150,6 +152,26 @@ export function scanTilesFast(options = {}) {
   if (options.metadata) args.push('--metadata', options.metadata);
   if (options.baseline) args.push('--baseline', options.baseline);
   return runCivgraphFast(args, options.bin !== undefined ? { bin: options.bin } : {});
+}
+
+/**
+ * Accelerated `scan semantic-graph` (parity with `scripts/check/rules/semantic-graph.mjs`).
+ * @param {{ root?: string | undefined, graphDir?: string | undefined, browseDir?: string | undefined, maxFileBytes?: number | undefined, bin?: string | null | undefined }} [options]
+ * @returns {FastSemanticGraphReport | null}
+ */
+export function scanSemanticGraphFast(options = {}) {
+  const args = ['scan', 'semantic-graph', '--root', options.root ?? REPO_ROOT];
+  if (options.graphDir) args.push('--graph-dir', options.graphDir);
+  if (options.browseDir) args.push('--browse-dir', options.browseDir);
+  if (options.maxFileBytes !== undefined) args.push('--max-file-bytes', String(options.maxFileBytes));
+  try {
+    return runCivgraphFast(args, options.bin !== undefined ? { bin: options.bin } : {});
+  } catch (error) {
+    // Graceful pure-Node fallback if an older binary on disk predates `scan semantic-graph`.
+    const msg = error instanceof Error ? error.message : String(error);
+    if (msg.includes("unrecognized subcommand 'semantic-graph'")) return null;
+    throw error;
+  }
 }
 
 /**

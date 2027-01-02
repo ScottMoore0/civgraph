@@ -55,11 +55,20 @@ function parentMapIdForVariant(sourceMapId) {
 export function featureIndexForLayer(featureIndexes, layer, extraKey = null) {
   if (!layer) return null;
   // A layer with no sourceMapId looks up undefined, which finds nothing.
-  return featureIndexes.get(layer.id)
+  const cached = featureIndexes.get(layer.id)
     || featureIndexes.get(/** @type {string} */ (layer.sourceMapId))
     || (layer.aliasTargetLayerId ? featureIndexes.get(layer.aliasTargetLayerId) : null)
-    || (extraKey ? featureIndexes.get(extraKey) : null)
-    || null;
+    || (extraKey ? featureIndexes.get(extraKey) : null);
+  if (cached) return cached;
+  // Lazy-load on demand for secondary layers (e.g. referendum/area-results modes in workers).
+  const file = path.join(FEATURE_INDEX_DIR, `${layer.id}.json`);
+  const aliasFile = layer.aliasOf ? path.join(FEATURE_INDEX_DIR, `${layer.aliasOf}-vector.json`) : null;
+  const indexFile = existsSync(file) ? file : aliasFile && existsSync(aliasFile) ? aliasFile : null;
+  if (!indexFile) return null;
+  const index = readJson(indexFile);
+  featureIndexes.set(layer.id, index);
+  if (layer.sourceMapId) featureIndexes.set(layer.sourceMapId, index);
+  return index;
 }
 
 /**

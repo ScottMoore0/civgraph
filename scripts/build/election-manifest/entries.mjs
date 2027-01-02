@@ -185,78 +185,111 @@ export function buildPreviousElectionKeyLookup(entries) {
   /** @type {Map<string, string>} */
   const previousByKey = new Map();
   const ordered = [...entries].sort((a, b) => String(a.date).localeCompare(String(b.date)) || electionKey(a).localeCompare(electionKey(b)));
-  for (const entry of ordered) {
-    const previous = findPreviousComparableElection(entry, ordered);
-    if (previous) previousByKey.set(electionKey(entry), electionKey(previous));
+
+  /**
+   * Precompute classification, group, and area sets once per entry (O(N)) rather than repeating
+   * them across every (entry, candidate) pair (O(N^2), >8M calls).
+   * @typedef {{
+   *   entry: ElectionEntry,
+   *   key: string,
+   *   date: string,
+   *   kind: string | null | undefined,
+   *   contestType: string | null | undefined,
+   *   group: string | null,
+   *   staggered: boolean,
+   *   pr1920Belfast: boolean,
+   *   areas: Set<string> | null
+   * }} IndexedEntry
+   */
+
+  /** @type {IndexedEntry[]} */
+  const indexed = ordered.map((entry) => {
+    const metadata = classifyElection(entry);
+    return {
+      entry,
+      key: electionKey(entry),
+      date: String(entry.date || ''),
+      kind: metadata.kind,
+      contestType: metadata.contestType,
+      group: comparableElectionGroup(entry),
+      staggered: isRoiStaggeredRound(entry),
+      pr1920Belfast: entry?.bodySlug === 'belfast-county-borough-council' && String(entry?.date || '').startsWith('1920'),
+      areas: null
+    };
+  });
+
+  /** @param {IndexedEntry} item */
+  const areasOf = (item) => {
+    if (item.areas === null) item.areas = normalizedElectionAreas(item.entry);
+    return item.areas;
+  };
+
+  /** @type {Map<string, IndexedEntry[]>} */
+  const byGroup = new Map();
+  /** @type {IndexedEntry[]} */
+  const westminsterGenerals = [];
+  for (const item of indexed) {
+    if (item.contestType !== 'election' || item.staggered || !item.group) continue;
+    let list = byGroup.get(item.group);
+    if (!list) {
+      list = [];
+      byGroup.set(item.group, list);
+    }
+    list.push(item);
+    if (item.group === 'westminster' && item.kind === 'general') westminsterGenerals.push(item);
+  }
+
+  for (const item of indexed) {
+    if (!item.group || item.contestType !== 'election' || item.staggered) continue;
+    const candidates = byGroup.get(item.group) || [];
+    /** @type {IndexedEntry | null} */
+    let previous = null;
+
+    if (item.kind === 'by-election') {
+      const currentAreas = areasOf(item);
+      for (let i = candidates.length - 1; i >= 0; i -= 1) {
+        const cand = /** @type {IndexedEntry} */ (candidates[i]);
+        if (cand.date >= item.date || cand.key === item.key) continue;
+        if (item.entry.bodySlug === 'belfast-county-borough-council' && item.pr1920Belfast !== cand.pr1920Belfast) continue;
+        if (setsOverlapOrEmpty(currentAreas, areasOf(cand))) {
+          previous = cand;
+          break;
+        }
+      }
+    } else {
+      for (let i = candidates.length - 1; i >= 0; i -= 1) {
+        const cand = /** @type {IndexedEntry} */ (candidates[i]);
+        if (cand.date >= item.date || cand.key === item.key || cand.kind !== 'general') continue;
+        if (item.entry.bodySlug === 'belfast-county-borough-council' && item.pr1920Belfast !== cand.pr1920Belfast) continue;
+        previous = cand;
+        break;
+      }
+      if (!previous && item.group === 'dail') {
+        for (let i = westminsterGenerals.length - 1; i >= 0; i -= 1) {
+          const cand = /** @type {IndexedEntry} */ (westminsterGenerals[i]);
+          if (cand.date < item.date) {
+            previous = cand;
+            break;
+          }
+        }
+      }
+    }
+
+    if (previous) previousByKey.set(item.key, previous.key);
   }
   return previousByKey;
 }
 
 /**
- * @param {ElectionEntry} entry
- * @param {ElectionEntry[]} orderedEntries
- * @returns {ElectionEntry | null}
+ * @param {Set<string>} current
+ * @param {Set<string>} previous
  */
-function findPreviousComparableElection(entry, orderedEntries) {
-  const metadata = classifyElection(entry);
-  const group = comparableElectionGroup(entry);
-  if (!group || metadata.contestType !== 'election') return null;
-  // One polling day of 1928, 1934, 1955 or 1960 holds only the councils that polled that day
-  // (roi-local-years.mjs), so it is compared with no other round, and no other round with it.
-  if (isRoiStaggeredRound(entry)) return null;
-
-  const entryDate = String(entry.date || '');
-  const entryKey = electionKey(entry);
-  const previousEntries = orderedEntries.filter((candidate) => {
-    const candidateMetadata = classifyElection(candidate);
-    if (candidateMetadata.contestType !== 'election') return false;
-    const candidateKey = electionKey(candidate);
-    if (candidateKey === entryKey) return false;
-    if (isRoiStaggeredRound(candidate)) return false;
-    if (String(candidate.date || '') >= entryDate) return false;
-    if (!sameCouncilWardScheme(entry, candidate)) return false;
-    return comparableElectionGroup(candidate) === group;
-  });
-
-  if (metadata.kind === 'by-election') {
-    const matchingArea = previousEntries
-      .filter((candidate) => electionsOverlapByArea(entry, candidate))
-      .sort(compareElectionEntriesAsc);
-    return matchingArea.at(-1) || null;
+function setsOverlapOrEmpty(current, previous) {
+  if (!current.size || !previous.size) return true;
+  for (const key of current) {
+    if (previous.has(key)) return true;
   }
-
-  const previousGeneral = previousEntries
-    .filter((candidate) => classifyElection(candidate).kind === 'general')
-    .sort(compareElectionEntriesAsc)
-    .at(-1);
-  if (previousGeneral) return previousGeneral;
-
-  if (group === 'dail') {
-    return orderedEntries
-      .filter((candidate) => {
-        const candidateMetadata = classifyElection(candidate);
-        return candidateMetadata.contestType === 'election'
-          && candidateMetadata.kind === 'general'
-          && comparableElectionGroup(candidate) === 'westminster'
-          && String(candidate.date || '') < entryDate;
-      })
-      .sort(compareElectionEntriesAsc)
-      .at(-1) || null;
-  }
-
-  return null;
-}
-
-// Belfast's nine PR wards of January 1920 were replaced by the fifteen wards again from 1923, so
-// a later Belfast election is never compared with 1920: wards of the same name were different areas.
-/**
- * @param {ElectionEntry} entry
- * @param {ElectionEntry} candidate
- */
-function sameCouncilWardScheme(entry, candidate) {
-  if (entry?.bodySlug !== 'belfast-county-borough-council') return true;
-  const pr1920 = (/** @type {ElectionEntry} */ e) => String(e?.date || '').startsWith('1920');
-  return pr1920(entry) === pr1920(candidate);
+  return false;
 }
 
 /** @param {ElectionEntry} entry */
@@ -282,21 +315,6 @@ function comparableElectionGroup(entry) {
   return null;
 }
 
-/**
- * @param {ElectionEntry} entry
- * @param {ElectionEntry} candidate
- */
-function electionsOverlapByArea(entry, candidate) {
-  const current = normalizedElectionAreas(entry);
-  if (!current.size) return true;
-  const previous = normalizedElectionAreas(candidate);
-  if (!previous.size) return true;
-  for (const key of current) {
-    if (previous.has(key)) return true;
-  }
-  return false;
-}
-
 /** @param {ElectionEntry & { localBodies?: string[] | null }} entry */
 function normalizedElectionAreas(entry) {
   /** @type {Set<string>} */
@@ -310,12 +328,4 @@ function normalizedElectionAreas(entry) {
     if (normalized) names.add(normalized);
   }
   return names;
-}
-
-/**
- * @param {ElectionEntry} a
- * @param {ElectionEntry} b
- */
-function compareElectionEntriesAsc(a, b) {
-  return String(a.date || '').localeCompare(String(b.date || '')) || electionKey(a).localeCompare(electionKey(b));
 }

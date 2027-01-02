@@ -18,7 +18,8 @@ PAGES_SAFE_BYTES = 24 * 1024 * 1024
 
 def generated_json_text(doc):
     text = json.dumps(doc, ensure_ascii=False, indent=2) + '\n'
-    if len(text.encode('utf-8')) > PAGES_SAFE_BYTES:
+    # Fast path: UTF-8 byte length is at most 4x char length and at least 1x char length.
+    if len(text) > PAGES_SAFE_BYTES or (len(text) > PAGES_SAFE_BYTES // 4 and len(text.encode('utf-8')) > PAGES_SAFE_BYTES):
         text = json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n'
     return text
 

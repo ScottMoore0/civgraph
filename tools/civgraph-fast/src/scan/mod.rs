@@ -1,5 +1,6 @@
 pub mod fgb;
 pub mod places;
+pub mod semantic_graph;
 pub mod source_cache;
 pub mod tiles;
 
@@ -15,6 +16,8 @@ pub enum ScanCommand {
     SourceCache(source_cache::SourceCacheArgs),
     /// Verify tile source files against recorded tilePackage.sourceSha256 hashes.
     Tiles(tiles::TilesArgs),
+    /// Validate the semantic graph shards, lookup indexes, and browse coverage (check:graph parity).
+    SemanticGraph(semantic_graph::SemanticGraphArgs),
 }
 
 pub fn run(command: ScanCommand) -> Result<(), String> {
@@ -23,5 +26,6 @@ pub fn run(command: ScanCommand) -> Result<(), String> {
         ScanCommand::FgbPromoteId(args) => fgb::run(args),
         ScanCommand::SourceCache(args) => source_cache::run(args),
         ScanCommand::Tiles(args) => tiles::run(args),
+        ScanCommand::SemanticGraph(args) => semantic_graph::run(args),
     }
 }
