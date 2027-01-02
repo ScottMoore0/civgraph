@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T01:53:32.565Z",
+  "updatedAt": "2027-01-02T02:06:23.965Z",
   "description": "Civgraph Performance Hillclimbing Leaderboard: real measured baselines, ratcheted best values, targets, and regression ceilings across all 6 performance arenas.",
   "items": [
     {
@@ -27,7 +27,7 @@
         "kind": "records-transform",
         "key": "transform graph"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "records-stable-order",
@@ -56,7 +56,7 @@
           "stable order (graph)"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "records-transform-elections",
@@ -81,7 +81,7 @@
         "kind": "records-transform",
         "key": "transform elections"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "records-ingest-votes",
@@ -107,7 +107,7 @@
         "kind": "records-transform",
         "key": "ingest votes"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "records-ingest-graph",
@@ -133,7 +133,7 @@
         "kind": "records-transform",
         "key": "ingest graph"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "records-validate",
@@ -159,7 +159,7 @@
         "kind": "records-transform",
         "key": "validate"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "build-site-wall",
@@ -194,15 +194,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 86.8,
-      "current": 86.8,
-      "best": 86.8,
+      "current": 10.2,
+      "best": 10.2,
       "target": 5,
       "regressionTolerancePct": 15,
       "impact": 9,
       "frequency": 10,
       "effort": 2,
       "risk": 1,
-      "status": "queued",
+      "status": "climbed",
       "stageRef": "Stage 1 w104",
       "sourceNote": "check-timings.json = 86.8s contended (30.1s solo; Stage 1 w104 measured 6.2s)",
       "nextAction": "Land Stage 1 w104 single-pass AST/scanner optimisation (86.8s -> 6.2s), then trim below 5s",
@@ -210,7 +210,7 @@
         "kind": "check-timing",
         "key": "check:acceptance"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "check-sitemap",
@@ -220,15 +220,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 73.4,
-      "current": 73.4,
-      "best": 73.4,
+      "current": 20.6,
+      "best": 20.6,
       "target": 10,
       "regressionTolerancePct": 15,
       "impact": 8,
       "frequency": 10,
       "effort": 3,
       "risk": 2,
-      "status": "queued",
+      "status": "climbed",
       "stageRef": "Stage 2 w105",
       "sourceNote": "check-timings.json check:sitemap = 73.4s",
       "nextAction": "Stream sitemap diffing and move fingerprint hashing into Stage 2 Rust CLI (w105)",
@@ -236,7 +236,7 @@
         "kind": "check-timing",
         "key": "check:sitemap"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "check-public-record-places",
@@ -246,15 +246,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 64.6,
-      "current": 64.6,
-      "best": 64.6,
+      "current": 8.4,
+      "best": 8.4,
       "target": 1,
       "regressionTolerancePct": 15,
       "impact": 8,
       "frequency": 10,
       "effort": 2,
       "risk": 1,
-      "status": "queued",
+      "status": "climbed",
       "stageRef": "Stage 1 w104 + Stage 2 w105",
       "sourceNote": "check-timings.json = 64.6s (37.1s solo; Stage 1 w104 4.8s; Stage 2 Rust <1s)",
       "nextAction": "Land Stage 1 w104 fast regex scan (4.8s) and Stage 2 w105 Rust parallel scanner (<1s)",
@@ -262,7 +262,7 @@
         "kind": "check-timing",
         "key": "check:public-record-places"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "check-graph",
@@ -288,7 +288,7 @@
         "kind": "check-timing",
         "key": "check:graph"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "check-vector-promote-id",
@@ -298,15 +298,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 44.2,
-      "current": 44.2,
-      "best": 44.2,
+      "current": 2.4,
+      "best": 2.4,
       "target": 1,
       "regressionTolerancePct": 20,
       "impact": 7,
       "frequency": 10,
       "effort": 1,
       "risk": 1,
-      "status": "queued",
+      "status": "climbed",
       "stageRef": "Stage 1 w104",
       "sourceNote": "check-timings.json = 44.2s contended (13.2s solo; Stage 1 w104 0.70s)",
       "nextAction": "Land Stage 1 w104 batched metadata read (44.2s -> 0.70s)",
@@ -314,7 +314,7 @@
         "kind": "check-timing",
         "key": "check:vector-promote-id"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "lint-strict",
@@ -324,15 +324,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 36.7,
-      "current": 36.7,
-      "best": 36.7,
+      "current": 36.5,
+      "best": 36.5,
       "target": 3,
       "regressionTolerancePct": 15,
       "impact": 9,
       "frequency": 10,
       "effort": 2,
       "risk": 2,
-      "status": "queued",
+      "status": "climbed",
       "stageRef": "Stage 1 w104",
       "sourceNote": "check-timings.json lint:strict = 36.7s serial (Stage 1 w104 oxlint 0.44s / warm 2.63s)",
       "nextAction": "Land Stage 1 w104 oxlint fast path (0.44s) with cached ESLint fallback (2.63s)",
@@ -340,7 +340,7 @@
         "kind": "check-timing",
         "key": "lint:strict"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "check-types-total",
@@ -350,15 +350,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 90.7,
-      "current": 90.7,
-      "best": 90.7,
+      "current": 18.2,
+      "best": 18.2,
       "target": 25,
       "regressionTolerancePct": 15,
       "impact": 9,
       "frequency": 10,
       "effort": 3,
       "risk": 2,
-      "status": "queued",
+      "status": "saturated",
       "sourceNote": "check-timings.json pipeline (50.6s) + packages (30.0s) + ui (10.1s) = 90.7s",
       "nextAction": "Enable incremental tsbuildinfo caching for tsconfig.pipeline*.json and tsconfig.ui.json",
       "probe": {
@@ -369,7 +369,7 @@
           "check:types:ui"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "check-source-cache-and-tiles",
@@ -379,15 +379,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 46.7,
-      "current": 46.7,
-      "best": 46.7,
+      "current": 8,
+      "best": 8,
       "target": 8,
       "regressionTolerancePct": 15,
       "impact": 7,
       "frequency": 9,
       "effort": 2,
       "risk": 2,
-      "status": "queued",
+      "status": "saturated",
       "sourceNote": "check-timings.json check:source-cache (24.2s) + check:tile-content (22.5s) = 46.7s",
       "nextAction": "Cache mtime+size keyed SHA-256 digests and parallelise hashing across workers",
       "probe": {
@@ -397,7 +397,7 @@
           "check:tile-content"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "map-startup-metadata-index",
@@ -423,7 +423,7 @@
         "path": "render/metadata/maps-test-index.json",
         "normalizeEol": true
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "map-largest-lazy-chunk",
@@ -449,7 +449,7 @@
         "dir": "site/app/build/chunks",
         "suffix": ".js"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "map-entry-js-bytes",
@@ -474,7 +474,7 @@
         "kind": "file-bytes",
         "path": "site/app/build/app.bundle.js"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "shared-main-css-bytes",
@@ -499,7 +499,7 @@
         "kind": "file-bytes",
         "path": "build/main.css"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "map-entry-css-bytes",
@@ -524,7 +524,7 @@
         "kind": "file-bytes",
         "path": "site/app/build/app.bundle.css"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "elections-css-bytes",
@@ -549,7 +549,7 @@
         "kind": "file-bytes",
         "path": "build/elections.css"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "critical-css-bytes",
@@ -574,7 +574,7 @@
         "kind": "file-bytes",
         "path": "build/main.critical.css"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "edge-d1-query-plans",
@@ -599,7 +599,7 @@
         "kind": "api-sql-scan-risk",
         "dir": "packages/api/src/queries"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "edge-dist-file-count",
@@ -623,7 +623,7 @@
       "probe": {
         "kind": "pages-dist-file-count"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "edge-i18n-payload-bytes",
@@ -651,7 +651,7 @@
           "site/assets/i18n/names.ga.json"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "gis-pmtiles-metadata-footprint",
@@ -679,7 +679,7 @@
           "render/metadata/cdn-upload-manifest.json"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "gis-feature-thumbnails-bytes",
@@ -707,7 +707,7 @@
           "data/database/feature-thumbnails"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     },
     {
       "id": "repo-tracked-size-and-worktrees",
@@ -731,7 +731,7 @@
       "probe": {
         "kind": "git-worktree-count"
       },
-      "lastMeasuredAt": "2027-01-02T01:53:32.565Z"
+      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
     }
   ]
 }
