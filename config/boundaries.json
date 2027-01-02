@@ -348,6 +348,14 @@
       ],
       "node": false
     },
+    "civgraph-fast": {
+      "//": "Offline native Rust CLI accelerator (tools/civgraph-fast/, owner-approved R1+R3, dev and CI check job only; never required by Cloudflare Pages build:site). Invoked optionally through scripts/lib/civgraph-fast.mjs with automatic pure-Node fallback.",
+      "paths": [
+        "tools/civgraph-fast/"
+      ],
+      "allow": [],
+      "node": true
+    },
     "scripts": {
       "paths": [
         "scripts/",

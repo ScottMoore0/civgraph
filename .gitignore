@@ -478,3 +478,6 @@ data/database/corpus-index.private.json
 
 # A worktree made by npm run worktree:new preloads its write guard from here (scripts/dev/worktree/).
 /.npmrc
+
+# Offline Rust CLI accelerator build artifacts (tools/civgraph-fast/, compiled locally and in CI check job only).
+tools/civgraph-fast/target/

@@ -1,0 +1,30 @@
+[package]
+name = "civgraph-fast"
+version = "0.1.0"
+edition = "2021"
+description = "Offline native Rust CLI accelerator for Civgraph CPU-bound validation, SQLite records, and semantic graph pipelines"
+license = "MIT"
+
+[dependencies]
+aho-corasick = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+hex = "0.4"
+ignore = "0.4"
+md-5 = "0.10"
+memchr = "2"
+rayon = "1"
+regex = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+ryu = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha1 = "0.10"
+sha2 = "0.10"
+unicode-normalization = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

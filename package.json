@@ -244,6 +244,8 @@
     "contributions:fetch": "node scripts/intake/contribution-attachments.mjs --fetch",
     "inspect:fgb": "node tools/inspect-fgb.mjs",
     "diff:fgb": "node tools/diff-fgb.mjs",
+    "rust:build": "cargo build --release --manifest-path tools/civgraph-fast/Cargo.toml",
+    "rust:test": "cargo test --manifest-path tools/civgraph-fast/Cargo.toml",
     "check:doc-status": "node scripts/check/rules/doc-status.mjs",
     "check:browse-hidden": "node scripts/check/rules/browse-hidden-maps.mjs",
     "check:tile-freshness": "node scripts/check/rules/tile-source-freshness.mjs",

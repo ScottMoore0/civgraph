@@ -91,6 +91,14 @@ jobs:
       - name: Install Chromium for the browser specs (in the background)
         run: |
           (npx playwright install --with-deps chromium > "$RUNNER_TEMP/playwright-install.log" 2>&1; echo $? > "$RUNNER_TEMP/playwright-install.status") &
+      # Offline Rust accelerator CLI (tools/civgraph-fast/): speeds up CPU-bound validation,
+      # records stable-order/fingerprinting and graph stages in the check job only. Never needed
+      # by pages-build (Cloudflare Pages stays 100% pure Node).
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/civgraph-fast
+      - name: Build civgraph-fast native accelerator
+        run: npm run rust:build
       # The check runner starts the slowest checks first, by the last run's timings
       # (tmp/check-timings.json): kept between runs, so the first run of a fresh runner does too.
       - uses: actions/cache@v4
