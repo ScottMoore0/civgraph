@@ -20,6 +20,7 @@ import { licenceFor, overlayParts, parseCsv } from '../census-overlay.mjs';
 import { canRank, censusExplorerUrl, statisticRanks } from '../statistic-ranks.mjs';
 import { statisticCsvs } from '../public-map.mjs';
 import { statisticFactsHtml, statisticRanksBoxHtml, statisticRanksHtml } from '../views/statistic-details.mjs';
+import { isSearchPreviewEnabled } from '../../../ui/assets/search-preview-flag.js';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('../ui-controller-types.d.ts').MapFeature} MapFeature */
@@ -211,13 +212,16 @@ export class MapDetailsMethods {
 
         // Build references HTML (Wikipedia-style numbered list), the classic pane's. The catalogue at
         // /maps has one list, "Sources" (catalogue/view-maps.js mapSourcesHtml; owner, 23 Dec 2026).
+        const showSourceDrawer = isSearchPreviewEnabled();
         const referencesHtml = (map.references || []).map((ref, i) => {
             const num = i + 1;
             const label = ref.label ? this.escapeHtml(ref.label) : ref.url;
             const link = ref.url ? `<a href="${this.escapeHtml(ref.url)}" target="_blank" rel="noopener">${label}</a>` : label;
             const note = ref.note ? ` <span class="catalogue-detail__ref-note">${this.escapeHtml(ref.note)}</span>` : '';
             const accessed = ref.accessed ? ` <span class="catalogue-detail__ref-accessed">Accessed ${this.escapeHtml(ref.accessed)}</span>` : '';
-            const drawerBtn = `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${this.escapeHtml(ref.label || ref.url || '')}" data-source-url="${this.escapeHtml(ref.url || '')}" data-source-note="${this.escapeHtml(ref.note || '')}">Details</button>`;
+            const drawerBtn = showSourceDrawer
+                ? `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${this.escapeHtml(ref.label || ref.url || '')}" data-source-url="${this.escapeHtml(ref.url || '')}" data-source-note="${this.escapeHtml(ref.note || '')}">Details</button>`
+                : '';
             return `<div class="catalogue-detail__ref"><span class="catalogue-detail__ref-num">[${num}]</span> ${link}${note}${referenceFieldsHtml(/** @type {import('../../../core/src/reference-fields.mjs').ReferenceFields | undefined} */ (ref['fields']), (s) => this.escapeHtml(String(s)))}${accessed}${drawerBtn}</div>`;
         }).join('');
 

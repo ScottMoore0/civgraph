@@ -12,6 +12,7 @@ import {
   getContextualTipSpec,
   isApplePlatformHint,
 } from './contextual-tip-model.mjs';
+import { isSearchPreviewEnabled } from '../../../ui/assets/search-preview-flag.js';
 
 const TIP_ID = 'mapsContextualTip';
 
@@ -67,7 +68,8 @@ export function mountContextualTip({ signal, onResize, announce }) {
 
   const nav = /** @type {Navigator & { userAgentData?: { platform?: string } }} */ (navigator);
   const isApple = isApplePlatformHint(nav.userAgentData?.platform || nav.platform || '', nav.userAgent || '');
-  const spec = getContextualTipSpec({ isApple });
+  const includeGlobalSearch = isSearchPreviewEnabled();
+  const spec = getContextualTipSpec({ isApple, includeGlobalSearch });
 
   const strip = existing || document.createElement('div');
   strip.id = TIP_ID;
@@ -79,8 +81,7 @@ export function mountContextualTip({ signal, onResize, announce }) {
   const textWrap = document.createElement('p');
   textWrap.className = 'cg-map-tip__text';
 
-  const i18nLabels = ['maps.tip.search', 'maps.tip.fullscreen', 'maps.tip.shortcuts'];
-  spec.items.forEach((item, idx) => {
+  spec.items.forEach((item) => {
     const group = document.createElement('span');
     group.className = 'cg-map-tip__item';
 
@@ -101,7 +102,7 @@ export function mountContextualTip({ signal, onResize, announce }) {
     });
 
     const label = document.createElement('span');
-    label.textContent = ` ${translate(i18nLabels[idx] || '', item.label)}`;
+    label.textContent = ` ${translate(item.i18nKey, item.label)}`;
     group.append(seq, label);
     textWrap.appendChild(group);
 

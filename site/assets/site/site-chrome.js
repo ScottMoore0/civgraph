@@ -309,9 +309,44 @@
     return false;
   }
 
-  function syncSearchShortcutHint() {
+  // Preview gate for Global Search Command Palette, Citation Source Drawer and cross-app deep links.
+  // Mirrors packages/ui/assets/search-preview-flag.js (classic script cannot statically import ES modules);
+  // tests/unit/search-preview-flag.test.mjs holds parity. Strictly OFF by default.
+  var SEARCH_PREVIEW_KEY = 'civgraph.preview.search';
+
+  /** @returns {boolean} */
+  function syncSearchPreviewFlag() {
+    var tokens = null;
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var raw = params.get('preview');
+      if (raw !== null) {
+        tokens = raw.split(',').map(function (part) { return part.trim().toLowerCase(); }).filter(Boolean);
+      }
+    } catch (error) { /* ignore malformed query */ }
+    if (tokens && tokens.length) {
+      if (tokens.indexOf('0') !== -1 || tokens.indexOf('off') !== -1 || tokens.indexOf('none') !== -1
+        || tokens.indexOf('false') !== -1 || tokens.indexOf('-search') !== -1) {
+        try { localStorage.removeItem(SEARCH_PREVIEW_KEY); } catch (error) { /* private mode */ }
+        return false;
+      }
+      if (tokens.indexOf('search') !== -1 || tokens.indexOf('all') !== -1) {
+        return true;
+      }
+    }
+    try {
+      return localStorage.getItem(SEARCH_PREVIEW_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /** @param {boolean} searchPreview */
+  function syncHeaderSearchButton(searchPreview) {
     var btn = document.getElementById('headerSearchBtn');
     if (!btn) return;
+    btn.hidden = !searchPreview;
+    if (!searchPreview) return;
     var apple = isApplePlatform();
     var hint = apple ? '\u2318K' : 'Ctrl+K';
     var label = 'Search Civgraph (' + hint + ')';
@@ -345,11 +380,12 @@
     return false;
   }
 
-  function setupCommandPalette() {
-    syncSearchShortcutHint();
+  /** @param {boolean} searchPreview */
+  function setupKeyboardAndSearch(searchPreview) {
+    syncHeaderSearchButton(searchPreview);
 
     document.addEventListener('keydown', function (event) {
-      if ((event.ctrlKey || event.metaKey) && !event.altKey && String(event.key || '').toLowerCase() === 'k') {
+      if (searchPreview && (event.ctrlKey || event.metaKey) && !event.altKey && String(event.key || '').toLowerCase() === 'k') {
         event.preventDefault();
         openPalette();
         return;
@@ -363,17 +399,23 @@
         return;
       }
       if (event.key === '/') {
-        event.preventDefault();
-        if (!focusPageSearch()) openPalette();
+        if (focusPageSearch()) {
+          event.preventDefault();
+        } else if (searchPreview) {
+          event.preventDefault();
+          openPalette();
+        }
       }
     }, { signal: pageLifetime.signal });
 
-    document.addEventListener('click', function (event) {
-      var target = event.target instanceof Element ? event.target.closest('[data-command-palette-open]') : null;
-      if (!target) return;
-      event.preventDefault();
-      openPalette();
-    }, { signal: pageLifetime.signal });
+    if (searchPreview) {
+      document.addEventListener('click', function (event) {
+        var target = event.target instanceof Element ? event.target.closest('[data-command-palette-open]') : null;
+        if (!target) return;
+        event.preventDefault();
+        openPalette();
+      }, { signal: pageLifetime.signal });
+    }
   }
 
   function setupSourceDrawer() {
@@ -381,7 +423,7 @@
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var target = event.target instanceof Element ? event.target : null;
       if (!target) return;
-      var trigger = target.closest('[data-source-drawer], .cg-ref a[href^="#ref-"]');
+      var trigger = target.closest('[data-source-drawer], [data-source-slug], .cg-ref a[href^="#ref-"]');
       if (!trigger) return;
       var matchedTrigger = trigger;
       event.preventDefault();
@@ -428,8 +470,9 @@
   }
 
   function init() {
-    setupCommandPalette();
-    setupSourceDrawer();
+    var searchPreview = syncSearchPreviewFlag();
+    setupKeyboardAndSearch(searchPreview);
+    if (searchPreview) setupSourceDrawer();
     setupGlossaryPopovers();
     var header = /** @type {ChromeElement | null} */ (document.querySelector('.app-header[data-site-chrome]'));
     if (!header) return;

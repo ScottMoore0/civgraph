@@ -16,27 +16,28 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 test('Header shortcut hint and "?" Keyboard Shortcuts native <dialog>', async ({ page }) => {
+  // Default public mode: #headerSearchBtn is hidden and "?" dialog omits Global Search
   await page.goto('/', { waitUntil: 'load' });
 
   const searchBtn = page.locator('#headerSearchBtn');
-  await expect(searchBtn).toBeVisible();
-  await expect(searchBtn.locator('.header-search-btn__kbd')).toHaveText(/^(Ctrl\+K|⌘K)$/);
+  await expect(searchBtn).toBeHidden();
 
   // Focus a non-editable control, press "?" -> opens native <dialog>
-  await searchBtn.focus();
+  const supportBtn = page.locator('#supportBtn');
+  await supportBtn.focus();
   await page.keyboard.press('?');
 
   const dialog = page.locator('#cgShortcutsDialog');
   await expect(dialog).toBeVisible();
   expect(await dialog.evaluate((el) => el.tagName === 'DIALOG' && el.open === true)).toBe(true);
   await expect(dialog).toContainText('Keyboard shortcuts');
-  await expect(dialog).toContainText('Open global search');
+  await expect(dialog).not.toContainText('Open global search');
   await expect(dialog).toContainText('Toggle full-screen map');
 
-  // Escape closes and restores focus to #headerSearchBtn
+  // Escape closes and restores focus to #supportBtn
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  expect(await page.evaluate(() => document.activeElement?.id)).toBe('headerSearchBtn');
+  expect(await page.evaluate(() => document.activeElement?.id)).toBe('supportBtn');
 
   // Pressing "?" inside a text input must NOT open the dialog
   await page.evaluate(() => {
@@ -49,6 +50,18 @@ test('Header shortcut hint and "?" Keyboard Shortcuts native <dialog>', async ({
   await page.keyboard.type('?');
   await expect(dialog).toBeHidden();
   await expect(page.locator('#testShortcutInput')).toHaveValue('?');
+
+  // With ?preview=search: #headerSearchBtn is visible with OS-aware hint and "?" lists Global Search
+  await page.goto('/?preview=search', { waitUntil: 'load' });
+  await expect(searchBtn).toBeVisible();
+  await expect(searchBtn.locator('.header-search-btn__kbd')).toHaveText(/^(Ctrl\+K|⌘K)$/);
+  await searchBtn.focus();
+  await page.keyboard.press('?');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('Open global search');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  expect(await page.evaluate(() => document.activeElement?.id)).toBe('headerSearchBtn');
 });
 
 test('Native <dialog> #supportModal opens via showModal, traps focus, closes on Esc and backdrop click', async ({ page }) => {

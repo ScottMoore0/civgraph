@@ -204,6 +204,10 @@
   transition: background .15s ease, color .15s ease;
 }
 
+.header-search-btn[hidden] {
+  display: none;
+}
+
 .header-search-btn:hover {
   background: var(--chrome-bg-4);
   color: var(--chrome-ink-1);
@@ -431,6 +435,10 @@
     display: inline-flex;
     position: relative;
     margin-left: 0;
+  }
+
+  .header-search-btn[hidden] + .mobile-menu-toggle {
+    margin-left: auto;
   }
 
   .app-header__nav {

@@ -171,7 +171,7 @@ export function header({ active = 'none', layout = 'page', skipLink = true, skip
     `<img alt="" class="app-header__logo-icon" src="${LOGO}"/>`,
     '<span class="app-header__wordmark">Civgraph</span>',
     '</a>',
-    '<button aria-haspopup="dialog" aria-label="Search Civgraph (Ctrl+K)" class="header-search-btn" data-command-palette-open id="headerSearchBtn" title="Search Civgraph (Ctrl+K)" type="button">',
+    '<button aria-haspopup="dialog" aria-label="Search Civgraph (Ctrl+K)" class="header-search-btn" data-command-palette-open hidden id="headerSearchBtn" title="Search Civgraph (Ctrl+K)" type="button">',
     SVG_OPEN('header-search-btn__icon', 'search'),
     '<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>',
     '<span class="header-search-btn__label">Search</span>',

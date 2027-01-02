@@ -137,9 +137,12 @@ test('SHORTCUTS_DIALOG state machine and shortcuts model (R7/R12)', () => {
   const globalFirst = getShortcutGroups({ isApple: false, isMapsPage: false });
   assert.equal(globalFirst[0]?.id, 'global');
   assert.equal(globalFirst[1]?.id, 'maps');
-  const mapsFirst = getShortcutGroups({ isApple: true, isMapsPage: true });
-  assert.equal(mapsFirst[0]?.id, 'maps');
-  assert.equal(mapsFirst[1]?.items[0]?.keys[0], '⌘');
+  assert.equal(globalFirst[0]?.items.some((item) => item.description === 'Open global search'), false, 'global search shortcut hidden by default');
+
+  const withSearch = getShortcutGroups({ isApple: true, isMapsPage: true, includeGlobalSearch: true });
+  assert.equal(withSearch[0]?.id, 'maps');
+  assert.equal(withSearch[1]?.items[0]?.keys[0], '⌘');
+  assert.equal(withSearch[1]?.items[0]?.description, 'Open global search');
 });
 
 test('MapLibre prefers-reduced-motion helper disables camera animation when reduced', () => {

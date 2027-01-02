@@ -38,6 +38,7 @@ import { alsoGivenHtml, alsoGivenRows } from '../../../pkg/core/src/also-given.m
 import { OFFICIAL_CHECK_TEXT, contestCheckTable, officialCheckHtml } from '../../../pkg/core/src/official-check.mjs';
 import { icon } from '../lib/icons.js';
 import { chamberColour } from '../lib/chambers.js';
+import { isSearchPreviewEnabled } from '../../../assets/ui/search-preview-flag.js';
 
 /** A party-list contest's table (keys of data/i18n/strings/elections.txt). */
 export const LIST_TEXT = Object.freeze({ list: 'List', seats: 'Seats won', members: 'Members elected' });
@@ -151,9 +152,10 @@ export async function render(root, route, ctx) {
   const linksOut = (volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}</span></p>` : '')
     + literatureHtml(cites.literature);
   const feature = /** @type {{ layerId?: string | null, featureName?: string | null } | null} */ (result.feature);
-  const contestMapHref = detail.interactiveUrl && (feature?.layerId || detail.layerId)
+  const searchPreview = isSearchPreviewEnabled();
+  const contestMapHref = searchPreview && detail.interactiveUrl && (feature?.layerId || detail.layerId)
     ? withMapFit(detail.interactiveUrl, feature?.layerId || detail.layerId, feature?.featureName || String(c['name'] || c['constituency'] || ''))
-    : '';
+    : (detail.interactiveUrl && detail.layerId ? detail.interactiveUrl : '');
   const sources = `<section aria-labelledby="el-sources" class="el-sources-section"><details class="el-fold el-sources"><summary><h2 id="el-sources">Sources</h2></summary>
       <div class="el-fold__body">
       ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
@@ -419,6 +421,8 @@ export function citation(ci) {
   ].filter(Boolean).join(' · ');
   const badge = `<span class="cg-badge${w.badge === 'checked' ? ' cg-badge--success' : ''}" data-check="${w.badge}">${esc(w.badgeText)}</span>`;
   const check = w.note || ci.checked || w.badge === 'partly' ? `<div class="el-check">${badge}${w.note ? ` ${esc(w.note)}` : ''}${comparedOn(ci)}</div>` : '';
-  const drawerBtn = `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${esc(w.title)}" data-source-publisher="${esc(ci.publisher || '')}" data-source-url="${esc(at.main || ci.url || '')}" data-source-archive-url="${esc(at.archive || ci.archiveUrl || '')}" data-source-kind="${esc(w.kind || '')}" data-source-note="${esc(w.note || w.scope || '')}">Details</button>`;
+  const drawerBtn = isSearchPreviewEnabled()
+    ? `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${esc(w.title)}" data-source-publisher="${esc(ci.publisher || '')}" data-source-url="${esc(at.main || ci.url || '')}" data-source-archive-url="${esc(at.archive || ci.archiveUrl || '')}" data-source-kind="${esc(w.kind || '')}" data-source-note="${esc(w.note || w.scope || '')}">Details</button>`
+    : '';
   return `<li>${link}${archive}${drawerBtn}${bits ? `<div class="el-muted">${bits}</div>` : ''}${check}</li>`;
 }

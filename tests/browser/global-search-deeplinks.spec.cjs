@@ -1,6 +1,9 @@
 /**
  * Browser verification for Global Search Command Palette, Citation Source Drawer,
- * and Cross-App Deep Links across Homepage, Browse, Maps and Elections.
+ * and Cross-App Deep Links across Homepage, Browse, Maps and Elections:
+ *   (a) Default OFF (no `?preview=search`): all three w96 surfaces stay completely hidden/disabled.
+ *   (b) Opt-in ON (`?preview=search` or `localStorage['civgraph.preview.search'] === '1'`):
+ *       all three w96 surfaces activate cleanly and work 100%; `?preview=0` disables & clears storage.
  *
  *   npx playwright test --config config/playwright.config.cjs tests/browser/global-search-deeplinks.spec.cjs
  */
@@ -45,15 +48,86 @@ const PAGES = [
   { name: 'Elections', url: '/apps/elections/' },
 ];
 
+function withPreview(url, value = 'search') {
+  return `${url}${url.includes('?') ? '&' : '?'}preview=${value}`;
+}
+
+/* ==========================================================================
+ * (a) DEFAULT OFF: all three w96 surfaces stay hidden and unbound
+ * ========================================================================== */
+
 for (const pageDef of PAGES) {
-  test(`Global Search palette opens via Ctrl+K and header button on ${pageDef.name}`, async ({ page }) => {
+  test(`Default OFF: #headerSearchBtn is hidden and Ctrl+K does NOT open palette on ${pageDef.name}`, async ({ page }) => {
+    await page.goto(pageDef.url, { waitUntil: 'load' });
+    await expect(page.locator('#headerSearchBtn')).toBeHidden();
+
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('#cgCommandPalette')).toHaveCount(0);
+  });
+}
+
+test('Default OFF: citation links do NOT open cg-source-drawer and Map feature info omits w96 cross-app deep links', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'load' });
+
+  // Inject a citation link & trigger; clicking when preview is OFF must NOT open cg-source-drawer
+  await page.evaluate(() => {
+    const a = document.createElement('a');
+    a.id = 'testCitationLink';
+    a.href = '#citation-target';
+    a.setAttribute('data-source-slug', 'eoni-2022');
+    a.setAttribute('data-source-title', 'Electoral Office 2022 Return');
+    a.textContent = 'Electoral Office 2022 Return';
+    document.querySelector('main')?.appendChild(a);
+  });
+
+  await page.locator('#testCitationLink').click();
+  await expect(page.locator('#cgSourceDrawer')).toHaveCount(0);
+  expect(page.url()).toContain('#citation-target');
+
+  // Map feature inspection must NOT render .feature-info__cross-links or .cg-source-trigger by default
+  await page.goto('/maps/', { waitUntil: 'load' });
+  await page.waitForFunction(() => Boolean(window.uiController && typeof window.uiController.showFeatureInfo === 'function'));
+
+  await page.evaluate(() => {
+    window.uiController.showFeatureInfo(
+      [
+        {
+          id: 'belfast-west',
+          mapId: 'pc-2023',
+          properties: { Name: 'Belfast West' },
+          geometry: null,
+        },
+      ],
+      [
+        {
+          id: 'pc-2023',
+          name: 'Parliamentary Constituencies 2023',
+          category: 'Constituencies',
+          labelProperty: 'Name',
+        },
+      ],
+    );
+  });
+
+  const panel = page.locator('#featureInfo');
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.feature-info__cross-links')).toHaveCount(0);
+  await expect(panel.locator('.cg-source-trigger')).toHaveCount(0);
+});
+
+/* ==========================================================================
+ * (b) OPT-IN ON (?preview=search and localStorage['civgraph.preview.search'])
+ * ========================================================================== */
+
+for (const pageDef of PAGES) {
+  test(`Opt-in ON (?preview=search): Global Search palette opens via Ctrl+K and header button on ${pageDef.name}`, async ({ page }) => {
     await page.route('**/_api/find**', (route) => route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify(MOCK_FIND_RESPONSE),
     }));
 
-    await page.goto(pageDef.url, { waitUntil: 'load' });
+    await page.goto(withPreview(pageDef.url), { waitUntil: 'load' });
     await expect(page.locator('#headerSearchBtn')).toBeVisible();
 
     // Open via Ctrl+K
@@ -102,8 +176,23 @@ for (const pageDef of PAGES) {
   });
 }
 
+test('Opt-in ON via localStorage activates surfaces and ?preview=0 clears opt-in', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'load' });
+  await page.evaluate(() => {
+    localStorage.setItem('civgraph.preview.search', '1');
+  });
+  await page.reload({ waitUntil: 'load' });
+  await expect(page.locator('#headerSearchBtn')).toBeVisible();
+
+  // ?preview=0 disables immediately and clears localStorage
+  await page.goto('/?preview=0', { waitUntil: 'load' });
+  await expect(page.locator('#headerSearchBtn')).toBeHidden();
+  const stored = await page.evaluate(() => localStorage.getItem('civgraph.preview.search'));
+  expect(stored).toBeNull();
+});
+
 for (const theme of ['light', 'dark']) {
-  test(`Global Search palette works in ${theme} mode on 375px mobile with zero overflow`, async ({ browser }) => {
+  test(`Opt-in ON (?preview=search): Global Search palette works in ${theme} mode on 375px mobile with zero overflow`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 375, height: 812 }, colorScheme: theme });
     await context.addInitScript((t) => {
       try { localStorage.setItem('theme', t); } catch { /* ignore */ }
@@ -115,7 +204,7 @@ for (const theme of ['light', 'dark']) {
       body: JSON.stringify(MOCK_FIND_RESPONSE),
     }));
 
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('/?preview=search', { waitUntil: 'load' });
     expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
 
     const overflowBefore = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -144,7 +233,7 @@ for (const theme of ['light', 'dark']) {
   });
 }
 
-test('Citation Source Drawer opens on citation click with licence, links and Browse source CTA', async ({ page }) => {
+test('Opt-in ON (?preview=search): Citation Source Drawer opens on citation click with licence, links and Browse source CTA', async ({ page }) => {
   await page.route('**/_api/sources**', (route) => {
     const url = route.request().url();
     if (url.includes('view=detail')) {
@@ -157,7 +246,7 @@ test('Citation Source Drawer opens on citation click with licence, links and Bro
     });
   });
 
-  await page.goto('/', { waitUntil: 'load' });
+  await page.goto('/?preview=search', { waitUntil: 'load' });
 
   // Inject a representative citation trigger (same markup rendered in Browse, Elections and Maps)
   await page.evaluate(() => {
@@ -190,8 +279,8 @@ test('Citation Source Drawer opens on citation click with licence, links and Bro
   expect(page.url()).toBe(beforeUrl);
 });
 
-test('Map feature inspection renders valid cross-app links to PRONI Search, Browse and Elections', async ({ page }) => {
-  await page.goto('/maps/', { waitUntil: 'load' });
+test('Opt-in ON (?preview=search): Map feature inspection renders valid cross-app links to PRONI Search, Browse and Elections', async ({ page }) => {
+  await page.goto('/maps/?preview=search', { waitUntil: 'load' });
   await page.waitForFunction(() => Boolean(window.uiController && typeof window.uiController.showFeatureInfo === 'function'));
 
   await page.evaluate(() => {

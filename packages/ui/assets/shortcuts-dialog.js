@@ -9,6 +9,7 @@ import {
   getShortcutGroups,
   isApplePlatform,
 } from './shortcuts-dialog-model.js';
+import { isSearchPreviewEnabled } from './search-preview-flag.js';
 
 const STYLE_HREF = '/assets/ui/components/kbd.css';
 const DIALOG_ID = 'cgShortcutsDialog';
@@ -51,7 +52,8 @@ function renderGroups() {
   bodyEl.textContent = '';
   const isApple = detectApple();
   const isMapsPage = window.location.pathname.startsWith('/maps');
-  const groups = getShortcutGroups({ isApple, isMapsPage });
+  const includeGlobalSearch = isSearchPreviewEnabled();
+  const groups = getShortcutGroups({ isApple, isMapsPage, includeGlobalSearch });
 
   for (const group of groups) {
     const section = document.createElement('section');

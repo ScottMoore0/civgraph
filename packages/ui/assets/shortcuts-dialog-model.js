@@ -69,21 +69,28 @@ export function shouldOpenShortcutsDialog(event, modalOpen = false) {
 
 /**
  * Build the structured shortcut groups shown inside the "?" dialog.
- * @param {{ isApple?: boolean, isMapsPage?: boolean }} [options]
+ * Global Search (`Ctrl+K` / `⌘K`) is included ONLY when the search preview is enabled.
+ * @param {{ isApple?: boolean, isMapsPage?: boolean, includeGlobalSearch?: boolean }} [options]
  * @returns {ShortcutGroup[]}
  */
-export function getShortcutGroups({ isApple = false, isMapsPage = false } = {}) {
+export function getShortcutGroups({ isApple = false, isMapsPage = false, includeGlobalSearch = false } = {}) {
   const mod = isApple ? '⌘' : 'Ctrl';
+  /** @type {ShortcutItem[]} */
+  const globalItems = [];
+  if (includeGlobalSearch) {
+    globalItems.push({ keys: [mod, 'K'], description: 'Open global search' });
+  }
+  globalItems.push(
+    { keys: ['/'], description: 'Focus page search' },
+    { keys: ['?'], description: 'Show keyboard shortcuts' },
+    { keys: ['Esc'], description: 'Close dialog or panel' },
+  );
+
   /** @type {ShortcutGroup} */
   const globalGroup = {
     id: 'global',
     heading: 'Everywhere on Civgraph',
-    items: [
-      { keys: [mod, 'K'], description: 'Open global search' },
-      { keys: ['/'], description: 'Focus page search' },
-      { keys: ['?'], description: 'Show keyboard shortcuts' },
-      { keys: ['Esc'], description: 'Close dialog or panel' },
-    ],
+    items: globalItems,
   };
 
   /** @type {ShortcutGroup} */

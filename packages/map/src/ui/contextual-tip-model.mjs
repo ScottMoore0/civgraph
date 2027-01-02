@@ -25,6 +25,7 @@ export const MAPS_TIP_STORAGE_KEY = 'civgraph.maps.tipDismissed';
  * @typedef {{
  *   keys: readonly string[],
  *   label: string,
+ *   i18nKey: string,
  * }} TipHintItem
  */
 
@@ -81,20 +82,26 @@ export function isApplePlatformHint(platform = '', userAgent = '') {
 /**
  * Return the compact single-line tip specification for `/maps/`.
  * Copy is mirrored in `data/i18n/strings/chrome.txt` (R10).
+ * Global search (`⌘K` / `Ctrl+K`) is included ONLY when the search preview is enabled.
  *
- * @param {{ isApple?: boolean }} [options]
+ * @param {{ isApple?: boolean, includeGlobalSearch?: boolean }} [options]
  * @returns {ContextualTipSpec}
  */
 export function getContextualTipSpec(options = {}) {
   const searchKeys = options.isApple ? ['⌘K'] : ['Ctrl', 'K'];
+  /** @type {TipHintItem[]} */
+  const items = [];
+  if (options.includeGlobalSearch) {
+    items.push({ keys: searchKeys, label: 'search', i18nKey: 'maps.tip.search' });
+  }
+  items.push(
+    { keys: ['F'], label: 'full-screen', i18nKey: 'maps.tip.fullscreen' },
+    { keys: ['?'], label: 'shortcuts', i18nKey: 'maps.tip.shortcuts' },
+  );
   return {
     regionLabel: 'Map tips',
     dismissLabel: 'Dismiss tip',
-    items: [
-      { keys: searchKeys, label: 'search' },
-      { keys: ['F'], label: 'full-screen' },
-      { keys: ['?'], label: 'shortcuts' },
-    ],
+    items,
     actionHint: 'Click any boundary to inspect',
   };
 }

@@ -14,6 +14,7 @@ import { contestSlug, fetchJsonOrNull, isContestItem } from './elections.js';
 import { renderDownloadStatementGroup } from './maps.js';
 import { renderCollapsiblePanel, renderInlineTable, renderTablePanel } from './tables.js';
 import { countText, escapeAttr, formatDate, formatNumber, normalizeArray } from './util.js';
+import { isSearchPreviewEnabled } from '../assets/ui/search-preview-flag.js';
 /**
  * @typedef {import('./browse-types.js').BrowseItem} BrowseItem
  * @typedef {import('./browse-types.js').Json} Json
@@ -293,7 +294,9 @@ function citationHtml(citation) {
     + (at.deadOriginal ? ` <small class="browse-muted" data-link="dead"><s>${link(at.deadOriginal, CITATION_LINK_WORDS.deadOriginal)}</s></small>` : '');
   const publisher = citation['publisher'] && !title.includes(String(citation['publisher'])) ? ` &ndash; ${escapeHtml(citation['publisher'])}` : '';
   const kind = Object.hasOwn(CITATION_KIND_LABELS, String(citation['kind'])) ? CITATION_KIND_LABELS[String(citation['kind'])] : '';
-  const drawerBtn = `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${escapeAttr(title)}" data-source-publisher="${escapeAttr(String(citation['publisher'] || ''))}" data-source-url="${escapeAttr(at.main || url)}" data-source-archive-url="${escapeAttr(at.archive || safeExternalUrl(citation['archiveUrl']))}" data-source-kind="${escapeAttr(String(kind || ''))}">Details</button>`;
+  const drawerBtn = isSearchPreviewEnabled()
+    ? `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${escapeAttr(title)}" data-source-publisher="${escapeAttr(String(citation['publisher'] || ''))}" data-source-url="${escapeAttr(at.main || url)}" data-source-archive-url="${escapeAttr(at.archive || safeExternalUrl(citation['archiveUrl']))}" data-source-kind="${escapeAttr(String(kind || ''))}">Details</button>`
+    : '';
   return `${label}${after}${publisher}${kind ? ` <small class="browse-muted">(${escapeHtml(kind)})</small>` : ''}${drawerBtn}`;
 }
 

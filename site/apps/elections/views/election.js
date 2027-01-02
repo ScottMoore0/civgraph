@@ -40,6 +40,7 @@ import { isPartyTotalsKey } from '../../../pkg/core/src/party-totals.mjs';
 import { renderPartyTotals } from './party-totals.js';
 import { icon } from '../lib/icons.js';
 import { chamberColour } from '../lib/chambers.js';
+import { isSearchPreviewEnabled } from '../../../assets/ui/search-preview-flag.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -189,7 +190,8 @@ export async function render(root, route, ctx) {
   const stvTransfers = isStv(detail.votingSystem) && !referendum && withVotes > 0;
   // Benchmark improvement 9: the official result volume, where a held source links it (lib/links-out.js).
   const volume = volumeFor(resultVolumes, key);
-  const refs = (detail.references || []).map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a>${r.note ? ` <span class="el-muted">${esc(r.note)}</span>` : ''}<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${esc(r.label)}" data-source-url="${esc(r.url || '')}" data-source-note="${esc(r.note || '')}">Details</button></li>`).join('');
+  const showSourceDrawer = isSearchPreviewEnabled();
+  const refs = (detail.references || []).map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a>${r.note ? ` <span class="el-muted">${esc(r.note)}</span>` : ''}${showSourceDrawer ? `<button type="button" class="cg-source-trigger" data-source-drawer data-source-title="${esc(r.label)}" data-source-url="${esc(r.url || '')}" data-source-note="${esc(r.note || '')}">Details</button>` : ''}</li>`).join('');
 
   // O10: Northern Ireland's council results 1921-67 are under review (lib/limits.js).
   const review = underReviewLimit(detail);

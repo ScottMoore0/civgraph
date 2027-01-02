@@ -169,16 +169,21 @@ test('MAPS_CONTEXTUAL_TIP model enforces R7 toggle and persists dismissal cleanl
   assert.equal(isTipDismissed(brokenStorage), false);
   assert.equal(persistTipDismissed(brokenStorage), false);
 
-  // Platform-aware tip spec
+  // Platform-aware tip spec: default omits global search (gated off), preview includes it
   assert.equal(isApplePlatformHint('MacIntel', ''), true);
   assert.equal(isApplePlatformHint('Win32', 'Mozilla/5.0 (Windows NT 10.0)'), false);
-  const macTip = getContextualTipSpec({ isApple: true });
-  const winTip = getContextualTipSpec({ isApple: false });
+  const defaultTip = getContextualTipSpec({ isApple: false });
+  assert.equal(defaultTip.items.length, 2);
+  assert.equal(defaultTip.items[0]?.keys[0], 'F');
+  assert.equal(defaultTip.items[1]?.keys[0], '?');
+  assert.match(defaultTip.actionHint, /boundary/i);
+
+  const macTip = getContextualTipSpec({ isApple: true, includeGlobalSearch: true });
+  const winTip = getContextualTipSpec({ isApple: false, includeGlobalSearch: true });
   assert.deepEqual(macTip.items[0]?.keys, ['⌘K']);
   assert.deepEqual(winTip.items[0]?.keys, ['Ctrl', 'K']);
   assert.equal(winTip.items[1]?.keys[0], 'F');
   assert.equal(winTip.items[2]?.keys[0], '?');
-  assert.match(winTip.actionHint, /boundary/i);
 });
 
 test('i18n strings have zero all-caps CIVGRAPH and include Wave 4 glossary & map tip keys', () => {

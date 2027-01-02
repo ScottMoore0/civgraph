@@ -17,6 +17,7 @@ import { trendChart, trendTable } from '../lib/trend.js';
 import { chartData } from '../lib/chart-data.js';
 import { chartTakeawayHtml, trendTakeaway } from '../lib/chart-takeaway.js';
 import { contestVerdict } from '../lib/verdict.js';
+import { isSearchPreviewEnabled } from '../../../assets/ui/search-preview-flag.js';
 
 /** @typedef {import('../lib/area.js').Series} Series */
 /** @typedef {import('../lib/area.js').Member} Member */
@@ -65,7 +66,7 @@ function seriesHtml(s, i, width) {
     ${referendum ? '' : chart ? chartHtml(chart, `${id}-trend`) : `<p class="el-muted">${esc(TEXT.areaNoChart)}</p>`}
     ${grid && grid.rows.length ? gridHtml(grid, `${id}-members`) : ''}
     ${contestsHtml(s, `${id}-contests`)}
-    ${maps.length ? `<h3 id="${id}-maps">${esc(TEXT.areaBoundaries)}</h3><ul class="el-list">${maps.map((b) => `<li><a href="${appUrl.contest(b.model.contest.electionKey, b.model.contest.contestSlug)}">${esc(b.model.contest.displayTitle)}</a>: ${esc(b.previous ? fill(TEXT.boundaryChanged, { map: b.mapName, previous: b.previous }) : fill(TEXT.boundaryFirst, { map: b.mapName }))}${b.layerId ? ` · <a href="${esc(layerMapUrl(b.layerId, b.model.contest.name))}">${esc(TEXT.areaOnMap)}</a>` : ''}</li>`).join('')}</ul>` : ''}
+    ${maps.length ? `<h3 id="${id}-maps">${esc(TEXT.areaBoundaries)}</h3><ul class="el-list">${maps.map((b) => `<li><a href="${appUrl.contest(b.model.contest.electionKey, b.model.contest.contestSlug)}">${esc(b.model.contest.displayTitle)}</a>: ${esc(b.previous ? fill(TEXT.boundaryChanged, { map: b.mapName, previous: b.previous }) : fill(TEXT.boundaryFirst, { map: b.mapName }))}${b.layerId ? ` · <a href="${esc(layerMapUrl(b.layerId, isSearchPreviewEnabled() ? b.model.contest.name : ''))}">${esc(TEXT.areaOnMap)}</a>` : ''}</li>`).join('')}</ul>` : ''}
   </section>`;
 }
 

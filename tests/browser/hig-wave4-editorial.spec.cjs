@@ -87,7 +87,7 @@ test('/maps/ non-blocking contextual tip strip renders compactly, dismisses clea
 
   const tip = page.locator('#mapsContextualTip');
   await expect(tip).toBeVisible();
-  await expect(tip).toContainText('search');
+  await expect(tip).not.toContainText('search');
   await expect(tip).toContainText('full-screen');
   await expect(tip).toContainText('shortcuts');
   await expect(tip).toContainText('Click any boundary to inspect');
