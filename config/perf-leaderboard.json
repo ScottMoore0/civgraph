@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T02:06:23.965Z",
+  "updatedAt": "2027-01-02T02:07:16.259Z",
   "description": "Civgraph Performance Hillclimbing Leaderboard: real measured baselines, ratcheted best values, targets, and regression ceilings across all 6 performance arenas.",
   "items": [
     {
@@ -169,22 +169,23 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 6.59,
-      "current": 6.59,
-      "best": 6.59,
+      "current": 3.99,
+      "best": 3.99,
       "target": 3.5,
       "regressionTolerancePct": 25,
       "impact": 6,
       "frequency": 10,
       "effort": 3,
       "risk": 2,
-      "status": "queued",
+      "status": "climbed",
       "sourceNote": "Live measured: npm run build 6.59s (shell-assets 0.23s, build:pages 1.89s, build:test2:app 2.99s)",
       "nextAction": "Run independent page-templates, shell-assets, i18n, and esbuild steps concurrently in one Node runner",
       "probe": {
         "kind": "command-time",
         "command": "npm run build",
         "fullOnly": true
-      }
+      },
+      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
     },
     {
       "id": "check-acceptance",
@@ -474,7 +475,7 @@
         "kind": "file-bytes",
         "path": "site/app/build/app.bundle.js"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
     },
     {
       "id": "shared-main-css-bytes",
@@ -484,22 +485,22 @@
       "unit": "B",
       "direction": "lower_is_better",
       "baseline": 237594,
-      "current": 211817,
-      "best": 211817,
+      "current": 165491,
+      "best": 165491,
       "target": 184320,
       "regressionTolerancePct": 3,
       "impact": 7,
       "frequency": 10,
       "effort": 2,
       "risk": 2,
-      "status": "climbed",
+      "status": "saturated",
       "sourceNote": "Climbed from 237,594 B in HIG Wave 4 to 220,787 B (215.6 KB)",
       "nextAction": "Continue retiring legacy non-cg-* selectors and duplicate media blocks toward <180 KB",
       "probe": {
         "kind": "file-bytes",
         "path": "build/main.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
     },
     {
       "id": "map-entry-css-bytes",
@@ -509,22 +510,22 @@
       "unit": "B",
       "direction": "lower_is_better",
       "baseline": 163835,
-      "current": 159113,
-      "best": 159113,
+      "current": 89196,
+      "best": 89196,
       "target": 133120,
       "regressionTolerancePct": 3,
       "impact": 8,
       "frequency": 10,
       "effort": 2,
       "risk": 2,
-      "status": "climbed",
+      "status": "saturated",
       "sourceNote": "Climbed from 163,835 B in HIG Wave 4 to 159,113 B (155.4 KB / 160 KB budget)",
       "nextAction": "Split rarely opened modal/editor styles into lazy CSS chunks toward <130 KB",
       "probe": {
         "kind": "file-bytes",
         "path": "site/app/build/app.bundle.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
     },
     {
       "id": "elections-css-bytes",
@@ -534,22 +535,22 @@
       "unit": "B",
       "direction": "lower_is_better",
       "baseline": 91455,
-      "current": 91455,
-      "best": 91455,
+      "current": 49804,
+      "best": 49804,
       "target": 71680,
       "regressionTolerancePct": 3,
       "impact": 6,
       "frequency": 8,
       "effort": 2,
       "risk": 2,
-      "status": "queued",
+      "status": "saturated",
       "sourceNote": "Live measured: 91,455 B (89.3 KB)",
       "nextAction": "Consolidate repeated table and filter-bar classes onto shared cg-* tokens toward <70 KB",
       "probe": {
         "kind": "file-bytes",
         "path": "build/elections.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
     },
     {
       "id": "critical-css-bytes",
@@ -574,7 +575,7 @@
         "kind": "file-bytes",
         "path": "build/main.critical.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
     },
     {
       "id": "edge-d1-query-plans",
@@ -731,7 +732,7 @@
       "probe": {
         "kind": "git-worktree-count"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
     }
   ]
 }
