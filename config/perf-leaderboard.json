@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T02:07:16.259Z",
+  "updatedAt": "2027-01-02T02:31:31.350Z",
   "description": "Civgraph Performance Hillclimbing Leaderboard: real measured baselines, ratcheted best values, targets, and regression ceilings across all 6 performance arenas.",
   "items": [
     {
@@ -27,7 +27,7 @@
         "kind": "records-transform",
         "key": "transform graph"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "records-stable-order",
@@ -56,7 +56,7 @@
           "stable order (graph)"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "records-transform-elections",
@@ -81,7 +81,7 @@
         "kind": "records-transform",
         "key": "transform elections"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "records-ingest-votes",
@@ -107,7 +107,7 @@
         "kind": "records-transform",
         "key": "ingest votes"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "records-ingest-graph",
@@ -133,7 +133,7 @@
         "kind": "records-transform",
         "key": "ingest graph"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "records-validate",
@@ -159,7 +159,7 @@
         "kind": "records-transform",
         "key": "validate"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "build-site-wall",
@@ -211,7 +211,7 @@
         "kind": "check-timing",
         "key": "check:acceptance"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "check-sitemap",
@@ -237,7 +237,7 @@
         "kind": "check-timing",
         "key": "check:sitemap"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "check-public-record-places",
@@ -247,8 +247,8 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 64.6,
-      "current": 8.4,
-      "best": 8.4,
+      "current": 3.5,
+      "best": 3.5,
       "target": 1,
       "regressionTolerancePct": 15,
       "impact": 8,
@@ -263,7 +263,7 @@
         "kind": "check-timing",
         "key": "check:public-record-places"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "check-graph",
@@ -273,15 +273,15 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 62.3,
-      "current": 62.3,
-      "best": 62.3,
+      "current": 5.7,
+      "best": 5.7,
       "target": 10,
       "regressionTolerancePct": 15,
       "impact": 8,
       "frequency": 9,
       "effort": 3,
       "risk": 2,
-      "status": "queued",
+      "status": "saturated",
       "stageRef": "Stage 2 w105",
       "sourceNote": "check-timings.json check:graph = 62.3s",
       "nextAction": "Replace sequential per-file JSON.parse loop with Stage 2 Rust streaming graph validator",
@@ -289,7 +289,7 @@
         "kind": "check-timing",
         "key": "check:graph"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "check-vector-promote-id",
@@ -315,7 +315,7 @@
         "kind": "check-timing",
         "key": "check:vector-promote-id"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "lint-strict",
@@ -325,8 +325,8 @@
       "unit": "s",
       "direction": "lower_is_better",
       "baseline": 36.7,
-      "current": 36.5,
-      "best": 36.5,
+      "current": 6,
+      "best": 6,
       "target": 3,
       "regressionTolerancePct": 15,
       "impact": 9,
@@ -341,7 +341,7 @@
         "kind": "check-timing",
         "key": "lint:strict"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "check-types-total",
@@ -370,7 +370,7 @@
           "check:types:ui"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "check-source-cache-and-tiles",
@@ -398,7 +398,7 @@
           "check:tile-content"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "map-startup-metadata-index",
@@ -424,7 +424,7 @@
         "path": "render/metadata/maps-test-index.json",
         "normalizeEol": true
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "map-largest-lazy-chunk",
@@ -434,15 +434,15 @@
       "unit": "B",
       "direction": "lower_is_better",
       "baseline": 1057866,
-      "current": 1057866,
-      "best": 1057866,
+      "current": 973771,
+      "best": 973771,
       "target": 850000,
       "regressionTolerancePct": 3,
       "impact": 7,
       "frequency": 9,
       "effort": 4,
       "risk": 3,
-      "status": "queued",
+      "status": "climbed",
       "sourceNote": "Live measured: largest chunk 1,057,866 B (1.01 MB / 1.2 MB budget; total split JS 2.80 MB across 28 chunks)",
       "nextAction": "Audit MapLibre GL bundle tree-shaking and split optional 3D/deck.gl helpers cleanly from core vector renderer",
       "probe": {
@@ -450,7 +450,7 @@
         "dir": "site/app/build/chunks",
         "suffix": ".js"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "map-entry-js-bytes",
@@ -475,7 +475,7 @@
         "kind": "file-bytes",
         "path": "site/app/build/app.bundle.js"
       },
-      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "shared-main-css-bytes",
@@ -500,7 +500,7 @@
         "kind": "file-bytes",
         "path": "build/main.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "map-entry-css-bytes",
@@ -525,7 +525,7 @@
         "kind": "file-bytes",
         "path": "site/app/build/app.bundle.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "elections-css-bytes",
@@ -550,7 +550,7 @@
         "kind": "file-bytes",
         "path": "build/elections.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "critical-css-bytes",
@@ -575,7 +575,7 @@
         "kind": "file-bytes",
         "path": "build/main.critical.css"
       },
-      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "edge-d1-query-plans",
@@ -600,7 +600,7 @@
         "kind": "api-sql-scan-risk",
         "dir": "packages/api/src/queries"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "edge-dist-file-count",
@@ -610,7 +610,7 @@
       "unit": "files",
       "direction": "lower_is_better",
       "baseline": 6181,
-      "current": 6330,
+      "current": 6335,
       "best": 6181,
       "target": 5000,
       "regressionTolerancePct": 5,
@@ -624,7 +624,7 @@
       "probe": {
         "kind": "pages-dist-file-count"
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "edge-i18n-payload-bytes",
@@ -652,7 +652,7 @@
           "site/assets/i18n/names.ga.json"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "gis-pmtiles-metadata-footprint",
@@ -662,15 +662,15 @@
       "unit": "B",
       "direction": "lower_is_better",
       "baseline": 10668503,
-      "current": 10668503,
-      "best": 10668503,
+      "current": 5432237,
+      "best": 5432237,
       "target": 6000000,
       "regressionTolerancePct": 5,
       "impact": 7,
       "frequency": 7,
       "effort": 3,
       "risk": 2,
-      "status": "queued",
+      "status": "saturated",
       "sourceNote": "Live measured: render/metadata/maps-test.json (10,172,110 B) + cdn-upload-manifest.json (496,393 B)",
       "nextAction": "Deduplicate default layer style/paint blocks and prune legacy fields from maps-test.json",
       "probe": {
@@ -680,7 +680,7 @@
           "render/metadata/cdn-upload-manifest.json"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "gis-feature-thumbnails-bytes",
@@ -708,7 +708,7 @@
           "data/database/feature-thumbnails"
         ]
       },
-      "lastMeasuredAt": "2027-01-02T02:06:23.965Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     },
     {
       "id": "repo-tracked-size-and-worktrees",
@@ -718,8 +718,8 @@
       "unit": "worktrees",
       "direction": "lower_is_better",
       "baseline": 28,
-      "current": 27,
-      "best": 27,
+      "current": 25,
+      "best": 25,
       "target": 6,
       "regressionTolerancePct": 25,
       "impact": 7,
@@ -732,7 +732,7 @@
       "probe": {
         "kind": "git-worktree-count"
       },
-      "lastMeasuredAt": "2027-01-02T02:07:16.259Z"
+      "lastMeasuredAt": "2027-01-02T02:31:31.350Z"
     }
   ]
 }
