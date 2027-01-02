@@ -190,7 +190,7 @@ test('the root service worker is checked under the UI options, with the WebWorke
   assert.equal(SERVICE_WORKERS.extends, undefined, 'tsconfig.service-workers.json must not inherit its flags');
   assert.deepEqual(SERVICE_WORKERS.compilerOptions.lib, ['es2023', 'webworker']);
   for (const [flag, value] of Object.entries(CONFIG.compilerOptions)) {
-    if (['lib', 'rootDirs', 'paths'].includes(flag)) continue;
+    if (['lib', 'rootDirs', 'paths', 'tsBuildInfoFile'].includes(flag)) continue;
     assert.deepEqual(SERVICE_WORKERS.compilerOptions[flag], value, `tsconfig.service-workers.json ${flag} differs from tsconfig.ui.json`);
   }
   assert.ok(!/@ts-nocheck|@ts-ignore|@ts-expect-error/.test(readFileSync(path.join(ROOT, 'site/sw.source.js'), 'utf8')), 'site/sw.source.js silences the checker');

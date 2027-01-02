@@ -13,11 +13,13 @@ export const GRAPH = Object.freeze({
   sourceStatements: 'SELECT item FROM graph_source_statements WHERE source_id = ?1 ORDER BY ord LIMIT ?2',
   /**
    * [`%word%`, `%word%`, ...] (two per word) -> { search }: entities whose label or search card
-   * holds every word, at most `limit` (a number the handler has bounded).
+   * holds every word, at most `limit` (a number the handler has bounded). SQLite LIKE is ASCII
+   * case-insensitive and the handler binds ASCII-folded lowercase words, so `search LIKE` avoids
+   * per-row `lower(search)` allocations while keeping identical semantics.
    */
   search: (/** @type {number} */ wordCount, /** @type {number} */ limit) => {
     const where = ['search IS NOT NULL'];
-    for (let i = 0; i < wordCount; i += 1) where.push(`(label_norm LIKE ?${2 * i + 1} OR lower(search) LIKE ?${2 * i + 2})`);
+    for (let i = 0; i < wordCount; i += 1) where.push(`(label_norm LIKE ?${2 * i + 1} OR search LIKE ?${2 * i + 2})`);
     return `SELECT search FROM graph_entities WHERE ${where.join(' AND ')} ORDER BY shard, ord LIMIT ${limit}`;
   },
   /** [browseKey] -> { entity_id } */

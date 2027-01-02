@@ -106,6 +106,13 @@ const LIT_PEOPLE = "(SELECT json_group_array(json_object('name', j.value, 'perso
   + '(SELECT c.person_id FROM candidacies c WHERE c.election_key = k.election_key AND c.contest_seq = k.seq AND c.name = j.value ORDER BY c.ord LIMIT 1))) '
   + 'FROM json_each(l.candidates) j) AS candidates';
 
+/**
+ * A candidacy that won a seat: marked elected or unopposed, or carrying an unopposed status
+ * wording. SQLite LIKE is ASCII case-insensitive, so prefix matches avoid both LOWER() and
+ * leading-wildcard scans while matching every built unopposed status.
+ */
+const RETURNED_CANDIDACY = "(c.elected = 1 OR c.unopposed = 1 OR c.status LIKE 'Elected unopposed%' OR c.status LIKE 'Elected (unopposed%' OR c.status LIKE 'Unopposed%' OR c.status LIKE 'Returned unopposed%')";
+
 export const ELECTIONS_API = Object.freeze({
   /** [electionKey] -> { key, date, kind, bodySlug } (view=outgoing) */
   outgoingElection: `SELECT key, date, kind, body_slug AS bodySlug FROM ${T.elections} WHERE key = ?1`,
@@ -132,7 +139,7 @@ export const ELECTIONS_API = Object.freeze({
   /** [electionKey] -> those elected (a seat with no poll has its member marked unopposed), with the person record's gender and its sources */
   genderElected: `SELECT c.contest_seq AS contest, c.person_id AS personId, json_extract(p.card, '$.gender') AS gender, json_extract(p.card, '$.genderSource') AS source
      FROM candidacies c LEFT JOIN person_cards p ON p.id = c.person_id
-     WHERE c.election_key = ?1 AND (c.elected = 1 OR c.unopposed = 1 OR lower(c.status) LIKE '%unopposed%')`,
+     WHERE c.election_key = ?1 AND ${RETURNED_CANDIDACY}`,
   /** [ids JSON] -> { id, slug } of those persons, the first card of each last */
   outgoingPersons: 'SELECT p.id, p.slug FROM json_each(?1) w CROSS JOIN person_cards p ON p.id = w.value ORDER BY p.ord DESC',
   /** [keyOrSlug] -> { key }: the key first, then the slug */
@@ -262,7 +269,7 @@ export const ELECTIONS_API = Object.freeze({
      JOIN contest_features f ON f.layer_id = w.layer AND f.feature_id = w.fid AND f.matched = 1
      JOIN contests k ON k.election_key = f.election_key AND k.seq = f.contest_seq
      JOIN ${T.elections} e ON e.key = f.election_key
-     LEFT JOIN candidacies c ON c.election_key = k.election_key AND c.contest_seq = k.seq AND (c.elected = 1 OR c.status LIKE '%unopposed%')
+     LEFT JOIN candidacies c ON c.election_key = k.election_key AND c.contest_seq = k.seq AND ${RETURNED_CANDIDACY}
      WHERE (e.contest_type IS NULL OR e.contest_type = 'election') AND COALESCE(e.placeholder, 0) = 0
      GROUP BY e.key, k.seq, c.ord
      ORDER BY e.date, e.key, k.seq, c.ord`,

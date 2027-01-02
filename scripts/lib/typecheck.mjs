@@ -11,6 +11,7 @@
  * this check: only an error in an allowlisted file does. So each folder can be brought under the
  * check on its own, and an allowlist never has to grow past the folder its owner is typing.
  */
+import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -51,14 +52,36 @@ export async function typecheck(configFile, { root = REPO_ROOT } = {}) {
   if (read.error) throw new Error(ts.flattenDiagnosticMessageText(read.error.messageText, '\n'));
   const parsed = ts.parseJsonConfigFileContent(read.config, ts.sys, path.dirname(abs), undefined, abs);
   if (parsed.errors.length) throw new Error(parsed.errors.map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n')).join('\n'));
-  const program = ts.createProgram({ rootNames: parsed.fileNames, options: parsed.options });
+  const options = { ...parsed.options };
+  /** @type {readonly import('typescript').Diagnostic[]} */
+  let diagnostics;
+  if (options.incremental) {
+    const buildInfoFile = options.tsBuildInfoFile
+      ? path.resolve(options.tsBuildInfoFile)
+      : path.join(root, 'tmp', 'tsbuildinfo', `${path.basename(abs, '.json')}.tsbuildinfo`);
+    options.tsBuildInfoFile = buildInfoFile;
+    mkdirSync(path.dirname(buildInfoFile), { recursive: true });
+    const host = ts.createIncrementalCompilerHost(options);
+    const builder = ts.createIncrementalProgram({ rootNames: parsed.fileNames, options, host });
+    diagnostics = ts.sortAndDeduplicateDiagnostics([
+      ...builder.getConfigFileParsingDiagnostics(),
+      ...builder.getOptionsDiagnostics(),
+      ...builder.getGlobalDiagnostics(),
+      ...builder.getSyntacticDiagnostics(),
+      ...builder.getSemanticDiagnostics(),
+    ]);
+    if (options.noEmit) builder.emit();
+  } else {
+    const program = ts.createProgram({ rootNames: parsed.fileNames, options });
+    diagnostics = ts.getPreEmitDiagnostics(program);
+  }
   const relOf = (/** @type {string} */ f) => path.relative(root, f).split(path.sep).join('/');
   const allow = new Set(parsed.fileNames.map((f) => relOf(path.resolve(f))));
   /** @type {TypeError[]} */
   const errors = [];
   /** @type {TypeError[]} */
   const outside = [];
-  for (const d of ts.getPreEmitDiagnostics(program)) {
+  for (const d of diagnostics) {
     if (d.category !== ts.DiagnosticCategory.Error) continue;
     const message = /** @type {string} split always gives one part */ (ts.flattenDiagnosticMessageText(d.messageText, '\n').split('\n')[0]);
     if (!d.file) {

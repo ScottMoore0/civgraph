@@ -11,7 +11,7 @@
  *   (notes), over a two-file fixture.
  */
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -67,6 +67,36 @@ test('typecheck() fails on allowlisted files only', async () => {
     assert.deepEqual(result.files, ['in/main.mjs']);
     assert.deepEqual(result.errors.map((e) => [e.file, e.line, e.code]), [['in/main.mjs', 3, 2322]]);
     assert.deepEqual(result.outside.map((e) => [e.file, e.line, e.code]), [['out/dep.mjs', 2, 2322]]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('typecheck() supports incremental tsbuildinfo caching and invalidates on edits', async () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'civgraph-typecheck-inc-'));
+  try {
+    mkdirSync(path.join(dir, 'in'));
+    mkdirSync(path.join(dir, 'out'));
+    const buildInfo = path.join(dir, 'tmp', 'tsbuildinfo', 'fixture.tsbuildinfo');
+    writeFileSync(path.join(dir, 'out', 'dep.mjs'), '/** @type {number} */\nexport const n = 1;\n');
+    writeFileSync(path.join(dir, 'in', 'main.mjs'), "import { n } from '../out/dep.mjs';\n/** @type {number} */\nexport const ok = n + 1;\n");
+    writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({
+      compilerOptions: {
+        allowJs: true, checkJs: true, noEmit: true, incremental: true,
+        tsBuildInfoFile: 'tmp/tsbuildinfo/fixture.tsbuildinfo',
+        module: 'nodenext', moduleResolution: 'nodenext', target: 'es2023', lib: ['es2023'], types: [],
+      },
+      include: ['in/**/*.mjs'],
+    }));
+    const cold = await typecheck('tsconfig.json', { root: dir });
+    assert.deepEqual(cold.errors, []);
+    assert.equal(existsSync(buildInfo), true, 'incremental run creates tmp/tsbuildinfo file automatically');
+    const warm = await typecheck('tsconfig.json', { root: dir });
+    assert.deepEqual(warm.errors, []);
+    // Editing an imported dependency invalidates the cached diagnostics on the next warm run.
+    writeFileSync(path.join(dir, 'out', 'dep.mjs'), "/** @type {string} */\nexport const n = 'bad';\n");
+    const broken = await typecheck('tsconfig.json', { root: dir });
+    assert.deepEqual(broken.errors.map((e) => [e.file, e.line, e.code]), [['in/main.mjs', 3, 2322]]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

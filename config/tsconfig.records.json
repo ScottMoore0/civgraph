@@ -4,6 +4,8 @@
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": "../tmp/tsbuildinfo/tsconfig.records.tsbuildinfo",
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "target": "es2023",

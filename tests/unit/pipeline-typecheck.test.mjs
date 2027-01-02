@@ -208,7 +208,7 @@ test('tsconfig.pipeline-playwright.json keeps the pipeline options under full st
   // noPropertyAccessFromIndexSignature since 20 Nov 2026 (stream w20-refactor); only add flags.
   assert.equal(o.noPropertyAccessFromIndexSignature, true, 'tsconfig.pipeline-playwright.json turned noPropertyAccessFromIndexSignature off');
   for (const [key, value] of Object.entries(config.compilerOptions)) {
-    if (key !== 'lib') assert.deepEqual(o[key], value, `${key} as in tsconfig.pipeline.json`);
+    if (key !== 'lib' && key !== 'tsBuildInfoFile') assert.deepEqual(o[key], value, `${key} as in tsconfig.pipeline.json`);
   }
   for (const entry of ['scripts/build/og-preview.mjs', 'scripts/build/render_cited_sources.mjs', 'scripts/check/rules/general-parity.mjs']) assert.ok(playwright.include.includes(entry), entry);
 });

@@ -23,6 +23,8 @@
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": "../tmp/tsbuildinfo/tsconfig.ui.tsbuildinfo",
     "target": "es2023",
     "module": "esnext",
     "moduleResolution": "bundler",

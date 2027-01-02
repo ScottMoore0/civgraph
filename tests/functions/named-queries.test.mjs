@@ -423,3 +423,67 @@ test('the record pages\' own queries prepare on the tables the migrations write'
     assert.deepEqual(Object.keys(RECORD_PAGE_QUERIES), ['electionCard', 'electionArticles', 'previousElection', 'nextElection', 'electionContests', 'electionElected', 'contestCounts', 'registerDetail', 'sourceDetail', 'partyProfile']);
   } finally { db.close(); }
 });
+
+test('refactored genderElected, placeContests and GRAPH.search preserve exact semantics and indexed plans with zero SQL scan risks', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const { ELECTIONS_API } = await import(pathToFileURL(path.join(QUERIES, 'elections.js')).href);
+  const { GRAPH } = await import(pathToFileURL(path.join(QUERIES, 'graph.js')).href);
+  const { scanApiSqlRisk } = await import(pathToFileURL(path.join(REPO_ROOT, 'scripts', 'bench', 'hillclimb.mjs')).href);
+
+  // Guardrail: zero leading-wildcard LIKE, SELECT *, or WHERE LOWER(...) across packages/api/src/queries
+  const risk = scanApiSqlRisk(QUERIES);
+  assert.equal(risk.total, 0, `expected 0 SQL scan-risk queries, got ${risk.total}: ${risk.detail}`);
+
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const name of ['r_elections', 'contests', 'contest_features', 'candidacies', 'person_cards', 'graph_entities']) {
+      db.exec(createTableSql(TABLE[name]));
+    }
+    db.prepare("INSERT INTO r_elections (key, slug, body_slug, body, display_title, contest_type, kind, date, placeholder, ord, meta, row_hash, row_hash_n) VALUES (?, ?, ?, ?, ?, 'election', 'general', '1949-05-12', 0, 0, '{}', 'h', 0)")
+      .run('e__1949', 'e-1949', 'body', 'Body', '1949 election');
+    db.prepare("INSERT INTO contests (election_key, seq, name, slug, seats_total, meta, row_hash, row_hash_n) VALUES ('e__1949', 0, 'Ward A', 'ward-a', 4, '{}', 'h', 0)").run();
+    db.prepare("INSERT INTO contest_features (election_key, contest_seq, layer_id, feature_id, matched, row_hash, row_hash_n) VALUES ('e__1949', 0, 'wards-1949', '42', 1, 'h', 0)").run();
+
+    const addPerson = db.prepare("INSERT INTO person_cards (slug, id, ord, card, row_hash, row_hash_n) VALUES (?, ?, ?, ?, 'h', 0)");
+    const addCand = db.prepare("INSERT INTO candidacies (election_key, contest_seq, ord, person_id, name, party_label, elected, unopposed, status, meta, row_hash, row_hash_n) VALUES ('e__1949', 0, ?, ?, ?, 'Party', ?, ?, ?, '{}', 'h', 0)");
+    const cases = [
+      [0, 'p1', 'Alice', 1, 0, 'Elected', 'F'],
+      [1, 'p2', 'Bob', 0, 1, null, 'M'],
+      [2, 'p3', 'Cara', 0, 0, 'Elected unopposed', 'F'],
+      [3, 'p4', 'Dan', 0, 0, 'returned unopposed', 'M'],
+      [4, 'p5', 'Eve', 0, 0, 'Unopposed', 'F'],
+      [5, 'p6', 'Frank', 0, 0, 'Not Elected', 'M'],
+    ];
+    for (const [ord, pid, name, elected, unopposed, status, gender] of cases) {
+      addPerson.run(`${String(name).toLowerCase()}-${pid}`, pid, ord, JSON.stringify({ gender, genderSource: 'Official' }));
+      addCand.run(ord, pid, name, elected, unopposed, status);
+    }
+
+    const genderRows = db.prepare(ELECTIONS_API.genderElected).all('e__1949');
+    assert.deepEqual(genderRows.map((r) => r.personId), ['p1', 'p2', 'p3', 'p4', 'p5']);
+    const genderPlan = db.prepare(`EXPLAIN QUERY PLAN ${ELECTIONS_API.genderElected}`).all('e__1949').map((r) => String(r.detail)).join(' ');
+    assert.match(genderPlan, /SEARCH c USING INDEX sqlite_autoindex_candidacies_1 \(election_key=\?\)/);
+    assert.match(genderPlan, /person_cards_id/);
+
+    const placeRows = db.prepare(ELECTIONS_API.placeContests).all(JSON.stringify([['wards-1949', '42', 1]]));
+    assert.deepEqual(placeRows.map((r) => r.winner), ['Alice', 'Bob', 'Cara', 'Dan', 'Eve']);
+    const placePlan = db.prepare(`EXPLAIN QUERY PLAN ${ELECTIONS_API.placeContests}`).all(JSON.stringify([['wards-1949', '42', 1]])).map((r) => String(r.detail)).join(' ');
+    assert.match(placePlan, /confeat_layer/);
+
+    const addEntity = db.prepare("INSERT INTO graph_entities (entity_id, shard, ord, slug, label, label_norm, entity, summary, search, row_hash, row_hash_n) VALUES (?, ?, ?, ?, ?, ?, '{}', '{}', ?, 'h', 0)");
+    addEntity.run('cg:person:1', 0, 0, 'ian-paisley', 'Ian Paisley', 'ian paisley', JSON.stringify({ entityId: 'cg:person:1', label: 'Ian Paisley', types: ['Person'] }));
+    addEntity.run('cg:party:2', 0, 1, 'sinn-fein', 'Sinn Féin', 'sinn fein', JSON.stringify({ entityId: 'cg:party:2', label: 'Sinn Féin', types: ['Party'] }));
+    addEntity.run('cg:body:3', 0, 2, 'empty', 'No Search', 'no search', null);
+
+    // Case-insensitive search JSON match (no lower())
+    const byType = db.prepare(GRAPH.search(2, 10)).all('%paisley%', '%paisley%', '%person%', '%person%');
+    assert.deepEqual(byType.map((r) => JSON.parse(String(r.search)).entityId), ['cg:person:1']);
+    // Diacritic-folded match via label_norm
+    const byFolded = db.prepare(GRAPH.search(1, 10)).all('%fein%', '%fein%');
+    assert.deepEqual(byFolded.map((r) => JSON.parse(String(r.search)).entityId), ['cg:party:2']);
+    // Empty query (0 words) lists searchable entities in shard, ord order
+    const allSearchable = db.prepare(GRAPH.search(0, 10)).all();
+    assert.deepEqual(allSearchable.map((r) => JSON.parse(String(r.search)).entityId), ['cg:person:1', 'cg:party:2']);
+  } finally { db.close(); }
+});
