@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { REPO_ROOT, recordPaths } from '@civgraph/config/node';
+import { findCivgraphFast, scanPlacesFast } from '../../lib/civgraph-fast.mjs';
 import { localPlacesIn, mayNameLocalPlace } from '../../lib/local-places.mjs';
 
 export const ROOTS = ['data', 'render/metadata', 'site', 'packages/registries/src/browser', 'tests'];
@@ -81,15 +82,19 @@ function tracked() {
     .split('\0').filter((f) => TEXT.test(f));
 }
 
-/** The files of the records build that is present, and whether they are this tree's own. @returns {{ file: string, own: boolean }[]} */
-function built() {
+/** The directories of the records build that are present, and whether each is this tree's own. @returns {{ dir: string, own: boolean }[]} */
+function builtDirs() {
   const p = recordPaths();
   return [p.BROWSE_DIR, p.ELECTION_BUNDLE_DIR, p.ELECTION_SUMMARY_DIR, p.PROVENANCE_PART_DIR, p.PROVENANCE_SHARD_DIR]
     .filter((dir) => existsSync(dir))
-    .flatMap((dir) => {
-      const own = !lstatSync(dir).isSymbolicLink();
-      return readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => TEXT.test(f)).map((f) => ({ file: path.join(dir, f), own }));
-    });
+    .map((dir) => ({ dir, own: !lstatSync(dir).isSymbolicLink() }));
+}
+
+/** The files of the records build that is present, and whether they are this tree's own. @returns {{ file: string, own: boolean }[]} */
+function built() {
+  return builtDirs().flatMap(({ dir, own }) => readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter((f) => TEXT.test(f))
+    .map((f) => ({ file: path.join(dir, f), own })));
 }
 
 /**
@@ -143,13 +148,36 @@ async function scanParallel(tasks) {
 
 async function main() {
   const files = tracked();
-  const build = process.argv.includes('--tracked') ? [] : built();
-  /** @type {ScanTask[]} */
-  const tasks = [
-    ...files.map((f, idx) => ({ idx, abs: path.join(REPO_ROOT, f), label: f, kind: /** @type {const} */ ('tracked'), own: true })),
-    ...build.map(({ file, own }, i) => ({ idx: files.length + i, abs: file, label: path.relative(REPO_ROOT, file).replace(/\\/g, '/'), kind: /** @type {const} */ ('built'), own })),
-  ];
-  const { trackedCount, ownBuiltCount, problems, snapshot } = await scanParallel(tasks);
+  const trackedOnly = process.argv.includes('--tracked');
+  let trackedCount = 0;
+  let ownBuiltCount = 0;
+  /** @type {string[]} */
+  let problems = [];
+  let snapshot = 0;
+
+  if (findCivgraphFast()) {
+    const trackedRes = files.length ? scanPlacesFast({ root: REPO_ROOT, files }) : null;
+    const dirs = trackedOnly ? [] : builtDirs();
+    const ownDirs = dirs.filter((d) => d.own).map((d) => d.dir);
+    const snapshotDirs = dirs.filter((d) => !d.own).map((d) => d.dir);
+    const ownRes = ownDirs.length ? scanPlacesFast({ root: REPO_ROOT, dirs: ownDirs }) : null;
+    const snapRes = snapshotDirs.length ? scanPlacesFast({ root: REPO_ROOT, dirs: snapshotDirs }) : null;
+    trackedCount = trackedRes?.files_scanned ?? 0;
+    ownBuiltCount = ownRes?.files_scanned ?? 0;
+    problems = [
+      ...(trackedRes?.findings.flatMap((f) => f.problems) ?? []),
+      ...(ownRes?.findings.flatMap((f) => f.problems) ?? []),
+    ];
+    snapshot = snapRes?.files_with_problems ?? 0;
+  } else {
+    const build = trackedOnly ? [] : built();
+    /** @type {ScanTask[]} */
+    const tasks = [
+      ...files.map((f, idx) => ({ idx, abs: path.join(REPO_ROOT, f), label: f, kind: /** @type {const} */ ('tracked'), own: true })),
+      ...build.map(({ file, own }, i) => ({ idx: files.length + i, abs: file, label: path.relative(REPO_ROOT, file).replace(/\\/g, '/'), kind: /** @type {const} */ ('built'), own })),
+    ];
+    ({ trackedCount, ownBuiltCount, problems, snapshot } = await scanParallel(tasks));
+  }
   if (snapshot) console.warn(`WARN: ${snapshot} files of the shared records snapshot name a local place; the next records build replaces them.`);
   if (problems.length) {
     for (const p of problems.slice(0, 40)) console.error(`FAIL: ${p}`);

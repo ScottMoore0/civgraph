@@ -556,7 +556,7 @@ function stabilise(db, seed, tables, label) {
   const list = STABLE_ORDER_TABLES.filter((t) => tables.has(t.name));
   if (!list.length) return;
   holdInMemory();
-  step(label, () => stabiliseOrder(db, seed, { tables: list, log: (line) => console.log(line) }));
+  step(label, () => stabiliseOrder(db, seed, { tables: list, dbPath: NEXT, log: (line) => console.log(line) }));
 }
 
 /** Read the new database through once, when it fits in free memory, before a step that goes over it all. */
@@ -693,7 +693,7 @@ async function main() {
     process.exit(1);
   }
 
-  const checksums = tableChecksums(db, HASHED_TABLES);
+  const checksums = tableChecksums(db, HASHED_TABLES, { dbPath: NEXT });
   const version = createHash('sha256').update(JSON.stringify(HASHED_TABLES.map((t) => [t.name, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).n, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).s]))).digest('hex').slice(0, 16);
   const gitCommit = run('git', ['rev-parse', 'HEAD'], { env: process.env }).trim();
   const ins = db.prepare('INSERT OR REPLACE INTO dataset (key, value) VALUES (?, ?)');
@@ -748,7 +748,7 @@ function mainMapsOnly() {
     db.close();
     process.exit(1);
   }
-  const checksums = tableChecksums(db, HASHED_TABLES);
+  const checksums = tableChecksums(db, HASHED_TABLES, { dbPath: next });
   const version = createHash('sha256').update(JSON.stringify(HASHED_TABLES.map((t) => [t.name, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).n, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).s]))).digest('hex').slice(0, 16);
   const ins = db.prepare('INSERT OR REPLACE INTO dataset (key, value) VALUES (?, ?)');
   transaction(db, () => {

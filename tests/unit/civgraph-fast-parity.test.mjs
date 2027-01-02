@@ -8,6 +8,7 @@
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,7 +17,7 @@ import { geojson as fgbGeojson } from 'flatgeobuf';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { TABLE, createTableSql } from '@civgraph/schema';
-import { TableWriter, tableChecksums, transaction } from '@civgraph/loader/db.mjs';
+import { applyBuildPragmas, createDatabase, TableWriter, tableChecksums, transaction } from '@civgraph/loader/db.mjs';
 import { stabiliseOrder } from '@civgraph/loader/stable-order.mjs';
 import { ingestGraph } from '@civgraph/loader/ingest-graph.mjs';
 import { listFingerprint, recordFingerprints } from '@civgraph/loader/record-fingerprints.mjs';
@@ -26,6 +27,7 @@ import { makeEntityId } from '../../scripts/lib/graph-entity-id.mjs';
 import {
   civgraphFastHealth,
   findCivgraphFast,
+  findMainWorktreeRoot,
   graphBuildFast,
   isCivgraphFastAvailable,
   recordsSitemapFingerprintFast,
@@ -48,6 +50,7 @@ describe('civgraph-fast bridge & graceful fallback', () => {
     assert.equal(findCivgraphFast('0'), null);
     assert.equal(findCivgraphFast('false'), null);
     assert.equal(findCivgraphFast('off'), null);
+    assert.equal(findCivgraphFast('none'), null);
     assert.equal(findCivgraphFast(path.join(TMP, 'definitely-missing-binary')), null);
     assert.equal(civgraphFastHealth({ bin: null }), null);
     assert.equal(isCivgraphFastAvailable({ bin: null }), false);
@@ -69,6 +72,26 @@ describe('civgraph-fast bridge & graceful fallback', () => {
     assert.equal(recordsValidateFast({ bin: null, db: 'a' }), null);
     assert.equal(recordsSitemapFingerprintFast({ bin: null, db: 'a' }), null);
     assert.equal(graphBuildFast({ bin: null, outputDb: 'a', input: 'b' }), null);
+  });
+
+  it('discovers main checkout binary from a linked git worktree .git file', () => {
+    const fakeMain = path.join(TMP, 'fake-main');
+    const fakeWt = path.join(TMP, 'fake-wt');
+    const binName = process.platform === 'win32' ? 'civgraph-fast.exe' : 'civgraph-fast';
+    const fakeBin = path.join(fakeMain, 'tools', 'civgraph-fast', 'target', 'release', binName);
+    const gitWtDir = path.join(fakeMain, '.git', 'worktrees', 'fake-wt');
+    mkdirSync(path.dirname(fakeBin), { recursive: true });
+    mkdirSync(gitWtDir, { recursive: true });
+    mkdirSync(fakeWt, { recursive: true });
+    writeFileSync(fakeBin, 'stub');
+    writeFileSync(path.join(gitWtDir, 'commondir'), '../..\n');
+    writeFileSync(path.join(fakeWt, '.git'), `gitdir: ${gitWtDir.replace(/\\/g, '/')}\n`);
+
+    assert.equal(findMainWorktreeRoot(fakeWt), fakeMain);
+    assert.equal(findCivgraphFast(undefined, fakeWt), fakeBin);
+    // Explicit disable still overrides worktree discovery.
+    assert.equal(findCivgraphFast('0', fakeWt), null);
+    assert.equal(findCivgraphFast('none', fakeWt), null);
   });
 
   it('reports health when release binary is built', { skip: !HAS_BIN }, () => {
@@ -672,5 +695,83 @@ describe('civgraph-fast graph-build parity', { skip: !HAS_BIN }, () => {
     assert.ok(val);
     assert.equal(val.ok, true);
     assert.equal(val.hashMismatches.length, 0);
+  });
+});
+
+describe('wired caller parity (Rust vs CIVGRAPH_FAST_BIN=0 pure-Node fallback)', { skip: !HAS_BIN }, () => {
+  it('stabiliseOrder + tableChecksums with dbPath match pure-Node while build handle is open', () => {
+    const dir = path.join(TMP, 'wired-loader-parity');
+    mkdirSync(dir, { recursive: true });
+    const seedPath = path.join(dir, 'seed.sqlite');
+    const nodePath = path.join(dir, 'node.sqlite');
+    const fastPath = path.join(dir, 'fast.sqlite');
+    const tables = [/** @type {import('@civgraph/schema').TableSpec} */ (TABLE['person_cards'])];
+
+    const seed = createDatabase(seedPath);
+    transaction(seed, () => {
+      const w = new TableWriter(seed, 'person_cards');
+      w.add({ slug: 'a', id: '1', title: 'A', ord: 10, card: '{"a":1}' });
+      w.add({ slug: 'b', id: '2', title: 'B', ord: 11, card: '{"b":2}' });
+    });
+    seed.close();
+
+    const makeBuild = (/** @type {string} */ p) => {
+      const db = createDatabase(p);
+      applyBuildPragmas(db);
+      transaction(db, () => {
+        const w = new TableWriter(db, 'person_cards');
+        w.add({ slug: 'a', id: '1', title: 'A', ord: 0, card: '{"a":1}' });
+        w.add({ slug: 'mid', id: '9', title: 'Mid', ord: 1, card: '{"mid":9}' });
+        w.add({ slug: 'b', id: '2', title: 'B', ord: 2, card: '{"b":2}' });
+      });
+      return db;
+    };
+
+    const nodeDb = makeBuild(nodePath);
+    const fastDb = makeBuild(fastPath);
+    try {
+      const nodeRes = stabiliseOrder(nodeDb, seedPath, { tables });
+      const fastRes = stabiliseOrder(fastDb, seedPath, { tables, dbPath: fastPath });
+      assert.deepEqual(fastRes, nodeRes);
+
+      // The already-open build handle must immediately observe the updated ord & hashes.
+      const nodeRows = nodeDb.prepare('SELECT * FROM person_cards ORDER BY slug').all();
+      const fastRows = fastDb.prepare('SELECT * FROM person_cards ORDER BY slug').all();
+      assert.deepEqual(fastRows, nodeRows);
+
+      const nodeSums = tableChecksums(nodeDb, tables);
+      const fastSums = tableChecksums(fastDb, tables, { dbPath: fastPath, minFastBytes: 0 });
+      assert.deepEqual(fastSums, nodeSums);
+    } finally {
+      nodeDb.close();
+      fastDb.close();
+    }
+  });
+
+  it('check scripts produce identical stdout, stderr, and exit codes with and without civgraph-fast', () => {
+    const scripts = [
+      ['scripts/check/rules/vector-promote-id.mjs'],
+      ['scripts/check/rules/tile-content-hash.mjs'],
+      ['scripts/publish/verify-source-cache-parity.mjs', '--recorded'],
+      ['scripts/check/rules/public-record-places.mjs', '--tracked'],
+    ];
+    for (const argv of scripts) {
+      const runWith = (/** @type {Record<string, string | undefined>} */ extraEnv) => spawnSync(
+        process.execPath,
+        argv,
+        { cwd: REPO_ROOT, env: { ...process.env, ...extraEnv }, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+      );
+      const nodeOut = runWith({ CIVGRAPH_FAST_BIN: '0' });
+      const envFast = { ...process.env };
+      delete envFast['CIVGRAPH_FAST_BIN'];
+      const fastOut = spawnSync(
+        process.execPath,
+        argv,
+        { cwd: REPO_ROOT, env: envFast, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+      );
+      assert.equal(fastOut.status, nodeOut.status, `exit code mismatch for ${argv.join(' ')}`);
+      assert.equal(fastOut.stdout, nodeOut.stdout, `stdout mismatch for ${argv.join(' ')}`);
+      assert.equal(fastOut.stderr, nodeOut.stderr, `stderr mismatch for ${argv.join(' ')}`);
+    }
   });
 });

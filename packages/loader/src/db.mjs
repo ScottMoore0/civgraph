@@ -9,10 +9,11 @@
  * (`volatileJson`, documents only), which is left out (hashValues).
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { publicText } from '@civgraph/core/internal-notes.mjs';
 import { openSqliteHandle } from '@civgraph/storage/node';
+import { recordsValidateFast } from './civgraph-fast.mjs';
 import { REPO_ROOT } from './paths.mjs';
 import { TABLE } from '@civgraph/schema';
 
@@ -233,12 +234,34 @@ export function fillTable(db, tableName, rows) {
   });
 }
 
+/** Minimum SQLite file size (32 MB) before spawning parallel Rust table checksums pays off. */
+const FAST_CHECKSUM_MIN_BYTES = 32 * 1024 * 1024;
+
 /**
  * Per table: count and SUM(row_hash_n), the figures verify compares.
+ * When `dbPath` is supplied, the database is at least `minFastBytes` (default 32 MB), and the
+ * optional `civgraph-fast` binary is available, scans all hashed tables in parallel in Rust with
+ * automatic pure-Node fallback.
  * @param {SqliteHandle} db
  * @param {Pick<TableSpec, 'name'>[]} tables
+ * @param {{ dbPath?: string | undefined, minFastBytes?: number | undefined }} [options]
  */
-export function tableChecksums(db, tables) {
+export function tableChecksums(db, tables, { dbPath, minFastBytes = FAST_CHECKSUM_MIN_BYTES } = {}) {
+  if (dbPath && existsSync(dbPath) && statSync(dbPath).size >= minFastBytes) {
+    const specs = /** @type {TableSpec[]} */ (tables.map((t) => TABLE[t.name]).filter((s) => Boolean(s && s.hashed)));
+    if (specs.length === tables.length) {
+      const fast = recordsValidateFast({ db: dbPath, tables: specs, skipIntegrity: true });
+      if (fast && tables.every((t) => fast.tables[t.name])) {
+        /** @type {Record<string, { n: number, s: number }>} */
+        const out = {};
+        for (const t of tables) {
+          const entry = /** @type {{ n: number, s: number }} */ (fast.tables[t.name]);
+          out[t.name] = { n: Number(entry.n), s: Number(entry.s) };
+        }
+        return out;
+      }
+    }
+  }
   /** @type {Record<string, { n: number, s: number }>} */
   const out = {};
   for (const t of tables) {

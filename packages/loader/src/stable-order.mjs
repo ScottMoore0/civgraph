@@ -39,6 +39,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { bindable, hashValues, rowHash, transaction } from './db.mjs';
+import { recordsStableOrderFast } from './civgraph-fast.mjs';
 import { TABLES } from '@civgraph/schema';
 
 export const GRID = 512;
@@ -223,12 +224,33 @@ function seedGroupReader(seed, table, { group, sort, idCols, orderBy }) {
 /**
  * Rewrite the sort keys of `db` (an open, writable build) against `seedFile`. Returns per table
  * the number of rows whose key changed, and the groups that had a seed.
+ * When `dbPath` is supplied and the optional `civgraph-fast` binary is available, delegates to
+ * `civgraph-fast records stable-order` for multi-threaded hashing and faster group matching, with
+ * automatic pure-Node fallback.
  * @param {import('@civgraph/storage/node').SqliteHandle} db
  * @param {string|null} seedFile
- * @param {{ tables?: import('@civgraph/schema').TableSpec[], log?: (line: string) => void }} [options]
+ * @param {{ tables?: import('@civgraph/schema').TableSpec[], log?: (line: string) => void, dbPath?: string | undefined }} [options]
  */
-export function stabiliseOrder(db, seedFile, { tables = STABLE_ORDER_TABLES, log = () => {} } = {}) {
+export function stabiliseOrder(db, seedFile, { tables = STABLE_ORDER_TABLES, log = () => {}, dbPath } = {}) {
   if (!seedFile || !existsSync(seedFile)) return null;
+  for (const t of tables) {
+    if (!t.stableOrder) throw new Error(`table ${t.name} has no stableOrder`);
+  }
+  if (dbPath && existsSync(dbPath)) {
+    const fastStart = Date.now();
+    const fast = recordsStableOrderFast({ db: dbPath, seed: seedFile, tables });
+    if (fast) {
+      const elapsed = ((Date.now() - fastStart) / 1000).toFixed(1);
+      for (const t of tables) {
+        const entry = fast.results[t.name];
+        if (!entry) continue;
+        log(entry.seeded
+          ? `  ${t.name}: ${entry.changed} sort key(s) rewritten (civgraph-fast, ${elapsed}s total)`
+          : `  ${t.name}: positions kept (civgraph-fast)`);
+      }
+      return fast.results;
+    }
+  }
   const seed = openSqliteHandle(seedFile, { readOnly: true });
   seed.exec('PRAGMA temp_store = MEMORY; PRAGMA cache_size = -256000;');
   /** @type {Record<string, { changed: number, seeded: boolean }>} */

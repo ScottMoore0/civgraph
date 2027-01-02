@@ -46,44 +46,62 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { scanTilesFast } from '../../lib/civgraph-fast.mjs';
 
 const METADATA = 'render/metadata/maps-test.json';
-const doc = JSON.parse(readFileSync(METADATA, 'utf8'));
+const BASELINE = 'data/database/tile-content-hash-baseline.json';
 
-const mismatched = [];
-const unrecorded = [];
+let mismatched = [];
+let unrecorded = [];
 let checked = 0;
 let skipped = 0;
 let aliases = 0;
+let baselineUnrecorded;
 
-for (const layer of doc.layers || []) {
-  if (layer.sourceType !== 'pmtiles' || !layer.sourceFile) continue;
+const fast = scanTilesFast({ root: process.cwd(), sourceRoot: process.cwd(), metadata: METADATA, baseline: BASELINE });
+if (fast) {
+  checked = fast.checked;
+  skipped = fast.skipped;
+  aliases = fast.aliases;
+  unrecorded = fast.unrecorded;
+  mismatched = fast.mismatched.map((m) => m.message);
+  baselineUnrecorded = fast.baselineUnrecorded;
+} else {
+  const doc = JSON.parse(readFileSync(METADATA, 'utf8'));
 
-  // ALIASES AND CLONES CANNOT CARRY THIS HASH, and counting them as missing one is a
-  // permanent, unclosable gap in the coverage number.
-  //
-  // The hash attests "the archive at this path was built from these source bytes". An
-  // alias has no archive of its own -- it points at a target layer's -- so there is
-  // nothing for the statement to be about. Its provenance IS its target's, and the target
-  // is checked on its own row.
-  //
-  // Measured 2026-08-23: of 73 unhashed layers that had a local source, all 73 were
-  // aliases and none had a local archive. Chasing that number would have meant either
-  // hashing something that does not exist or fabricating an attestation.
-  if (layer.aliasOf || layer.cloneOf || /-alias$/.test(String(layer.id || ''))) {
-    aliases += 1;
-    continue;
+  for (const layer of doc.layers || []) {
+    if (layer.sourceType !== 'pmtiles' || !layer.sourceFile) continue;
+
+    // ALIASES AND CLONES CANNOT CARRY THIS HASH, and counting them as missing one is a
+    // permanent, unclosable gap in the coverage number.
+    //
+    // The hash attests "the archive at this path was built from these source bytes". An
+    // alias has no archive of its own -- it points at a target layer's -- so there is
+    // nothing for the statement to be about. Its provenance IS its target's, and the target
+    // is checked on its own row.
+    //
+    // Measured 2026-08-23: of 73 unhashed layers that had a local source, all 73 were
+    // aliases and none had a local archive. Chasing that number would have meant either
+    // hashing something that does not exist or fabricating an attestation.
+    if (layer.aliasOf || layer.cloneOf || /-alias$/.test(String(layer.id || ''))) {
+      aliases += 1;
+      continue;
+    }
+    if (!existsSync(layer.sourceFile)) { skipped += 1; continue; }
+    const recorded = layer.tilePackage?.sourceSha256;
+    if (!recorded) { unrecorded.push(layer.id); continue; }
+    checked += 1;
+    const actual = createHash('sha256').update(readFileSync(layer.sourceFile)).digest('hex');
+    if (actual !== recorded) {
+      mismatched.push(`${layer.id}: source has changed since the archive was built\n`
+        + `      recorded ${recorded.slice(0, 16)}…\n`
+        + `      actual   ${actual.slice(0, 16)}…`);
+    }
   }
-  if (!existsSync(layer.sourceFile)) { skipped += 1; continue; }
-  const recorded = layer.tilePackage?.sourceSha256;
-  if (!recorded) { unrecorded.push(layer.id); continue; }
-  checked += 1;
-  const actual = createHash('sha256').update(readFileSync(layer.sourceFile)).digest('hex');
-  if (actual !== recorded) {
-    mismatched.push(`${layer.id}: source has changed since the archive was built\n`
-      + `      recorded ${recorded.slice(0, 16)}…\n`
-      + `      actual   ${actual.slice(0, 16)}…`);
-  }
+  const baseline = existsSync(BASELINE)
+    ? JSON.parse(readFileSync(BASELINE, 'utf8'))
+    : { unrecorded: unrecorded.length };
+  baselineUnrecorded = baseline.unrecorded;
 }
 
 if (mismatched.length) {
@@ -108,10 +126,6 @@ if (mismatched.length) {
 // rebuilt -- and this stops it going backwards in the meantime. A new layer that ships
 // without a hash, or a rebuild that stops recording one, pushes the count up and fails
 // here. The number may fall freely; it may never rise.
-const BASELINE = 'data/database/tile-content-hash-baseline.json';
-const baseline = existsSync(BASELINE)
-  ? JSON.parse(readFileSync(BASELINE, 'utf8'))
-  : { unrecorded: unrecorded.length };
 
 if (process.argv.includes('--update-baseline')) {
   writeFileSync(BASELINE, `${JSON.stringify({ unrecorded: unrecorded.length }, null, 2)}
@@ -120,8 +134,8 @@ if (process.argv.includes('--update-baseline')) {
   process.exit(0);
 }
 
-if (unrecorded.length > baseline.unrecorded) {
-  console.error(`FAIL: layers without a recorded source hash grew ${baseline.unrecorded} -> ${unrecorded.length}.`);
+if (unrecorded.length > baselineUnrecorded) {
+  console.error(`FAIL: layers without a recorded source hash grew ${baselineUnrecorded} -> ${unrecorded.length}.`);
   console.error(`  e.g. ${unrecorded.slice(0, 5).join(', ')}`);
   console.error('');
   console.error('  A layer becomes covered when it is rebuilt. Growth means either a new layer');
@@ -133,4 +147,4 @@ if (unrecorded.length > baseline.unrecorded) {
 
 console.log(`PASS: ${checked} archive(s) match the source they record `
   + `(${skipped} skipped: source not present locally; ${aliases} aliases inherit their target's; `
-  + `${unrecorded.length} of a permitted ${baseline.unrecorded} predate the hash).`);
+  + `${unrecorded.length} of a permitted ${baselineUnrecorded} predate the hash).`);

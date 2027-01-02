@@ -49,6 +49,7 @@ import { Feature } from 'flatgeobuf/lib/mjs/flat-geobuf/feature.js';
 import { parseProperties } from 'flatgeobuf/lib/mjs/generic/feature.js';
 import { fromByteBuffer as headerFromByteBuffer } from 'flatgeobuf/lib/mjs/header-meta.js';
 import { calcTreeSize } from 'flatgeobuf/lib/mjs/packedrtree.js';
+import { scanFgbPromoteIdFast } from '../../lib/civgraph-fast.mjs';
 
 const RENDER = 'render/metadata/maps-test.json';
 const SPLITTABLE = new Set(['polygon', 'multipolygon', 'line', 'linestring', 'multilinestring']);
@@ -205,64 +206,76 @@ async function runJobsParallel(jobs, sampleLimit) {
 }
 
 async function main() {
-  const render = /** @type {{ layers?: RenderLayer[] }} */ (JSON.parse(readFileSync(RENDER, 'utf8')));
-
-  /** @type {string[]} */
-  const offenders = [];
-  let checked = 0;
-  for (const layer of render.layers || []) {
-    if (layer.sourceType !== 'pmtiles' && layer.sourceType !== 'mvt') continue;
-    if (!SPLITTABLE.has(String(layer.geometryType || '').toLowerCase())) continue;
-    checked += 1;
-    if (!layer.promoteId) offenders.push(layer.id);
-  }
-
   // Populated: the promoteId names a property every sampled source feature carries.
   const argAt = process.argv.indexOf('--sample');
   const SAMPLE = argAt >= 0 ? Number(process.argv[argAt + 1]) || 500 : 500;
   const REPORT_ONLY = process.argv.includes('--report-only');
-  // Layers flagged when this check was added (2026-11-01) and left for a later batch: reported as
-  // warnings, so the check fails only on a NEW layer with an unpopulated promoteId. Remove an id here
-  // once its layer is switched to a populated key.
-  const KNOWN_UNPOPULATED = new Set([
-    'dcc-journey-times-across-dublin-city-from-dublin-city-council-traffic-departments-trips-system-vector',
-    'dcc-noise-maps-from-traffic-sources-in-dublin-city-council-vector',
-    'settlements-2015-craigavon-vector',
-    'tii-national-road-network-vector',
-  ]);
-  /** @type {Array<{ layer: RenderLayer, key: string }>} */
-  const candidates = [];
-  /** @type {Map<string, SampleJob>} */
-  const uniqueJobs = new Map();
+
+  /** @type {string[]} */
+  let offenders = [];
+  /** @type {string[]} */
+  let unpopulated = [];
+  /** @type {string[]} */
+  let knownUnpopulated = [];
+  let checked = 0;
   let sampled = 0;
   let noLocalSource = 0;
-  for (const layer of render.layers || []) {
-    if (layer.sourceType !== 'pmtiles' && layer.sourceType !== 'mvt') continue;
-    if (!SPLITTABLE.has(String(layer.geometryType || '').toLowerCase())) continue;
-    if (!layer.promoteId || layer.promoteId === 'civ_fid') continue;
-    if (!layer.sourceFile || !/\.fgb$/i.test(layer.sourceFile) || !existsSync(layer.sourceFile)) { noLocalSource += 1; continue; }
-    sampled += 1;
-    const key = `${layer.sourceFile}\0${layer.promoteId}`;
-    candidates.push({ layer, key });
-    if (!uniqueJobs.has(key)) uniqueJobs.set(key, { key, sourceFile: layer.sourceFile, promoteId: layer.promoteId });
-  }
 
-  const outcomes = await runJobsParallel([...uniqueJobs.values()], SAMPLE);
+  const fast = scanFgbPromoteIdFast({ root: process.cwd(), metadata: RENDER, sample: SAMPLE });
+  if (fast) {
+    checked = fast.checked;
+    sampled = fast.sampled;
+    noLocalSource = fast.no_local_source;
+    offenders = fast.offenders;
+    unpopulated = fast.unpopulated;
+    knownUnpopulated = fast.known_unpopulated;
+  } else {
+    const render = /** @type {{ layers?: RenderLayer[] }} */ (JSON.parse(readFileSync(RENDER, 'utf8')));
 
-  /** @type {string[]} */
-  const unpopulated = [];
-  /** @type {string[]} */
-  const knownUnpopulated = [];
-  for (const { layer, key } of candidates) {
-    const outcome = outcomes.get(key);
-    if (!outcome || outcome.error) {
-      unpopulated.push(`${layer.id}: could not read ${layer.sourceFile} (${outcome?.error ?? 'unknown error'})`);
-      continue;
+    for (const layer of render.layers || []) {
+      if (layer.sourceType !== 'pmtiles' && layer.sourceType !== 'mvt') continue;
+      if (!SPLITTABLE.has(String(layer.geometryType || '').toLowerCase())) continue;
+      checked += 1;
+      if (!layer.promoteId) offenders.push(layer.id);
     }
-    if (outcome.seen && outcome.empty) {
-      (KNOWN_UNPOPULATED.has(layer.id) ? knownUnpopulated : unpopulated).push(
-        `${layer.id}: promoteId ${layer.promoteId} is empty on ${outcome.empty} of the first ${outcome.seen} source features`
-      );
+
+    // Layers flagged when this check was added (2026-11-01) and left for a later batch: reported as
+    // warnings, so the check fails only on a NEW layer with an unpopulated promoteId. Remove an id here
+    // once its layer is switched to a populated key.
+    const KNOWN_UNPOPULATED = new Set([
+      'dcc-journey-times-across-dublin-city-from-dublin-city-council-traffic-departments-trips-system-vector',
+      'dcc-noise-maps-from-traffic-sources-in-dublin-city-council-vector',
+      'settlements-2015-craigavon-vector',
+      'tii-national-road-network-vector',
+    ]);
+    /** @type {Array<{ layer: RenderLayer, key: string }>} */
+    const candidates = [];
+    /** @type {Map<string, SampleJob>} */
+    const uniqueJobs = new Map();
+    for (const layer of render.layers || []) {
+      if (layer.sourceType !== 'pmtiles' && layer.sourceType !== 'mvt') continue;
+      if (!SPLITTABLE.has(String(layer.geometryType || '').toLowerCase())) continue;
+      if (!layer.promoteId || layer.promoteId === 'civ_fid') continue;
+      if (!layer.sourceFile || !/\.fgb$/i.test(layer.sourceFile) || !existsSync(layer.sourceFile)) { noLocalSource += 1; continue; }
+      sampled += 1;
+      const key = `${layer.sourceFile}\0${layer.promoteId}`;
+      candidates.push({ layer, key });
+      if (!uniqueJobs.has(key)) uniqueJobs.set(key, { key, sourceFile: layer.sourceFile, promoteId: layer.promoteId });
+    }
+
+    const outcomes = await runJobsParallel([...uniqueJobs.values()], SAMPLE);
+
+    for (const { layer, key } of candidates) {
+      const outcome = outcomes.get(key);
+      if (!outcome || outcome.error) {
+        unpopulated.push(`${layer.id}: could not read ${layer.sourceFile} (${outcome?.error ?? 'unknown error'})`);
+        continue;
+      }
+      if (outcome.seen && outcome.empty) {
+        (KNOWN_UNPOPULATED.has(layer.id) ? knownUnpopulated : unpopulated).push(
+          `${layer.id}: promoteId ${layer.promoteId} is empty on ${outcome.empty} of the first ${outcome.seen} source features`
+        );
+      }
     }
   }
   if (knownUnpopulated.length) {

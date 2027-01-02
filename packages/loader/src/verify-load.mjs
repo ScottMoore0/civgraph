@@ -52,9 +52,10 @@
  * are removed from its environment (they make D1 calls fail with "Authentication error 10000").
  */
 import { spawnSync } from 'node:child_process';
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { openSqliteHandle } from '@civgraph/storage/node';
+import { recordsValidateFast } from './civgraph-fast.mjs';
 import { datasetLoadState, LOADING_KEY } from './dataset-state.mjs';
 import { verifyModeFor } from './deploy-plan.mjs';
 import { bytesExpr, deltaKeys, keyOf, q } from './diff-load.mjs';
@@ -343,11 +344,25 @@ export function queryWithRetry(query, sql, opts, { backoffMs = BOUNDS.backoffMs,
  * @returns {Checksums}
  */
 export function localChecksums(file) {
+  const useFast = existsSync(file) && statSync(file).size >= 32 * 1024 * 1024;
+  const fast = useFast ? recordsValidateFast({ db: file, tables: HASHED_TABLES, skipIntegrity: true }) : null;
   const db = openSqliteHandle(file, { readOnly: true });
-  const rows = HASHED_TABLES.map((t) => /** @type {{ t: string, n: number, s: number }} */ (db.prepare(tableChecksumSql(t)).get()));
-  const schema = db.prepare(SCHEMA_SQL).all();
-  db.close();
-  return { tables: Object.fromEntries(rows.map((r) => [r.t, { n: Number(r.n), s: Number(r.s) }])), schema };
+  try {
+    const schema = db.prepare(SCHEMA_SQL).all();
+    if (fast && HASHED_TABLES.every((t) => fast.tables[t.name])) {
+      /** @type {TableSums} */
+      const tables = {};
+      for (const t of HASHED_TABLES) {
+        const entry = /** @type {{ n: number, s: number }} */ (fast.tables[t.name]);
+        tables[t.name] = { n: Number(entry.n), s: Number(entry.s) };
+      }
+      return { tables, schema };
+    }
+    const rows = HASHED_TABLES.map((t) => /** @type {{ t: string, n: number, s: number }} */ (db.prepare(tableChecksumSql(t)).get()));
+    return { tables: Object.fromEntries(rows.map((r) => [r.t, { n: Number(r.n), s: Number(r.s) }])), schema };
+  } finally {
+    db.close();
+  }
 }
 
 const norm = (/** @type {unknown} */ sql) => String(sql || '').replace(/\s+/g, ' ').trim();

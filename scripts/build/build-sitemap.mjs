@@ -68,6 +68,7 @@ import { openSqlite, openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_ENTITIES } from '@civgraph/api/queries/browse-entities.js';
 import { ENTITY_PAGE_TYPE_IDS, PAGE_TYPE_IDS } from '@civgraph/ui/page-types.mjs';
 import { livePages } from '@civgraph/ui/templates/info-pages.js';
+import { findCivgraphFast, recordsSitemapFingerprintFast } from '../lib/civgraph-fast.mjs';
 import { PRONI_LOADS_FILE, dateGroup, formatLedger, isCalendarDay, latestDate, latestProniLoad, pageFingerprint, parseLedger } from './sitemap-lastmod.mjs';
 
 /** @typedef {import('./sitemap-lastmod.mjs').Fingerprinted} Fingerprinted */
@@ -438,11 +439,50 @@ async function buildPlan(ledger) {
     // The first date of a record (the first run): the date of the commit the records were built from.
     const builtFrom = db ? await db.value("SELECT value FROM dataset WHERE key = 'git_commit'").catch(() => null) : null;
     const recordsDate = builtFrom ? gitDate([String(builtFrom)]) : null;
+
+    // When civgraph-fast is present, fingerprint every active Browse type in one parallel Rust pass.
+    /** @type {Map<string, string[] | null>} */
+    const entitySlugsByType = new Map();
+    /** @type {Map<string, BrowseItem[] | null>} */
+    const browseItemsByType = new Map();
+    let fastFingerprints = null;
+    if (handle && db && findCivgraphFast()) {
+      /** @type {string[]} */
+      const activeTypes = [];
+      /** @type {Record<string, string[]>} */
+      const slugsByType = {};
+      for (const type of BROWSE_SITEMAP_TYPES) {
+        if (ENTITY_PAGE_TYPE_IDS.includes(type)) {
+          const slugs = await readEntitySlugs(type, db);
+          entitySlugsByType.set(type, slugs);
+          if (slugs) {
+            activeTypes.push(type);
+            slugsByType[type] = [...new Set(slugs)];
+          }
+        } else {
+          const items = readBrowseItems(type);
+          browseItemsByType.set(type, items);
+          if (items) {
+            activeTypes.push(type);
+            slugsByType[type] = [...new Set(items.map(recordSlug))];
+          }
+        }
+      }
+      if (activeTypes.length) {
+        fastFingerprints = recordsSitemapFingerprintFast({ db: dbFile, types: activeTypes, slugs: slugsByType });
+      }
+    }
+
     for (const type of BROWSE_SITEMAP_TYPES) {
-      const fingerprint = handle ? recordFingerprints(handle, type) : null;
+      const fastType = fastFingerprints ? (fastFingerprints.types[type] ?? null) : undefined;
+      const fingerprint = fastType !== undefined
+        ? (fastType ? (/** @type {string} */ slug) => fastType.fingerprints[slug] ?? fastType.emptyFingerprint : null)
+        : (handle ? recordFingerprints(handle, type) : null);
       if (ENTITY_PAGE_TYPE_IDS.includes(type)) {
-        const slugs = db ? await readEntitySlugs(type, db) : null;
-        const list = handle ? listFingerprint(handle, type) : null;
+        const slugs = entitySlugsByType.has(type) ? (entitySlugsByType.get(type) ?? null) : (db ? await readEntitySlugs(type, db) : null);
+        const list = fastType !== undefined
+          ? (fastType ? fastType.listFingerprint : null)
+          : (handle ? listFingerprint(handle, type) : null);
         const urls = slugs && fingerprint && list
           ? [
             { loc: `${SITE}/browse/${type}/`, fingerprint: list, firstDate: recordsDate },
@@ -452,7 +492,7 @@ async function buildPlan(ledger) {
         groups.push({ prefix: `browse-${type}`, plan: planGroup(`browse-${type}`, urls, ledger) });
         continue;
       }
-      const items = fingerprint ? readBrowseItems(type) : null;
+      const items = browseItemsByType.has(type) ? (browseItemsByType.get(type) ?? null) : (fingerprint ? readBrowseItems(type) : null);
       const urls = items && fingerprint
         ? items.map((item) => {
           const slug = recordSlug(item);

@@ -71,6 +71,7 @@ import { resolve } from 'node:path';
 import { SITE } from '@civgraph/config/node';
 import { assertKnownFlags } from '@civgraph/maps-pipeline/safe-artefact-write.mjs';
 import { fgbDownloads, sourceVerdict } from '@civgraph/maps-pipeline/source-download.mjs';
+import { scanSourceCacheFast } from '../lib/civgraph-fast.mjs';
 
 /** @typedef {import('@civgraph/maps-pipeline/source-download.mjs').DownloadChecksum} DownloadChecksum */
 /** @typedef {import('@civgraph/maps-pipeline/source-download.mjs').WrittenDifference} WrittenDifference */
@@ -85,30 +86,6 @@ const ids = argValue('--ids');
 const ONLY = new Set(String(ids || '').split(',').map((s) => s.trim()).filter(Boolean));
 if (ids !== undefined && !ONLY.size) { console.error('FAIL: --ids was given with no map ids.'); process.exit(2); }
 const SOURCE_ROOT = resolve(argValue('--source-root') || '.');
-const readJson = (/** @type {string} */ path) => JSON.parse(readFileSync(path, 'utf8'));
-
-const downloads = fgbDownloads(readJson('data/database/maps.json'), SITE.dataOrigin);
-/** @type {Record<string, DownloadChecksum>} */
-const checksums = readJson('data/database/download-checksums.json').downloads;
-/** @type {{ layers: Record<string, WrittenDifference>, stale?: Record<string, string> }} */
-const { layers: written, stale = {} } = readJson('config/tile-source-differences.json');
-/** @type {{ layers: DrawnLayer[] }} */
-const render = readJson('render/metadata/maps-test.json');
-
-const work = render.layers.flatMap((layer) => {
-  const download = downloads.get(layer.sourceMapId || layer.id);
-  if (!layer.sourceFile || layer.aliasOf || layer.cloneOf || !download) return [];
-  if (ONLY.size && !ONLY.has(layer.id) && !ONLY.has(String(layer.sourceMapId))) return [];
-  return [{ id: layer.id, download, local: resolve(SOURCE_ROOT, layer.sourceFile) }];
-});
-
-/** What R2 says of a download now. @param {string} url @returns {Promise<DownloadChecksum>} */
-async function asked(url) {
-  const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
-  const etag = res.headers.get('etag');
-  if (!res.ok || !etag) throw new Error(res.ok ? 'no ETag returned' : `HTTP ${res.status}`);
-  return { bytes: Number(res.headers.get('content-length')), etag: etag.replace(/^W\/|"/g, '') };
-}
 
 const count = { same: 0, writtenDown: 0, noLocal: 0 };
 /** @type {string[]} */
@@ -116,26 +93,66 @@ const faults = [];
 /** @type {string[]} */
 const known = [];
 
-/** @param {{ id: string, download: string, local: string }} item */
-async function check({ id, download, local }) {
-  if (!existsSync(local)) { count.noLocal += 1; return; }
-  const bytes = readFileSync(local);
-  let checksum;
-  try { checksum = RECORDED ? checksums[download] : await asked(download); }
-  catch (error) { faults.push(`${id}: ${download} could not be read: ${/** @type {Error} */ (error).message}`); return; }
-  const { state, why } = sourceVerdict({
-    layerId: id, bytes, sha256: createHash('sha256').update(bytes).digest('hex'), download, checksum, written: written[id]
-  });
-  if (state === 'refused' && stale[id]) { known.push(id); return; }
-  if (state === 'refused') { faults.push(`${id}: ${why}`); return; }
-  if (stale[id]) faults.push(`${id}: its working copy is no longer out of date. Take it off "stale" in config/tile-source-differences.json`);
-  if (state === 'same') count.same += 1; else count.writtenDown += 1;
-}
+const fast = RECORDED ? scanSourceCacheFast({
+  root: process.cwd(),
+  sourceRoot: SOURCE_ROOT,
+  dataOrigin: SITE.dataOrigin,
+  ...(ONLY.size ? { ids: [...ONLY] } : {}),
+}) : null;
 
-const queue = [...work];
-await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-  for (let item = queue.shift(); item; item = queue.shift()) await check(item);
-}));
+if (fast) {
+  count.same = fast.same;
+  count.writtenDown = fast.writtenDown;
+  count.noLocal = fast.noLocal;
+  known.push(...fast.known);
+  faults.push(...fast.faults);
+} else {
+  const readJson = (/** @type {string} */ path) => JSON.parse(readFileSync(path, 'utf8'));
+
+  const downloads = fgbDownloads(readJson('data/database/maps.json'), SITE.dataOrigin);
+  /** @type {Record<string, DownloadChecksum>} */
+  const checksums = readJson('data/database/download-checksums.json').downloads;
+  /** @type {{ layers: Record<string, WrittenDifference>, stale?: Record<string, string> }} */
+  const { layers: written, stale = {} } = readJson('config/tile-source-differences.json');
+  /** @type {{ layers: DrawnLayer[] }} */
+  const render = readJson('render/metadata/maps-test.json');
+
+  const work = render.layers.flatMap((layer) => {
+    const download = downloads.get(layer.sourceMapId || layer.id);
+    if (!layer.sourceFile || layer.aliasOf || layer.cloneOf || !download) return [];
+    if (ONLY.size && !ONLY.has(layer.id) && !ONLY.has(String(layer.sourceMapId))) return [];
+    return [{ id: layer.id, download, local: resolve(SOURCE_ROOT, layer.sourceFile) }];
+  });
+
+  /** What R2 says of a download now. @param {string} url @returns {Promise<DownloadChecksum>} */
+  async function asked(url) {
+    const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    const etag = res.headers.get('etag');
+    if (!res.ok || !etag) throw new Error(res.ok ? 'no ETag returned' : `HTTP ${res.status}`);
+    return { bytes: Number(res.headers.get('content-length')), etag: etag.replace(/^W\/|"/g, '') };
+  }
+
+  /** @param {{ id: string, download: string, local: string }} item */
+  async function check({ id, download, local }) {
+    if (!existsSync(local)) { count.noLocal += 1; return; }
+    const bytes = readFileSync(local);
+    let checksum;
+    try { checksum = RECORDED ? checksums[download] : await asked(download); }
+    catch (error) { faults.push(`${id}: ${download} could not be read: ${/** @type {Error} */ (error).message}`); return; }
+    const { state, why } = sourceVerdict({
+      layerId: id, bytes, sha256: createHash('sha256').update(bytes).digest('hex'), download, checksum, written: written[id]
+    });
+    if (state === 'refused' && stale[id]) { known.push(id); return; }
+    if (state === 'refused') { faults.push(`${id}: ${why}`); return; }
+    if (stale[id]) faults.push(`${id}: its working copy is no longer out of date. Take it off "stale" in config/tile-source-differences.json`);
+    if (state === 'same') count.same += 1; else count.writtenDown += 1;
+  }
+
+  const queue = [...work];
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    for (let item = queue.shift(); item; item = queue.shift()) await check(item);
+  }));
+}
 
 if (known.length) console.log(`note: ${known.length} working copies are known to be out of date and are never built from: ${known.sort().join(', ')}`);
 for (const fault of faults.sort()) console.error(`FAIL ${fault}`);
